@@ -129,6 +129,8 @@ M = {
     'EV65 file temporaneo non rimosso (#152)': [(EV, '            os.unlink(tmp)\n', '            pass\n')],
     'EV66 consegna mancata non gestita da main (#152)': [(EV, '    except RapportoNonConsegnato as e:', '    except ZeroDivisionError as e:')],
     'EV67 errore di scrittura non convertito (#152)': [(EV, '    except OSError as e:\n        try:\n            os.unlink(tmp)', '    except ZeroDivisionError as e:\n        try:\n            os.unlink(tmp)')],
+    "EV68 date in comune: confronto stretto sull'inizio (#145, DGS-22)": [(EV, 'date.fromisoformat(q["evento"]["inizio"]) <= finestra[1]', 'date.fromisoformat(q["evento"]["inizio"]) < finestra[1]')],
+    'EV69 date in comune: confronto stretto sulla fine (#145, DGS-22)': [(EV, 'date.fromisoformat(q["evento"]["fine"]) >= finestra[0]', 'date.fromisoformat(q["evento"]["fine"]) > finestra[0]')],
     "AV01 verifica senza leggere il contratto": [("laboratorio/esecuzione/avvio.py", "        problemi = [problema] if problema else controlla(RADICE, ipotesi, RICHIESTI_VERIFICA)", "        problemi = []")],
     "AV02 codice sigillato di H-002 per ogni verifica": [("laboratorio/esecuzione/avvio.py", "controlla(RADICE, ipotesi, RICHIESTI_VERIFICA)", "controlla(RADICE, IPOTESI, RICHIESTI_VERIFICA)")],
     "AV03 doppia --scheda accettata (#143)": [("laboratorio/esecuzione/avvio.py", "    if len(trovate) != 1:\n", "    if not trovate:\n")],

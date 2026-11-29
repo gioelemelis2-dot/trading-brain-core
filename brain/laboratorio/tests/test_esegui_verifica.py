@@ -451,6 +451,36 @@ class TestRifiutiPrimaDellaLettura(Percorso):
             reg.write_bytes(originale)
         self.assertEqual((self.chiamate, self.riserva.read_bytes()), ([], prima))
 
+    def test_provenienza_controllata_anche_nel_catalogo_di_sviluppo(self):
+        # DGS-22 (#147, tabella d'accettazione): un catalogo di sviluppo con un indirizzo di un altro dominio o
+        # un'impronta non valida ferma la corsa PRIMA dello screening S e di ogni lettura. Prova aggiunta il 29/11
+        scheda = self.prepara()
+        reg = self.cache_sv / "registro_scaricamento_XAUUSD_BID.csv"
+        originale = reg.read_bytes()
+        righe = originale.decode("utf-8").splitlines(keepends=True)
+        prima = self.riserva.read_bytes()
+
+        def cambia(colonna, valore):
+            out = []
+            for x in righe:
+                c = x.rstrip("\n").split(",")
+                if c[1:2] == ["2024-03-05"]:
+                    c[colonna] = valore
+                out.append(",".join(c) + "\n")
+            return "".join(out)
+        try:
+            for nome, testo, attesa in (
+                    ("dominio", cambia(3, "https://evil.invalid/XAUUSD/2024/02/05/BID_candles_min_1.bi5"), "indirizzo diverso"),
+                    ("impronta", cambia(7, "z" * 64), "impronta non valida")):
+                with self.subTest(difetto=nome):
+                    reg.write_text(testo, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, f"manifesto dello sviluppo con anomalie: {attesa}"):
+                        self.esegui(scheda)
+                    self.assertEqual((self.chiamate, self.riserva.read_bytes()), ([], prima))
+                    self.assertEqual(S.leggi(self.registro)["esecuzioni"], [])        # nessuno screening S
+        finally:
+            reg.write_bytes(originale)
+
     def test_finestra_diversa_da_1000_sedute(self):
         scheda = self.prepara(fine=FINE - timedelta(days=1))
         prima = self.riserva.read_bytes()
@@ -665,6 +695,31 @@ class TestAncoraEStoria(Percorso):
         self.spingi("ramo divergente", ramo="divergente")
         with self.assertRaisesRegex(ValueError, "consumate in un'altra versione"):
             self.esegui(scheda, "P2")
+        self.assertEqual(self.chiamate, [])
+
+    def test_una_sola_data_consumata_in_un_altra_versione(self):
+        # DGS-22 (#145, tabella d'accettazione): UNA sola data in comune con una prenotazione consumata altrove basta
+        # al rifiuto, anche con un'altra prenotazione; con le date adiacenti (nessuna in comune) quella regola non scatta.
+        # Prova aggiunta il 29/11 per la tabella: il comportamento c'era già (intersezione inclusiva)
+        scheda = self.scheda_nel_repo()
+        RV.prenota(self.riserva, "PX", "H-ALTRA", date(2015, 1, 5), date(2015, 3, 31), "d" * 64, ORA)
+        prima = self.spingi("sigillo e prenotazioni")
+        RV.autorizza(self.riserva, "P1", 1, "h" * 64, ORA)               # P1 consuma LETTURA..FINE sul principale
+        self.spingi("P1 autorizzata")
+        self.sp.run(self.g + ["checkout", "-q", "-b", "divergente", prima], check=True)
+        RV.autorizza(self.riserva, "PX", 1, "e" * 64, ORA)
+        RV.rilascia(self.riserva, "P1", ORA, "prova", "rilascio su un ramo divergente")
+        RV.prenota(self.riserva, "P2", "H-T127", FINE, FINE, S.impronta(scheda), ORA)       # 1 giorno in comune con P1
+        RV.prenota(self.riserva, "P3", "H-T127", FINE + timedelta(days=1), FINE + timedelta(days=41),
+                   S.impronta(scheda), ORA)                                                     # adiacente: 0 giorni
+        RV.prenota(self.riserva, "P4", "H-T127", LETTURA - timedelta(days=10), LETTURA, S.impronta(scheda), ORA)  # 1 giorno all'inizio
+        self.spingi("ramo divergente", ramo="divergente")
+        for id_ in ("P2", "P4"):
+            with self.subTest(prenotazione=id_), self.assertRaisesRegex(ValueError, "consumate in un'altra versione"):
+                self.esegui(scheda, id_)
+        with self.assertRaises(ValueError) as altro:                     # controllo: fermato, ma non da quella regola
+            self.esegui(scheda, "P3")
+        self.assertNotIn("consumate in un'altra versione", str(altro.exception))
         self.assertEqual(self.chiamate, [])
 
     def test_n_non_scende(self):
