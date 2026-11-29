@@ -1,0 +1,21 @@
+== python3.13
+Ran 89 tests in 352.399s
+OK
+rc=0
+M00 copia non mutata: suite verde
+UCCISO MF22 osservazioni dei doppioni non conservate (DGS-25)
+1/1 mutanti uccisi (3.13.18); equivalenti dichiarati vivi: 0
+== python3.9
+Ran 89 tests in 362.550s
+OK
+rc=0
+M00 copia non mutata: suite verde
+UCCISO MF22 osservazioni dei doppioni non conservate (DGS-25)
+1/1 mutanti uccisi (3.9.25); equivalenti dichiarati vivi: 0
+== EV68/69 3.9
+M00 copia non mutata: suite verde
+UCCISO EV68 date in comune: confronto stretto sull'inizio (#145, DGS-22)
+UCCISO EV69 date in comune: confronto stretto sulla fine (#145, DGS-22)
+2/2 mutanti uccisi (3.9.25); equivalenti dichiarati vivi: 0
+
+[exited with code 0]

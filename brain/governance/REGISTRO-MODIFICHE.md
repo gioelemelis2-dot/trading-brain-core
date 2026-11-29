@@ -1606,3 +1606,22 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **D-60** (tolleranze) e **D-61** (criteri di ripensamento, «non va semplificato, va aggiustato»).
 - **DGS-24** archiviato; verifica di compatibilità della fase 1 scritta (`guardian/VERIFICA-FATTIBILITA-FASE1-20261129.md`).
 - **Messaggio 21 al DGS** completato.
+
+## 2026-11-29 · v2.25 (DGS-25 applicato)
+
+- **DGS-25** archiviato. I numeri sono ricalcolati e coincidono: potenze, 984 e 2.401 trade minimi per arrivare al 50%, 0,6048, 188,50.
+- **Prova D2:**
+  - profilo del conto dichiarato «non verificato»;
+  - un'unica istruzione vigente per O1;
+  - P&L con il segno esplicito (`pnl_lordo`) e controllo sintetico (4 casi più S1);
+  - la previsione di O1 è invariata.
+- **D-59:** classe comune confermata dal DGS. In TDD, la provenienza di ogni osservazione dei doppioni; mutante MF22 ucciso su 3.13 e 3.9.
+- **Tabella d'accettazione:**
+  - una sola data in comune: mutanti EV68 ed EV69 uccisi su 3.13 e 3.9;
+  - provenienza nello sviluppo provata;
+  - riepilogo di #152 e #153 aggiornato.
+- **Criteri D-61:** pareri del DGS annotati riga per riga. Restano da decidere dal titolare la riga 9 (valuta e natura), la definizione di «pronta» e la regola di ripartenza.
+- **Verifica fase 1:**
+  - app identificate con `codesign`;
+  - la versione desktop si avvia;
+  - il login desktop fallisce perché punta a «FirstPrudentialMarkets-Demo» invece che a «…CY-Demo»: il Diario dice `ping … is n/a` e `connect failed`.
