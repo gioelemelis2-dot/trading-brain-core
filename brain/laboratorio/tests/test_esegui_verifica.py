@@ -910,6 +910,75 @@ class TestOpzioniDellEsecutore(unittest.TestCase):
         self.assertEqual(e.exception.code, 2)
 
 
+    def test_opzione_ripetuta_rifiutata_prima_di_eseguire(self):
+        # #153 (DGS-21, requisito 12): ogni opzione una volta sola, anche con lo stesso valore o nella forma =X;
+        # argparse prenderebbe l'ultima in silenzio
+        import contextlib
+        import io
+        base = {"--scheda": "s.md", "--registro": "r.json", "--riserva": "ri.json", "--prenotazione": "P1",
+                "--cache": "c", "--cache-sviluppo": "cs", "--rapporto": "x.txt", "--ora": ORA}
+
+        def argomenti(extra):
+            a = []
+            for k, v in base.items():
+                a += [k, v]
+            return a + extra
+        chiamate = []
+        with mock.patch.object(EV, "esegui", side_effect=lambda *a, **k: chiamate.append(a) or {"esito_tecnico": "completata"}), \
+                mock.patch.object(EV, "CONTROLLO_AMBIENTE", False):
+            for nome in base:
+                for extra in ([nome, base[nome]], [f"{nome}={base[nome]}"], [nome, "altro"]):
+                    with self.subTest(extra=extra):
+                        errore = io.StringIO()
+                        with contextlib.redirect_stderr(errore), contextlib.redirect_stdout(io.StringIO()):
+                            rc = EV.main(argomenti(extra))
+                        self.assertEqual(rc, 2)
+                        self.assertIn("ripetuta", errore.getvalue())
+            self.assertEqual(chiamate, [])                                 # l'esecutore non è mai partito
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(EV.main(argomenti([])), 0)                # caso valido: ogni opzione una volta
+            self.assertEqual(len(chiamate), 1)
+
+
+class TestConsegnaTardivaDelRapporto(Percorso):
+    """#152 (DGS-21, requisito 17): se la consegna del rapporto fallisce DOPO che record ed esito sono durevoli, il
+    processo esce con codice 2 «rapporto non consegnato», senza file temporanei orfani; riparata la destinazione, la
+    ripresa rigenera il rapporto identico al record (R)."""
+
+    def test_errore_tardivo_codice_2_senza_orfani_poi_ripresa(self):
+        import contextlib
+        import io
+        import os
+        import types
+        scheda = self.prepara()
+        rap = self.d / "uscita" / "r.txt"
+        arg = ["--scheda", str(scheda), "--registro", str(self.registro), "--riserva", str(self.riserva),
+               "--prenotazione", "P1", "--cache", str(self.cache), "--cache-sviluppo", str(self.cache_sv),
+               "--rapporto", str(rap), "--ora", ORA]
+
+        def cade(a, b):
+            raise OSError(28, "No space left on device (simulato)")
+        finto = types.SimpleNamespace(**{k: getattr(os, k) for k in dir(os) if not k.startswith("__")})
+        finto.replace = cade                                                # cade SOLO la consegna del rapporto
+        errore = io.StringIO()
+        with mock.patch.object(EV, "os", finto), contextlib.redirect_stderr(errore), \
+                contextlib.redirect_stdout(io.StringIO()):
+            rc = EV.main(arg)
+        self.assertEqual(rc, 2)
+        self.assertIn("rapporto non consegnato", errore.getvalue())
+        self.assertEqual(RV.record_esito(self.riserva, "P1")["esito"], "promossa")       # esito durevole
+        self.assertEqual([e["ruolo"] for e in S.leggi(self.registro)["esecuzioni"]], ["sviluppo", "verifica", "esito"])
+        self.assertEqual(sorted(x.name for x in rap.parent.iterdir()), [])                # niente orfani né parziali
+        with self.assertRaises(EV.RapportoNonConsegnato):                                 # anche chiamando esegui
+            with mock.patch.object(EV, "os", finto):
+                self.esegui(scheda, rapporto=rap)
+        self.assertEqual(sorted(x.name for x in rap.parent.iterdir()), [])
+        self.chiamate.clear()
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(EV.main(arg), 0)                                # destinazione riparata: R
+        self.assertEqual(self.chiamate, [])
+        self.assertEqual(rap.read_text(encoding="utf-8"), EV.rapporto_da_record(RV.record_esito(self.riserva, "P1")))
+
 class TestSeduteSenzaOperazioni(Percorso):
     """DGS-17: una seduta con i dati completi ma senza operazioni è una coppia (0, 0) nel record, distinta da una seduta
     con dati mancanti (che il manifesto ferma prima dell'autorizzazione). Il 25% delle giornate è neutro (nessun
