@@ -24,6 +24,18 @@ Indizi dalle foto del 27/11, tutti tipici dell'**app per iPhone/iPad** di MetaQu
 - `ls "/Applications/MetaTrader 4.app"`: se compaiono **`Wrapper`** e **`WrappedBundle`** è l'app per iPad; se compare `Contents` è un'app per Mac.
 - `ls ~/Library/Application\ Support | grep -i metaquotes`: se non stampa niente, la versione desktop con Wine non è installata.
 
+**Aggiornamento del 29/11, dal Terminale del titolare** (foto): `ls ~/Library/Application Support | grep -i metaquotes` → **`net.metaquotes.wine.metatrader4`**.
+
+[FATTO] **La versione desktop MetaQuotes con Wine è stata installata sul Mac**: la sua cartella dati esiste. Le schermate però mostrano l'interfaccia iPad.
+
+[DEDOTTO] Sul Mac ci sono probabilmente due MetaTrader 4, e la demo è stata usata con quella per iPad. Il primo comando del §1 non è ancora stato eseguito.
+
+Prossimi controlli, di sola lettura:
+- `ls -d /Applications/*etaTrader* /Applications/*MT4*`
+- `ls "/Applications/MetaTrader 4.app"`
+
+**Conseguenza per la fattibilità:** se la versione desktop si apre, il pannello diventa **tecnicamente possibile** sullo stesso Mac, previo login investor alla stessa demo. Resta da verificare che la versione desktop parta, che sia firmata MetaQuotes, e che il login investor a FirstPrudentialMarketsCY-Demo mostri ticket, stop e margine.
+
 ## 2. Che cosa si legge con l'accesso investor
 
 | Grandezza | Stato | Fonte |
