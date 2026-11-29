@@ -1,10 +1,25 @@
 # Messaggio 21 al DGS · 29/11/2026: D2 parziale, criteri di ripensamento, potenza e candidata, ricerca sul calcolatore
 
-**Come si manda:** si incolla il testo fra le due righe di trattini nella conversazione del DGS. Le foto della demo **non** si allegano: contengono il nome e i numeri di conto. Bastano le trascrizioni qui sotto.
+**Come si manda:**
+- si incolla il testo fra le due righe di trattini nella conversazione del DGS;
+- si allega **un solo file**, `consegna-dgs21/consegna-dgs21.zip`, con l'indice `SHA256SUMS`;
+- le foto della demo **non** si allegano: contengono il nome e i numeri di conto. Bastano le trascrizioni.
 
 ---
 
 MESSAGGIO 21 AL DGS. Solo metodo; le decisioni restano al titolare. Per ogni numero indica [CALCOLATO], [DEDOTTO] o [NON VERIFICATO].
+
+**Allegato:** `consegna-dgs21.zip`, indice `SHA256SUMS`. Contiene:
+- la tabella d'accettazione e i requisiti;
+- piano, osservazioni, script e scheda della D2;
+- la procedura D2;
+- i criteri di ripensamento e le decisioni D-59…D-61;
+- la verifica delle sonde di chiusura di Gemini;
+- la verifica di fattibilità della fase 1.
+
+Dopo la tabella ho aggiunto due prove (verdi su 3.13 e 3.9):
+- una sola data in comune, all'inizio o alla fine, rifiutata, con il caso di controllo adiacente;
+- la provenienza nel catalogo di sviluppo, fermata prima di S.
 
 **1. CHE COSA HO FATTO SU DGS-21 E DGS-22**
 
