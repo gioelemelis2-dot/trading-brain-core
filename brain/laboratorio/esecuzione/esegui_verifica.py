@@ -59,6 +59,11 @@ class SchedaNonConforme(ValueError):
     """La scheda non ha un contratto H-003 valido: nessuna prenotazione può essere autorizzata con essa."""
 
 
+class RapportoNonConsegnato(Exception):
+    """#152: la consegna del rapporto è fallita DOPO che record ed esito sono durevoli. Non è un rifiuto: l'esito
+    resta; riparata la destinazione, la ripresa rigenera il rapporto dal record."""
+
+
 def _intero(x, minimo=0) -> bool:
     return type(x) is int and x >= minimo
 
@@ -140,12 +145,22 @@ def _json(x):
 def _scrivi_rapporto(percorso: Path, testo: str) -> None:
     percorso = Path(percorso)
     percorso.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=percorso.parent, prefix=f".{percorso.name}.")
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        f.write(testo)
-        f.flush()
-        os.fsync(f.fileno())
-    os.replace(tmp, percorso)
+    try:
+        fd, tmp = tempfile.mkstemp(dir=percorso.parent, prefix=f".{percorso.name}.")
+    except OSError as e:
+        raise RapportoNonConsegnato(f"{percorso}: {e}") from None
+    try:                                                         # #152: nessun file temporaneo orfano
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(testo)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, percorso)
+    except OSError as e:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise RapportoNonConsegnato(f"{percorso}: {e}") from None
 
 
 def rapporto_da_record(rec: dict) -> str:
@@ -390,6 +405,12 @@ def main(argv=None) -> int:
         a.add_argument(nome, required=True, type=Path)
     a.add_argument("--prenotazione", required=True)
     a.add_argument("--ora", required=True)
+    argv = sys.argv[1:] if argv is None else list(argv)
+    nomi = [s.split("=", 1)[0] for s in argv if s.startswith("--")]                       # #153
+    ripetute = sorted({n for n in nomi if nomi.count(n) > 1})
+    if ripetute:
+        print(f"RIFIUTATA: opzione ripetuta {', '.join(ripetute)}: ne serve una sola", file=sys.stderr)
+        return 2
     x = a.parse_args(argv)
     if CONTROLLO_AMBIENTE and not getattr(sys, "_tb_avvio_controllato", False):        # PIANO-D51 §3.3
         print("RIFIUTATA: lanciare con python3 -I -S -B brain/laboratorio/esecuzione/avvio.py verifica …: i controlli "
@@ -402,6 +423,10 @@ def main(argv=None) -> int:
         r = esegui(x.scheda, x.registro, x.riserva, x.prenotazione, x.cache, x.cache_sviluppo, x.rapporto, x.ora)
     except (ValueError, S.NonSigillata) as e:
         print(f"RIFIUTATA prima dell'autorizzazione o della lettura: {e}", file=sys.stderr)
+        return 2
+    except RapportoNonConsegnato as e:                                                      # #152
+        print(f"ESITO REGISTRATO, rapporto non consegnato: {e}. Riparare la destinazione e rilanciare lo stesso "
+              f"comando: il rapporto si rigenera dal record, senza leggere i dati", file=sys.stderr)
         return 2
     print(json.dumps(r, ensure_ascii=False))
     return 0 if r["esito_tecnico"] in ("completata", "rapporto rigenerato") else 3
