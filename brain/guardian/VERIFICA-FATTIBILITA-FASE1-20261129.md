@@ -62,6 +62,17 @@ Prossimi controlli, di sola lettura: `ls "/Applications/MetaTrader 4 2.app"` e `
 - sullo stesso Mac c'è anche la **versione desktop firmata MetaQuotes**, l'unica in cui un indicatore MQL4 può girare;
 - il pannello è quindi **tecnicamente possibile** su questo Mac, se la versione desktop si avvia e il login investor alla stessa demo mostra ticket, stop e margine.
 
+**Quarto aggiornamento del 29/11: la versione desktop si avvia** (foto delle 23:30 ora del Mac):
+- [FATTO] Si apre la finestra Windows di MT4 in Wine: menu File, Visualizza, Inserisci, Grafici, Strumenti, Finestra, Aiuto; la barra del Mac indica «terminal».
+- [FATTO] Il Navigatore contiene **Indicatori, Consiglieri esperti e Programmi**: qui gli indicatori MQL4 possono girare, ed è il prerequisito tecnico del pannello.
+- La barra di stato dice «Connessione asse…» (probabilmente «assente»); le quotazioni sono vecchie. Nessun conto collegato.
+- Era aperta la finestra di login con il server predefinito MetaQuotes-Demo e «Salva informazioni conto» spuntato. Indicazione al titolare: «Annulla», nessun accesso in questa verifica.
+
+**Per una prova successiva, da autorizzare a parte:**
+- login **investor** al server FirstPrudentialMarketsCY-Demo (il nome del server va scritto nel campo «Server», perché la versione MetaQuotes conosce solo il suo);
+- **senza** salvare la password principale;
+- osservare se compaiono ticket, S/L e margine.
+
 ## 2. Che cosa si legge con l'accesso investor
 
 | Grandezza | Stato | Fonte |
