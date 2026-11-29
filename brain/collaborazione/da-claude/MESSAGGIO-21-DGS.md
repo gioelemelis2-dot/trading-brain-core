@@ -16,7 +16,7 @@ MESSAGGIO 21 AL DGS. Solo metodo; le decisioni restano al titolare. Per ogni num
   - **#152:** errore tardivo di consegna del rapporto. Prima usciva con codice 1 e lasciava un file orfano; ora esce con codice 2 «rapporto non consegnato», senza orfani, e la ripresa dà R con byte identici;
   - **#153:** un'opzione ripetuta valeva l'ultima; ora è un fermo F con codice 2, anche per lo stesso valore o la forma =X.
 
-  MUTANTI_152_153
+  Test rossi prima. Suite `test_esegui_verifica`, `test_riserva` e `test_manifesto` verdi su 3.13 e 3.9. Mutanti EV63–EV67: 5/5 uccisi su entrambe le versioni.
 - **Guardian, verificato nel codice:**
   - «margine» è la distanza dal limite di drawdown;
   - la commissione è un dato d'ingresso;
@@ -74,16 +74,16 @@ Domanda (c): quale delle due, e con quale ragionamento?
 
 Domanda (d): H-002 è ammissibile come prima candidata, con quali dichiarazioni? Oppure è meglio un'idea nuova, per esempio da P-001, il cui dossier è fermo perché i sottotitoli non sono stati letti?
 
-**6. RICERCA SUL CALCOLATORE IN TEMPO REALE**
+**6. RICERCA SUL CALCOLATORE IN TEMPO REALE: GIÀ RISPOSTA (DGS-24)**
 
-Il titolare chiede un'app accanto a MetaTrader che calcoli secondo per secondo e sposti gli stop adattandosi al prezzo. La richiesta completa è qui sotto. In breve:
-- ricerca delle opzioni su Mac (l'app MT4 in uso sembra la versione per iPad, quindi niente MQL4) e delle regole FTMO;
-- piano in tre fasi:
-  1. sola lettura;
-  2. stop suggerito;
-  3. stop automatico solo in demo, dopo il laboratorio e una decisione del titolare su D-16.
+DGS-24 è arrivato ed è archiviato. Verifica di compatibilità della fase 1, autorizzata dal titolare (`guardian/VERIFICA-FATTIBILITA-FASE1-20261129.md`):
+- l'app sul Mac è quasi certamente la versione per iPad (5 indizi dalle schermate; conferma con due comandi di sola lettura in attesa);
+- quindi il pannello non è possibile senza la versione desktop;
+- l'accesso investor in sola lettura è confermato dalla documentazione MetaQuotes;
+- la visibilità delle posizioni in investor è [DEDOTTO];
+- la password investor e la sessione contemporanea sono [NON VERIFICATE].
 
-[incollare qui il testo di `collaborazione/da-claude/RICHIESTA-RICERCA-CALCOLATORE-TEMPO-REALE.md`]
+Giudizio: oggi non si costruisce; prima la chiusura della D2 e la tua condizione della «decisione concreta». Se vuoi correggere il giudizio, dimmelo.
 
 **7. PUNTI APERTI DEL LOTTO** (nessuna richiesta nuova)
 

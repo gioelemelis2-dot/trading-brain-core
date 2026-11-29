@@ -1,0 +1,24 @@
+== python3.13
+
+OK
+rc=0
+M00 copia non mutata: suite verde
+UCCISO EV63 opzione ripetuta non controllata (#153)
+UCCISO EV64 forma =X non contata come ripetizione (#153)
+UCCISO EV65 file temporaneo non rimosso (#152)
+UCCISO EV66 consegna mancata non gestita da main (#152)
+UCCISO EV67 errore di scrittura non convertito (#152)
+5/5 mutanti uccisi (3.13.18); equivalenti dichiarati vivi: 0
+== python3.9
+
+OK
+rc=0
+M00 copia non mutata: suite verde
+UCCISO EV63 opzione ripetuta non controllata (#153)
+UCCISO EV64 forma =X non contata come ripetizione (#153)
+UCCISO EV65 file temporaneo non rimosso (#152)
+UCCISO EV66 consegna mancata non gestita da main (#152)
+UCCISO EV67 errore di scrittura non convertito (#152)
+5/5 mutanti uccisi (3.9.25); equivalenti dichiarati vivi: 0
+
+[exited with code 0]

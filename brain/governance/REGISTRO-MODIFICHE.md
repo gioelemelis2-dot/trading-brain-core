@@ -1590,3 +1590,19 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   Esempio illustrativo eseguito: 0,01 lotti, 5 USD → 5,0000 USD lordi.
 - **`guardian/SCHEDA-D2-PER-IL-TITOLARE.md`:** che cosa prevede il Guardian, le foto da fare a posizione aperta, le tolleranze da approvare.
 - **`PROCEDURA-D2`** corretta: D-57 è già decisa; le tolleranze non sono in DA-25; il margine non ha una previsione del Guardian.
+
+## 2026-11-29 · v2.24 (#152 e #153 corretti; D2 in corso; D-60, D-61; DGS-24)
+
+- **#152 e #153:**
+  - test rossi prima;
+  - codice in `esegui_verifica.py`: `RapportoNonConsegnato`, codice 2, nessun file orfano; opzioni ripetute rifiutate;
+  - suite verdi su 3.13 e 3.9; mutanti EV63–EV67 uccisi 5/5 su entrambe le versioni;
+  - log: `ricevute/2026-11-27-accettazione/log/chiusura_152_153.log`.
+- **Prova D2:**
+  - piano e previsioni congelati prima di operare (`guardian/d2/`);
+  - S1, aperta fuori piano: P&L e margine concordi, commissione discordante;
+  - errori di Claude registrati: il margine sbagliato di un fattore 10 nell'esempio e l'istruzione ambigua;
+  - O1 da fare.
+- **D-60** (tolleranze) e **D-61** (criteri di ripensamento, «non va semplificato, va aggiustato»).
+- **DGS-24** archiviato; verifica di compatibilità della fase 1 scritta (`guardian/VERIFICA-FATTIBILITA-FASE1-20261129.md`).
+- **Messaggio 21 al DGS** completato.
