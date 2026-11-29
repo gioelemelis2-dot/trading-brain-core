@@ -121,8 +121,9 @@ class TestConfronto(Cache):
         m = self.manifesto()
         self.assertEqual(m["anomalie"], [])
         self.assertEqual((m["elenco"], m["impronta_elenco"]), (pulito["elenco"], pulito["impronta_elenco"]))
-        self.assertEqual(m["doppioni"], [{"lato": "BID", "giorno": "2024-01-03", "righe": 2,
-                                          "sha256": self.righe["BID"][1]["sha256"], "esiti": ["dati"]}])
+        self.assertEqual([{k: x[k] for k in x if k != "osservazioni"} for x in m["doppioni"]],
+                         [{"lato": "BID", "giorno": "2024-01-03", "righe": 2,
+                           "sha256": self.righe["BID"][1]["sha256"], "esiti": ["dati"]}])
         self.assertEqual(pulito["doppioni"], [])
 
     def test_tre_righe_identiche_e_osservazione_dalla_cache(self):
@@ -132,9 +133,22 @@ class TestConfronto(Cache):
         self.scrivi_registri()
         m = self.manifesto()
         self.assertEqual(m["anomalie"], [])
-        self.assertEqual(m["doppioni"], [{"lato": "ASK", "giorno": "2024-01-04", "righe": 3, "sha256": r["sha256"],
-                                          "esiti": ["dati", "in-cache-non-registrato"]}])
+        self.assertEqual([{k: x[k] for k in x if k != "osservazioni"} for x in m["doppioni"]],
+                         [{"lato": "ASK", "giorno": "2024-01-04", "righe": 3, "sha256": r["sha256"],
+                           "esiti": ["dati", "in-cache-non-registrato"]}])
         self.assertEqual([x for x in m["elenco"] if x[1] == "ASK" and x[2] == "2024-01-04"][0][3], "dati")
+
+    def test_doppioni_con_la_provenienza_di_ogni_osservazione(self):
+        # DGS-25 su D-59: nell'impegno si conserva CIASCUNA osservazione con la sua provenienza (esito, ora, codice
+        # HTTP, tentativi), nell'ordine del registro; il ritrovamento in cache attesta ciò che è stato trovato allora
+        r = self.righe["ASK"][2]
+        dalla_cache = dict(r, esito="in-cache-non-registrato", http="", ora_utc="2026-11-16T04:00:00Z", tentativi="")
+        self.righe["ASK"].append(dalla_cache)
+        self.scrivi_registri()
+        oss = self.manifesto()["doppioni"][0]["osservazioni"]
+        self.assertEqual(oss, [{"esito": "dati", "ora_utc": ORA, "http": "200", "tentativi": "1"},
+                               {"esito": "in-cache-non-registrato", "ora_utc": "2026-11-16T04:00:00Z", "http": "",
+                                "tentativi": ""}])
 
     def test_voce_doppia_discordante_blocca(self):
         r = self.righe["BID"][1]

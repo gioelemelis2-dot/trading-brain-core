@@ -364,8 +364,11 @@ class TestRifiutiPrimaDellaLettura(Percorso):
             reg.write_bytes(originale)
         self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "promossa"))
         imp = RV._ricostruisci(RV._leggi(self.riserva)).prenotazioni["P1"]["autorizzazione"]["impegno"]
-        self.assertEqual(imp["doppioni"], [{"lato": "BID", "giorno": INIZIO.isoformat(), "righe": 2,
-                                            "sha256": riga.split(",")[7], "esiti": ["dati"]}])
+        self.assertEqual([{k: x[k] for k in x if k != "osservazioni"} for x in imp["doppioni"]],
+                         [{"lato": "BID", "giorno": INIZIO.isoformat(), "righe": 2,
+                           "sha256": riga.split(",")[7], "esiti": ["dati"]}])
+        self.assertEqual([o["ora_utc"] for o in imp["doppioni"][0]["osservazioni"]],
+                         [riga.split(",")[0], "2026-11-16T03:00:00Z"])                # DGS-25: ogni osservazione
         self.assertEqual(imp["sviluppo"]["doppioni"], [])
 
     def test_dopo_l_anomalia_corretta_la_stessa_prenotazione_riprende(self):
