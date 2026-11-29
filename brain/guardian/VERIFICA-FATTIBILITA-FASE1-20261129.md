@@ -50,6 +50,18 @@ Prossimi controlli, di sola lettura:
 
 Prossimi controlli, di sola lettura: `ls "/Applications/MetaTrader 4 2.app"` e `codesign -dv` sulle due MT4.
 
+**Terzo aggiornamento del 29/11: identità delle app chiusa** (foto del Terminale):
+
+| App | Contenuto | Firma (`codesign`) | Esito |
+|---|---|---|---|
+| `MetaTrader 4.app` | `Contents` | `net.metaquotes.wine.MetaTrader4`; Developer ID Application: **MetaQuotes Software Corp. (4LK8F7J843)**; Developer ID Certification Authority; Apple Root CA | [FATTO] **MT4 desktop ufficiale MetaQuotes, con Wine** |
+| `MetaTrader 4 2.app` | `WrappedBundle`, `Wrapper` | `net.metaquotes.MetaTrader4Terminal`; Apple iPhone OS Application Signing; team 4LK8F7J843 | [FATTO] **app iPad ufficiale MetaQuotes**; [DEDOTTO] è quella usata per la D2 |
+
+**Conclusione sul punto 1 del mandato:**
+- la D2 è stata fatta con la versione iPad;
+- sullo stesso Mac c'è anche la **versione desktop firmata MetaQuotes**, l'unica in cui un indicatore MQL4 può girare;
+- il pannello è quindi **tecnicamente possibile** su questo Mac, se la versione desktop si avvia e il login investor alla stessa demo mostra ticket, stop e margine.
+
 ## 2. Che cosa si legge con l'accesso investor
 
 | Grandezza | Stato | Fonte |
