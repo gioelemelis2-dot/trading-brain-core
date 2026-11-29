@@ -36,6 +36,20 @@ Prossimi controlli, di sola lettura:
 
 **Conseguenza per la fattibilità:** se la versione desktop si apre, il pannello diventa **tecnicamente possibile** sullo stesso Mac, previo login investor alla stessa demo. Resta da verificare che la versione desktop parta, che sia firmata MetaQuotes, e che il login investor a FirstPrudentialMarketsCY-Demo mostri ticket, stop e margine.
 
+**Secondo aggiornamento del 29/11** (foto del Terminale):
+
+`ls -d /Applications/*etaTrader* /Applications/*MT4*` → `FP Markets MT4.app`, `MetaTrader 4.app`, `MetaTrader 4 2.app`, `MetaTrader 5.app`.
+
+`ls "/Applications/MetaTrader 4.app"` → **`Contents`**:
+- [FATTO] è un'app per Mac, non l'involucro di un'app iPad;
+- [DEDOTTO] con la cartella Wine presente è la versione desktop MetaQuotes; conferma attesa dalla firma (`codesign`).
+
+`MetaTrader 4 2.app` è una seconda copia; [DEDOTTO] probabilmente è quella con l'interfaccia iPad usata per la D2. Da verificare.
+
+`FP Markets MT4.app`, l'app non firmata che macOS segnalava come «danneggiata», **è ancora in Applicazioni**. Raccomandazione al titolare: non aprirla.
+
+Prossimi controlli, di sola lettura: `ls "/Applications/MetaTrader 4 2.app"` e `codesign -dv` sulle due MT4.
+
 ## 2. Che cosa si legge con l'accesso investor
 
 | Grandezza | Stato | Fonte |
