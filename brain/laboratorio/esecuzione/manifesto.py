@@ -124,7 +124,9 @@ def manifesto(cache: Path, simbolo: str, inizio: date, fine: date, accessorie: i
                 anomalie.append(f"voce doppia: {s} {lato} {giorno} ({len(righe)} righe valide, {motivo})")
                 continue
             doppioni.append({"lato": lato, "giorno": giorno, "righe": len(righe), "sha256": righe[0]["sha256"],
-                             "esiti": sorted({r["esito"] for r in righe})})   # D-59: traccia, non blocco
+                             "esiti": sorted({r["esito"] for r in righe}),        # D-59: traccia, non blocco
+                             "osservazioni": [{k: r.get(k) or "" for k in ("esito", "ora_utc", "http", "tentativi")}
+                                              for r in righe]})                   # DGS-25: ciascuna, con provenienza
         if not righe:
             anomalie.append(f"omesso: {s} {lato} {giorno}")
             continue
