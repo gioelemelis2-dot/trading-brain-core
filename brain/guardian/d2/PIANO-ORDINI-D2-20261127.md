@@ -20,6 +20,18 @@
   Le previsioni sono **confermate senza modifiche**: contratto 100 e margine al 5%, come ipotizzato. **La commissione non compare nella finestra di MT4**, quindi resta valida l'ipotesi congelata H-a e si verifica sul primo ordine. Biglietto osservato prima di O1: Bid 3.622,52, Ask 3.622,71 (spread 0,19); conto piatto;
 - 4: osservato.
 
+## Rettifiche del 29/11 (DGS-25), che non cambiano le previsioni congelate
+
+- **Profilo del conto verificato: NO.** Raw o Standard resta ignoto. Serve la fonte: email di FP Markets o area clienti, con il tipo di conto. Le specifiche dello **strumento** (XAUUSD.cy) sono verificate; il **profilo del conto** no. Finché non lo è, la voce commissione non si chiude: per D-60 serve evidenza pertinente a Raw.
+- **Unica istruzione vigente per O1** (sostituisce ogni indicazione precedente, compreso il limite delle 19:30):
+  - Buy 0,01 XAUUSD.cy, S/L = Ask del momento − 2,00, nessun T/P;
+  - **dopo l'apertura non si modificano né S/L né T/P**;
+  - si lascia chiudere dallo stop;
+  - se lo stop non scatta entro il venerdì della stessa settimana, si chiude a mano prima del weekend: la riga «perdita allo stop» resta allora **non osservabile**.
+  - Foto: biglietto prima dell'invio; riga dell'ordine subito dopo; Storico alla chiusura, con **prezzo eseguito e motivo della chiusura** («[sl]» se è lo stop).
+- **Segno del P&L, rettifica:** acquisto (chiusura − apertura) × 100 × 0,01; vendita (apertura − chiusura) × 100 × 0,01. Funzione `pnl_lordo` in `previsioni_d2.py`, con un controllo sintetico in `test_previsioni_d2.py` (un guadagno e una perdita per lato, più S1). La frase originale («con il segno dato dal lato») era ambigua. La previsione di O1 (2,0000 USD) è invariata: l'output dello script è identico al commit `57d2e2e`.
+- **Esempio del margine, rettifica datata 27/11 (in OSSERVAZIONI) e confermata qui:** a 3.770,00 il margine illustrativo è **188,50 USD**, non 18,85. La previsione originale resta nel commit `57d2e2e` così com'era.
+
 ## Versione ridotta (27/11, 16:4x UTC, su richiesta del titolare che ha poco tempo)
 
 - **S1**, la vendita fuori piano aperta dal titolare: si chiude a mano entro la chiusura di venerdì, **senza modificare lo stop**; poi la foto dello Storico. Serve per la commissione.

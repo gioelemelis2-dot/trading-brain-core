@@ -88,9 +88,15 @@ Il nome di uno stato, da solo, non prova la compatibilità della riga di comando
 
 ## 4. Che cosa ne segue per il lotto
 
-**Scarti nuovi:**
-- **#152:** errore tardivo di consegna del rapporto;
-- **#153:** opzioni ripetute diverse da `--scheda`.
+**Scarti trovati il 27/11 e corretti il 29/11** (test rossi prima; mutanti EV63–EV67 5/5 su 3.13 e 3.9; log `ricevute/2026-11-27-accettazione/log/chiusura_152_153.log`):
+- **#152:** errore tardivo di consegna del rapporto. Ora dà codice 2, senza file orfani, e la ripresa R ha byte identici;
+- **#153:** un'opzione ripetuta ora dà un fermo F con codice 2.
+
+Per il congelamento servono gli esiti sul commit candidato (DGS-25).
+
+**Prove aggiunte il 29/11:**
+- una sola data in comune, all'inizio e alla fine, con il controllo adiacente;
+- la provenienza nel catalogo di sviluppo.
 
 **Prove da aggiungere:**
 - una sola data in comune;

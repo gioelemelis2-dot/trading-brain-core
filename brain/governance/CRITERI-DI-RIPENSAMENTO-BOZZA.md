@@ -16,6 +16,21 @@
 | 8 | Errore d'impostazione di Claude | Il DGS o Gemini trovano un errore che invalida più di 2 settimane di lavoro | A ogni rapporto | Revisione dell'impianto da parte di chi non l'ha costruito (DGS), poi correzione |
 | 9 | Costi contro valore | Spesa mensile oltre **120** (provvisoria; valuta da confermare), senza nessuna prova conclusa | Ogni mese | Si rivedono con il titolare gli strumenti che non danno valore |
 
-**Da decidere dal titolare:** la soglia definitiva della riga 9 e la sua valuta; se aggiungere o togliere righe.
+**Pareri del DGS (DGS-25, 29/11) da applicare.** Sono proposte; le soglie già decise restano:
+- **riga 1:** controllo dopo ogni rapporto di Gemini, contando i giri ammissibili sul candidato identificato. Al tetto si presentano causa comune, intervento e costo **prima** che il titolare autorizzi un nuovo ciclo: un nuovo congelamento da solo non azzera il contatore;
+- **riga 2:** distinguere «sotto soglia» da «non stimabile», entrambi senza ammissione. Una scheda debole porta a una decisione su quella scheda; per ridisegnare la prova serve un confronto su più profili motivati;
+- **riga 3:** contare le finestre effettivamente ammissibili, disgiunte e contigue, con calendario, embargo, integrità ed esposizioni pregresse;
+- **riga 4:** mappare ogni periodo come ammissibile, in attesa o escluso, dal momento in cui emerge la lacuna;
+- **riga 5:** distinguere difetto della formula, verso del P&L, errore di specifica e osservazione mancante; correggere la formula solo dopo averle attribuito la causa;
+- **riga 6:** annotare i minuti ogni settimana; segnalare alla fine della terza settimana consecutiva oltre soglia; raggruppare le richieste al titolare;
+- **riga 7:** definire ora «pronta». Proposta di Claude da approvare: strategia riproducibile, versione, fonti, costi, storia di sviluppo e stato della procedura di potenza espliciti; ogni requisito mancante segnato come tale. Una scheda completa che non supera lo screening conta comunque come idea arrivata alla valutazione;
+- **riga 8:** tenere il tempo perso come indicatore, ma con un **riesame indipendente immediato anche per un errore breve** che altera verdetto, provenienza o consumo della riserva. Va aggiunto il **fermo per un incidente d'integrità**;
+- **riga 9:** il titolare conferma valuta e natura. Se è un **tetto di spesa**, una prova conclusa non lo silenzia; se è un **indicatore di valore**, va definita «prova conclusa», compreso un esito sfavorevole ben documentato. Spese ricorrenti, una tantum e già impegnate vanno tenute separate.
+- **Regola comune di ripartenza (proposta):** perimetro fermato, causa, responsabile, prova che dimostra la correzione e decisione richiesta al titolare. Il fermo riguarda solo il perimetro coinvolto: una discordanza sulla tariffa ferma il profilo Raw, mentre il lavoro sulla potenza prosegue.
+
+**Da decidere dal titolare:**
+- riga 9: valuta e natura (tetto di spesa o indicatore di valore);
+- la definizione di «pronta» per la riga 7;
+- se adottare le integrazioni della riga 8 e la regola di ripartenza.
 
 **Nota di Claude sulla riga 7:** al 29/11 non esiste nessuna scheda H-003 con una strategia, e la procedura di potenza che serve per ammetterla (requisito 3) non è ancora costruita. Il 05/01/2027 è una soglia stretta e può scattare: è il suo scopo.

@@ -23,10 +23,26 @@ def v(x, u):
     return Valore(D(x), u, "MISURA", "osservazione", "piano D2")
 
 
-for nome, lato, dist in ORDINI:
+def stampa_previsioni():
+  for nome, lato, dist in ORDINI:
     stop = PREZZO_RIF - dist if lato == "acquisto" else PREZZO_RIF + dist
     p = perdita_allo_stop(STRUMENTO, v(PREZZO_RIF, "USD/oz"), v(stop, "USD/oz"), v(LOTTI, "lotti"), "USD")
     print(f"{nome} {lato} {LOTTI} lotti, stop a {dist} USD: perdita lorda allo stop (Guardian) = {p.valore} {p.unita}"
           f" [{p.tipo}]")
-print("Formula congelata per il confronto al prezzo eseguito: |apertura - chiusura| x", CONTRATTO, "x", LOTTI,
-      "con il segno dato dal lato (il segno lo applica Claude, non il Guardian)")
+
+
+def pnl_lordo(lato: str, apertura: D, chiusura: D, lotti: D = LOTTI, contratto: D = CONTRATTO) -> D:
+    """P&L lordo con il segno, nella valuta del profitto (USD). Rettifica del 29/11 (DGS-25): la frase «con il segno
+    dato dal lato» era ambigua. Acquisto: (chiusura − apertura) × contratto × lotti; vendita: (apertura − chiusura) ×
+    contratto × lotti. Non è una funzione del Guardian, che dà solo il valore assoluto (perdita allo stop)."""
+    if lato == "acquisto":
+        return (chiusura - apertura) * contratto * lotti
+    if lato == "vendita":
+        return (apertura - chiusura) * contratto * lotti
+    raise ValueError(f"lato sconosciuto: {lato!r}")
+
+
+if __name__ == "__main__":
+    stampa_previsioni()
+    print("P&L lordo al prezzo eseguito: acquisto (chiusura - apertura) x", CONTRATTO, "x", LOTTI,
+          "; vendita (apertura - chiusura) x", CONTRATTO, "x", LOTTI, "(funzione pnl_lordo; non del Guardian)")
