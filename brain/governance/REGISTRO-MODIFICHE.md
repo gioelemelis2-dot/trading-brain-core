@@ -1625,3 +1625,20 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - app identificate con `codesign`;
   - la versione desktop si avvia;
   - il login desktop fallisce perché punta a «FirstPrudentialMarkets-Demo» invece che a «…CY-Demo»: il Diario dice `ping … is n/a` e `connect failed`.
+
+## 2026-12-01 · v2.26 (righe «da provare» della tabella d'accettazione; #154)
+
+- **Prove aggiunte dal processo vero** (il comportamento c'era già), verdi su 3.13 e 3.9:
+  - argomenti in ordine diverso con le forme `=X` mescolate: codice 0, «completata», rapporto identico al record;
+  - posizionale inatteso, `--ora` assente, opzione sconosciuta: `argparse`, codice 2, nessuna scrittura;
+  - `--ora ""` e `--prenotazione ""` in un repository pronto: codice 2 con il motivo giusto, registri invariati;
+  - oracolo indipendente del fuso ai confini dell'ora legale (marzo e ottobre 2026).
+- **#154 trovato e corretto** chiudendo la riga «concorrenza a turni fissati» (DGS-21 caso 14):
+  - stessa prenotazione, due lavoratori dopo lo screening: se il secondo arrivava al ricontrollo mentre il primo leggeva, riceveva la «ripetizione tecnica» e leggeva anche lui (2 letture); il primo cadeva alla rendicontazione;
+  - correzione: `autorizza` riceve lo stato visto all'inizio (`gia_autorizzata`); chi ha visto «prenotato» e trova «autorizzato» è fermato, «verifica già autorizzata», codice 2, nessuna scrittura; senza l'argomento resta la regola di prima;
+  - mutanti nuovi EV78, PR25, PR26.
+  - **residuo dichiarato, dimostrato sul codice corretto** (`ricevute/2026-12-01-accettazione/`): un secondo processo che parte da zero dopo l'autorizzazione, mentre il primo legge, è indistinguibile da una ripresa dopo una caduta e legge anche lui; l'esito resta uno. Rinvio a D-55 (testimone).
+- **Errori di Claude:**
+  - ho modificato l'albero di lavoro mentre girava una corsa di mutanti che copia l'albero **a ogni mutante**: i mutanti copiati dopo i test rossi sarebbero stati uccisi da quei test. Corsa fermata prima di ogni esito (registro: solo «M00 verde»). Contromisura: le corse dei mutanti si fanno da una copia fissa del commit candidato (`git worktree`), non dall'albero di lavoro;
+  - il primo test rosso del caso T2 (commit `c895574`) non riproduceva il turno del DGS: faceva partire il secondo lavoratore da zero dopo l'autorizzazione del primo, cioè il caso della ripresa. Riscritto col turno giusto (entrambi dopo lo screening); il test riscritto è rosso sul codice di prima («B non è stata fermata») e verde con la correzione;
+  - ho creato per sbaglio la cartella `brain/ricevute/` invece di `brain/laboratorio/ricevute/`; spostata prima del commit.

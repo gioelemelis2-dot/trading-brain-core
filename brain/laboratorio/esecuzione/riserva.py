@@ -288,12 +288,18 @@ def tentativo(registro: Path, id_: str, fase: str, motivo: str, registri: list, 
 
 
 def autorizza(registro: Path, id_: str, n_globale: int, hash_dati: str, ora: str, m: int = 1,
-              impegno: Optional[dict] = None, quota_attesa: Optional[float] = None) -> dict:
-    """Da chiamare SUBITO PRIMA della prima lettura dei dati della finestra."""
+              impegno: Optional[dict] = None, quota_attesa: Optional[float] = None,
+              gia_autorizzata: Optional[bool] = None) -> dict:
+    """Da chiamare SUBITO PRIMA della prima lettura dei dati della finestra. `gia_autorizzata`: lo stato che il
+    chiamante ha visto all'inizio (#154). Chi ha visto la prenotazione non ancora autorizzata e la trova autorizzata
+    sotto il blocco è un secondo lavoratore, non una ripresa: rifiuto, senza scrivere. None: regola di prima."""
     with _bloccato(registro):
         dati = _leggi(registro)
         s = _ricostruisci(dati)
         p = s.prenotazioni.get(id_)
+        if p is not None and p["stato"] == "autorizzato" and gia_autorizzata is False:
+            raise ValueError(f"{id_!r}: verifica già autorizzata da un altro lavoratore (vista prenotata, trovata "
+                             f"autorizzata): nessuna nuova autorizzazione né lettura")
         if p is not None and p["stato"] == "autorizzato":
             if p["esito"] is not None:                                         # #65: dopo l'esito non si ripete
                 raise ValueError(f"{id_!r} ha già l'esito {p['esito']!r}: nessuna ripetizione tecnica")

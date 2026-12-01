@@ -562,23 +562,36 @@ class TestConcorrenzaEFileDifforme(Percorso):
                          ["esito", "sviluppo", "verifica"])                       # una S, una V, una E
 
     def test_stessa_chiave_la_seconda_arriva_mentre_la_prima_legge(self):
+        # Turni: B passa lo screening e si ferma prima del ricontrollo; A corre fino alla lettura della finestra;
+        # mentre A legge, B arriva al ricontrollo (dopo il commit di A); poi A finisce
         scheda = self.prepara()
-        vero = C.carica.side_effect
-        stato = {"fatta": False, "errore_b": None}
+        vero_autorizza, vero_carica = RV.autorizza, C.carica.side_effect
+        stato = {"b_fermo": None, "errore_b": None}
 
-        def carica(*a, **k):
-            if a[4] == "verifica" and not stato["fatta"]:          # A è autorizzata e sta per leggere: arriva B
-                stato["fatta"] = True
-                with self.assertRaisesRegex(ValueError, "verifica già autorizzata") as e:
-                    self.esegui(scheda, rapporto=self.d / "rB.txt")
-                stato["errore_b"] = str(e.exception)
-            return vero(*a, **k)
-        with mock.patch.object(C, "carica", side_effect=carica):
-            r = self.esegui(scheda, rapporto=self.d / "rA.txt")
-        self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "promossa"))   # A finisce
-        self.assertIsNotNone(stato["errore_b"])
+        def carica_di_a(*a, **k):
+            if a[4] == "verifica" and stato["b_fermo"] is not None:    # A sta per leggere: tocca a B
+                b_a, b_k = stato["b_fermo"]
+                stato["b_fermo"] = None
+                try:
+                    vero_autorizza(*b_a, **b_k)
+                except ValueError as e:
+                    stato["errore_b"] = e
+            return vero_carica(*a, **k)
+
+        def autorizza(*a, **k):
+            if stato["b_fermo"] is None and stato["errore_b"] is None and not stato.get("a_partita"):
+                stato["a_partita"] = True                              # è B, al ricontrollo: prima tocca ad A
+                stato["b_fermo"] = (a, k)
+                with mock.patch.object(C, "carica", side_effect=carica_di_a):
+                    ra = self.esegui(scheda, rapporto=self.d / "rA.txt")
+                self.assertEqual((ra["esito_tecnico"], ra["esito"]), ("completata", "promossa"))   # A finisce
+                raise stato["errore_b"] if stato["errore_b"] else AssertionError("B non è stata fermata")
+            return vero_autorizza(*a, **k)
+        with mock.patch.object(RV, "autorizza", side_effect=autorizza):
+            with self.assertRaisesRegex(ValueError, "verifica già autorizzata"):
+                self.esegui(scheda, rapporto=self.d / "rB.txt")
         self.assertFalse((self.d / "rB.txt").exists())
-        # A: sviluppo, poi B: sviluppo (screening già fatto, S non ripetuta), poi la sola lettura di A
+        # B: sviluppo; A: sviluppo (S già registrata, non ripetuta) e la sola lettura della finestra
         self.controlla_un_solo_vincitore(["sviluppo", "sviluppo", "verifica"])
 
     def test_stessa_chiave_la_seconda_arriva_dopo_l_esito_della_prima(self):

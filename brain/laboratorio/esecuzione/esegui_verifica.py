@@ -397,7 +397,8 @@ def esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, c
                "tentativi_precedenti": p["tentativi"]}                             # DGS-18 Q3: collegati
     h = RV.impronta_impegno(impegno)
     try:
-        RV.autorizza(riserva, id_, ctx["n_prove"], h, ora, c["m"], impegno=impegno, quota_attesa=q)
+        RV.autorizza(riserva, id_, ctx["n_prove"], h, ora, c["m"], impegno=impegno, quota_attesa=q,
+                     gia_autorizzata=autorizzata)                       # #154: ripresa o secondo lavoratore
     except ValueError as e:
         if not str(e).startswith("quota cambiata"):
             raise
