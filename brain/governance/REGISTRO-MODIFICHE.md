@@ -1633,6 +1633,7 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - posizionale inatteso, `--ora` assente, opzione sconosciuta: `argparse`, codice 2, nessuna scrittura;
   - `--ora ""` e `--prenotazione ""` in un repository pronto: codice 2 con il motivo giusto, registri invariati;
   - oracolo indipendente del fuso ai confini dell'ora legale (marzo e ottobre 2026).
+- **Codici 3 dal processo vero** (ricevute che mancavano per congelare l'interfaccia): Q con una scheda a m = 2 → codice 3, nessun consumo, rifiuto durevole; I con un byte in più in un file ASK della finestra e il registro dello scaricamento invariato → manifesto passato, autorizzazione, fermo alla lettura, codice 3, «non decidibile», consumo conservato. Verdi su 3.13 e 3.9. Nessuna riga della tabella resta «da provare».
 - **#154 trovato e corretto** chiudendo la riga «concorrenza a turni fissati» (DGS-21 caso 14):
   - stessa prenotazione, due lavoratori dopo lo screening: se il secondo arrivava al ricontrollo mentre il primo leggeva, riceveva la «ripetizione tecnica» e leggeva anche lui (2 letture); il primo cadeva alla rendicontazione;
   - correzione: `autorizza` riceve lo stato visto all'inizio (`gia_autorizzata`); chi ha visto «prenotato» e trova «autorizzato» è fermato, «verifica già autorizzata», codice 2, nessuna scrittura; senza l'argomento resta la regola di prima;

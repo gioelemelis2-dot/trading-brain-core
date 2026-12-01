@@ -34,10 +34,10 @@ La revisione preparatoria di Gemini, a cui DGS-22 risponde, **non è nel reposit
 | F | 2, fermo preliminare con causa; niente scritto; (0,0) | 2 | **conforme** nei casi provati (righe sotto) |
 | G | 2, tentativo con causa e istantanea; S; (1,0); P1 aperta | 2 | **conforme** (`test_giorno_omesso_nel_registro_dello_scaricamento`, `23eab88`; S-147a/b) |
 | A, W, C | attesa di conferma / ripresa sospesa / conferma | — | **aperto** (D-55 non è implementato) |
-| I | errore nei dati, verdetto «non decidibile», consumo conservato | **3** («file difforme») | **da congelare**: DGS-22 chiede di tenere il codice esistente; ricevuta dal processo reale da fare |
+| I | errore nei dati, verdetto «non decidibile», consumo conservato | **3** («file difforme») | **ricevuta dal processo vero fatta il 01/12** (`test_file_difforme_dal_processo_codice_3`: un byte in più in un file ASK della finestra, registro dello scaricamento invariato; manifesto passato, autorizzazione, fermo alla lettura; codice 3, «non decidibile», consumo conservato, causa col giorno, rapporto scritto). Pronto da congelare col candidato |
 | T | 2, fermo per ambiente dopo la lettura e prima dell'esito; S e V, nessuna E; (1,1) | 2 | **conforme** (`test_ambiente_ricontrollato_prima_dell_esito`, `096de07`; S-146b) |
 | R | 0, rapporto rigenerato con byte identici; (0,0) | 0 | **conforme** (`test_ripresa_dopo_il_verdetto_senza_rileggere`; V-145, V-146) |
-| Q | rifiuto durevole per quota, nessuna apertura | **3** («rifiutata per quota») | **da congelare**, come I |
+| Q | rifiuto durevole per quota, nessuna apertura | **3** («rifiutata per quota») | **ricevuta dal processo vero fatta il 01/12** (`test_rifiutata_per_quota_dal_processo_codice_3`: scheda con m = 2; codice 3, nessuna apertura, nessun consumo, rifiuto durevole). Pronto da congelare col candidato |
 
 Il nome di uno stato, da solo, non prova la compatibilità della riga di comando (DGS-22). Per ogni esito serve una ricevuta dal processo reale, con codice, stato tecnico e verdetto.
 
@@ -79,11 +79,11 @@ Il nome di uno stato, da solo, non prova la compatibilità della riga di comando
 | 16 · #147 | Nel catalogo di verifica: dominio estraneo, data dell'URL diversa, impronta vuota, di lunghezza errata o non esadecimale, ciascuno da solo | G | **conforme** (`test_manifesto`, `898b0aa`; S-147a/b) |
 | 16 | **Controlli di provenienza su entrambi i cataloghi** (DGS-22): un catalogo di sviluppo invalido ferma prima di S e delle letture | F prima di S | La funzione è la stessa per i due cataloghi. Il fermo dello sviluppo prima di S per anomalie è provato (`test_registro_dello_scaricamento_dello_sviluppo_con_anomalie`). **conforme, provato il 29/11:** `test_provenienza_controllata_anche_nel_catalogo_di_sviluppo` (dominio e impronta), fermo prima di S, nessuna lettura |
 | 16 | Convenzione delle date nell'URL (mese contato da 0) | Verificata sulla specifica della fonte | [NON VERIFICATO] sulla fonte. **Provato solo** che l'uscita di `url_giorno` è identica in tutte le versioni dal 15/11 (v2.18) |
-| 16 | Digest valido ma byte difformi alla lettura | I, «file difforme» | **conforme** nel comportamento (`test_file_difforme_dopo_l_autorizzazione`). Il codice è 3: da congelare (§1) |
+| 16 | Digest valido ma byte difformi alla lettura | I, «file difforme» | **conforme** nel comportamento (`test_file_difforme_dopo_l_autorizzazione`). Codice 3 dal processo vero: provato il 01/12 (§1) |
 | 17 · #148 | Destinazione già cartella o genitore indisponibile | F | **conforme** (`test_rapporto_cartella…`, `29750b5`; S-148) |
 | 17 | **Errore tardivo di consegna**, dopo record ed esito durevoli | 2 «rapporto non consegnato», consumo ed esito conservati, nessun rapporto parziale; riparata la destinazione, R | **conforme dal 29/11** (#152 corretto: `TestConsegnaTardivaDelRapporto`; mutanti EV65–EV67). Prima: scarto: record, esito, S, V ed E sono durevoli e la ripresa dà R con byte identici, ma il processo esce con **codice 1 e traceback** (`OSError` non catturato) e lascia un **file temporaneo orfano**. Prova: `ricevute/2026-11-27-accettazione/` |
 | 18 · #149 | Budget D-38, prima apertura, una variante | P | **conforme** (V-149) |
-| 18 | Prima apertura con due varianti | Q | Quota 1/80 ≠ 2,5% → «rifiutata per quota», codice 3 (`test_quota_non_collaudata…`). Il codice è da congelare (§1) |
+| 18 | Prima apertura con due varianti | Q | Quota 1/80 ≠ 2,5% → «rifiutata per quota», codice 3 (`test_quota_non_collaudata…`). Codice 3 dal processo vero: provato il 01/12 (§1) |
 | 18 | Budget fuori da D-38, anche con la quota che coinciderebbe | F «budget invalido» | **conforme** (`TestAlfaTotale`; S-149: «α 0,15 diverso da D-38») |
 
 ## 4. Che cosa ne segue per il lotto
@@ -104,11 +104,13 @@ Per il congelamento servono gli esiti sul commit candidato (DGS-25).
 - gli argomenti assenti, posizionali, sconosciuti e vuoti dal processo;
 - la concorrenza a turni fissati, che ha trovato **#154** (corretto, test rossi prima).
 
-**Prove ancora da fare:** le ricevute dal processo vero per i codici 3 di I e Q.
+- le ricevute dal processo vero per i codici 3 di I e Q.
+
+Nessuna riga resta «da provare».
 
 **Aperti:**
 - #144, con la precedenza del veto e le sedute valutabili;
 - D-55, cioè A, W, C e il testimone;
 - l'attestazione del lanciatore (D-54).
 
-**Interfaccia:** i codici 3 per I e Q vanno congelati dopo la ricevuta dal processo reale.
+**Interfaccia:** ricevuta dal processo vero fatta per i codici 3 di I e Q (01/12); si congelano col candidato.

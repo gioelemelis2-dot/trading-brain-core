@@ -963,6 +963,41 @@ class TestAvvioVerifica(unittest.TestCase):
         self.assertEqual((uscita["esito_tecnico"], uscita["esito"]), ("completata", "promossa"))
         self.assertEqual(rapporto.read_bytes(), EV.rapporto_da_record(RV.record_esito(riserva, "P1")).encode("utf-8"))
 
+    # Tabella d'accettazione §1: i codici 3 di Q e I, con la ricevuta dal processo vero (prove aggiunte il 01/12)
+    def argomenti_validi(self, rapporto, cache=None):
+        return ["--scheda", str(self.scheda), "--registro", EV.REL_REGISTRO_PROVE, "--riserva", EV.REL_RISERVA,
+                "--prenotazione", "P1", "--cache", str(cache or CACHE["cache"]), "--cache-sviluppo",
+                str(CACHE["sviluppo"]), "--rapporto", str(rapporto), "--ora", ORA]
+
+    def test_rifiutata_per_quota_dal_processo_codice_3(self):
+        self.scheda.write_text(testo_scheda(contratto("H-T127", m=2)), encoding="utf-8")    # quota 1/80: Q
+        registro, riserva = self.repository_git_con_prenotazione()
+        r = self.avvia(*self.argomenti_validi(self.dir / "r.txt"))
+        self.assertEqual(r.returncode, 3, r.stderr[-600:])
+        self.assertEqual(json.loads(r.stdout)["esito_tecnico"], "rifiutata per quota")
+        s = RV.stato(riserva)
+        self.assertEqual((s["aperture"], s["giorni"]["consumato"]), ([], 0))                  # nessun consumo
+        self.assertEqual([(x["id"], x["m"]) for x in s["rifiuti"]], [("P1", 2)])            # rifiuto durevole
+
+    def test_file_difforme_dal_processo_codice_3(self):
+        registro, riserva = self.repository_git_con_prenotazione()
+        cache = Path(self._t.name + "-cache-difforme")
+        self.addCleanup(shutil.rmtree, cache, True)
+        shutil.copytree(CACHE["cache"], cache)
+        giorno = M.sedute(LETTURA, FINE)[-5]                          # una seduta della finestra di verifica
+        f = cache / "XAUUSD_ASK" / f"{giorno.isoformat()}.bi5"
+        f.write_bytes(f.read_bytes() + b"\x00")                      # byte cambiati, registro dello scaricamento no
+        rapporto = self.dir / "r.txt"
+        r = self.avvia(*self.argomenti_validi(rapporto, cache))
+        self.assertEqual(r.returncode, 3, r.stderr[-600:])
+        uscita = json.loads(r.stdout)
+        self.assertEqual((uscita["esito_tecnico"], uscita["esito"]), ("file difforme", "non decidibile"))
+        s = RV.stato(riserva)
+        self.assertEqual([(a["id"], a["esito"]) for a in s["aperture"]], [("P1", "non decidibile")])
+        self.assertEqual(s["giorni"]["consumato"], (FINE - LETTURA).days + 1)               # il consumo resta
+        self.assertIn(f"ASK {giorno}: byte diversi dal manifesto", RV.record_esito(riserva, "P1")["causa"])
+        self.assertIn("file difforme", rapporto.read_text(encoding="utf-8"))
+
     def test_argomenti_non_validi_dal_processo(self):
         # DGS-21, requisito 12: argomento posizionale inatteso, opzione obbligatoria mancante, opzione sconosciuta:
         # fermo con codice 2 per gli argomenti, nessuna scrittura. Prova aggiunta il 01/12
