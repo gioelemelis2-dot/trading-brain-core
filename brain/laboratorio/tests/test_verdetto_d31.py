@@ -59,6 +59,31 @@ class TestCostanti(unittest.TestCase):
         self.assertEqual(V.IMPRONTA_PILOTA, "717e55996b23a4954d69c97722458e30c2499000b5055fdcca4cba29f864b0ee")
 
 
+class TestSeduteNonValutabili(unittest.TestCase):
+    """#144 (DGS-22): una seduta non valutabile ha S e K ignoti, (None, None). Si accetta SOLO nel veto per blocchi,
+    dove rende «non accertato» il suo blocco; nel verdetto rende i dati inidonei. Scritto dopo il codice, per i mutanti
+    del verdetto (la modifica era già provata dai test di esegui_verifica)."""
+
+    def test_ammessa_solo_con_ignote(self):
+        cp = [(0.5, 1)] * 249 + [(None, None)]
+        V.controlla_coppie(cp, ignote=True)
+        with self.assertRaises(ValueError):
+            V.controlla_coppie(cp)
+        with self.assertRaises(ValueError):                      # esito ignoto ma K noto e nullo: resta un errore
+            V.controlla_coppie([(None, 0)] * 2, ignote=True)
+
+    def test_blocco_con_seduta_non_valutabile_non_accertato(self):
+        completi = [(-1.0, 1)] * 250                             # un blocco completo che fallisce la soglia
+        con_lacuna = [(-1.0, 1)] * 249 + [(None, None)]
+        self.assertEqual(V.veto_blocchi(con_lacuna, -0.25, 50)["esito"], "non valutabile")
+        r = V.veto_blocchi(completi + con_lacuna, -0.25, 50)
+        self.assertEqual((r["esito"], r["medie"][1]), ("fallito", None))     # il blocco completo decide
+        v = V.verdetto(completi + con_lacuna, 7, [r], contesto=None)
+        self.assertEqual((v["esito"], v["causa"]), ("bocciata", "veto: blocchi"))
+        v2 = V.verdetto(con_lacuna * 2, 7, [V.veto_blocchi(con_lacuna * 2, -0.25, 50)], contesto=None)
+        self.assertEqual(v2["esito"], "non decidibile")                     # nessun veto accertato
+
+
 class TestSegnale(unittest.TestCase):
     def test_soglie_strette(self):
         self.assertEqual(V.segnale((0.2000001, 0.5)), "favorevole")

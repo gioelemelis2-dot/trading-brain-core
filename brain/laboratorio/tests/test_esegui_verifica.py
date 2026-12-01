@@ -1301,6 +1301,18 @@ class TestLacuneNeiDati(Percorso):
         self.verifica = EV.sedute(INIZIO, FINE)
         self.accessorie = EV.sedute(LETTURA, INIZIO - timedelta(days=1))
 
+    def ricomincia(self):
+        """Registri e cache nuovi per un sotto-caso, SENZA ripetere setUp (che aggiungerebbe un altro intercettatore del
+        caricatore e conterebbe le chiamate più volte: errore di Claude nella prima stesura di questi test)."""
+        self._n = getattr(self, "_n", 0) + 1
+        base = self.d / f"caso_{self._n}"
+        base.mkdir()
+        self.registro, self.riserva = base / "registro_prove.json", base / "riserva.json"
+        RV.crea(self.riserva, date(2005, 1, 1), date(2023, 10, 31), 0.05, ORA)
+        self.cache = base / "cache_copia"
+        shutil.copytree(CACHE["cache"], self.cache)
+        self.chiamate.clear()
+
     def sostituisci(self, lato, g, corpo, esito):
         """Scrive un file diverso per il giorno `g` e aggiorna in modo COERENTE la sua riga nel registro."""
         import csv
@@ -1330,7 +1342,7 @@ class TestLacuneNeiDati(Percorso):
                 ("una data accessoria", [("BID", self.accessorie[5])]))
         for nome, vuote in casi:
             with self.subTest(caso=nome):
-                self.setUp()
+                self.ricomincia()
                 for lato, g in vuote:
                     self.sostituisci(lato, g, b"", "vuoto-200")
                 scheda = self.prepara()
@@ -1339,13 +1351,12 @@ class TestLacuneNeiDati(Percorso):
                 self.assertEqual(self.chiamate, ["sviluppo"])                      # nessuna lettura di verifica
                 self.assertEqual(self.eventi(), ["prenotazione", "tentativo"])     # G: nessun consumo
                 self.assertEqual(RV.stato(self.riserva)["aperture"], [])
-                self.tearDown()
 
     def test_lacuna_scoperta_nei_dati_non_decidibile_con_traccia(self):
         g = self.verifica[300]
         for lato, corpo, causa in (("BID", "un_minuto", "incompleto"), ("ASK", b"", "vuoto")):
             with self.subTest(lato=lato):
-                self.setUp()
+                self.ricomincia()
                 self.sostituisci(lato, g, self.un_minuto(lato, g) if corpo == "un_minuto" else corpo, "dati")
                 scheda = self.prepara()
                 r = self.esegui(scheda)
@@ -1361,7 +1372,6 @@ class TestLacuneNeiDati(Percorso):
                                  [("P1", "non decidibile")])                       # consumo conservato
                 self.assertEqual([e["ruolo"] for e in S.leggi(self.registro)["esecuzioni"]],
                                  ["sviluppo", "verifica", "esito"])
-                self.tearDown()
 
     def test_lacuna_in_data_accessoria_rende_non_valutabili_le_sedute_successive(self):
         g = self.accessorie[-1]                                              # l'ultima seduta prima della verifica

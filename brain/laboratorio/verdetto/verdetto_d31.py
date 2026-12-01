@@ -79,7 +79,8 @@ def _media(valori, k: int):
 
 
 def controlla_coppie(coppie, ignote: bool = False) -> None:
-    """Con `ignote` (solo per il veto per blocchi) una seduta con trade può avere l'esito ignoto: S = None."""
+    """Con `ignote` (solo per il veto per blocchi) una seduta con trade può avere l'esito ignoto: S = None; e una seduta
+    NON VALUTABILE (#144: dati mancanti o incompleti, sua o del suo storico) ha S e K ignoti: (None, None)."""
     if not isinstance(coppie, (list, tuple)):                                     # #134: niente generatori
         raise ValueError(f"le coppie vanno date come lista, non come {type(coppie).__name__}")
     if not coppie:
@@ -88,6 +89,8 @@ def controlla_coppie(coppie, ignote: bool = False) -> None:
         if len(c) != 2:
             raise ValueError(f"seduta {i}: serve la coppia (S, K)")
         s, k = c
+        if ignote and s is None and k is None:                  # #144: seduta non valutabile
+            continue
         if type(k) is not int or k < 0:
             raise ValueError(f"seduta {i}: K = {k!r} non è un intero ≥ 0")
         if ignote and s is None:

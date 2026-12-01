@@ -138,6 +138,35 @@ def coppie(trade: List[dict], giorni: List[date]) -> List[tuple]:
     return [(sum(per_giorno.get(g, [])), len(per_giorno.get(g, []))) for g in giorni]
 
 
+def lacune_nei_dati(bid: dict, ask: dict, giorni: List[date]) -> List[dict]:
+    """#144: per ogni seduta attesa, i lati con i dati vuoti o incompleti (stessa regola di completezza del caricatore,
+    sul calendario della strategia). Scoperte solo leggendo i dati: il catalogo le dava come «dati»."""
+    per_data = {"BID": {}, "ASK": {}}
+    for lato, minuti in (("BID", bid), ("ASK", ask)):
+        for t in minuti:
+            per_data[lato].setdefault(t.astimezone(O.LONDRA).date(), []).append(t)
+    out = []
+    for g in giorni:
+        for lato in ("BID", "ASK"):
+            tempi = per_data[lato].get(g, [])
+            if not tempi:
+                out.append({"giorno": g.isoformat(), "lato": lato, "causa": "vuoto"})
+            elif not C._completo(tempi, g, g in C.giorni_corti(g.year)):
+                out.append({"giorno": g.isoformat(), "lato": lato, "causa": "incompleto"})
+    return out
+
+
+def non_valutabili(lacune: List[dict], tutte: List[date], giorni_verifica: List[date], storia: int) -> List[date]:
+    """#144 (DGS-22): una lacuna rende non valutabile la sua seduta e le `storia` sedute successive, il cui segnale usa
+    lo storico che la comprende (mediane delle sedute precedenti). Si restituiscono quelle della finestra di verifica."""
+    indice = {g: i for i, g in enumerate(tutte)}
+    colpite = set()
+    for x in lacune:
+        i = indice[date.fromisoformat(x["giorno"])]
+        colpite.update(tutte[i:i + storia + 1])
+    return [g for g in giorni_verifica if g in colpite]
+
+
 def _json(x):
     return json.loads(json.dumps(x, default=str, allow_nan=False))
 
@@ -175,6 +204,10 @@ def rapporto_da_record(rec: dict) -> str:
              f"{idn['finestra']['verifica'][0]} → {idn['finestra']['verifica'][1]} [REGOLA]",
              f"- chiamate al caricatore: sviluppo {rec['chiamate_caricatore']['sviluppo']}, verifica "
              f"{rec['chiamate_caricatore']['verifica']} [MISURA]"]
+    if rec.get("lacune"):                                                                  # #144
+        righe.append(f"- lacune nei dati: {len(rec['lacune'])} (prima: {rec['lacune'][0]['giorno']} "
+                     f"{rec['lacune'][0]['lato']} {rec['lacune'][0]['causa']}); sedute non valutabili: "
+                     f"{len(rec.get('sedute_non_valutabili') or [])} [MISURA]")
     if rec.get("verdetto") is not None:
         righe.append(V.rapporto(rec["verdetto"]))
     else:
@@ -342,10 +375,15 @@ def esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, c
                                                 "screening": _json(scr),
                                                 "impronta_sviluppo": man_sv["impronta_elenco"]}, ora)
     man = MF.manifesto(cache, c["mercato"], lettura[0], lettura[1])                       # 7
-    if man["anomalie"]:
+    stati = {(x[1], x[2]): x[3] for x in man["elenco"]}
+    tutte = sedute(*lettura)                                   # #144: calendario della strategia, date accessorie comprese
+    anomalie = man["anomalie"] + [f"seduta attesa senza dati: {c['mercato']} {lato} {g.isoformat()}"
+                                  for g in tutte for lato in ("BID", "ASK")
+                                  if stati.get((lato, g.isoformat())) == "nessun dato"]
+    if anomalie:
         if not autorizzata:                                    # DGS-18 Q3: traccia del tentativo, senza consumo
-            RV.tentativo(riserva, id_, "manifesto", "; ".join(man["anomalie"][:10]), man["registri"], ora)
-        raise ValueError(f"manifesto con anomalie: {'; '.join(man['anomalie'][:10])}")
+            RV.tentativo(riserva, id_, "manifesto", "; ".join(anomalie[:10]), man["registri"], ora)
+        raise ValueError(f"manifesto con anomalie: {'; '.join(anomalie[:10])}")
     ctx = n_globale(registro, RADICE)                                                     # #86: N non scende
     impegno = {"scheda_sha256": sha_scheda, "codice": identita["codice"],                    # 8
                "metro": {"modulo": "D-31", "pilota": V.IMPRONTA_PILOTA, "quota": V.QUOTA},
@@ -379,10 +417,17 @@ def esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, c
     else:
         tr = O.trade(O.prepara(bid, ask, par), par)                                        # 10
         dentro = [x for x in tr if verifica[0] <= x["data"] <= verifica[1]]
-        cp = coppie(dentro, giorni_verifica)
+        lacune = lacune_nei_dati(bid, ask, tutte)                                          # #144
+        ignote = set(non_valutabili(lacune, tutte, giorni_verifica, par.sessioni_rif))
+        cp = [(None, None) if g in ignote else x for g, x in zip(giorni_verifica, coppie(dentro, giorni_verifica))]
         veto = V.veto_blocchi(cp, c["veto_blocchi"]["soglia"], c["veto_blocchi"]["minimo_trade"])
         v = V.verdetto(cp, c["seme"], [veto], contesto=ctx)
-        rec.update(esito=v["esito"], esito_tecnico="completata", causa=v["causa"], verdetto=v,
+        causa = v["causa"]
+        if ignote and v["esito"] != "bocciata":                 # DGS-22: senza veto accertato, non decidibile
+            causa = (f"dati mancanti o incompleti: {len(ignote)} sedute non valutabili, {len(lacune)} lacune "
+                     f"(prima {lacune[0]['giorno']} {lacune[0]['lato']} {lacune[0]['causa']})")
+        rec.update(esito=v["esito"], esito_tecnico="completata", causa=causa, verdetto=v,
+                   lacune=lacune, sedute_non_valutabili=[g.isoformat() for g in giorni_verifica if g in ignote],
                    descrizione_h002=O.metriche(dentro),
                    coppie=[[g.isoformat(), s, k] for g, (s, k) in zip(giorni_verifica, cp)],   # DGS-16: in ordine
                    feriali_esclusi=[g.isoformat() for g in (verifica[0] + timedelta(days=i)

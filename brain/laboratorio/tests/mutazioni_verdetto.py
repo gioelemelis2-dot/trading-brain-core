@@ -154,6 +154,8 @@ M = {
     "VD132 riga del rapporto senza spiegazione (M-124-04 di Gemini)": [(VD, "da 0 (non cambia l'esito; arrotondamento possibile, #124)", "da 0")],
     "VD133 potenza dichiarata presentata come stima (#141)": [(VD, '"probabilità", "IPOTESI",              # #141', '"probabilità", "STIMA",              # #141')],
     "VD134 potenza attribuita a una procedura che non esiste (#141)": [(VD, '"dichiarata nella scheda, non ricalcolata: la procedura di potenza non esiste ancora (DGS-17 Q9)"', '"dalla procedura congelata nella scheda prima del sigillo"')],
+    'VD135 seduta non valutabile rifiutata anche nel veto (#144)': [(VD, '        if ignote and s is None and k is None:                  # #144: seduta non valutabile\n            continue\n', '')],
+    'VD136 seduta non valutabile accettata anche nel verdetto (#144)': [(VD, '        if ignote and s is None and k is None:', '        if s is None and k is None:')],
 }
 
 
