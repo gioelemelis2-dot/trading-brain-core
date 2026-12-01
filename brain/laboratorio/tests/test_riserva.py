@@ -246,6 +246,28 @@ class TestAutorizzazione(Base):
             RV.rendiconta(self.reg, "B", "forse", ORA)
 
 
+class TestStessaChiaveConcorrente(Base):
+    """#154 (DGS-21 caso 14): chi ha visto la prenotazione ancora «prenotata» e, sotto il blocco, la trova già
+    autorizzata, è un secondo lavoratore e non una ripresa: niente «ripetizione tecnica», niente lettura."""
+
+    def test_chi_ha_visto_prenotato_non_riceve_l_autorizzazione_di_un_altro(self):
+        self.prenota("A", D(2005, 1, 1), D(2005, 1, 31))
+        a = RV.autorizza(self.reg, "A", 12, "dati-A", ORA, gia_autorizzata=False)          # il primo lavoratore
+        prima = self.reg.read_bytes()
+        with self.assertRaisesRegex(ValueError, "verifica già autorizzata"):
+            RV.autorizza(self.reg, "A", 12, "dati-A", ORA, gia_autorizzata=False)          # il secondo, stesso impegno
+        self.assertEqual(self.reg.read_bytes(), prima)                                   # nessuna scrittura
+        self.assertEqual(RV.autorizza(self.reg, "A", 12, "dati-A", ORA, gia_autorizzata=True), a)   # la ripresa sì
+        RV.rendiconta(self.reg, "A", "promossa", ORA)
+        with self.assertRaisesRegex(ValueError, "verifica già autorizzata"):            # anche dopo l'esito
+            RV.autorizza(self.reg, "A", 12, "dati-A", ORA, gia_autorizzata=False)
+
+    def test_senza_l_informazione_resta_la_regola_di_prima(self):
+        self.prenota("A", D(2005, 1, 1), D(2005, 1, 31))
+        a = RV.autorizza(self.reg, "A", 12, "dati-A", ORA)
+        self.assertEqual(RV.autorizza(self.reg, "A", 12, "dati-A", ORA), a)
+
+
 class TestConcorrenza(Base):
     def test_richieste_simultanee_sullo_stesso_perimetro(self):
         esiti, barriera = [], threading.Barrier(8)

@@ -548,6 +548,56 @@ class TestConcorrenzaEFileDifforme(Percorso):
                          [("B", 2, "ricontrollo all'autorizzazione")])
         self.assertEqual(s["giorni"]["consumato"], (FINE - LETTURA).days + 1)   # solo le date di A
 
+    # #154 (DGS-21 caso 14, turni fissati sulla STESSA chiave): due lavoratori con la stessa prenotazione passano lo
+    # screening; la prima ottiene l'autorizzazione, la seconda arriva al ricontrollo dopo il commit della prima.
+    # Atteso per la seconda: «verifica già autorizzata» (codice 2), nessuna nuova autorizzazione, nessuna lettura
+    def controlla_un_solo_vincitore(self, chiamate_attese):
+        self.assertEqual(self.chiamate.count("verifica"), 1)                       # letture della finestra: una
+        self.assertEqual(self.chiamate, chiamate_attese)
+        s = RV.stato(self.riserva)
+        self.assertEqual([(x["id"], x["j"], x["esito"]) for x in s["aperture"]], [("P1", 1, "promossa")])
+        eventi = json.loads(self.riserva.read_text(encoding="utf-8"))["eventi"]
+        self.assertEqual([e["tipo"] for e in eventi], ["prenotazione", "autorizzazione", "esito"])
+        self.assertEqual(sorted(e["ruolo"] for e in S.leggi(self.registro)["esecuzioni"]),
+                         ["esito", "sviluppo", "verifica"])                       # una S, una V, una E
+
+    def test_stessa_chiave_la_seconda_arriva_mentre_la_prima_legge(self):
+        scheda = self.prepara()
+        vero = C.carica.side_effect
+        stato = {"fatta": False, "errore_b": None}
+
+        def carica(*a, **k):
+            if a[4] == "verifica" and not stato["fatta"]:          # A è autorizzata e sta per leggere: arriva B
+                stato["fatta"] = True
+                with self.assertRaisesRegex(ValueError, "verifica già autorizzata") as e:
+                    self.esegui(scheda, rapporto=self.d / "rB.txt")
+                stato["errore_b"] = str(e.exception)
+            return vero(*a, **k)
+        with mock.patch.object(C, "carica", side_effect=carica):
+            r = self.esegui(scheda, rapporto=self.d / "rA.txt")
+        self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "promossa"))   # A finisce
+        self.assertIsNotNone(stato["errore_b"])
+        self.assertFalse((self.d / "rB.txt").exists())
+        # A: sviluppo, poi B: sviluppo (screening già fatto, S non ripetuta), poi la sola lettura di A
+        self.controlla_un_solo_vincitore(["sviluppo", "sviluppo", "verifica"])
+
+    def test_stessa_chiave_la_seconda_arriva_dopo_l_esito_della_prima(self):
+        scheda = self.prepara()
+        vero = RV.autorizza
+        stato = {"fatta": False}
+
+        def autorizza(*a, **k):
+            if not stato["fatta"]:                                   # B è al ricontrollo: prima A corre per intero
+                stato["fatta"] = True
+                ra = self.esegui(scheda, rapporto=self.d / "rA.txt")
+                self.assertEqual((ra["esito_tecnico"], ra["esito"]), ("completata", "promossa"))
+            return vero(*a, **k)
+        with mock.patch.object(RV, "autorizza", side_effect=autorizza):
+            with self.assertRaisesRegex(ValueError, "verifica già autorizzata"):
+                self.esegui(scheda, rapporto=self.d / "rB.txt")
+        self.assertFalse((self.d / "rB.txt").exists())
+        self.controlla_un_solo_vincitore(["sviluppo", "sviluppo", "verifica"])
+
     def test_file_difforme_dopo_l_autorizzazione(self):
         scheda = self.prepara()
         bersaglio = self.cache / "XAUUSD_ASK" / f"{(INIZIO + timedelta(days=10)).isoformat()}.bi5"
@@ -867,6 +917,80 @@ class TestAvvioVerifica(unittest.TestCase):
         self.assertEqual(json.loads(r2.stdout)["esito_tecnico"], "rapporto rigenerato")
         self.assertEqual(riserva.read_bytes(), prima)
 
+    def repository_git_con_prenotazione(self):
+        """Repository git di prova con remoto finto: sigillo e prenotazione P1 già spinti."""
+        import subprocess
+        remoto = Path(self._t.name + "-remoto.git")
+        self.addCleanup(shutil.rmtree, remoto, True)
+        g = ["git", "-C", str(self.dir), "-c", "user.name=t", "-c", "user.email=t@invalid"]
+        subprocess.run(["git", "init", "-q", "--bare", str(remoto)], check=True)
+        subprocess.run(["git", "init", "-q", str(self.dir)], check=True)
+        subprocess.run(g + ["checkout", "-q", "-b", "principale"], check=True)
+        subprocess.run(g + ["remote", "add", "origin", str(remoto)], check=True)
+        registro, riserva = self.dir / EV.REL_REGISTRO_PROVE, self.dir / EV.REL_RISERVA
+        S.sigilla(registro, "H-T127", self.scheda, ["V-T"], ORA, codice=EV.impronte_codice(self.dir))
+        RV.crea(riserva, date(2005, 1, 1), date(2023, 10, 31), 0.05, ORA)
+        RV.prenota(riserva, "P1", "H-T127", LETTURA, FINE, S.impronta(self.scheda), ORA)
+        subprocess.run(g + ["add", "-A"], check=True)
+        subprocess.run(g + ["commit", "-q", "-m", "sigillo e prenotazione"], check=True)
+        subprocess.run(g + ["push", "-q", "-u", "origin", "principale"], check=True, capture_output=True)
+        return registro, riserva
+
+    def test_ordine_diverso_e_forme_con_uguale_dal_lanciatore(self):
+        # DGS-21, requisito 12 (tabella d'accettazione): stessi argomenti in un altro ordine, con le forme --x=valore
+        # mescolate, dal processo vero: P, stesso esito. Prova aggiunta il 01/12 (il comportamento c'era già)
+        registro, riserva = self.repository_git_con_prenotazione()
+        rapporto = Path(self._t.name + "-rapporto-ordine.txt")
+        self.addCleanup(lambda: rapporto.unlink() if rapporto.exists() else None)
+        r = self.avvia(f"--ora={ORA}", "--rapporto", str(rapporto), f"--cache-sviluppo={CACHE['sviluppo']}",
+                       "--cache", str(CACHE["cache"]), "--prenotazione=P1", "--riserva", EV.REL_RISERVA,
+                       f"--registro={EV.REL_REGISTRO_PROVE}", "--scheda", str(self.scheda))
+        self.assertEqual(r.returncode, 0, r.stderr[-600:])
+        uscita = json.loads(r.stdout)
+        self.assertEqual((uscita["esito_tecnico"], uscita["esito"]), ("completata", "promossa"))
+        self.assertEqual(rapporto.read_bytes(), EV.rapporto_da_record(RV.record_esito(riserva, "P1")).encode("utf-8"))
+
+    def test_argomenti_non_validi_dal_processo(self):
+        # DGS-21, requisito 12: argomento posizionale inatteso, opzione obbligatoria mancante, opzione sconosciuta:
+        # fermo con codice 2 per gli argomenti, nessuna scrittura. Prova aggiunta il 01/12
+        self.sigilla()
+        reg = self.dir / "brain/laboratorio/registro_prove.json"
+        prima = reg.read_bytes()
+        base = ["--scheda", str(self.scheda), "--registro", "x", "--riserva", "x", "--prenotazione", "P1",
+                "--cache", "x", "--cache-sviluppo", "x", "--rapporto", "r", "--ora", ORA]
+        senza_ora = base[:-2]
+        for nome, argomenti in (("posizionale inatteso", base + ["intruso"]), ("--ora mancante", senza_ora),
+                                ("opzione sconosciuta", base + ["--registro-bis", "y"])):
+            with self.subTest(caso=nome):
+                r = self.avvia(*argomenti)
+                self.assertEqual(r.returncode, 2, r.stderr[-400:])
+                self.assertIn("error:", r.stderr)                           # fermato da argparse, non da altro
+                self.assertEqual(reg.read_bytes(), prima)
+                self.assertFalse((self.dir / "brain/laboratorio/registro_riserva.json").exists())
+
+    def test_valori_vuoti_dal_processo(self):
+        # DGS-21, requisito 12: --ora "" e --prenotazione "" passano argparse; li ferma l'esecutore con codice 2 e
+        # il motivo giusto, in un repository pronto (sigillo e prenotazione spinti), senza toccare registro e riserva.
+        # Prova aggiunta il 01/12
+        registro, riserva = self.repository_git_con_prenotazione()
+        prima = (registro.read_bytes(), riserva.read_bytes())
+        base = ["--scheda", str(self.scheda), "--registro", EV.REL_REGISTRO_PROVE, "--riserva", EV.REL_RISERVA,
+                "--prenotazione", "P1", "--cache", str(CACHE["cache"]), "--cache-sviluppo", str(CACHE["sviluppo"]),
+                "--rapporto", str(self.dir / "r.txt"), "--ora", ORA]
+        for nome, campo, atteso in (("--ora vuota", "--ora", "--ora '' non è nel formato"),
+                                    ("--prenotazione vuota", "--prenotazione", "prenotazione '' sconosciuta")):
+            with self.subTest(caso=nome):
+                argomenti = list(base)
+                argomenti[base.index(campo) + 1] = ""
+                r = self.avvia(*argomenti)
+                uscita = (r.stdout + r.stderr).lower()
+                self.assertEqual(r.returncode, 2, r.stderr[-400:])
+                self.assertNotIn("error:", r.stderr)                        # non argparse: l'esecutore
+                self.assertIn("rifiutata", uscita)
+                self.assertIn(atteso, uscita)
+                self.assertEqual((registro.read_bytes(), riserva.read_bytes()), prima)
+                self.assertFalse((self.dir / "r.txt").exists())
+
     # #143 (R19-02 di Gemini): una sola identità fra lanciatore ed esecutore, prima di importare il codice
     def esca_e_esecutore_manomesso(self):
         """Un'esca: scheda di un'ipotesi sigillata con un codice che NON contiene esegui_verifica.py; e un
@@ -1146,6 +1270,19 @@ class TestRegressioniR1906(Percorso):
         with self.assertRaises(ValueError) as fuso_vero:                    # fuso vero: si va oltre (mancano i dati)
             self.esegui(scheda)
         self.assertNotIn("fuso", str(fuso_vero.exception))
+
+    def test_oracolo_indipendente_del_fuso_ai_confini_dell_ora_legale(self):
+        # DGS-21/22 (requisito 15): istanti UTC calcolati dal DGS, indipendenti dal codice. Con Europe/London il
+        # 27/03/2026 alle 08:00 UTC e il 30/03 alle 07:00 UTC sono entrambi le 08:00 locali; il 29/03 alle 23:30 UTC
+        # è già il 30/03 locale. Il controllo del fuso li accetta. Prova aggiunta il 01/12
+        from datetime import datetime, time, timezone
+        self.assertEqual(EV.O._utc(date(2026, 3, 27), time(8, 0)), datetime(2026, 3, 27, 8, 0, tzinfo=timezone.utc))
+        self.assertEqual(EV.O._utc(date(2026, 3, 30), time(8, 0)), datetime(2026, 3, 30, 7, 0, tzinfo=timezone.utc))
+        self.assertEqual(datetime(2026, 3, 29, 23, 30, tzinfo=timezone.utc).astimezone(EV.O.LONDRA).date(),
+                         date(2026, 3, 30))
+        self.assertEqual(datetime(2026, 10, 25, 0, 30, tzinfo=timezone.utc).astimezone(EV.O.LONDRA).hour, 1)   # ancora estate
+        self.assertEqual(datetime(2026, 10, 25, 1, 30, tzinfo=timezone.utc).astimezone(EV.O.LONDRA).hour, 1)   # già inverno
+        EV.controlla_fuso([(date(2026, 1, 1), date(2026, 12, 31))])          # il profilo ammesso passa
 
     def test_il_fuso_alterato_cambia_le_coppie_con_lo_stesso_impegno(self):
         # DGS-20 (requisito 15): stesso caso sintetico, fuso vero contro fuso alterato al confine dell'ora legale.
