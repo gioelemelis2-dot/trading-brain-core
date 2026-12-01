@@ -57,6 +57,7 @@ class TestDiagnosi(unittest.TestCase):
         self.assertEqual(d["giorni_attesi"], {"ASK": 10, "BID": 10})
         self.assertEqual((d["per_tipo"], d["voci_doppie_esiti"], d["date"]), ({}, {}, {}))
         self.assertEqual(d["byte_controllati"], {"ASK": 10, "BID": 10})
+        self.assertEqual(d["sedute_attese"], 7)                     # i giorni vuoti del calendario non contano
 
     def test_giorno_omesso_contato_per_lato_e_anno(self):
         self.riscrivi("BID", [r for r in self.righe("BID") if r["giorno"] != "2024-01-03"])
@@ -64,6 +65,22 @@ class TestDiagnosi(unittest.TestCase):
         self.assertFalse(d["pulito"])
         self.assertEqual(d["per_tipo"], {"omesso": {"BID": {"2024": 1}}})
         self.assertEqual(d["date"], {"omesso": ["BID 2024-01-03"]})
+
+    def test_seduta_attesa_senza_dati_contata_come_nel_percorso(self):
+        # #144 (01/12): una seduta di Londra che il registro dà «vuoto-200», coerente col file vuoto, passa il
+        # manifesto ma ferma la verifica («seduta attesa senza dati»). I fine settimana e le festività vuoti no
+        import hashlib
+        righe = self.righe("BID")
+        for r in righe:
+            if r["giorno"] == "2024-01-03":
+                r.update(esito="vuoto-200", byte="0", sha256=hashlib.sha256(b"").hexdigest())
+        self.riscrivi("BID", righe)
+        (self.cache / "XAUUSD" / "2024-01-03.bi5").write_bytes(b"")
+        d = DM.diagnosi(self.cache, "XAUUSD", INIZIO, FINE)
+        self.assertFalse(d["pulito"])
+        self.assertEqual(d["per_tipo"], {"seduta attesa senza dati": {"BID": {"2024": 1}}})
+        self.assertEqual(d["date"], {"seduta attesa senza dati": ["BID 2024-01-03"]})
+        self.assertEqual(d["sedute_attese"], 7)            # 27–29/12, 2–5/01: fuori 25–26/12, 1/01 e il fine settimana
 
     def test_voce_doppia_con_la_combinazione_degli_esiti(self):
         # come dopo --riprova-vuoti: prima «vuoto-200», poi «dati» per lo stesso giorno e lato
