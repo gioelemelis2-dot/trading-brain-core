@@ -1,0 +1,16 @@
+M00 copia non mutata: suite verde
+UCCISO EV36 tentativo rifiutato non registrato
+UCCISO EV70 seduta attesa senza dati non vista nel catalogo (#144)
+UCCISO EV71 catalogo e lacune solo sulla finestra di verifica (#144)
+UCCISO EV72 lacune ignorate nel verdetto (#144)
+UCCISO EV73 storico del segnale non esteso dopo la lacuna (#144)
+UCCISO EV74 lacune cercate solo sul BID (#144)
+UCCISO EV75 seduta incompleta non considerata lacuna (#144)
+UCCISO EV76 causa non dichiarata per le sedute non valutabili (#144)
+UCCISO EV77 la lacuna sovrascrive la causa del veto (#144)
+UCCISO EV78 lo stato visto all inizio non arriva al registro (#154)
+UCCISO PR25 secondo lavoratore trattato come ripresa (#154)
+UCCISO PR26 anche la ripresa vera rifiutata (#154)
+UCCISO EV08 manifesto con anomalie accettato
+
+13/13 mutanti uccisi (3.13.18); equivalenti dichiarati vivi: 0
