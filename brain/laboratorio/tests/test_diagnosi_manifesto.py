@@ -70,16 +70,18 @@ class TestDiagnosi(unittest.TestCase):
         # #144 (01/12): una seduta di Londra che il registro dà «vuoto-200», coerente col file vuoto, passa il
         # manifesto ma ferma la verifica («seduta attesa senza dati»). I fine settimana e le festività vuoti no
         import hashlib
-        righe = self.righe("BID")
-        for r in righe:
-            if r["giorno"] == "2024-01-03":
-                r.update(esito="vuoto-200", byte="0", sha256=hashlib.sha256(b"").hexdigest())
-        self.riscrivi("BID", righe)
-        (self.cache / "XAUUSD" / "2024-01-03.bi5").write_bytes(b"")
+        for lato, cartella, giorno in (("BID", "XAUUSD", "2024-01-03"), ("ASK", "XAUUSD_ASK", "2023-12-28")):
+            righe = self.righe(lato)
+            for r in righe:
+                if r["giorno"] == giorno:
+                    r.update(esito="vuoto-200", byte="0", sha256=hashlib.sha256(b"").hexdigest())
+            self.riscrivi(lato, righe)
+            (self.cache / cartella / f"{giorno}.bi5").write_bytes(b"")
         d = DM.diagnosi(self.cache, "XAUUSD", INIZIO, FINE)
         self.assertFalse(d["pulito"])
-        self.assertEqual(d["per_tipo"], {"seduta attesa senza dati": {"BID": {"2024": 1}}})
-        self.assertEqual(d["date"], {"seduta attesa senza dati": ["BID 2024-01-03"]})
+        self.assertEqual(d["per_tipo"], {"seduta attesa senza dati": {"ASK": {"2023": 1}, "BID": {"2024": 1}}})
+        self.assertEqual(sorted(d["date"]["seduta attesa senza dati"]), ["ASK 2023-12-28", "BID 2024-01-03"])
+        self.assertEqual(list(d["date"]), ["seduta attesa senza dati"])
         self.assertEqual(d["sedute_attese"], 7)            # 27–29/12, 2–5/01: fuori 25–26/12, 1/01 e il fine settimana
 
     def test_voce_doppia_con_la_combinazione_degli_esiti(self):

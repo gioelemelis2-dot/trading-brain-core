@@ -10,6 +10,10 @@
 - Scrive **solo conteggi e date**: mai impronte, mai prezzi.
 - Va eseguita dal titolare. Gemini non tocca `brain/dati/reali/`.
 
+**Aggiunta del 01/12 (#144).**
+- Conta anche le **sedute di Londra attese senza dati**: giorni feriali di seduta che il registro dà «404» o «vuoto». Il manifesto li accetta, ma la verifica li ferma prima di autorizzare (regola di #144). Nella tabella compaiono come «seduta attesa senza dati», per lato e anno, con il numero di sedute attese.
+- **Non misura** le sedute con i dati incompleti (lacune nei minuti): per saperlo bisognerebbe decodificare i file, e sulla riserva non si fa. Se e come misurarle è una domanda per il DGS (messaggio 22).
+
 ## 0. Codice aggiornato in una copia separata
 ```
 git -C ~/Downloads/trading-brain-core fetch origin feat/esecutore-h002

@@ -23,6 +23,10 @@ MUTANTI = [
     ("DM11", 'byte=not x.senza_byte', 'byte=x.senza_byte'),
     ("DM12", '"+".join(', '"".join('),
     ("DM13", 'if r.get("esito") in MF.VALIDI', 'if True'),
+    ("DM14", '== "nessun dato":\n                _conta', '== "dati":\n                _conta'),            # #144
+    ("DM15", 'for lato in MF.LATI:\n            if stati', 'for lato in ("BID",):\n            if stati'),
+    ("DM16", 'calendario = sedute(inizio, fine)', 'calendario = sedute(inizio, inizio)'),
+    ("DM17", 'd["sedute_attese"] = len(calendario)', 'd["sedute_attese"] = len(m["elenco"]) // 2'),
 ]
 
 

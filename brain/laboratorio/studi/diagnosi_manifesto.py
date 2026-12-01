@@ -23,6 +23,7 @@ from datetime import date
 from pathlib import Path
 
 from ..esecuzione import manifesto as MF
+from ..esecuzione.esegui_verifica import sedute
 
 DATA = re.compile(r"\d{4}-\d{2}-\d{2}")
 LATO = re.compile(r"\b(ASK|BID)\b")
@@ -60,6 +61,13 @@ def diagnosi(cache: Path, simbolo: str, inizio: date, fine: date, byte: bool = T
         if tipo == "voce doppia":
             chiave = "+".join(esiti.get((lato, giorno), []))
             d["voci_doppie_esiti"][chiave] = d["voci_doppie_esiti"].get(chiave, 0) + 1
+    stati = {(x[1], x[2]): x[3] for x in m["elenco"]}      # #144: come il percorso ordinario, sui soli registri
+    calendario = sedute(inizio, fine)
+    d["sedute_attese"] = len(calendario)
+    for g in calendario:
+        for lato in MF.LATI:
+            if stati.get((lato, g.isoformat())) == "nessun dato":
+                _conta(d, "seduta attesa senza dati", lato, g.isoformat())
     for x in m["doppioni"]:                                  # D-59: anomalia di processo, contata a parte
         anni = d["doppioni_unificati"].setdefault(x["lato"], {})
         anni[x["giorno"][:4]] = anni.get(x["giorno"][:4], 0) + 1
@@ -78,7 +86,8 @@ def diagnosi(cache: Path, simbolo: str, inizio: date, fine: date, byte: bool = T
 
 def tabella(d: dict) -> str:
     righe = [f"Diagnosi del manifesto {d['simbolo']} {d['inizio']} → {d['fine']}",
-             f"giorni attesi per lato: {d['giorni_attesi']}; file controllati: {d['byte_controllati'] or 'nessuno'}"]
+             f"giorni attesi per lato: {d['giorni_attesi']}; sedute di Londra attese: {d['sedute_attese']}; "
+             f"file controllati: {d['byte_controllati'] or 'nessuno'}"]
     if d["pulito"]:
         righe.append("NESSUNA ANOMALIA")
     for tipo, lati in sorted(d["per_tipo"].items()):
