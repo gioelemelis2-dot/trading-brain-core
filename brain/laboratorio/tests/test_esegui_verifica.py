@@ -1282,5 +1282,123 @@ class TestRegressioniR1906(Percorso):
         self.assertEqual(self.fotografia(), prima)
 
 
+
+class TestLacuneNeiDati(Percorso):
+    """#144 (R19-03), con la regola di DGS-21 (righe del requisito 13) e la rettifica di DGS-22:
+    - una seduta ATTESA (calendario della strategia) che il catalogo dà «senza dati» su BID o ASK, anche fra le date
+      accessorie, è un'anomalia visibile prima dell'autorizzazione: G, tentativo registrato, nessun consumo;
+    - una lacuna scoperta solo leggendo i dati (file vuoto o incompleto ma coerente col catalogo) si registra con data,
+      lato e causa; la seduta e le `sessioni_rif` sedute successive (lo storico del segnale) diventano non valutabili;
+      il consumo resta; senza un veto accertato su blocchi completi il verdetto è «non decidibile»; con un veto
+      accertato e indipendente dalla lacuna è «bocciata» per veto; se la lacuna tocca ogni blocco il veto non è
+      accertato;
+    - solo una seduta valutabile senza segnali è una coppia (0, 0)."""
+
+    def setUp(self):
+        super().setUp()
+        self.cache = self.d / "cache_copia"
+        shutil.copytree(CACHE["cache"], self.cache)
+        self.verifica = EV.sedute(INIZIO, FINE)
+        self.accessorie = EV.sedute(LETTURA, INIZIO - timedelta(days=1))
+
+    def sostituisci(self, lato, g, corpo, esito):
+        """Scrive un file diverso per il giorno `g` e aggiorna in modo COERENTE la sua riga nel registro."""
+        import csv
+        import hashlib
+        cartella = "XAUUSD" if lato == "BID" else "XAUUSD_ASK"
+        (self.cache / cartella / f"{g.isoformat()}.bi5").write_bytes(corpo)
+        reg = self.cache / f"registro_scaricamento_XAUUSD_{lato}.csv"
+        with open(reg, newline="", encoding="utf-8") as f:
+            righe = list(csv.DictReader(f))
+        for r in righe:
+            if r["giorno"] == g.isoformat():
+                r.update(esito=esito, byte=len(corpo), sha256=hashlib.sha256(corpo).hexdigest())
+        with open(reg, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=M.CAMPI)
+            w.writeheader()
+            w.writerows(righe)
+
+    def un_minuto(self, lato, g):
+        return M._bi5(M._minuti(g, True)[:1], 0 if lato == "BID" else M.SPREAD)
+
+    def eventi(self):
+        return [e["tipo"] for e in json.loads(self.riserva.read_text(encoding="utf-8"))["eventi"]]
+
+    def test_seduta_attesa_senza_dati_nel_catalogo_e_G(self):
+        casi = (("una seduta di verifica, BID", [("BID", self.verifica[300])]),
+                ("venti sedute di verifica, ASK", [("ASK", g) for g in self.verifica[500:520]]),
+                ("una data accessoria", [("BID", self.accessorie[5])]))
+        for nome, vuote in casi:
+            with self.subTest(caso=nome):
+                self.setUp()
+                for lato, g in vuote:
+                    self.sostituisci(lato, g, b"", "vuoto-200")
+                scheda = self.prepara()
+                with self.assertRaisesRegex(ValueError, f"seduta attesa senza dati: XAUUSD {vuote[0][0]} {vuote[0][1]}"):
+                    self.esegui(scheda)
+                self.assertEqual(self.chiamate, ["sviluppo"])                      # nessuna lettura di verifica
+                self.assertEqual(self.eventi(), ["prenotazione", "tentativo"])     # G: nessun consumo
+                self.assertEqual(RV.stato(self.riserva)["aperture"], [])
+                self.tearDown()
+
+    def test_lacuna_scoperta_nei_dati_non_decidibile_con_traccia(self):
+        g = self.verifica[300]
+        for lato, corpo, causa in (("BID", "un_minuto", "incompleto"), ("ASK", b"", "vuoto")):
+            with self.subTest(lato=lato):
+                self.setUp()
+                self.sostituisci(lato, g, self.un_minuto(lato, g) if corpo == "un_minuto" else corpo, "dati")
+                scheda = self.prepara()
+                r = self.esegui(scheda)
+                self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "non decidibile"))
+                rec = RV.record_esito(self.riserva, "P1")
+                self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": lato, "causa": causa}])
+                attese = [x.isoformat() for x in self.verifica[300:321]]          # la seduta e le 20 successive
+                self.assertEqual(rec["sedute_non_valutabili"], attese)
+                self.assertEqual([c for c in rec["coppie"] if c[0] in attese], [[x, None, None] for x in attese])
+                self.assertIn("non valutabili", rec["causa"])
+                self.assertEqual(self.chiamate, ["sviluppo", "verifica"])
+                self.assertEqual([(a["id"], a["esito"]) for a in RV.stato(self.riserva)["aperture"]],
+                                 [("P1", "non decidibile")])                       # consumo conservato
+                self.assertEqual([e["ruolo"] for e in S.leggi(self.registro)["esecuzioni"]],
+                                 ["sviluppo", "verifica", "esito"])
+                self.tearDown()
+
+    def test_lacuna_in_data_accessoria_rende_non_valutabili_le_sedute_successive(self):
+        g = self.accessorie[-1]                                              # l'ultima seduta prima della verifica
+        self.sostituisci("BID", g, self.un_minuto("BID", g), "dati")
+        scheda = self.prepara()
+        r = self.esegui(scheda)
+        self.assertEqual(r["esito"], "non decidibile")
+        rec = RV.record_esito(self.riserva, "P1")
+        self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": "BID", "causa": "incompleto"}])
+        self.assertEqual(rec["sedute_non_valutabili"], [x.isoformat() for x in self.verifica[:20]])
+
+    def test_veto_accertato_su_blocchi_completi_prevale_sulla_lacuna(self):
+        g = self.verifica[900]                                                # nell'ultimo blocco
+        self.sostituisci("BID", g, self.un_minuto("BID", g), "dati")
+        scheda = self.prepara(veto_blocchi={"soglia": 5.0, "minimo_trade": 50})   # ogni blocco completo fallisce
+        r = self.esegui(scheda)
+        self.assertEqual(r["esito"], "bocciata")
+        rec = RV.record_esito(self.riserva, "P1")
+        self.assertEqual(rec["causa"], "veto: blocchi")
+        self.assertEqual(len(rec["lacune"]), 1)
+
+    def test_lacune_in_ogni_blocco_veto_non_accertato(self):
+        for i in (100, 350, 600, 850):                                       # una lacuna in ciascuno dei 4 blocchi
+            g = self.verifica[i]
+            self.sostituisci("BID", g, self.un_minuto("BID", g), "dati")
+        scheda = self.prepara(veto_blocchi={"soglia": 5.0, "minimo_trade": 50})
+        r = self.esegui(scheda)
+        self.assertEqual(r["esito"], "non decidibile")
+        self.assertEqual(len(RV.record_esito(self.riserva, "P1")["lacune"]), 4)
+
+    def test_senza_lacune_traccia_vuota_e_promossa(self):
+        scheda = self.prepara()
+        r = self.esegui(scheda)
+        self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "promossa"))
+        rec = RV.record_esito(self.riserva, "P1")
+        self.assertEqual((rec["lacune"], rec["sedute_non_valutabili"]), ([], []))
+
+
 if __name__ == "__main__":
     unittest.main()
