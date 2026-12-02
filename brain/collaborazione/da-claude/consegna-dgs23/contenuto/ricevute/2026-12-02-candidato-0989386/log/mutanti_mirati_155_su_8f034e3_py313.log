@@ -1,0 +1,17 @@
+M00 copia non mutata: suite verde
+UCCISO CR02 file non decodificabile non convertito in I (#155)
+UCCISO CR03 prezzi della riserva nel motivo (#155, #73)
+UCCISO CR04 ASK identico al BID dopo l autorizzazione non convertito in I (#155)
+UCCISO EV90 fermata dopo l autorizzazione non segnata (#155)
+UCCISO EV91 fermata segnata anche prima dell autorizzazione (#155)
+UCCISO EV92 fermata dopo l autorizzazione detta come rifiuto (#155)
+
+6/6 mutanti uccisi (3.13.18); equivalenti dichiarati vivi: 0
+rc=0
+M00 copia non mutata: suite verde
+UCCISO Q08 ASK identico al BID non controllato (#126)
+UCCISO N71 file non decodificabile convertito anche senza manifesto (#155)
+UCCISO N72 ASK identico al BID convertito anche senza manifesto (#155)
+
+3/3 mutanti uccisi (3.13.18)
+rc=0

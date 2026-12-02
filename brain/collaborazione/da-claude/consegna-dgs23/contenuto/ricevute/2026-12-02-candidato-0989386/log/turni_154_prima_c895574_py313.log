@@ -1,0 +1,19 @@
+
+T1 A: completata promossa
+T1 chiamate dopo A: ['sviluppo', 'sviluppo', 'verifica']
+T1 B eccezione: ValueError 'P1' ha già l'esito 'promossa': nessuna ripetizione tecnica
+T1 chiamate totali: ['sviluppo', 'sviluppo', 'verifica']
+T1 aperture: [('P1', 1, 'promossa')]
+T1 esecuzioni: [('sviluppo', None), ('verifica', 'P1'), ('esito', None)]
+.
+T2 B: completata promossa
+T2 chiamate dopo B: ['sviluppo', 'sviluppo', 'verifica']
+T2 A eccezione: ValueError esito di 'P1' già registrato
+T2 chiamate totali: ['sviluppo', 'sviluppo', 'verifica', 'verifica']
+T2 aperture: [('P1', 1, 'promossa')]
+T2 esecuzioni: [('sviluppo', None), ('verifica', 'P1'), ('esito', None)]
+.
+----------------------------------------------------------------------
+Ran 2 tests in 79.551s
+
+OK

@@ -1,0 +1,12 @@
+........................................................................................................................................................................................................................................................................ERRORE: --fine 2023-12-27 prima di --inizio 2024-01-05
+ERRORE: cartella /tmp/tmp7qn_qw_4/cache/niente inesistente
+................ERRORE: periodo vuoto: 2024-02-01 → 2024-01-08
+ERRORE: solo sviluppo: dal 15/11/2023 in poi (2023-01-02 è nel periodo sigillato o nell'embargo)
+ERRORE: cartella /tmp/tmpcj0trqxk/cache/niente inesistente
+........................................................................................ERRORE: il sigillo si fa solo sui dati BID; per l'ASK niente --partizione
+.........
+----------------------------------------------------------------------
+Ran 377 tests in 1022.723s
+
+OK
+rc=0

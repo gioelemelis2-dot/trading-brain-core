@@ -1,0 +1,11 @@
+........
+2011-04-18 tutti i minuti: esito promossa, lacune [], coppia [['2011-04-18', 1.4223599999999483, 1]]
+
+2011-04-18 ASK senza il minuto delle 10:00: esito non decidibile, lacune [{'giorno': '2011-04-18', 'lato': 'ASK', 'causa': 'record mancante', 'prima_delle_0845': False}], coppia [['2011-04-18', None, None]]
+
+2011-04-18 BID senza il minuto delle 10:00: esito non decidibile, lacune [{'giorno': '2011-04-18', 'lato': 'BID', 'causa': 'record mancante', 'prima_delle_0845': False}], coppia [['2011-04-18', None, None]]
+.....................
+----------------------------------------------------------------------
+Ran 29 tests in 767.547s
+
+OK
