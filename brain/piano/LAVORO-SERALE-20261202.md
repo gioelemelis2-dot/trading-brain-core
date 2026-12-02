@@ -9,10 +9,10 @@
 
 ## Passi, in ordine (Claude)
 
-1. Raccogliere le ricevute sul candidato e copiarle in `ricevute/2026-12-02-candidato-0989386/`, con un resoconto.
-2. Raccogliere i 9 mutanti di #155; se tutti uccisi, #155 nel registro con l'esito.
-3. Costruire `collaborazione/da-claude/consegna-dgs23/consegna-dgs23.zip` (indice con i commit, `SHA256SUMS`, controllo dei dati personali) e chiudere il messaggio 23: la campagna completa resta «in corsa» nel messaggio.
-4. Alla fine della campagna: riepilogo per corridore e per versione, ricevuta, indice unico del candidato.
+1. ~~Ricevute sul candidato~~ **fatto** (`ricevute/2026-12-02-candidato-0989386/`): processo vero 19/19, sonde r20 26/26, sonde prima e dopo.
+2. ~~Mutanti di #155~~ **fatto:** 9/9 uccisi su 3.13 e 3.9.
+3. ~~Pacchetto e messaggio 23~~ **fatto:** `collaborazione/da-claude/consegna-dgs23/consegna-dgs23.zip` (sha256 `ede3465d…6ae`) e `MESSAGGIO-23-DA-INCOLLARE.txt`.
+4. **In corsa:** campagna completa. Ogni due ore Claude salva nel repository gli esiti parziali (il contenitore può essere chiuso se resta inattivo). Alla fine: riepilogo per corridore e per versione, ricevuta, indice unico del candidato.
 
 ## Che cosa si manda, e a chi
 
