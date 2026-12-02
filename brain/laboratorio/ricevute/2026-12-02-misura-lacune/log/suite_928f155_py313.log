@@ -1,0 +1,21 @@
+................Exception ignored in: <_io.FileIO name=3 mode='rb' closefd=True>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/case.py", line 606, in _callTestMethod
+    if method() is not None:
+ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>
+............Exception ignored in: <_io.FileIO name=3 mode='rb' closefd=True>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/case.py", line 606, in _callTestMethod
+    if method() is not None:
+ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>
+......................................................................................................................................................................................................................................ERRORE: --fine 2023-12-27 prima di --inizio 2024-01-05
+ERRORE: cartella /tmp/tmppq_xccwk/cache/niente inesistente
+................ERRORE: periodo vuoto: 2024-02-01 → 2024-01-08
+ERRORE: solo sviluppo: dal 15/11/2023 in poi (2023-01-02 è nel periodo sigillato o nell'embargo)
+ERRORE: cartella /tmp/tmpn9vynwpr/cache/niente inesistente
+......................................................................
+----------------------------------------------------------------------
+Ran 344 tests in 862.680s
+
+OK
+rc=0

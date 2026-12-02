@@ -1,0 +1,23 @@
+M00 copia non mutata: suite verde
+UCCISO CB04 lato scambiato nel controllo
+UCCISO EV73 storico del segnale non esteso dopo la lacuna (#144)
+UCCISO EV74 lacune cercate solo sul BID (#144)
+UCCISO EV75 seduta vuota non distinta (#144)
+UCCISO EV78 lo stato visto all inizio non arriva al registro (#154)
+UCCISO EV79 nessuna esclusiva di lettura (#154 residuo)
+UCCISO EV80 esclusiva occupata non trasformata in rifiuto (#154 residuo)
+UCCISO EV81 lacuna alle 08:45 contata come precedente (#109, D-62)
+UCCISO EV82 propagazione sempre di 20 sedute (#109, D-62)
+UCCISO EV83 minuto fermo su un solo lato ignorato (#109, D-63)
+UCCISO EV84 minuto fermo su entrambi i lati contato come lacuna (#109, D-63)
+UCCISO EV85 regola dei dati indispensabili non confrontata (#109, D-63)
+UCCISO EV86 storia della variante non confrontata (#109, DGS-26)
+UCCISO EV87 uscita del simulatore non confrontata (#109, DGS-26)
+UCCISO EV88 confine delle 08:45 non confrontato (#109, DGS-26)
+UCCISO EV89 record mancante non visto (#109, D-63)
+UCCISO CR01 record senza scambi trattati come mancanti (#109, D-63)
+UCCISO PR25 secondo lavoratore trattato come ripresa (#154)
+UCCISO PR26 anche la ripresa vera rifiutata (#154)
+UCCISO EV09 autorizzazione senza quota attesa
+
+20/20 mutanti uccisi (3.9.25); equivalenti dichiarati vivi: 0
