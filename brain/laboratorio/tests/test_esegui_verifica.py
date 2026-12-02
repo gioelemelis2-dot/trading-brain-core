@@ -1221,6 +1221,45 @@ class TestAvvioVerifica(unittest.TestCase):
         self.assertIn(f"ASK {giorno}: byte diversi dal manifesto", RV.record_esito(riserva, "P1")["causa"])
         self.assertIn("file difforme", rapporto.read_text(encoding="utf-8"))
 
+    def test_155_file_non_decodificabile_dal_processo_codice_3(self):
+        # #155 (02/12): un minuto ripetuto in un file ASK della finestra, con il registro dello scaricamento COERENTE
+        # (byte e impronta aggiornati): il manifesto passa, la decodifica no. Dal lanciatore: codice 3, «non
+        # decidibile», consumo conservato. Prima: codice 2, «RIFIUTATA prima dell'autorizzazione o della lettura»
+        import csv
+        import hashlib
+        import lzma
+        registro, riserva = self.repository_git_con_prenotazione()
+        cache = Path(self._t.name + "-cache-non-decodificabile")
+        self.addCleanup(shutil.rmtree, cache, True)
+        shutil.copytree(CACHE["cache"], cache)
+        giorno = M.sedute(LETTURA, FINE)[-5]
+        rec = [M.DK.RECORD.pack(s, o + M.SPREAD, c + M.SPREAD, lo + M.SPREAD, hi + M.SPREAD, v)
+               for s, o, c, lo, hi, v in M._minuti(giorno, True)]
+        corpo = lzma.compress(b"".join(rec[:200] + [rec[199]] + rec[201:]), format=lzma.FORMAT_ALONE)
+        (cache / "XAUUSD_ASK" / f"{giorno.isoformat()}.bi5").write_bytes(corpo)
+        reg = cache / "registro_scaricamento_XAUUSD_ASK.csv"
+        with open(reg, newline="", encoding="utf-8") as f:
+            righe = list(csv.DictReader(f))
+        for x in righe:
+            if x["giorno"] == giorno.isoformat():
+                x.update(byte=len(corpo), sha256=hashlib.sha256(corpo).hexdigest())
+        with open(reg, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=M.CAMPI)
+            w.writeheader()
+            w.writerows(righe)
+        rapporto = self.dir / "r.txt"
+        r = self.avvia(*self.argomenti_validi(rapporto, cache))
+        self.assertEqual(r.returncode, 3, r.stderr[-600:])
+        uscita = json.loads(r.stdout)
+        self.assertEqual((uscita["esito_tecnico"], uscita["esito"]), ("file difforme", "non decidibile"))
+        s = RV.stato(riserva)
+        self.assertEqual([(a["id"], a["esito"]) for a in s["aperture"]], [("P1", "non decidibile")])
+        self.assertEqual(s["giorni"]["consumato"], (FINE - LETTURA).days + 1)               # il consumo resta
+        causa = RV.record_esito(riserva, "P1")["causa"]
+        self.assertIn(f"ASK {giorno}: file non decodificabile", causa)
+        self.assertIn("minuto ripetuto", causa)
+        self.assertIn(causa, rapporto.read_text(encoding="utf-8"))
+
     def test_esclusiva_occupata_dal_processo_codice_2(self):
         # #154, residuo (DGS-26 Q2): un altro processo tiene l'esclusiva; dal lanciatore: codice 2, nessuna scrittura,
         # nessun rapporto. Morto quel processo, la stessa richiesta completa. Prova aggiunta il 02/12
@@ -1910,6 +1949,52 @@ class TestLacuneNeiDati(Percorso):
         r, rec = self.esito_con([("BID", g, (), ["08:10", "10:00"]), ("ASK", g, (), ["08:10", "10:00"])])
         self.assertEqual((rec["lacune"], rec["sedute_non_valutabili"]), ([], []))
         self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "promossa"))
+
+    # #155 (02/12, sonda di Claude per DGS-26 Q4 «una barra duplicata non compensa un minuto mancante»): un file della
+    # finestra con i byte del manifesto ma NON decodificabile (minuto ripetuto, OHLC incoerente, flusso troncato) si
+    # scopre solo alla lettura, dopo l'autorizzazione. DGS-26 Q3: un errore d'integrità mantiene l'arresto I:
+    # «non decidibile», consumo conservato, causa con lato e giorno, SENZA prezzi nel record e nel rapporto (#73).
+    # Prima: ErroreDati usciva come «RIFIUTATA prima dell'autorizzazione o della lettura», codice 2, autorizzazione
+    # senza esito, e ogni nuovo tentativo rileggeva la finestra
+    def non_decodificabile(self, lato, g, come):
+        import lzma
+        from datetime import datetime, time as ora_, timezone
+        mezzanotte = datetime(g.year, g.month, g.day, tzinfo=timezone.utc)
+
+        def sec(h, m):
+            return int((M.O._utc(g, ora_(h, m)) - mezzanotte).total_seconds())
+        spread = 0 if lato == "BID" else M.SPREAD
+        rec = []
+        for s, o, c, lo, hi, v in M._minuti(g, True):
+            if come == "ripetuto" and s == sec(8, 10):
+                continue                                   # manca il minuto delle 08:10 ...
+            if come == "ohlc" and s == sec(10, 0):
+                lo, hi = hi + 50, lo - 50                  # minimo sopra il massimo
+            rec.append(M.DK.RECORD.pack(s, o + spread, c + spread, lo + spread, hi + spread, v))
+            if come == "ripetuto" and s == sec(8, 9):
+                rec.append(rec[-1])                        # ... e quello delle 08:09 compare due volte
+        corpo = lzma.compress(b"".join(rec), format=lzma.FORMAT_ALONE)
+        return corpo[:-7] if come == "troncato" else corpo
+
+    def test_155_file_non_decodificabile_dopo_l_autorizzazione_e_I(self):
+        g = self.verifica[300]
+        for lato, come, parola in (("ASK", "ripetuto", "minuto ripetuto"), ("BID", "ohlc", "OHLC incoerente"),
+                                   ("ASK", "troncato", "danneggiato")):
+            with self.subTest(come=come):
+                self.ricomincia()
+                self.sostituisci(lato, g, self.non_decodificabile(lato, g, come), "dati")   # registro coerente
+                r = self.esegui(self.prepara())
+                self.assertEqual((r["esito_tecnico"], r["esito"]), ("file difforme", "non decidibile"))
+                s = RV.stato(self.riserva)
+                self.assertEqual([(a["id"], a["esito"]) for a in s["aperture"]], [("P1", "non decidibile")])
+                self.assertEqual(s["giorni"]["consumato"], (FINE - LETTURA).days + 1)   # il consumo resta
+                self.assertEqual(self.chiamate, ["sviluppo", "verifica"])
+                self.assertEqual(self.eventi(), ["prenotazione", "autorizzazione", "esito"])
+                causa = RV.record_esito(self.riserva, "P1")["causa"]
+                self.assertIn(f"{lato} {g.isoformat()}: file non decodificabile", causa)
+                self.assertIn(parola, causa)
+                self.assertNotRegex(causa, r"\d+\.\d+")                    # nessun prezzo (#73)
+                self.assertIn(causa, Path(r["rapporto"]).read_text(encoding="utf-8"))   # la stessa causa, ripulita
 
     def test_senza_lacune_traccia_vuota_e_promossa(self):
         scheda = self.prepara()
