@@ -780,6 +780,69 @@ class TestDatiIndispensabiliNelContratto(unittest.TestCase):
                 EV.leggi_contratto(self.scrivi(contratto("H-X")))
 
 
+class TestDipendenzaDelloStorico(unittest.TestCase):
+    """DGS-26 Q4 e D-62: la propagazione corta (solo la seduta) per le lacune dalle 08:45 in poi richiede la prova che
+    il calcolo effettivo delle sedute successive non usa quei minuti. Lo storico di `orb_londra.prepara` è fatto di
+    mediane (range BID 08:00–08:30, spread del primo minuto eseguibile dalle 08:30): si registrano gli INGRESSI di ogni
+    mediana calcolata. Range diversi per ogni seduta, così che un cambio dello storico si veda nei valori."""
+
+    def dati(self, sedute, togli=()):
+        """BID e ASK al minuto, come dal caricatore; `togli`: (lato, seduta, «hh:mm») da non mettere."""
+        from datetime import datetime, time as ora_, timezone
+        bid, ask = {}, {}
+        via = set()
+        for lato, g, hhmm in togli:
+            h, m = map(int, hhmm.split(":"))
+            via.add((lato, M.O._utc(g, ora_(h, m))))
+        for i, g in enumerate(sedute):
+            mezzanotte = datetime(g.year, g.month, g.day, tzinfo=timezone.utc)
+            w = 2_000 + 15 * i                                            # range di 4,0 … 5,8 USD
+            dieci = M.O._utc(g, ora_(10, 0))
+            for s, o, c, lo, hi, _v in M._minuti(g, i % 3 != 0):
+                if lo == M.P - 2_500:                                     # minuto del range: ampiezza propria
+                    lo, hi = M.P - w, M.P + w
+                t = mezzanotte + timedelta(seconds=s)
+                if t == dieci:                                            # un valore proprio: se lo storico usasse
+                    hi = M.P + 20_000                                     # questo minuto, toglierlo si vedrebbe
+                for lato, d, sp in (("BID", bid, 0), ("ASK", ask, M.SPREAD)):
+                    if (lato, t) not in via:
+                        d[t] = tuple((x + sp) / 1000 for x in (o, hi, lo, c))
+        return bid, ask
+
+    def calcolo(self, bid, ask):
+        """(giorni, trade, ingressi di ogni mediana dello storico)."""
+        import statistics
+        par = EV.VARIANTI["V-T"]
+        with mock.patch.object(EV.O, "median", wraps=statistics.median) as med:
+            giorni = EV.O.prepara(bid, ask, par)
+        ingressi = [tuple(c.args[0]) for c in med.call_args_list]
+        return ([(x.data, x.a, x.ra_alto, x.ra_basso, x.valido, x.motivo, x.lato) for x in giorni],
+                [(x["data"], x["r"]) for x in EV.O.trade(giorni, par)], ingressi)
+
+    def setUp(self):
+        self.sedute = M.sedute(date(2011, 1, 3), M.fine_per_sedute(date(2011, 1, 3), 60))
+        self.k = self.sedute[30]
+        self.base = self.calcolo(*self.dati(self.sedute))
+        self.assertTrue(self.base[2])                                     # lo storico è davvero calcolato
+
+    def test_lacuna_dalle_0845_non_tocca_lo_storico_ne_le_sedute_successive(self):
+        g0, t0, m0 = self.base
+        for lato in ("BID", "ASK"):
+            with self.subTest(lato=lato):
+                g1, t1, m1 = self.calcolo(*self.dati(self.sedute, [(lato, self.k, "10:00"), (lato, self.k, "08:45")]))
+                self.assertEqual(m1, m0)                                  # stesse mediane, con gli stessi ingressi
+                self.assertEqual([x for x in g1 if x[0] > self.k], [x for x in g0 if x[0] > self.k])
+                self.assertEqual([x for x in t1 if x[0] > self.k], [x for x in t0 if x[0] > self.k])
+
+    def test_lacuna_nel_range_cambia_lo_storico_delle_successive(self):
+        g0, _, m0 = self.base
+        range_bid = [("BID", self.k, f"08:{m:02d}") for m in range(30)]
+        g1, _, m1 = self.calcolo(*self.dati(self.sedute, range_bid))
+        self.assertIn(self.k, [x[0] for x in g0])
+        self.assertNotIn(self.k, [x[0] for x in g1])                      # la seduta esce dallo storico
+        self.assertNotEqual(m1, m0)                                       # e le mediane delle successive cambiano
+
+
 class TestCostanti(unittest.TestCase):
     def test_ancora_accesa_nel_codice(self):                           # mutante EV23: solo i test la spengono
         self.assertIs(EV.ANCORA_GIT, True)
