@@ -136,7 +136,7 @@ Strumento di contorno `studi/misura_lacune.py`: test rossi prima (`39961bf`); mu
 
 **9. CAMPAGNA SUL CANDIDATO** [IN CORSA]
 
-Copia fissa del commit candidato `0989386`, 3.13 e 3.9, rete bloccata; bersagli controllati prima (662, tutti unici e compilabili). Corridori: percorso, esecuzione, verdetto, simulatore, diagnosi, misura. Sonde r20 di Gemini invariate.
+Copia fissa del commit candidato `8f034e3`, 3.13 e 3.9 (codice identico a `0989386`: cambia solo il tempo massimo del corridore del percorso, da 900 a 3.600 s, perché la copia non mutata superava i 900 s sulla macchina carica; il corridore si era fermato da solo, senza esiti falsi), rete bloccata; bersagli controllati prima (662, tutti unici e compilabili). Corridori: percorso, esecuzione, verdetto, simulatore, diagnosi, misura. Sonde r20 di Gemini invariate.
 
 **10. DOMANDE**
 

@@ -3,9 +3,9 @@
 **Dove siamo (14:10 UTC):**
 - **#109 e #154 chiusi:** corsa mirata sulla copia fissa di `928f155`, 20/20 mutanti uccisi su 3.13 e 3.9, suite 344 verdi.
 - **#155 trovato e corretto oggi** (difetto nuovo, mio): un file della riserva con i byte giusti ma non decodificabile lasciava la prenotazione autorizzata senza esito, con un messaggio falso. Test rossi `959156a`, correzione `0989386`, suite 377 verdi su 3.13 e 3.9.
-- **Candidato: `0989386`.** In corsa, staccate, sulla sua copia fissa:
-  - ricevute dal processo vero, sonde r20, sonde #109/#154/#155 prima e dopo (`scratchpad/ric_0989386/`, file `fatto` alla fine);
-  - campagna completa dei mutanti, 662, su 3.13 e 3.9: prima i 9 di #155, poi misura, diagnosi, simulatore, verdetto, esecuzione, percorso (`scratchpad/camp_<python>/`, file `fatto` alla fine). Durata stimata: tutta la notte.
+- **Candidato: `8f034e3`** (codice identico a `0989386`; cambia solo il tempo massimo del corridore del percorso). In corsa, staccate:
+  - su `0989386`: ricevute dal processo vero, sonde r20, sonde #109/#154/#155 prima e dopo (`scratchpad/ric_0989386/`, file `fatto` alla fine);
+  - su `8f034e3`: campagna completa dei mutanti, 662, su 3.13 e 3.9: prima i 9 di #155, poi misura, diagnosi, simulatore, verdetto, esecuzione, percorso (`scratchpad/camp_<python>/`, file `fatto` alla fine). Durata stimata: tutta la notte.
 
 ## Passi, in ordine (Claude)
 
