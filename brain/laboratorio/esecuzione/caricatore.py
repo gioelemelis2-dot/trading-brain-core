@@ -8,6 +8,7 @@ Due modalità (DA-26):
 """
 import hashlib
 import math
+import re
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from typing import Dict, Optional, Tuple
@@ -99,7 +100,15 @@ def _leggi_cache(cartella: Path, inizio: date, fine: date, simbolo: str, impront
             if atteso is not None and hashlib.sha256(dati).hexdigest() != atteso:
                 raise FileDifforme(f"{lato} {giorno}: byte diversi dal manifesto autorizzato")
             _aggiorna_impronta(impronta, cartella, giorno, dati)
-            minuti = DK.decodifica(dati, giorno, DK.SCALA[simbolo]) if dati else []
+            try:
+                minuti = DK.decodifica(dati, giorno, DK.SCALA[simbolo]) if dati else []
+            except DK.ErroreDati as e:
+                if atteso is None:
+                    raise
+                # #155 (DGS-26 Q3): dopo l'autorizzazione un file con i byte del manifesto ma non decodificabile è un
+                # errore d'integrità, quindi l'arresto I; nel motivo nessun prezzo della riserva (#73)
+                motivo = re.sub(r"\d+\.\d+", "#", str(e))
+                raise FileDifforme(f"{lato} {giorno}: file non decodificabile ({motivo})") from None
             if registrati is not None:                               # #109: anche i record senza scambi
                 registrati[giorno] = _secondi_registrati(dati) if dati else frozenset()
             for t, o, h, l, c, _v in minuti:
@@ -159,7 +168,12 @@ def carica(cartella_bid: Path, cartella_ask: Path, inizio: date, fine: date, mod
     registrati = {"BID": {}, "ASK": {}}
     bid, mb, vb, ib = _leggi_cache(cartella_bid, inizio, fine, simbolo, impronta, "BID", attese, registrati["BID"])
     ask, ma, va, ia = _leggi_cache(cartella_ask, inizio, fine, simbolo, impronta, "ASK", attese, registrati["ASK"])
-    _ask_diverso_dal_bid(bid, ask)
+    try:
+        _ask_diverso_dal_bid(bid, ask)
+    except ValueError as e:
+        if attese is None:
+            raise
+        raise FileDifforme(str(e)) from None        # #155: con i byte autorizzati non si rimedia, quindi arresto I
     info = {"modalita": modalita, "inizio": inizio.isoformat(), "fine": fine.isoformat(),
             "giorni_bid_mancanti": mb, "giorni_ask_mancanti": ma, "minuti_bid": len(bid), "minuti_ask": len(ask),
             "feriali_vuoti_bid": vb, "feriali_vuoti_ask": va, "feriali_incompleti_bid": ib,

@@ -314,6 +314,7 @@ class TestCaricatore(Cartella):
         self.assertIn("ASK identico al BID", str(e.exception))
         self.assertIn("2026-01-06", str(e.exception))
         self.assertNotIn("2026-01-05", str(e.exception))
+        self.assertNotIsInstance(e.exception, C.FileDifforme)       # #155: senza manifesto non è l'arresto I
         (a / "2026-01-06.bi5").unlink()
         (a / "2026-01-06.bi5").symlink_to(b / "2026-01-06.bi5")
         with self.assertRaises(ValueError) as e:
@@ -649,6 +650,19 @@ class TestCompletezzaDeiGiorni(Cartella):
         self.assertEqual(C.impronta_cache(self.dir / "XAUUSD", self.dir / "XAUUSD_ASK", g1, g2), info["dati_sha256"])
         self.assertNotEqual(C.impronta_cache(self.dir / "XAUUSD", self.dir / "XAUUSD_ASK", g1, g1), info["dati_sha256"])
 
+
+    def test_155_senza_manifesto_il_file_non_decodificabile_resta_errore_dati(self):
+        # #155 (02/12, scritto DOPO il codice: dichiarato): solo con il manifesto autorizzato (verifica e screening
+        # del percorso ordinario) un file non decodificabile diventa «file difforme»; senza manifesto resta l'errore
+        # della decodifica, con il suo messaggio
+        g = date(2024, 1, 8)
+        self.carica(_minuti(g, 525), g, g)
+        f = self.dir / "XAUUSD" / f"{g.isoformat()}.bi5"
+        f.write_bytes(f.read_bytes()[:-7])                                          # flusso troncato
+        with self.assertRaises(DK.ErroreDati) as e:
+            C.carica(self.dir / "XAUUSD", self.dir / "XAUUSD_ASK", g, g, "sviluppo", *self.sigillo())
+        self.assertNotIsInstance(e.exception, C.FileDifforme)
+        self.assertIn("danneggiato", str(e.exception))
 
 class TestCompletezzaPerTerzi(TestCompletezzaDeiGiorni):
     """#63 (R13-B-03): il totale non basta; ogni terzo della sessione deve avere minuti; le vigilie il mattino."""

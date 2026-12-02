@@ -66,6 +66,12 @@ class SchedaNonConforme(ValueError):
     """La scheda non ha un contratto H-003 valido: nessuna prenotazione può essere autorizzata con essa."""
 
 
+class FermataDopoAutorizzazione(ValueError):
+    """#155: errore dopo l'autorizzazione e prima dell'esito durevole (per esempio T, ambiente cambiato dopo la
+    lettura). La prenotazione resta autorizzata; rimossa la causa, lo stesso comando riprende e rilegge la finestra.
+    Il lanciatore lo dice, invece di «RIFIUTATA prima dell'autorizzazione o della lettura»."""
+
+
 class RapportoNonConsegnato(Exception):
     """#152: la consegna del rapporto è fallita DOPO che record ed esito sono durevoli. Non è un rifiuto: l'esito
     resta; riparata la destinazione, la ripresa rigenera il rapporto dal record."""
@@ -346,11 +352,17 @@ def _esclusiva(riserva: Path):
 def esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, cache_sviluppo: Path,
            rapporto: Path, ora: str) -> dict:
     with _esclusiva(riserva):                                                            # #154, prima del passo 2
-        return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora)
+        traccia = {"autorizzata": False}
+        try:
+            return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora, traccia)
+        except ValueError as e:
+            if traccia["autorizzata"] and not isinstance(e, FermataDopoAutorizzazione):        # #155
+                raise FermataDopoAutorizzazione(str(e)) from e
+            raise
 
 
 def _esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, cache_sviluppo: Path,
-            rapporto: Path, ora: str) -> dict:
+            rapporto: Path, ora: str, traccia: Optional[dict] = None) -> dict:
     chiamate = {"sviluppo": 0, "verifica": 0}
 
     def leggi(cartella, inizio, fine, modalita, attese=None):
@@ -477,6 +489,8 @@ def _esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, 
         RV.rifiuta(riserva, id_, c["m"], V.QUOTA, f"quota {q2!r} non collaudata: {e}", "ricontrollo all'autorizzazione",
                    sha_scheda, ora)
         return risultato("rifiutata per quota", None, motivo=str(e))
+    if traccia is not None:
+        traccia["autorizzata"] = True                                    # #155: da qui un errore è dopo l'autorizzazione
     _registra_una_volta(registro, c["ipotesi"], {"ruolo": "verifica", "variante": c["variante"],
                                                 "impronta_impegno": h, "prenotazione": id_}, ora)
     rec = {"prenotazione": id_, "j": j, "quota": q, "n_globale": ctx["n_prove"], "impronta_impegno": h,
@@ -538,6 +552,11 @@ def main(argv=None) -> int:
         return 2
     try:
         r = esegui(x.scheda, x.registro, x.riserva, x.prenotazione, x.cache, x.cache_sviluppo, x.rapporto, x.ora)
+    except FermataDopoAutorizzazione as e:                                                   # #155
+        print(f"FERMATA DOPO L'AUTORIZZAZIONE (la finestra può essere già stata letta), nessun nuovo esito: {e}. "
+              f"La prenotazione resta autorizzata: rimossa la causa, lo stesso comando riprende dalla stessa "
+              f"autorizzazione", file=sys.stderr)
+        return 2
     except (ValueError, S.NonSigillata) as e:
         print(f"RIFIUTATA prima dell'autorizzazione o della lettura: {e}", file=sys.stderr)
         return 2

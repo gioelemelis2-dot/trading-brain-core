@@ -91,6 +91,7 @@ def tieni_esclusiva(riserva):
     pr = subprocess.Popen([sys.executable, "-s", "-B", "-c", codice, str(riserva) + ".lettura"],
                           stdout=subprocess.PIPE, text=True)
     assert pr.stdout.readline().strip() == "preso"
+    pr.stdout.close()                                 # non serve più: niente file lasciato aperto (ResourceWarning)
     return pr
 
 
@@ -1662,6 +1663,43 @@ class TestRegressioniR1906(Percorso):
         self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "promossa"))
         self.assertEqual([(x["id"], x["j"]) for x in RV.stato(self.riserva)["aperture"]], [("P1", 1)])
 
+    def test_155_fermo_dopo_l_autorizzazione_detto_dal_main(self):
+        # #155 (02/12): il fermo per ambiente dopo la lettura (T) lascia la prenotazione autorizzata senza esito; il
+        # lanciatore lo deve dire, non «RIFIUTATA prima dell'autorizzazione o della lettura». Codice 2, come prima
+        import contextlib
+        import io
+        scheda = self.prepara()
+        argomenti = ["--scheda", str(scheda), "--registro", str(self.registro), "--riserva", str(self.riserva),
+                     "--prenotazione", "P1", "--cache", str(self.cache), "--cache-sviluppo", str(self.cache_sv),
+                     "--rapporto", str(self.d / "r.txt"), "--ora", ORA]
+        visti = []
+
+        def ambiente(codice):
+            visti.append(codice)
+            if len(visti) >= 2:
+                raise ValueError("ambiente non pulito dopo la lettura (simulato)")
+        errore = io.StringIO()
+        with mock.patch.object(EV, "CONTROLLO_AMBIENTE", True), mock.patch.object(EV, "controlla_ambiente", ambiente), \
+                mock.patch.object(sys, "_tb_avvio_controllato", True, create=True), \
+                mock.patch.object(sys, "_tb_scheda_controllata", str(scheda.resolve()), create=True), \
+                contextlib.redirect_stderr(errore), contextlib.redirect_stdout(io.StringIO()):
+            rc = EV.main(argomenti)
+        self.assertEqual(rc, 2)
+        self.assertIn("FERMATA DOPO L'AUTORIZZAZIONE", errore.getvalue())
+        self.assertIn("ambiente non pulito dopo la lettura", errore.getvalue())
+        self.assertNotIn("prima dell'autorizzazione", errore.getvalue())
+        p = RV.prenotazione(self.riserva, "P1")
+        self.assertEqual((p["stato"], p["esito"]), ("autorizzato", None))
+        # prima dell'autorizzazione il messaggio resta quello di sempre
+        errore = io.StringIO()
+        with mock.patch.object(EV, "CONTROLLO_AMBIENTE", True), mock.patch.object(EV, "controlla_ambiente", lambda c: None), \
+                mock.patch.object(sys, "_tb_avvio_controllato", True, create=True), \
+                mock.patch.object(sys, "_tb_scheda_controllata", str(scheda.resolve()), create=True), \
+                contextlib.redirect_stderr(errore), contextlib.redirect_stdout(io.StringIO()):
+            rc = EV.main([x if x != "P1" else "P9" for x in argomenti])                 # prenotazione inesistente
+        self.assertEqual(rc, 2)
+        self.assertIn("RIFIUTATA prima dell'autorizzazione o della lettura", errore.getvalue())
+
     def test_ambiente_ricontrollato_alla_ripresa(self):
         scheda = self.prepara()
         rapporto = self.d / "r.txt"
@@ -1995,6 +2033,19 @@ class TestLacuneNeiDati(Percorso):
                 self.assertIn(parola, causa)
                 self.assertNotRegex(causa, r"\d+\.\d+")                    # nessun prezzo (#73)
                 self.assertIn(causa, Path(r["rapporto"]).read_text(encoding="utf-8"))   # la stessa causa, ripulita
+
+    def test_155_ask_identico_al_bid_dopo_l_autorizzazione_e_I(self):
+        # #155 (02/12): un giorno della finestra con l'ASK identico al BID (#126), registro coerente: con gli stessi
+        # byte autorizzati non si rimedia, quindi arresto I e non un fermo senza esito
+        g = self.verifica[300]
+        corpo = (self.cache / "XAUUSD" / f"{g.isoformat()}.bi5").read_bytes()
+        self.sostituisci("ASK", g, corpo, "dati")
+        r = self.esegui(self.prepara())
+        self.assertEqual((r["esito_tecnico"], r["esito"]), ("file difforme", "non decidibile"))
+        self.assertEqual([(a["id"], a["esito"]) for a in RV.stato(self.riserva)["aperture"]], [("P1", "non decidibile")])
+        causa = RV.record_esito(self.riserva, "P1")["causa"]
+        self.assertIn(f"ASK identico al BID in 1 giorni ({g.isoformat()})", causa)
+        self.assertEqual(self.chiamate, ["sviluppo", "verifica"])
 
     def test_senza_lacune_traccia_vuota_e_promossa(self):
         scheda = self.prepara()
