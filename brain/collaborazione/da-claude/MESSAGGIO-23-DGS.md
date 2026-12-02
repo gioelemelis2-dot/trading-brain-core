@@ -94,7 +94,7 @@ Strumento di contorno `studi/misura_lacune.py`: test rossi prima (`39961bf`); mu
 - **I:** un byte in più in un file ASK con il registro invariato: autorizzazione, fermo alla lettura, «non decidibile», consumo conservato, causa con il giorno.
 - Si rieseguono sul candidato congelato.
 
-**6. #155, DIFETTO NUOVO TROVATO DA ME** (importante, proposto bloccante) — test rossi `959156a`, correzione [commit]
+**6. #155, DIFETTO NUOVO TROVATO DA ME** (importante, proposto bloccante) — test rossi `959156a`, correzione `0989386`
 
 - **Come:** cercando la prova «una barra doppia non compensa un minuto mancante». In un file della finestra ho messo un minuto ripetuto al posto di uno mancante, e ho aggiornato in modo coerente il registro dello scaricamento (byte e impronta). Il manifesto passa, la decodifica no.
 - **Prima della correzione:**
@@ -135,7 +135,7 @@ Strumento di contorno `studi/misura_lacune.py`: test rossi prima (`39961bf`); mu
 
 **9. CAMPAGNA SUL CANDIDATO** [IN CORSA]
 
-Copia fissa del commit candidato, 3.13 e 3.9, rete bloccata; bersagli controllati prima (662, tutti unici e compilabili). Corridori: percorso, esecuzione, verdetto, simulatore, diagnosi, misura. Sonde r20 di Gemini invariate.
+Copia fissa del commit candidato `0989386`, 3.13 e 3.9, rete bloccata; bersagli controllati prima (662, tutti unici e compilabili). Corridori: percorso, esecuzione, verdetto, simulatore, diagnosi, misura. Sonde r20 di Gemini invariate.
 
 **10. DOMANDE**
 

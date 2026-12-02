@@ -15,6 +15,9 @@ CONTESTO
     solo; sessione 08:00–16:45 di Londra; propagazione di 20 sedute solo prima delle 08:45 (D-62); la regola è
     dichiarata nel contratto H-003 (campo dati_indispensabili) e confrontata con il codice e con il simulatore;
   - #154 esclusiva di lettura della riserva: flock su <registro>.lettura dall'inizio dell'esecuzione al ritorno;
+  - #155 errori dopo l'autorizzazione: file con i byte del manifesto ma non decodificabile, o ASK identico al BID
+    → arresto I (codice 3, senza prezzi nella causa); errore rimediabile (es. T) → fermo senza esito con il
+    messaggio «FERMATA DOPO L'AUTORIZZAZIONE…» (codice 2);
   - #152 rapporto non consegnato → codice 2; #153 opzioni ripetute rifiutate; D-59 doppioni identici;
   - strumenti di contorno: studi/diagnosi_manifesto.py, studi/misura_lacune.py.
   Leggi: piano/ACCETTAZIONE-ULTIMO-LOTTO.md, piano/SCHEDA-D56-PER-DIFETTO.md, governance/DECISIONI.md (D-59…D-63),
@@ -43,6 +46,8 @@ C. Giro ordinario completo su tutto il perimetro (errori E e manomissioni M, con
      simulatore;
    - #154: cerca un modo, nel perimetro supportato (una copia, una macchina), per far leggere la finestra a due
      processi, o per lasciare la riserva bloccata senza un processo vivo;
+   - #155: cerca un errore dopo l'autorizzazione che lasci la prenotazione autorizzata senza esito e senza il
+     messaggio «FERMATA DOPO L'AUTORIZZAZIONE», o un prezzo della riserva in una causa o in un rapporto;
    - i codici d'uscita pubblici (0, 2, 3) e la loro causa.
 D. Per ogni rilievo: gravità, tipo (E/M), costo, prova riproducibile.
 E. Frase finale esplicita: «Giro contato 1: nessun difetto critico o importante, di qualunque costo» oppure l'elenco.
