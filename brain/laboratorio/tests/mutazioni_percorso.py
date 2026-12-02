@@ -193,12 +193,13 @@ def copia(dest):
 
 def suite(radice):
     """Suite sul mutante, con la RETE BLOCCATA (#66: un mutante che esce in rete deve fallire subito, non scaricare né
-    aspettare 20 minuti). Tempo scaduto: contato come ucciso, ma segnalato da guardare."""
+    aspettare 20 minuti). Tempo scaduto: contato come ucciso, ma segnalato da guardare. Tempo massimo 3600 s dal
+    02/12 (#155): con le prove dal processo vero la copia non mutata supera i 900 s sulla macchina carica."""
     senza_rete = dict(os.environ, HTTPS_PROXY="http://127.0.0.1:9", HTTP_PROXY="http://127.0.0.1:9",
                       https_proxy="http://127.0.0.1:9", http_proxy="http://127.0.0.1:9", NO_PROXY="", no_proxy="")
     try:
         return subprocess.run([sys.executable, "-s", "-B", "-W", "error", "-m", "unittest", "-f", *SUITE], cwd=radice,
-                              capture_output=True, text=True, timeout=900, env=senza_rete).returncode == 0
+                              capture_output=True, text=True, timeout=3600, env=senza_rete).returncode == 0
     except subprocess.TimeoutExpired:
         print(f"ATTENZIONE: tempo scaduto in {Path(radice).name}: contato come ucciso, da guardare", flush=True)
         return False

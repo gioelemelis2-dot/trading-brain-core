@@ -106,6 +106,7 @@ Strumento di contorno `studi/misura_lacune.py`: test rossi prima (`39961bf`); mu
 - **Regola applicata (da confermare):**
   - **errore non rimediabile con gli stessi byte autorizzati → arresto I** («non decidibile», consumo conservato, causa con lato e giorno, codice 3), come chiedi in Q3 per gli errori d'integrità. Casi: file non decodificabile, ASK identico al BID nella finestra. Nel motivo i numeri decimali sono sostituiti da «#» (#73);
   - **errore rimediabile → fermo senza esito, come T**: la prenotazione resta autorizzata e lo stesso comando riprende. Ora il lanciatore lo dice: «FERMATA DOPO L'AUTORIZZAZIONE (la finestra può essere già stata letta)…», codice 2. Prima anche **T** stampava «RIFIUTATA prima dell'autorizzazione o della lettura».
+- **Limite dichiarato** [DEDOTTO]: un'eccezione imprevista del simulatore o del verdetto sui dati veri, dopo l'autorizzazione, cadrebbe nel ramo «rimediabile»: fermo con il messaggio vero, ma una ripresa senza correggere la causa ricadrebbe. Non conosco un caso che la produca; non la trasformo in I per non far passare un difetto del codice per un difetto dei dati.
 - **Prove:**
   - `test_155_file_non_decodificabile_dopo_l_autorizzazione_e_I` (minuto ripetuto, OHLC incoerente, flusso troncato; nessun numero decimale nella causa);
   - `test_155_file_non_decodificabile_dal_processo_codice_3` (lanciatore);
