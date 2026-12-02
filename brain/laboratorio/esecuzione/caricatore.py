@@ -66,7 +66,15 @@ class FileDifforme(ValueError):
     """DGS-14 Q1: un file della finestra mancante, non previsto o con byte diversi dal manifesto autorizzato."""
 
 
-def _leggi_cache(cartella: Path, inizio: date, fine: date, simbolo: str, impronta, lato: str = "", attese=None):
+def _secondi_registrati(dati: bytes) -> frozenset:
+    """#109 (D-63): i secondi di TUTTI i record del file, anche quelli senza scambi (volume zero), che `decodifica`
+    scarta. Si chiama dopo `decodifica`, che ha già controllato il formato degli stessi byte."""
+    grezzo = DK._decomprimi(dati, DK.MAX_MINUTI * DK.RECORD.size)
+    return frozenset(r[0] for r in DK.RECORD.iter_unpack(grezzo))
+
+
+def _leggi_cache(cartella: Path, inizio: date, fine: date, simbolo: str, impronta, lato: str = "", attese=None,
+                 registrati: Optional[dict] = None):
     """Minuti, giorni senza file, giorni feriali con il file vuoto o senza minuti (fuori dalle chiusure note), giorni
     feriali con meno della QUOTA_SESSIONE dei minuti della sessione di Londra (fuori da chiusure e vigilie: #49, un
     solo minuto a mezzanotte non fa un giorno con i dati). Aggiorna `impronta` con nome e SHA-256 di ogni file letto."""
@@ -92,6 +100,8 @@ def _leggi_cache(cartella: Path, inizio: date, fine: date, simbolo: str, impront
                 raise FileDifforme(f"{lato} {giorno}: byte diversi dal manifesto autorizzato")
             _aggiorna_impronta(impronta, cartella, giorno, dati)
             minuti = DK.decodifica(dati, giorno, DK.SCALA[simbolo]) if dati else []
+            if registrati is not None:                               # #109: anche i record senza scambi
+                registrati[giorno] = _secondi_registrati(dati) if dati else frozenset()
             for t, o, h, l, c, _v in minuti:
                 out[t] = (float(o), float(h), float(l), float(c))
             if giorno.weekday() < 5 and giorno not in chiusure_note(giorno.year):
@@ -146,11 +156,13 @@ def carica(cartella_bid: Path, cartella_ask: Path, inizio: date, fine: date, mod
             raise ValueError(f"la verifica finisce il {FINE_VERIFICA} (poi embargo e sviluppo): {fine} è oltre")
     _cartelle_distinte(Path(cartella_bid), Path(cartella_ask))
     impronta = hashlib.sha256()
-    bid, mb, vb, ib = _leggi_cache(cartella_bid, inizio, fine, simbolo, impronta, "BID", attese)
-    ask, ma, va, ia = _leggi_cache(cartella_ask, inizio, fine, simbolo, impronta, "ASK", attese)
+    registrati = {"BID": {}, "ASK": {}}
+    bid, mb, vb, ib = _leggi_cache(cartella_bid, inizio, fine, simbolo, impronta, "BID", attese, registrati["BID"])
+    ask, ma, va, ia = _leggi_cache(cartella_ask, inizio, fine, simbolo, impronta, "ASK", attese, registrati["ASK"])
     _ask_diverso_dal_bid(bid, ask)
     info = {"modalita": modalita, "inizio": inizio.isoformat(), "fine": fine.isoformat(),
             "giorni_bid_mancanti": mb, "giorni_ask_mancanti": ma, "minuti_bid": len(bid), "minuti_ask": len(ask),
             "feriali_vuoti_bid": vb, "feriali_vuoti_ask": va, "feriali_incompleti_bid": ib,
-            "feriali_incompleti_ask": ia, "dati_sha256": impronta.hexdigest(), "byte_verificati": attese is not None}
+            "feriali_incompleti_ask": ia, "dati_sha256": impronta.hexdigest(), "byte_verificati": attese is not None,
+            "registrati": registrati}                               # #109: secondi dei record per lato e giorno
     return bid, ask, info

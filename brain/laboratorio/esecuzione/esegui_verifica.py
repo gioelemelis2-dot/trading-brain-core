@@ -32,7 +32,7 @@ import os
 import re
 import sys
 import tempfile
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -46,9 +46,14 @@ from .esegui_h002 import AVVIO, RADICE, VARIANTI, controlla_ambiente, controlla_
 
 PARTENZA = "brain.laboratorio.esecuzione.esegui_verifica"
 ALFA_TOTALE = 0.05                                                     # D-38; #145: un registro con un altro α si rifiuta
+# D-62, D-63 (#109): la regola di valutabilità di una seduta che questo codice applica; la scheda la dichiara uguale
+DATI_INDISPENSABILI = {"fuso": "Europe/London", "sessione": ["08:00", "16:45"], "lati": ["BID", "ASK"],
+                       "barre": "un record per minuto, orario all'inizio del minuto", "regola": "R+",
+                       "tolleranza_minuti": 0, "storia": {"lacune_prima_delle": "08:45", "sedute": 20}}
 BLOCCO = re.compile(r"```json contratto-h003\n(.*?)\n```", re.S)
 DESTINAZIONI = ("test", "verifica")
 ESITI_TECNICI = ("completata", "rapporto rigenerato", "rifiutata per quota", "file difforme")
+CONFINE_STORIA = time(8, 45)                                         # D-62: prima, la lacuna tocca lo storico
 ORA_REGISTRO = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")   # #146 (c): solo cifre ASCII
 REL_REGISTRO_PROVE = "brain/laboratorio/registro_prove.json"     # i soli registri validi (#86)
 REL_RISERVA = "brain/laboratorio/registro_riserva.json"
@@ -79,7 +84,8 @@ def leggi_contratto(scheda: Path) -> dict:
     except ValueError as e:
         raise SchedaNonConforme(f"contratto H-003 illeggibile: {e}") from None
     attese = {"modello", "ipotesi", "destinazione", "simulatore", "variante", "m", "mercato", "metro", "seme",
-              "screening_seme", "potenza_stimata", "date_accessorie", "sedute", "veto_blocchi", "sviluppo"}
+              "screening_seme", "potenza_stimata", "date_accessorie", "sedute", "veto_blocchi", "sviluppo",
+              "dati_indispensabili"}
     if not isinstance(c, dict) or set(c) != attese:
         raise SchedaNonConforme(f"contratto H-003 con campi diversi da quelli del modello: {sorted(c) if isinstance(c, dict) else c!r}")
     problemi = []
@@ -88,6 +94,16 @@ def leggi_contratto(scheda: Path) -> dict:
         problemi.append("ipotesi vuota o non valida")
     if c["modello"] != "H-003":
         problemi.append("modello diverso da H-003")
+    if c["dati_indispensabili"] != DATI_INDISPENSABILI:                                 # D-63, DGS-26 Q4
+        problemi.append("dati indispensabili diversi dalla regola applicata dal codice (D-63)")
+    elif c["variante"] in VARIANTI:          # la regola dichiarata copre gli ingressi del simulatore (DGS-26 Q4): la
+        di, par = DATI_INDISPENSABILI, VARIANTI[c["variante"]]           # sessione contiene ultimo segnale e uscita
+        if [x.strftime("%H:%M") for x in C.SESSIONE] != di["sessione"] \
+                or not C.SESSIONE[0] <= par.fine_sessione < C.SESSIONE[1] \
+                or not C.SESSIONE[0] <= par.ultimo_segnale < C.SESSIONE[1] \
+                or getattr(O.LONDRA, "key", None) != di["fuso"] or par.sessioni_rif != di["storia"]["sedute"] \
+                or CONFINE_STORIA.strftime("%H:%M") != di["storia"]["lacune_prima_delle"]:
+            problemi.append("dati indispensabili incoerenti con il simulatore o con il caricatore")
     if c["destinazione"] not in DESTINAZIONI:
         problemi.append("destinazione")
     if c["simulatore"] != "orb_londra" or c["variante"] not in VARIANTI:
@@ -140,32 +156,54 @@ def coppie(trade: List[dict], giorni: List[date]) -> List[tuple]:
     return [(sum(per_giorno.get(g, [])), len(per_giorno.get(g, []))) for g in giorni]
 
 
-def lacune_nei_dati(bid: dict, ask: dict, giorni: List[date]) -> List[dict]:
-    """#144: per ogni seduta attesa, i lati con i dati vuoti o incompleti (stessa regola di completezza del caricatore,
-    sul calendario della strategia). Scoperte solo leggendo i dati: il catalogo le dava come «dati»."""
-    per_data = {"BID": {}, "ASK": {}}
+def _secondi(g: date, ora) -> int:
+    return int((O._utc(g, ora) - datetime(g.year, g.month, g.day, tzinfo=timezone.utc)).total_seconds())
+
+
+def lacune_nei_dati(bid: dict, ask: dict, giorni: List[date], registrati: dict) -> List[dict]:
+    """#144, #109 (regola R+ di D-63): per ogni seduta attesa e per ogni lato, nella sessione 08:00–16:45 di Londra,
+    - «vuoto»: nessun record nella sessione;
+    - «record mancante»: manca il record di almeno un minuto;
+    - «senza scambi su un solo lato»: un minuto ha il record ma nessuno scambio su questo lato, e scambi sull'altro.
+    Un minuto senza scambi su entrambi i lati non è una lacuna. `prima_delle_0845`: un minuto toccato prima delle 08:45,
+    quindi anche lo storico del segnale (D-62). Scoperte solo leggendo i dati: il catalogo le dava come «dati»."""
+    scambi = {"BID": set(), "ASK": set()}
     for lato, minuti in (("BID", bid), ("ASK", ask)):
         for t in minuti:
-            per_data[lato].setdefault(t.astimezone(O.LONDRA).date(), []).append(t)
+            scambi[lato].add(t)
     out = []
     for g in giorni:
-        for lato in ("BID", "ASK"):
-            tempi = per_data[lato].get(g, [])
-            if not tempi:
-                out.append({"giorno": g.isoformat(), "lato": lato, "causa": "vuoto"})
-            elif not C._completo(tempi, g, g in C.giorni_corti(g.year)):
-                out.append({"giorno": g.isoformat(), "lato": lato, "causa": "incompleto"})
+        mezzanotte = datetime(g.year, g.month, g.day, tzinfo=timezone.utc)
+        a, b = _secondi(g, C.SESSIONE[0]), _secondi(g, C.SESSIONE[1])
+        confine = _secondi(g, CONFINE_STORIA)
+        attesi = range(a, b, 60)
+        for lato, altro in (("BID", "ASK"), ("ASK", "BID")):
+            reg = registrati[lato].get(g, frozenset())
+            mancanti = [s for s in attesi if s not in reg]
+            soli = [s for s in attesi if s in reg and mezzanotte + timedelta(seconds=s) not in scambi[lato]
+                    and mezzanotte + timedelta(seconds=s) in scambi[altro]]
+            if len(mancanti) == len(attesi):
+                causa, toccati = "vuoto", mancanti
+            elif mancanti:
+                causa, toccati = "record mancante", mancanti + soli
+            elif soli:
+                causa, toccati = "senza scambi su un solo lato", soli
+            else:
+                continue
+            out.append({"giorno": g.isoformat(), "lato": lato, "causa": causa,
+                        "prima_delle_0845": min(toccati) < confine})
     return out
 
 
 def non_valutabili(lacune: List[dict], tutte: List[date], giorni_verifica: List[date], storia: int) -> List[date]:
-    """#144 (DGS-22): una lacuna rende non valutabile la sua seduta e le `storia` sedute successive, il cui segnale usa
-    lo storico che la comprende (mediane delle sedute precedenti). Si restituiscono quelle della finestra di verifica."""
+    """#144 (DGS-22), D-62: una lacuna che tocca un minuto prima delle 08:45 rende non valutabile la sua seduta e le
+    `storia` sedute successive, il cui segnale usa lo storico che la comprende (range 08:00–08:30 e spread dalle 08:30);
+    una lacuna solo dalle 08:45 in poi tocca la sua seduta. Si restituiscono quelle della finestra di verifica."""
     indice = {g: i for i, g in enumerate(tutte)}
     colpite = set()
     for x in lacune:
         i = indice[date.fromisoformat(x["giorno"])]
-        colpite.update(tutte[i:i + storia + 1])
+        colpite.update(tutte[i:i + storia + 1] if x["prima_delle_0845"] else [tutte[i]])
     return [g for g in giorni_verifica if g in colpite]
 
 
@@ -450,7 +488,7 @@ def _esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, 
     else:
         tr = O.trade(O.prepara(bid, ask, par), par)                                        # 10
         dentro = [x for x in tr if verifica[0] <= x["data"] <= verifica[1]]
-        lacune = lacune_nei_dati(bid, ask, tutte)                                          # #144
+        lacune = lacune_nei_dati(bid, ask, tutte, info["registrati"])                     # #144, #109
         ignote = set(non_valutabili(lacune, tutte, giorni_verifica, par.sessioni_rif))
         cp = [(None, None) if g in ignote else x for g, x in zip(giorni_verifica, coppie(dentro, giorni_verifica))]
         veto = V.veto_blocchi(cp, c["veto_blocchi"]["soglia"], c["veto_blocchi"]["minimo_trade"])
