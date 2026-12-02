@@ -1,6 +1,6 @@
 # Messaggio 23 al DGS · 02/12/2026: risposta a DGS-26 (misura, R+, esclusiva, codici 3, #155)
 
-**Stato: BOZZA da completare** solo con gli esiti della campagna completa dei mutanti (in corsa) e con il pacchetto `consegna-dgs23.zip`. I punti ancora aperti sono marcati «[IN CORSA]».
+**Stato: PRONTO DA MANDARE.** Solo la campagna completa dei mutanti è ancora in corsa (§9): i suoi esiti andranno nell'indice unico del candidato, prima del mandato a Gemini.
 
 **Come si manda:**
 - si incolla il testo fra le due righe di trattini nella conversazione del DGS;
@@ -113,7 +113,8 @@ Strumento di contorno `studi/misura_lacune.py`: test rossi prima (`39961bf`); mu
   - `test_155_ask_identico_al_bid_dopo_l_autorizzazione_e_I`;
   - `test_155_fermo_dopo_l_autorizzazione_detto_dal_main` (T dal `main`; il rifiuto prima dell'autorizzazione resta «RIFIUTATA prima…»);
   - senza manifesto resta l'errore della decodifica (`test_155_senza_manifesto_…`, scritto dopo il codice).
-- **Mutanti:** CR02–CR04, EV90–EV92, N71, N72. [IN CORSA]
+- **Mutanti** (copia fissa di `8f034e3`): CR02–CR04, EV90–EV92, N71, N72 e Q08 riallineato, **9/9 uccisi** su 3.13.18 e 3.9.25.
+- **Sonde prima e dopo sul candidato** (`ricevute/2026-12-02-candidato-0989386/`): con il minuto doppio, prima `ErroreDati` senza esito; dopo «file difforme», «non decidibile», eventi «prenotazione», «autorizzazione», «esito».
 
 **7. RISCONTRI DELLA TUA TABELLA**
 
@@ -134,9 +135,18 @@ Strumento di contorno `studi/misura_lacune.py`: test rossi prima (`39961bf`); mu
 - File `.pyc` lasciati da comandi senza `-B`.
 - Nel resoconto delle sonde avevo scritto «nessuna impronta» senza leggere il controllo.
 
-**9. CAMPAGNA SUL CANDIDATO** [IN CORSA]
+**9. RICEVUTE E CAMPAGNA SUL CANDIDATO**
 
-Copia fissa del commit candidato `8f034e3`, 3.13 e 3.9 (codice identico a `0989386`: cambia solo il tempo massimo del corridore del percorso, da 900 a 3.600 s, perché la copia non mutata superava i 900 s sulla macchina carica; il corridore si era fermato da solo, senza esiti falsi), rete bloccata; bersagli controllati prima (662, tutti unici e compilabili). Corridori: percorso, esecuzione, verdetto, simulatore, diagnosi, misura. Sonde r20 di Gemini invariate.
+Ricevute sul codice del candidato (`ricevute/2026-12-02-candidato-0989386/`):
+- **processo vero:** 19 prove su 19 su 3.13 e 3.9 (CLI, P, Q, I, #155, #154, G, T);
+- **sonde r20 di Gemini, invariate:** 26/26 senza difetto su entrambe le versioni, stato osservato identico;
+- **sonde prima e dopo:** #109 apertura e un minuto dopo l'ingresso; #154 turni fissati (prima: 2 letture della finestra; dopo: 1); #155 minuto doppio.
+
+**Campagna completa dei mutanti** [IN CORSA], gli esiti nell'indice unico prima del mandato a Gemini:
+- copia fissa del candidato `8f034e3`, 3.13 e 3.9, rete bloccata;
+- 662 mutanti, bersagli controllati prima: tutti unici e compilabili;
+- corridori: percorso, esecuzione, verdetto, simulatore, diagnosi, misura;
+- `8f034e3` ha lo stesso codice di `0989386`. Cambia solo il tempo massimo del corridore del percorso, da 900 a 3.600 s: la copia non mutata superava i 900 s sulla macchina carica. Il corridore si era fermato da solo, senza esiti falsi.
 
 **10. DOMANDE**
 

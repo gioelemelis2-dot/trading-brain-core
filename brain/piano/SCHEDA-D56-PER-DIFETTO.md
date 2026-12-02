@@ -15,7 +15,7 @@ Un punto può non bloccare il primo e bloccare il secondo.
 | #109 lacune nei minuti | corretto (R+, D-63); 20/20 mutanti mirati uccisi su 3.13 e 3.9 | chiuso; conferma nella campagna completa sul candidato | bloccante | cambiava l'esito in silenzio |
 | #144 sedute senza dati | corretto (02/12) | chiuso | chiuso | — |
 | #154 stessa prenotazione, due processi | corretto (esclusiva, D-62); mutanti mirati uccisi su 3.13 e 3.9 | chiuso; conferma nella campagna completa sul candidato | bloccante | letture doppie della riserva |
-| #155 file non decodificabile dopo l'autorizzazione; messaggio falso del lanciatore | trovato e corretto il 02/12 (regola I/T da confermare col DGS), mutanti in corsa | **bloccante finché i mutanti non sono uccisi** | bloccante | autorizzazione senza esito, ripresa che rilegge, possibile fuga di prezzi nella causa |
+| #155 file non decodificabile dopo l'autorizzazione; messaggio falso del lanciatore | trovato e corretto il 02/12 (regola I/T da confermare col DGS); 9/9 mutanti mirati uccisi su 3.13 e 3.9 | chiuso, se il DGS conferma la regola; conferma nella campagna completa | bloccante | autorizzazione senza esito, ripresa che rilegge, possibile fuga di prezzi nella causa |
 | #92 nessuna barriera fisica alla lettura | aperto, da dichiarare | rinviabile, **dichiarato** nel mandato | coperto da D-55 | è il tema del testimone |
 | #108 ASK ≥ BID solo su apertura e chiusura | aperto, «da decidere» | rinviabile | da decidere prima | cambia quali minuti sono eseguibili: è una scelta di metodo |
 | #116 limiti bootstrap a filo (protocollo IA-02) | aperto, contorno | fuori dal perimetro | fuori dal perimetro | strumento di contorno |
