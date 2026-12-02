@@ -61,7 +61,7 @@ M = {
     "CB01 byte non confrontati": [(C, "hashlib.sha256(dati).hexdigest() != atteso:", "False:")],
     "CB02 giorno fuori dal manifesto letto": [(C, "if attese is not None and atteso is None:", "if False:")],
     "CB03 file sparito contato come mancante": [(C, "            if atteso is not None:\n                raise FileDifforme", "            if False:\n                raise FileDifforme")],
-    "CB04 lato scambiato nel controllo": [(C, "impronta, \"ASK\", attese)", "impronta, \"BID\", attese)")],
+    "CB04 lato scambiato nel controllo": [(C, "impronta, \"ASK\", attese, registrati", "impronta, \"BID\", attese, registrati")],   # riallineato il 02/12 (#109)
     # esecutore ordinario
     "EV01 contratto senza modello H-003": [(EV, "if c[\"modello\"] != \"H-003\":", "if False:")],
     "EV02 metro non controllato": [(EV, "if c[\"metro\"] != \"D-31\":", "if False:")],
@@ -135,9 +135,9 @@ M = {
     'EV70 seduta attesa senza dati non vista nel catalogo (#144)': [(EV, 'if stati.get((lato, g.isoformat())) == "nessun dato"]', 'if False]')],
     'EV71 catalogo e lacune solo sulla finestra di verifica (#144)': [(EV, '    tutte = sedute(*lettura)', '    tutte = sedute(*verifica)')],
     'EV72 lacune ignorate nel verdetto (#144)': [(EV, '        ignote = set(non_valutabili(lacune, tutte, giorni_verifica, par.sessioni_rif))', '        ignote = set()')],
-    'EV73 storico del segnale non esteso dopo la lacuna (#144)': [(EV, '        colpite.update(tutte[i:i + storia + 1])', '        colpite.update(tutte[i:i + 1])')],
-    'EV74 lacune cercate solo sul BID (#144)': [(EV, 'for lato in ("BID", "ASK"):\n            tempi', 'for lato in ("BID",):\n            tempi')],
-    'EV75 seduta incompleta non considerata lacuna (#144)': [(EV, '            elif not C._completo(tempi, g, g in C.giorni_corti(g.year)):', '            elif False:')],
+    'EV73 storico del segnale non esteso dopo la lacuna (#144)': [(EV, '        colpite.update(tutte[i:i + storia + 1] if', '        colpite.update(tutte[i:i + 1] if')],   # riallineato il 02/12 (#109)
+    'EV74 lacune cercate solo sul BID (#144)': [(EV, 'for lato, altro in (("BID", "ASK"), ("ASK", "BID")):', 'for lato, altro in (("BID", "ASK"),):')],   # riallineato il 02/12 (#109)
+    'EV75 seduta vuota non distinta (#144)': [(EV, '            if len(mancanti) == len(attesi):', '            if False:')],   # riallineato il 02/12 (#109): «incompleto» è ora «record mancante» (EV89)
     'EV76 causa non dichiarata per le sedute non valutabili (#144)': [(EV, '        if ignote and v["esito"] != "bocciata":', '        if False:')],
     'EV77 la lacuna sovrascrive la causa del veto (#144)': [(EV, '        if ignote and v["esito"] != "bocciata":', '        if ignote:')],
     'EV78 lo stato visto all inizio non arriva al registro (#154)': [(EV, '                     gia_autorizzata=autorizzata)', '                     gia_autorizzata=None)')],
@@ -167,7 +167,7 @@ M = {
     "EV06 sedute non controllate": [(EV, "if len(giorni_verifica) != c[\"sedute\"]:", "if False:")],
     "EV07 quota non controllata prima della lettura": [(EV, "        if q != V.QUOTA:", "        if False:")],
     "EV08 manifesto con anomalie accettato": [(EV, "    if anomalie:\n        if not autorizzata:", "    if False:\n        if not autorizzata:")],   # riallineato dopo #144
-    "EV09 autorizzazione senza quota attesa": [(EV, "impegno=impegno, quota_attesa=q)", "impegno=impegno)")],
+    "EV09 autorizzazione senza quota attesa": [(EV, "impegno=impegno, quota_attesa=q,", "impegno=impegno,")],   # riallineato il 02/12 (rotto da #154)
     "EV10 lettura senza i byte attesi": [(EV, "\"verifica\", MF.attese(man))", "\"verifica\")")],
     "EV11 date accessorie dentro le coppie": [(EV, "dentro = [x for x in tr if verifica[0] <= x[\"data\"] <= verifica[1]]", "dentro = tr")],
     "EV12 verdetto senza veto per blocchi": [(EV, "v = V.verdetto(cp, c[\"seme\"], [veto], contesto=ctx)", "v = V.verdetto(cp, c[\"seme\"], [], contesto=ctx)")],
