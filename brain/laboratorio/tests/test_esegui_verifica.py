@@ -38,12 +38,20 @@ B_FINE = M.fine_per_sedute(B_INIZIO + timedelta(days=ACCESSORIE), 1000)
 SVILUPPO = (date(2024, 1, 1), date(2024, 12, 31))
 
 
+# D-62, D-63 (#109): la regola di valutabilità di una seduta, dichiarata nella scheda sigillata. Scritta qui per esteso,
+# non presa dal codice: un codice che applicasse un'altra regola deve far fallire i test
+DATI_INDISPENSABILI = {"fuso": "Europe/London", "sessione": ["08:00", "16:45"], "lati": ["BID", "ASK"],
+                       "barre": "un record per minuto, orario all'inizio del minuto", "regola": "R+",
+                       "tolleranza_minuti": 0, "storia": {"lacune_prima_delle": "08:45", "sedute": 20}}
+
+
 def contratto(ipotesi, **k):
     c = {"modello": "H-003", "ipotesi": ipotesi, "destinazione": "test", "simulatore": "orb_londra",
          "variante": "V-T", "m": 1, "mercato": "XAUUSD", "metro": "D-31", "seme": 20261122, "screening_seme": 9,
          "potenza_stimata": 0.6, "date_accessorie": ACCESSORIE, "sedute": 1000,
          "veto_blocchi": {"soglia": -0.25, "minimo_trade": 50},
-         "sviluppo": [SVILUPPO[0].isoformat(), SVILUPPO[1].isoformat()]}
+         "sviluppo": [SVILUPPO[0].isoformat(), SVILUPPO[1].isoformat()],
+         "dati_indispensabili": DATI_INDISPENSABILI}
     c.update(k)
     return c
 
@@ -720,6 +728,39 @@ class TestConcorrenzaEFileDifforme(Percorso):
         rec = RV.record_esito(self.riserva, "P1")
         self.assertIn("byte diversi dal manifesto", rec["causa"])
         self.assertIn("file difforme", Path(r["rapporto"]).read_text(encoding="utf-8"))
+
+
+class TestDatiIndispensabiliNelContratto(unittest.TestCase):
+    """D-62, D-63 (#109): la scheda dichiara la regola dei dati indispensabili; il codice rifiuta una scheda che dichiari
+    altro da ciò che applica (DGS-26 Q4)."""
+
+    def scrivi(self, c):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        f = Path(d.name) / "s.md"
+        f.write_text(testo_scheda(c), encoding="utf-8")
+        return f
+
+    def test_regola_dichiarata_accettata(self):
+        self.assertEqual(EV.leggi_contratto(self.scrivi(contratto("H-X")))["dati_indispensabili"], DATI_INDISPENSABILI)
+
+    def test_campo_mancante(self):
+        c = contratto("H-X")
+        del c["dati_indispensabili"]
+        with self.assertRaisesRegex(EV.SchedaNonConforme, "campi diversi"):
+            EV.leggi_contratto(self.scrivi(c))
+
+    def test_regola_diversa_da_quella_del_codice(self):
+        import copy
+        for chiave, valore in (("regola", "S"), ("tolleranza_minuti", 1), ("sessione", ["08:00", "16:30"]),
+                               ("lati", ["BID"]), ("fuso", "UTC"), ("storia", {"lacune_prima_delle": "08:45",
+                                                                              "sedute": 19}),
+                               ("barre", "orario alla fine del minuto")):
+            with self.subTest(campo=chiave):
+                di = copy.deepcopy(DATI_INDISPENSABILI)
+                di[chiave] = valore
+                with self.assertRaisesRegex(EV.SchedaNonConforme, "dati indispensabili"):
+                    EV.leggi_contratto(self.scrivi(contratto("H-X", dati_indispensabili=di)))
 
 
 class TestCostanti(unittest.TestCase):
@@ -1629,6 +1670,22 @@ class TestLacuneNeiDati(Percorso):
     def un_minuto(self, lato, g):
         return M._bi5(M._minuti(g, True)[:1], 0 if lato == "BID" else M.SPREAD)
 
+    def giornata(self, lato, g, togli=(), fermi=()):
+        """#109 (D-63): la giornata vinta del mercato sintetico con i minuti `togli` senza record e i minuti `fermi`
+        con il record ma senza scambi (volume zero). Minuti come «hh:mm» di Londra."""
+        import lzma
+        from datetime import datetime, time as ora_, timezone
+        mezzanotte = datetime(g.year, g.month, g.day, tzinfo=timezone.utc)
+
+        def sec(hhmm):
+            h, m = map(int, hhmm.split(":"))
+            return int((M.O._utc(g, ora_(h, m)) - mezzanotte).total_seconds())
+        togli, fermi = {sec(x) for x in togli}, {sec(x) for x in fermi}
+        spread = 0 if lato == "BID" else M.SPREAD
+        grezzo = b"".join(M.DK.RECORD.pack(s, o + spread, c + spread, lo + spread, hi + spread, 0.0 if s in fermi else v)
+                          for s, o, c, lo, hi, v in M._minuti(g, True) if s not in togli)
+        return lzma.compress(grezzo, format=lzma.FORMAT_ALONE)
+
     def eventi(self):
         return [e["tipo"] for e in json.loads(self.riserva.read_text(encoding="utf-8"))["eventi"]]
 
@@ -1650,7 +1707,7 @@ class TestLacuneNeiDati(Percorso):
 
     def test_lacuna_scoperta_nei_dati_non_decidibile_con_traccia(self):
         g = self.verifica[300]
-        for lato, corpo, causa in (("BID", "un_minuto", "incompleto"), ("ASK", b"", "vuoto")):
+        for lato, corpo, causa in (("BID", "un_minuto", "record mancante"), ("ASK", b"", "vuoto")):
             with self.subTest(lato=lato):
                 self.ricomincia()
                 self.sostituisci(lato, g, self.un_minuto(lato, g) if corpo == "un_minuto" else corpo, "dati")
@@ -1658,7 +1715,8 @@ class TestLacuneNeiDati(Percorso):
                 r = self.esegui(scheda)
                 self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "non decidibile"))
                 rec = RV.record_esito(self.riserva, "P1")
-                self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": lato, "causa": causa}])
+                self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": lato, "causa": causa,
+                                                  "prima_delle_0845": True}])
                 attese = [x.isoformat() for x in self.verifica[300:321]]          # la seduta e le 20 successive
                 self.assertEqual(rec["sedute_non_valutabili"], attese)
                 self.assertEqual([c for c in rec["coppie"] if c[0] in attese], [[x, None, None] for x in attese])
@@ -1676,7 +1734,8 @@ class TestLacuneNeiDati(Percorso):
         r = self.esegui(scheda)
         self.assertEqual(r["esito"], "non decidibile")
         rec = RV.record_esito(self.riserva, "P1")
-        self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": "BID", "causa": "incompleto"}])
+        self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": "BID", "causa": "record mancante",
+                                          "prima_delle_0845": True}])
         self.assertEqual(rec["sedute_non_valutabili"], [x.isoformat() for x in self.verifica[:20]])
 
     def test_veto_accertato_su_blocchi_completi_prevale_sulla_lacuna(self):
@@ -1697,6 +1756,65 @@ class TestLacuneNeiDati(Percorso):
         r = self.esegui(scheda)
         self.assertEqual(r["esito"], "non decidibile")
         self.assertEqual(len(RV.record_esito(self.riserva, "P1")["lacune"]), 4)
+
+    # #109, regola R+ (D-63): lacuna = record mancante su un lato, o minuto senza scambi su un lato solo; tolleranza
+    # zero nella sessione 08:00–16:45; propagazione di D-62 (prima delle 08:45: la seduta e le 20 successive)
+    def esito_con(self, modifiche):
+        self.ricomincia()
+        for lato, g, togli, fermi in modifiche:
+            self.sostituisci(lato, g, self.giornata(lato, g, togli, fermi), "dati")
+        r = self.esegui(self.prepara())
+        return r, RV.record_esito(self.riserva, "P1")
+
+    def test_109_apertura_senza_record_su_un_lato_vista(self):
+        g = self.verifica[300]
+        apertura = [f"08:{m:02d}" for m in range(30)]
+        for lato in ("BID", "ASK"):
+            with self.subTest(lato=lato):
+                r, rec = self.esito_con([(lato, g, apertura, ())])
+                self.assertEqual(r["esito"], "non decidibile")
+                self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": lato, "causa": "record mancante",
+                                                  "prima_delle_0845": True}])
+                self.assertEqual(rec["sedute_non_valutabili"], [x.isoformat() for x in self.verifica[300:321]])
+
+    def test_109_un_minuto_dopo_l_ingresso_solo_quella_seduta(self):
+        g = self.verifica[300]
+        for lato in ("BID", "ASK"):
+            with self.subTest(lato=lato):
+                r, rec = self.esito_con([(lato, g, ["10:00"], ())])
+                self.assertEqual(r["esito"], "non decidibile")
+                self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": lato, "causa": "record mancante",
+                                                  "prima_delle_0845": False}])
+                self.assertEqual(rec["sedute_non_valutabili"], [g.isoformat()])
+                self.assertIn([g.isoformat(), None, None], rec["coppie"])
+
+    def test_109_confine_delle_0845(self):
+        g, h = self.verifica[300], self.verifica[500]
+        r, rec = self.esito_con([("BID", g, ["08:44"], ()), ("ASK", h, ["08:45"], ())])
+        self.assertEqual([x["prima_delle_0845"] for x in rec["lacune"]], [True, False])
+        attese = [x.isoformat() for x in self.verifica[300:321]] + [h.isoformat()]
+        self.assertEqual(rec["sedute_non_valutabili"], attese)            # 21 + 1, senza doppi
+
+    def test_109_lacune_sovrapposte_e_bordo_della_finestra(self):
+        g, h, u = self.verifica[300], self.verifica[305], self.verifica[-2]
+        r, rec = self.esito_con([("BID", g, ["08:10"], ()), ("ASK", h, ["08:20"], ()), ("BID", u, ["08:00"], ())])
+        attese = [x.isoformat() for x in self.verifica[300:326]] + [x.isoformat() for x in self.verifica[-2:]]
+        self.assertEqual(rec["sedute_non_valutabili"], attese)            # 300…325 senza doppi; il bordo tronca
+
+    def test_109_minuto_senza_scambi_su_un_lato_solo_e_lacuna(self):
+        g = self.verifica[300]
+        for lato in ("BID", "ASK"):
+            with self.subTest(lato=lato):
+                r, rec = self.esito_con([(lato, g, (), ["10:00"])])
+                self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": lato,
+                                                  "causa": "senza scambi su un solo lato", "prima_delle_0845": False}])
+                self.assertEqual(r["esito"], "non decidibile")
+
+    def test_109_minuto_senza_scambi_su_entrambi_i_lati_non_e_lacuna(self):
+        g = self.verifica[300]
+        r, rec = self.esito_con([("BID", g, (), ["08:10", "10:00"]), ("ASK", g, (), ["08:10", "10:00"])])
+        self.assertEqual((rec["lacune"], rec["sedute_non_valutabili"]), ([], []))
+        self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "promossa"))
 
     def test_senza_lacune_traccia_vuota_e_promossa(self):
         scheda = self.prepara()
