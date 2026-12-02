@@ -1,0 +1,11 @@
+........
+2011-04-18 BID: minuti 525 -> 495 (tolti 30)
+BID: esito non decidibile, lacune [{'giorno': '2011-04-18', 'lato': 'BID', 'causa': 'record mancante', 'prima_delle_0845': True}], coppia della seduta [['2011-04-18', None, None]]
+
+2011-04-18 ASK: minuti 525 -> 495 (tolti 30)
+ASK: esito non decidibile, lacune [{'giorno': '2011-04-18', 'lato': 'ASK', 'causa': 'record mancante', 'prima_delle_0845': True}], coppia della seduta [['2011-04-18', None, None]]
+.....................
+----------------------------------------------------------------------
+Ran 29 tests in 835.438s
+
+OK

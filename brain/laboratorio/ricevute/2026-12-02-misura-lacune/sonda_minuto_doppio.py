@@ -43,8 +43,9 @@ class Sonda(T.TestLacuneNeiDati):
             out = {"lato": lato, "giorno": g.isoformat(), "uscita": fuori, "chiamate": list(self.chiamate),
                    "eventi": self.eventi(),
                    "aperture": [(a["id"], a["esito"]) for a in RV.stato(self.riserva)["aperture"]],
-                   "record": None if rec is None else {k: rec.get(k) for k in ("esito", "causa", "lacune")},
-                   "coppia_del_giorno": None if rec is None else [c for c in rec["coppie"] if c[0] == g.isoformat()]}
+                   "record": None if rec is None else {k: rec.get(k) for k in ("esito", "esito_tecnico", "causa", "lacune")},
+                   # il record dell'arresto I non ha le coppie (correzione della sonda, 02/12: prima cadeva qui)
+                   "coppia_del_giorno": None if rec is None else [c for c in rec.get("coppie", []) if c[0] == g.isoformat()]}
             print(json.dumps(out, ensure_ascii=False), flush=True)
 
 if __name__ == "__main__":
