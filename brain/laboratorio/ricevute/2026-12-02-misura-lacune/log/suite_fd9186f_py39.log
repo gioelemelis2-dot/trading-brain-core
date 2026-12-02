@@ -1,0 +1,21 @@
+................Exception ignored in: <_io.FileIO name=4 mode='rb' closefd=True>
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/uvpy/cpython-3.9-linux-x86_64-gnu/lib/python3.9/unittest/case.py", line 550, in _callTestMethod
+    method()
+ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='UTF-8'>
+............Exception ignored in: <_io.FileIO name=4 mode='rb' closefd=True>
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/uvpy/cpython-3.9-linux-x86_64-gnu/lib/python3.9/unittest/case.py", line 550, in _callTestMethod
+    method()
+ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='UTF-8'>
+............................................................................................................................................................................................................................ERRORE: --fine 2023-12-27 prima di --inizio 2024-01-05
+ERRORE: cartella /tmp/tmpteg086nb/cache/niente inesistente
+................ERRORE: periodo vuoto: 2024-02-01 → 2024-01-08
+ERRORE: solo sviluppo: dal 15/11/2023 in poi (2023-01-02 è nel periodo sigillato o nell'embargo)
+ERRORE: cartella /tmp/tmpvk9n1ugt/cache/niente inesistente
+..
+----------------------------------------------------------------------
+Ran 266 tests in 706.968s
+
+OK
+rc=0

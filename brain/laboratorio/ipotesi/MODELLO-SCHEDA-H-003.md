@@ -57,6 +57,16 @@
   - Una finestra compromessa per provenienza e un'apertura contabilizzata sono due eventi distinti da registrare.
   - Le finestre dei mercati correlati seguono le disposizioni adottate sul calendario comune.
 - **ASK storico:** [DA COMPILARE dopo lo scaricamento]. Senza ASK la verifica non misura gli stessi costi dello sviluppo, e va deciso **prima** come trattarla.
+- **Dati indispensabili e valutabilità di una seduta (OBBLIGATORIO; D-62, D-63, DGS-26 Q4; aggiunto il 02/12/2026).** Nel blocco «json contratto-h003» il campo `dati_indispensabili` dichiara la regola, e l'esecutore rifiuta la scheda se la regola dichiarata è diversa da quella che il codice applica, o se non copre ciò che il simulatore legge. Per H-002 (variante V-T):
+  ```
+  "dati_indispensabili": {"fuso": "Europe/London", "sessione": ["08:00", "16:45"], "lati": ["BID", "ASK"],
+                          "barre": "un record per minuto, orario all'inizio del minuto", "regola": "R+",
+                          "tolleranza_minuti": 0, "storia": {"lacune_prima_delle": "08:45", "sedute": 20}}
+  ```
+  - **Regola R+:** nella sessione, una seduta ha una lacuna se su un lato **manca il record** di un minuto, oppure se un minuto è **senza scambi su un solo lato** mentre l'altro ha scambi. Un minuto senza scambi su entrambi i lati non è una lacuna (il prezzo è fermo e non nasconde tocchi).
+  - **Conseguenza:** la seduta è non valutabile (S e K ignoti); se la lacuna tocca un minuto prima delle 08:45 lo sono anche le 20 sedute successive, il cui storico (range 08:00–08:30, spread dalle 08:30) la comprende. Una lacuna vista nel catalogo prima dell'autorizzazione ferma la richiesta (G); una scoperta leggendo i dati dà «non decidibile», salvo un veto accertato su blocchi completi (#144).
+  - **Costo misurato sullo sviluppo** (`ricevute/2026-12-02-misura-lacune/`): 0 sedute su 754. Sulla riserva: [NON VERIFICATO].
+  - Un'altra ipotesi con altri orari o altri ingressi dichiara la propria regola; il codice va adeguato e provato **prima** del sigillo.
 
 ## 3. Definizioni
 [DA COMPILARE: orari (fuso Europe/London o altro), sessioni, range, livelli, ogni termine usato nelle regole. Niente termini vaghi: «forte», «chiaro», «vicino» vanno tradotti in numeri.]
