@@ -1170,6 +1170,21 @@ class TestAvvioVerifica(unittest.TestCase):
         uscita = json.loads(r.stdout)
         self.assertEqual((uscita["esito_tecnico"], uscita["esito"]), ("completata", "promossa"))
         self.assertEqual(rapporto.read_bytes(), EV.rapporto_da_record(RV.record_esito(riserva, "P1")).encode("utf-8"))
+        # DGS-26: confronto con l'invocazione CANONICA sugli stessi ingressi e sullo STESSO stato iniziale (02/12).
+        # Si riporta il repository al commit spinto (registri come prima della corsa), si toglie ciò che la corsa ha
+        # creato e si rilancia nell'ordine canonico: stesso record, stessa impronta dell'impegno, stessi byte del rapporto
+        import subprocess
+        permutato = (json.loads(r.stdout), RV.record_esito(riserva, "P1"), rapporto.read_bytes())
+        subprocess.run(["git", "-C", str(self.dir), "reset", "-q", "--hard", "origin/principale"], check=True)
+        subprocess.run(["git", "-C", str(self.dir), "clean", "-q", "-fdx"], check=True)
+        rapporto.unlink()
+        self.assertIsNone(RV.prenotazione(riserva, "P1")["autorizzazione"])       # davvero lo stato iniziale
+        r2 = self.avvia(*self.argomenti_validi(rapporto))
+        self.assertEqual(r2.returncode, 0, r2.stderr[-600:])
+        canonico = (json.loads(r2.stdout), RV.record_esito(riserva, "P1"), rapporto.read_bytes())
+        self.assertEqual(canonico[0]["impronta_impegno"], permutato[0]["impronta_impegno"])
+        self.assertEqual(canonico[1], permutato[1])
+        self.assertEqual(canonico[2], permutato[2])
 
     # Tabella d'accettazione §1: i codici 3 di Q e I, con la ricevuta dal processo vero (prove aggiunte il 01/12)
     def argomenti_validi(self, rapporto, cache=None):
