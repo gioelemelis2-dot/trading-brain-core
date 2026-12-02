@@ -23,6 +23,8 @@ Ordine, con i rifiuti PRIMA di ogni lettura dei dati:
 I criteri di H-002 compaiono solo come descrizione: il verdetto è D-31.
 """
 import argparse
+import contextlib
+import fcntl
 import hashlib
 import json
 import math
@@ -278,8 +280,38 @@ def _gia_consumata(versioni: List[dict], id_: str, stato_attuale: str, j_attuale
             raise ValueError(f"il registro della riserva ha {j_attuale} aperture, un'altra versione {s.j}: j non scende")
 
 
+@contextlib.contextmanager
+def _esclusiva(riserva: Path):
+    """#154, residuo (DGS-26 Q2, D-62): un solo lavoratore alla volta sulla riserva. Blocco del sistema operativo sul
+    file `<registro>.lettura`, preso SENZA attesa prima di leggere lo stato della prenotazione e tenuto fino al ritorno
+    (esito durevole e rapporto); se il processo muore, il sistema lo rilascia e la ripresa può partire. Vale fra i
+    processi della stessa macchina e della stessa copia del progetto, il perimetro supportato (D-62). È un file
+    diverso dal blocco delle singole scritture (`sigillo._bloccato`), che resta preso e rilasciato a ogni scrittura."""
+    riserva = Path(riserva)
+    if not riserva.is_file():                       # nessun registro: il passo 2 rifiuta come prima
+        yield
+        return
+    with open(riserva.with_name(riserva.name + ".lettura"), "a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise ValueError("verifica in corso in un altro processo sulla stessa riserva: nessuna lettura né "
+                             "scrittura; riprovare quando è finita (se quel processo è morto, il blocco è già "
+                             "libero)") from None
+        try:
+            yield
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
+
+
 def esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, cache_sviluppo: Path,
            rapporto: Path, ora: str) -> dict:
+    with _esclusiva(riserva):                                                            # #154, prima del passo 2
+        return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora)
+
+
+def _esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, cache_sviluppo: Path,
+            rapporto: Path, ora: str) -> dict:
     chiamate = {"sviluppo": 0, "verifica": 0}
 
     def leggi(cartella, inizio, fine, modalita, attese=None):

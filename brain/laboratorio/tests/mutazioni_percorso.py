@@ -141,6 +141,8 @@ M = {
     'EV76 causa non dichiarata per le sedute non valutabili (#144)': [(EV, '        if ignote and v["esito"] != "bocciata":', '        if False:')],
     'EV77 la lacuna sovrascrive la causa del veto (#144)': [(EV, '        if ignote and v["esito"] != "bocciata":', '        if ignote:')],
     'EV78 lo stato visto all inizio non arriva al registro (#154)': [(EV, '                     gia_autorizzata=autorizzata)', '                     gia_autorizzata=None)')],
+    'EV79 nessuna esclusiva di lettura (#154 residuo)': [(EV, '    with _esclusiva(riserva):', '    with contextlib.nullcontext():')],
+    'EV80 esclusiva occupata non trasformata in rifiuto (#154 residuo)': [(EV, '        except BlockingIOError:', '        except ZeroDivisionError:')],
     'PR25 secondo lavoratore trattato come ripresa (#154)': [(RV, 'if p is not None and p["stato"] == "autorizzato" and gia_autorizzata is False:', 'if False:')],
     'PR26 anche la ripresa vera rifiutata (#154)': [(RV, 'and gia_autorizzata is False:', 'and not gia_autorizzata:')],
     "AV01 verifica senza leggere il contratto": [("laboratorio/esecuzione/avvio.py", "        problemi = [problema] if problema else controlla(RADICE, ipotesi, RICHIESTI_VERIFICA)", "        problemi = []")],

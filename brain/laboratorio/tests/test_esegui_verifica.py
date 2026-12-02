@@ -124,6 +124,14 @@ class Percorso(unittest.TestCase):
         RV.prenota(self.riserva, id_, ipotesi, inizio, fine, S.impronta(scheda), ORA)
         return scheda
 
+    def senza_esclusiva(self):
+        """Le difese nel registro (#154 `gia_autorizzata`, ricontrollo della quota) si provano da sole, come se
+        l'esclusiva di lettura non fosse condivisa: con l'esclusiva questi turni non si producono più."""
+        import contextlib
+        q = mock.patch.object(EV, "_esclusiva", lambda riserva: contextlib.nullcontext())
+        q.start()
+        self.addCleanup(q.stop)
+
     def esegui(self, scheda, id_="P1", rapporto=None):
         return EV.esegui(scheda, self.registro, self.riserva, id_, self.cache, self.cache_sv,
                          rapporto or (self.d / f"rapporto_{id_}.txt"), ORA)
@@ -536,6 +544,9 @@ class TestRifiutiPrimaDellaLettura(Percorso):
 
 class TestConcorrenzaEFileDifforme(Percorso):
     def test_due_richieste_una_sola_apertura_alla_quota(self):
+        # Prenotazioni diverse sulla stessa riserva: con l'esclusiva di lettura (#154) la seconda si fermerebbe prima;
+        # qui si prova da sola la difesa del ricontrollo della quota sotto il blocco del registro (DGS-15 punto 4)
+        self.senza_esclusiva()
         scheda_a = self.prepara("H-TA", LETTURA, FINE, "A")
         scheda_b = self.prepara("H-TB", B_INIZIO, B_FINE, "B")
         vero_manifesto, vero_carica = MF.manifesto, C.carica.side_effect
@@ -575,14 +586,6 @@ class TestConcorrenzaEFileDifforme(Percorso):
         self.assertEqual([e["tipo"] for e in eventi], ["prenotazione", "autorizzazione", "esito"])
         self.assertEqual(sorted(e["ruolo"] for e in S.leggi(self.registro)["esecuzioni"]),
                          ["esito", "sviluppo", "verifica"])                       # una S, una V, una E
-
-    def senza_esclusiva(self):
-        """La difesa nel registro (#154, `gia_autorizzata`) si prova da sola, come se l'esclusiva di lettura non fosse
-        condivisa: con l'esclusiva questi turni non si possono più produrre (la seconda si ferma prima, vedi sotto)."""
-        import contextlib
-        q = mock.patch.object(EV, "_esclusiva", lambda riserva: contextlib.nullcontext())
-        q.start()
-        self.addCleanup(q.stop)
 
     def test_stessa_chiave_la_seconda_arriva_mentre_la_prima_legge(self):
         # Turni: B passa lo screening e si ferma prima del ricontrollo; A corre fino alla lettura della finestra;
