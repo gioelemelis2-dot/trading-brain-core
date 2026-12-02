@@ -1646,3 +1646,8 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - ho creato per sbaglio la cartella `brain/ricevute/` invece di `brain/laboratorio/ricevute/`; spostata prima del commit.
 - **Esiti del 02/12 sulla copia fissa di `7f74954`:** suite su 3.9 verde (246; 3.13 già verde); mutanti EV08, EV36, EV70–EV78, PR25, PR26: 13/13 uccisi su 3.13 e su 3.9; VD135–VD136: 2/2 su entrambe. **#144 e #154 corretti** nel registro dei difetti.
 - **#109 riaperto e riclassificato importante** (prova del 02/12, log su `2c9c574`): togliendo i soli 30 minuti 08:00–08:30 di un lato da una seduta vinta, nessuna lacuna è registrata; col BID la seduta diventa (0, 0), con l'ASK diventa una perdita (−1,08 R invece di +1,42 R). La riga del requisito 13 «lacuna nell'intervallo d'apertura» non è conforme. Regola da chiedere al DGS.
+- **Passi prima del congelamento, fatti il 02/12 su `7076374`** (non è ancora il candidato: #109 è aperto):
+  - sonde r20 di Gemini rieseguite invariate: 26/26 senza difetto su 3.13 e 3.9, stato osservato identico; S-144 chiusa per stato osservato (`ricevute/2026-12-02-revisione-interna/`);
+  - revisione interna del codice cambiato da `7f35740` (sei file del perimetro): nessun difetto nuovo oltre #109.
+  - **Errore di Claude:** nel resoconto delle sonde avevo scritto «nessuna impronta di 64 cifre» senza leggere l'esito del controllo, che ne trovava 3 (impronte dell'impegno di esecuzioni sintetiche). Corretto.
+  - **Rinviata:** la campagna completa dei mutanti. La correzione di #109 cambierà il codice, quindi la campagna va fatta una volta sola, sul candidato.
