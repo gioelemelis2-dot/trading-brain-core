@@ -71,6 +71,21 @@ def tearDownModule():
     CACHE["tmp"].cleanup()
 
 
+def tieni_esclusiva(riserva):
+    """#154 (DGS-26 Q2): un ALTRO processo che tiene l'esclusiva di lettura della riserva, come un primo lavoratore
+    fermo nella lettura. Restituisce il processo, già in possesso del blocco; si termina con kill()."""
+    import subprocess
+    codice = ("import fcntl, sys, time\n"
+              "f = open(sys.argv[1], 'a')\n"
+              "fcntl.flock(f, fcntl.LOCK_EX)\n"
+              "print('preso', flush=True)\n"
+              "time.sleep(600)\n")
+    pr = subprocess.Popen([sys.executable, "-s", "-B", "-c", codice, str(riserva) + ".lettura"],
+                          stdout=subprocess.PIPE, text=True)
+    assert pr.stdout.readline().strip() == "preso"
+    return pr
+
+
 class Percorso(unittest.TestCase):
     """Cache sintetiche comuni; registri nuovi per ogni prova."""
 
@@ -561,9 +576,18 @@ class TestConcorrenzaEFileDifforme(Percorso):
         self.assertEqual(sorted(e["ruolo"] for e in S.leggi(self.registro)["esecuzioni"]),
                          ["esito", "sviluppo", "verifica"])                       # una S, una V, una E
 
+    def senza_esclusiva(self):
+        """La difesa nel registro (#154, `gia_autorizzata`) si prova da sola, come se l'esclusiva di lettura non fosse
+        condivisa: con l'esclusiva questi turni non si possono più produrre (la seconda si ferma prima, vedi sotto)."""
+        import contextlib
+        q = mock.patch.object(EV, "_esclusiva", lambda riserva: contextlib.nullcontext())
+        q.start()
+        self.addCleanup(q.stop)
+
     def test_stessa_chiave_la_seconda_arriva_mentre_la_prima_legge(self):
         # Turni: B passa lo screening e si ferma prima del ricontrollo; A corre fino alla lettura della finestra;
         # mentre A legge, B arriva al ricontrollo (dopo il commit di A); poi A finisce
+        self.senza_esclusiva()
         scheda = self.prepara()
         vero_autorizza, vero_carica = RV.autorizza, C.carica.side_effect
         stato = {"b_fermo": None, "errore_b": None}
@@ -595,6 +619,7 @@ class TestConcorrenzaEFileDifforme(Percorso):
         self.controlla_un_solo_vincitore(["sviluppo", "sviluppo", "verifica"])
 
     def test_stessa_chiave_la_seconda_arriva_dopo_l_esito_della_prima(self):
+        self.senza_esclusiva()
         scheda = self.prepara()
         vero = RV.autorizza
         stato = {"fatta": False}
@@ -610,6 +635,65 @@ class TestConcorrenzaEFileDifforme(Percorso):
                 self.esegui(scheda, rapporto=self.d / "rB.txt")
         self.assertFalse((self.d / "rB.txt").exists())
         self.controlla_un_solo_vincitore(["sviluppo", "sviluppo", "verifica"])
+
+    # #154, residuo (DGS-26 Q2, D-62): esclusiva di lettura della riserva, un blocco del sistema operativo tenuto
+    # dall'inizio dell'esecuzione fino all'esito durevole e al rapporto; rilasciato dal sistema se il processo muore
+    def test_esclusiva_il_secondo_parte_mentre_il_primo_legge(self):
+        scheda = self.prepara()
+        vero = C.carica.side_effect
+        stato = {"fatta": False}
+
+        def carica(*a, **k):
+            if a[4] == "verifica" and not stato["fatta"]:          # A è autorizzata e legge: B parte da zero
+                stato["fatta"] = True
+                prima = (self.riserva.read_bytes(), self.registro.read_bytes(), list(self.chiamate))
+                with self.assertRaisesRegex(ValueError, "verifica in corso in un altro processo"):
+                    self.esegui(scheda, rapporto=self.d / "rB.txt")
+                self.assertEqual((self.riserva.read_bytes(), self.registro.read_bytes(), self.chiamate), prima)
+            return vero(*a, **k)
+        with mock.patch.object(C, "carica", side_effect=carica):
+            r = self.esegui(scheda, rapporto=self.d / "rA.txt")
+        self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "promossa"))
+        self.assertFalse((self.d / "rB.txt").exists())
+        self.assertEqual(self.chiamate, ["sviluppo", "verifica"])           # B: nessuna lettura, nemmeno di sviluppo
+        eventi = json.loads(self.riserva.read_text(encoding="utf-8"))["eventi"]
+        self.assertEqual([e["tipo"] for e in eventi], ["prenotazione", "autorizzazione", "esito"])
+
+    def test_esclusiva_tenuta_da_un_altro_processo_poi_rilasciata_alla_sua_morte(self):
+        scheda = self.prepara()
+        pr = tieni_esclusiva(self.riserva)
+        try:
+            prima = self.riserva.read_bytes()
+            with self.assertRaisesRegex(ValueError, "verifica in corso in un altro processo"):
+                self.esegui(scheda)
+            self.assertEqual((self.chiamate, self.riserva.read_bytes()), ([], prima))
+            self.assertFalse((self.d / "rapporto_P1.txt").exists())
+        finally:
+            pr.kill()                                                       # morte del titolare, senza rilascio
+            pr.wait()
+        r = self.esegui(scheda)                                             # il sistema ha liberato l'esclusiva
+        self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "promossa"))
+
+    def test_ripresa_dopo_la_caduta_del_primo_durante_la_lettura(self):
+        scheda = self.prepara()
+        vero = C.carica.side_effect
+        interrotte = []
+
+        def cade(*a, **k):
+            if a[4] == "verifica":
+                interrotte.append("verifica")
+                raise RuntimeError("caduta durante la lettura")
+            return vero(*a, **k)
+        with mock.patch.object(C, "carica", side_effect=cade):
+            with self.assertRaisesRegex(RuntimeError, "caduta"):
+                self.esegui(scheda)
+        r = self.esegui(scheda)                                             # successore: stessa autorizzazione
+        self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "promossa"))
+        # A: sviluppo e una lettura della finestra interrotta; B (ripresa): sviluppo di nuovo e la lettura completa
+        self.assertEqual((interrotte, self.chiamate), (["verifica"], ["sviluppo", "sviluppo", "verifica"]))
+        self.assertEqual([e["ruolo"] for e in S.leggi(self.registro)["esecuzioni"]], ["sviluppo", "verifica", "esito"])
+        eventi = json.loads(self.riserva.read_text(encoding="utf-8"))["eventi"]
+        self.assertEqual([e["tipo"] for e in eventi], ["prenotazione", "autorizzazione", "esito"])   # uniche
 
     def test_file_difforme_dopo_l_autorizzazione(self):
         scheda = self.prepara()
@@ -997,6 +1081,26 @@ class TestAvvioVerifica(unittest.TestCase):
         self.assertEqual(s["giorni"]["consumato"], (FINE - LETTURA).days + 1)               # il consumo resta
         self.assertIn(f"ASK {giorno}: byte diversi dal manifesto", RV.record_esito(riserva, "P1")["causa"])
         self.assertIn("file difforme", rapporto.read_text(encoding="utf-8"))
+
+    def test_esclusiva_occupata_dal_processo_codice_2(self):
+        # #154, residuo (DGS-26 Q2): un altro processo tiene l'esclusiva; dal lanciatore: codice 2, nessuna scrittura,
+        # nessun rapporto. Morto quel processo, la stessa richiesta completa. Prova aggiunta il 02/12
+        registro, riserva = self.repository_git_con_prenotazione()
+        rapporto = self.dir / "r.txt"
+        pr = tieni_esclusiva(riserva)
+        try:
+            prima = (registro.read_bytes(), riserva.read_bytes())
+            r = self.avvia(*self.argomenti_validi(rapporto))
+            self.assertEqual(r.returncode, 2, r.stderr[-600:])
+            self.assertIn("verifica in corso in un altro processo", r.stderr)
+            self.assertEqual((registro.read_bytes(), riserva.read_bytes()), prima)
+            self.assertFalse(rapporto.exists())
+        finally:
+            pr.kill()
+            pr.wait()
+        r = self.avvia(*self.argomenti_validi(rapporto))
+        self.assertEqual(r.returncode, 0, r.stderr[-600:])
+        self.assertEqual(json.loads(r.stdout)["esito_tecnico"], "completata")
 
     def test_argomenti_non_validi_dal_processo(self):
         # DGS-21, requisito 12: argomento posizionale inatteso, opzione obbligatoria mancante, opzione sconosciuta:
