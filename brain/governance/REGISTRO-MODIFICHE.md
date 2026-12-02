@@ -1651,3 +1651,10 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - revisione interna del codice cambiato da `7f35740` (sei file del perimetro): nessun difetto nuovo oltre #109.
   - **Errore di Claude:** nel resoconto delle sonde avevo scritto «nessuna impronta di 64 cifre» senza leggere l'esito del controllo, che ne trovava 3 (impronte dell'impegno di esecuzioni sintetiche). Corretto.
   - **Rinviata:** la campagna completa dei mutanti. La correzione di #109 cambierà il codice, quindi la campagna va fatta una volta sola, sul candidato.
+
+## 2026-12-02 · v2.27 (DGS-26 ricevuto)
+
+- **DGS-26** archiviato (`collaborazione/da-chatgpt/`). Numeri [CALCOLATO] ricontrollati e concordi: 495/525 = 94,29%; +1,42 → −1,08 = −2,50 R; 175 − 30 = 145 ≥ 44; quota 1/80.
+- **Oracolo del fuso rafforzato** come chiede il DGS: il 25/10/2026 le 00:30 e le 01:30 UTC sono entrambe le 01:30 locali; il test ora distingue le due occorrenze (UTC+1, `fold` 0; UTC+0, `fold` 1). Prima controllava solo l'ora: non distingueva. Verde su 3.13 e 3.9.
+- **Dipendenze storiche di H-002, lette nel codice** (`orb_londra.prepara`, righe 145–157): lo storico delle 20 sedute usa il range BID 08:00–08:30 e lo spread del primo minuto eseguibile dalle 08:30. Un buco dopo l'ingresso tocca solo la sua giornata.
+- In attesa delle decisioni del titolare su #109 e sul perimetro di #154.

@@ -1328,8 +1328,12 @@ class TestRegressioniR1906(Percorso):
         self.assertEqual(EV.O._utc(date(2026, 3, 30), time(8, 0)), datetime(2026, 3, 30, 7, 0, tzinfo=timezone.utc))
         self.assertEqual(datetime(2026, 3, 29, 23, 30, tzinfo=timezone.utc).astimezone(EV.O.LONDRA).date(),
                          date(2026, 3, 30))
-        self.assertEqual(datetime(2026, 10, 25, 0, 30, tzinfo=timezone.utc).astimezone(EV.O.LONDRA).hour, 1)   # ancora estate
-        self.assertEqual(datetime(2026, 10, 25, 1, 30, tzinfo=timezone.utc).astimezone(EV.O.LONDRA).hour, 1)   # già inverno
+        # 25/10/2026: 00:30 e 01:30 UTC sono ENTRAMBE le 01:30 locali, la prima in UTC+1 e la seconda in UTC+0 (DGS-26:
+        # il test deve distinguere le due occorrenze dell'ora ripetuta)
+        estate = datetime(2026, 10, 25, 0, 30, tzinfo=timezone.utc).astimezone(EV.O.LONDRA)
+        inverno = datetime(2026, 10, 25, 1, 30, tzinfo=timezone.utc).astimezone(EV.O.LONDRA)
+        self.assertEqual((estate.hour, estate.minute, estate.utcoffset(), estate.fold), (1, 30, timedelta(hours=1), 0))
+        self.assertEqual((inverno.hour, inverno.minute, inverno.utcoffset(), inverno.fold), (1, 30, timedelta(0), 1))
         EV.controlla_fuso([(date(2026, 1, 1), date(2026, 12, 31))])          # il profilo ammesso passa
 
     def test_il_fuso_alterato_cambia_le_coppie_con_lo_stesso_impegno(self):
