@@ -97,11 +97,12 @@ def leggi_contratto(scheda: Path) -> dict:
     if c["dati_indispensabili"] != DATI_INDISPENSABILI:                                 # D-63, DGS-26 Q4
         problemi.append("dati indispensabili diversi dalla regola applicata dal codice (D-63)")
     elif c["variante"] in VARIANTI:          # la regola dichiarata copre gli ingressi del simulatore (DGS-26 Q4): la
-        di, par = DATI_INDISPENSABILI, VARIANTI[c["variante"]]           # sessione contiene ultimo segnale e uscita
+        di, par = DATI_INDISPENSABILI, VARIANTI[c["variante"]]           # sessione contiene ultimo segnale e uscita;
+        # il fuso effettivo lo controlla `controlla_fuso` (#146 a) sulla regola dell'ora legale, non sul nome
         if [x.strftime("%H:%M") for x in C.SESSIONE] != di["sessione"] \
                 or not C.SESSIONE[0] <= par.fine_sessione < C.SESSIONE[1] \
                 or not C.SESSIONE[0] <= par.ultimo_segnale < C.SESSIONE[1] \
-                or getattr(O.LONDRA, "key", None) != di["fuso"] or par.sessioni_rif != di["storia"]["sedute"] \
+                or par.sessioni_rif != di["storia"]["sedute"] \
                 or CONFINE_STORIA.strftime("%H:%M") != di["storia"]["lacune_prima_delle"]:
             problemi.append("dati indispensabili incoerenti con il simulatore o con il caricatore")
     if c["destinazione"] not in DESTINAZIONI:

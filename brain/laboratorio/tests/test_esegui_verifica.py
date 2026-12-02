@@ -764,17 +764,15 @@ class TestDatiIndispensabiliNelContratto(unittest.TestCase):
 
     def test_regola_incoerente_con_il_simulatore(self):
         # la scheda dichiara la regola giusta, ma la variante legge altro: storia di 19 sedute, uscita o ultimo segnale
-        # fuori dalla sessione dichiarata, fuso diverso
+        # fuori dalla sessione dichiarata. Il fuso effettivo non si controlla qui ma con `controlla_fuso` (#146 a):
+        # le prove del fuso alterato devono arrivare a quel controllo
         from dataclasses import replace
         from datetime import time
-        from zoneinfo import ZoneInfo
         vt = EV.VARIANTI["V-T"]
-        for nome, var, londra in (("storia", replace(vt, sessioni_rif=19), EV.O.LONDRA),
-                                  ("uscita", replace(vt, fine_sessione=time(16, 45)), EV.O.LONDRA),
-                                  ("ultimo segnale", replace(vt, ultimo_segnale=time(7, 45)), EV.O.LONDRA),
-                                  ("fuso", vt, ZoneInfo("Europe/Lisbon"))):
-            with self.subTest(caso=nome), mock.patch.dict(EV.VARIANTI, {"V-T": var}), \
-                    mock.patch.object(EV.O, "LONDRA", londra):
+        for nome, var in (("storia", replace(vt, sessioni_rif=19)),
+                          ("uscita", replace(vt, fine_sessione=time(16, 45))),
+                          ("ultimo segnale", replace(vt, ultimo_segnale=time(7, 45)))):
+            with self.subTest(caso=nome), mock.patch.dict(EV.VARIANTI, {"V-T": var}):
                 with self.assertRaisesRegex(EV.SchedaNonConforme, "incoerenti con il simulatore"):
                     EV.leggi_contratto(self.scrivi(contratto("H-X")))
         with mock.patch.object(EV, "CONFINE_STORIA", time(8, 30)):

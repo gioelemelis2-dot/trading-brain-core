@@ -1,0 +1,113 @@
+................Exception ignored in: <_io.FileIO name=4 mode='rb' closefd=True>
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/uvpy/cpython-3.9-linux-x86_64-gnu/lib/python3.9/unittest/case.py", line 550, in _callTestMethod
+    method()
+ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='UTF-8'>
+............Exception ignored in: <_io.FileIO name=4 mode='rb' closefd=True>
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/uvpy/cpython-3.9-linux-x86_64-gnu/lib/python3.9/unittest/case.py", line 550, in _callTestMethod
+    method()
+ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='UTF-8'>
+...................................EFE................................................................................................................................................................................................ERRORE: --fine 2023-12-27 prima di --inizio 2024-01-05
+ERRORE: cartella /tmp/tmpapmj_kn_/cache/niente inesistente
+................ERRORE: periodo vuoto: 2024-02-01 → 2024-01-08
+ERRORE: solo sviluppo: dal 15/11/2023 in poi (2023-01-02 è nel periodo sigillato o nell'embargo)
+ERRORE: cartella /tmp/tmp_lhnjao6/cache/niente inesistente
+......................................................................
+======================================================================
+ERROR: test_fuso_alterato_rifiutato_prima_di_ogni_lettura (brain.laboratorio.tests.test_esegui_verifica.TestRegressioniR1906)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-22d3c5b/brain/laboratorio/tests/test_esegui_verifica.py", line 1469, in test_fuso_alterato_rifiutato_prima_di_ogni_lettura
+    r = self.esegui(scheda, rapporto=rapporto)
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-22d3c5b/brain/laboratorio/tests/test_esegui_verifica.py", line 144, in esegui
+    return EV.esegui(scheda, self.registro, self.riserva, id_, self.cache, self.cache_sv,
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-22d3c5b/brain/laboratorio/esecuzione/esegui_verifica.py", line 348, in esegui
+    return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora)
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-22d3c5b/brain/laboratorio/esecuzione/esegui_verifica.py", line 371, in _esegui
+    c = leggi_contratto(scheda)                                                          # 1
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-22d3c5b/brain/laboratorio/esecuzione/esegui_verifica.py", line 133, in leggi_contratto
+    raise SchedaNonConforme(f"contratto H-003 non valido: {', '.join(problemi)}")
+brain.laboratorio.esecuzione.esegui_verifica.SchedaNonConforme: contratto H-003 non valido: dati indispensabili incoerenti con il simulatore o con il caricatore
+
+======================================================================
+ERROR: test_il_fuso_alterato_cambia_le_coppie_con_lo_stesso_impegno (brain.laboratorio.tests.test_esegui_verifica.TestRegressioniR1906)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-22d3c5b/brain/laboratorio/tests/test_esegui_verifica.py", line 1518, in test_il_fuso_alterato_cambia_le_coppie_con_lo_stesso_impegno
+    b = self.esegui(scheda)
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-22d3c5b/brain/laboratorio/tests/test_esegui_verifica.py", line 144, in esegui
+    return EV.esegui(scheda, self.registro, self.riserva, id_, self.cache, self.cache_sv,
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-22d3c5b/brain/laboratorio/esecuzione/esegui_verifica.py", line 348, in esegui
+    return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora)
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-22d3c5b/brain/laboratorio/esecuzione/esegui_verifica.py", line 371, in _esegui
+    c = leggi_contratto(scheda)                                                          # 1
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-22d3c5b/brain/laboratorio/esecuzione/esegui_verifica.py", line 133, in leggi_contratto
+    raise SchedaNonConforme(f"contratto H-003 non valido: {', '.join(problemi)}")
+brain.laboratorio.esecuzione.esegui_verifica.SchedaNonConforme: contratto H-003 non valido: dati indispensabili incoerenti con il simulatore o con il caricatore
+
+======================================================================
+FAIL: test_fuso_alterato_rifiutato_prima_di_ogni_lettura (brain.laboratorio.tests.test_esegui_verifica.TestRegressioniR1906) (zona='<brain.laboratorio.tests.test_esegui_verifica.LondraSpostata object at 0x7f3e4d0b7190>')
+----------------------------------------------------------------------
+brain.laboratorio.esecuzione.esegui_verifica.SchedaNonConforme: contratto H-003 non valido: dati indispensabili incoerenti con il simulatore o con il caricatore
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-22d3c5b/brain/laboratorio/tests/test_esegui_verifica.py", line 1466, in test_fuso_alterato_rifiutato_prima_di_ogni_lettura
+    self.esegui(scheda, rapporto=rapporto)
+AssertionError: "fuso" does not match "contratto H-003 non valido: dati indispensabili incoerenti con il simulatore o con il caricatore"
+
+======================================================================
+FAIL: test_fuso_alterato_rifiutato_prima_di_ogni_lettura (brain.laboratorio.tests.test_esegui_verifica.TestRegressioniR1906) (zona='Atlantic/Reykjavik')
+----------------------------------------------------------------------
+brain.laboratorio.esecuzione.esegui_verifica.SchedaNonConforme: contratto H-003 non valido: dati indispensabili incoerenti con il simulatore o con il caricatore
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-22d3c5b/brain/laboratorio/tests/test_esegui_verifica.py", line 1466, in test_fuso_alterato_rifiutato_prima_di_ogni_lettura
+    self.esegui(scheda, rapporto=rapporto)
+AssertionError: "fuso" does not match "contratto H-003 non valido: dati indispensabili incoerenti con il simulatore o con il caricatore"
+
+======================================================================
+FAIL: test_fuso_alterato_rifiutato_prima_di_ogni_lettura (brain.laboratorio.tests.test_esegui_verifica.TestRegressioniR1906) (zona='America/New_York')
+----------------------------------------------------------------------
+brain.laboratorio.esecuzione.esegui_verifica.SchedaNonConforme: contratto H-003 non valido: dati indispensabili incoerenti con il simulatore o con il caricatore
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-22d3c5b/brain/laboratorio/tests/test_esegui_verifica.py", line 1466, in test_fuso_alterato_rifiutato_prima_di_ogni_lettura
+    self.esegui(scheda, rapporto=rapporto)
+AssertionError: "fuso" does not match "contratto H-003 non valido: dati indispensabili incoerenti con il simulatore o con il caricatore"
+
+======================================================================
+FAIL: test_fuso_alterato_rifiutato_prima_di_ogni_lettura (brain.laboratorio.tests.test_esegui_verifica.TestRegressioniR1906) (zona='UTC')
+----------------------------------------------------------------------
+brain.laboratorio.esecuzione.esegui_verifica.SchedaNonConforme: contratto H-003 non valido: dati indispensabili incoerenti con il simulatore o con il caricatore
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-22d3c5b/brain/laboratorio/tests/test_esegui_verifica.py", line 1466, in test_fuso_alterato_rifiutato_prima_di_ogni_lettura
+    self.esegui(scheda, rapporto=rapporto)
+AssertionError: "fuso" does not match "contratto H-003 non valido: dati indispensabili incoerenti con il simulatore o con il caricatore"
+
+======================================================================
+FAIL: test_fuso_alterato_solo_negli_anni_dello_sviluppo (brain.laboratorio.tests.test_esegui_verifica.TestRegressioniR1906)
+----------------------------------------------------------------------
+brain.laboratorio.esecuzione.esegui_verifica.SchedaNonConforme: contratto H-003 non valido: dati indispensabili incoerenti con il simulatore o con il caricatore
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-22d3c5b/brain/laboratorio/tests/test_esegui_verifica.py", line 1483, in test_fuso_alterato_solo_negli_anni_dello_sviluppo
+    self.esegui(scheda)
+AssertionError: "fuso" does not match "contratto H-003 non valido: dati indispensabili incoerenti con il simulatore o con il caricatore"
+
+----------------------------------------------------------------------
+Ran 344 tests in 818.629s
+
+FAILED (failures=5, errors=2)
+rc=1
