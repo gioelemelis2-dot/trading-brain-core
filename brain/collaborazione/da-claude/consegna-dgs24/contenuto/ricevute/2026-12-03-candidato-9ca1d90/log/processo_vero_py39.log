@@ -1,0 +1,25 @@
+test_155_file_non_decodificabile_dal_processo_codice_3 (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_abbreviazione_dell_opzione_rifiutata (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_argomenti_non_validi_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_codice_cambiato_dopo_il_sigillo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_codice_non_sigillato_per_quell_ipotesi (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_con_i_controlli_superati_passa_all_esecutore (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_doppia_scheda_rifiutata_prima_degli_import (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_esclusiva_occupata_dal_processo_codice_2 (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_file_difforme_dal_processo_codice_3 (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_forma_con_uguale_accettata (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_il_lanciatore_e_nel_codice_sigillato (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_ordine_diverso_e_forme_con_uguale_dal_lanciatore (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_positivo_completo_dal_lanciatore (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_rifiutata_per_quota_dal_processo_codice_3 (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_scheda_senza_contratto_ferma_prima_degli_import (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_sigillo_senza_esegui_verifica_rifiutato_prima_degli_import (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_valori_vuoti_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_seduta_attesa_senza_dati_nel_catalogo_e_G (brain.laboratorio.tests.test_esegui_verifica.TestLacuneNeiDati) ... ok
+test_155_fermo_dopo_l_autorizzazione_detto_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestRegressioniR1906) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 173.875s
+
+OK
+rc=0

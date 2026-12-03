@@ -1,0 +1,20 @@
+UCCISO ML01 riserva non rifiutata
+UCCISO ML02 confine spostato
+UCCISO ML03 storia più corta
+UCCISO ML04 minuti fermi non visti
+UCCISO ML05 regola S senza i fermi
+UCCISO ML06 propagazione oltre la finestra
+UCCISO ML07 entrambi i lati mai riconosciuti
+UCCISO ML08 08:45 contata come prima
+UCCISO ML09 un minuto atteso in più
+UCCISO ML10 file mancanti non contati
+UCCISO ML11 fasce a destra aperte
+UCCISO ML12 propagate con le dirette
+UCCISO ML13 file vuoti non contati
+UCCISO ML14 R+ senza i minuti fermi su un lato solo
+UCCISO ML15 R+ propagata solo prima delle 08:45
+UCCISO ML16 contraddittori solo su apertura e chiusura
+UCCISO ML17 fermi su entrambi i lati non contati
+UCCISO ML18 solo_estremi conta ogni contraddittorio
+UCCISO ML19 minuti fermi di un lato contati anche sull altro
+uccisi 19/19 (3.13.18)

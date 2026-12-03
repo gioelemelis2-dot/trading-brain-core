@@ -1,0 +1,7 @@
+{"lato": "BID", "giorno": "2011-04-18", "uscita": {"esito_tecnico": "file difforme", "esito": "non decidibile"}, "chiamate": ["sviluppo", "verifica"], "eventi": ["prenotazione", "autorizzazione", "esito"], "aperture": [["P1", "non decidibile"]], "record": {"esito": "non decidibile", "esito_tecnico": "file difforme", "causa": "file difforme: BID 2011-04-18: file non decodificabile (minuto ripetuto)", "lacune": null}, "coppia_del_giorno": []}
+{"lato": "ASK", "giorno": "2011-04-18", "uscita": {"esito_tecnico": "file difforme", "esito": "non decidibile"}, "chiamate": ["sviluppo", "verifica"], "eventi": ["prenotazione", "autorizzazione", "esito"], "aperture": [["P1", "non decidibile"]], "record": {"esito": "non decidibile", "esito_tecnico": "file difforme", "causa": "file difforme: ASK 2011-04-18: file non decodificabile (minuto ripetuto)", "lacune": null}, "coppia_del_giorno": []}
+.
+----------------------------------------------------------------------
+Ran 1 test in 35.681s
+
+OK

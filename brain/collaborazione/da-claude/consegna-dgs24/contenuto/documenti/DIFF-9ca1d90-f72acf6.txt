@@ -1,0 +1,36 @@
+git diff --stat 9ca1d90 f72acf6
+brain/collaborazione/da-claude/MESSAGGIO-23-DGS.md |   4 +-
+ brain/governance/REGISTRO-MODIFICHE.md             |  16 +++
+ brain/laboratorio/REGISTRO-DIFETTI.md              |   2 +-
+ .../ricevute/2026-12-02-dgs27/sonda_estremi_108.py |   6 +-
+ .../MISURA-LACUNE-SVILUPPO.md                      |   2 +-
+ .../RICEVUTE-CANDIDATO.md                          |  26 ++++
+ .../log/apertura_109_dopo_py313.log                |  11 ++
+ .../campagna_9ca1d90_diagnosi_manifesto_py313.log  |  19 +++
+ .../campagna_9ca1d90_diagnosi_manifesto_py39.log   |  19 +++
+ .../campagna_9ca1d90_mirati_esecuzione_py313.log   |   6 +
+ .../campagna_9ca1d90_mirati_esecuzione_py39.log    |   6 +
+ .../log/campagna_9ca1d90_mirati_percorso_py313.log |  10 ++
+ .../log/campagna_9ca1d90_mirati_percorso_py39.log  |  10 ++
+ .../log/campagna_9ca1d90_misura_lacune_py313.log   |  21 ++++
+ .../log/campagna_9ca1d90_misura_lacune_py39.log    |  21 ++++
+ .../log/campagna_9ca1d90_orb_py313.log             |  48 +++++++
+ .../log/campagna_9ca1d90_orb_py39.log              |  48 +++++++
+ .../log/campagna_9ca1d90_verdetto_py313.log        | 140 +++++++++++++++++++++
+ .../log/dopo_ingresso_109_dopo_py313.log           |  11 ++
+ .../log/processo_vero_py313.log                    |  25 ++++
+ .../log/processo_vero_py39.log                     |  25 ++++
+ .../log/sonda_confine_spread_109_dopo_py313.log    |   6 +
+ .../log/sonda_estremi_108_dopo_py313.log           |   1 +
+ .../log/sonda_minuto_doppio_dopo_py313.log         |   7 ++
+ .../log/sonde_r20_py313.jsonl                      |  26 ++++
+ .../log/sonde_r20_py39.jsonl                       |  26 ++++
+ .../log/turni_154_dopo_py313.log                   |  16 +++
+ .../log/turni_154_prima_c895574_py313.log          |  19 +++
+ brain/laboratorio/tests/test_orb_londra.py         |  14 +++
+ 29 files changed, 587 insertions(+), 4 deletions(-)
+
+solo file Python:
+.../ricevute/2026-12-02-dgs27/sonda_estremi_108.py         |  6 +++++-
+ brain/laboratorio/tests/test_orb_londra.py                 | 14 ++++++++++++++
+ 2 files changed, 19 insertions(+), 1 deletion(-)

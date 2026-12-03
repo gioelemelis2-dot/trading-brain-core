@@ -1,0 +1,162 @@
+M00 copia non mutata: suite verde
+UCCISO PR01 rifiuto che non libera le date
+UCCISO PR02 rifiuto con j previsto non controllato
+UCCISO PR03 rifiuto con quota calcolata non controllata
+UCCISO PR04 rifiuto senza motivo ammesso
+UCCISO PR05 rifiuto dopo l'autorizzazione
+UCCISO PR06 quota attesa non ricontrollata
+UCCISO PR07 impegno non legato all'impronta
+UCCISO PR08 ripetizione tecnica senza l'impegno
+UCCISO PR09 record incoerente con l'esito
+UCCISO PR10 impronta dell'impegno senza ordine delle chiavi
+UCCISO PR11 vecchio schema accettato
+UCCISO PR12 due autorizzazioni della stessa domanda
+UCCISO PR13 unicità senza l'impronta della domanda
+UCCISO PR14 unicità solo fra le verifiche senza esito
+UCCISO PR19 quota in virgola mobile (#149)
+UCCISO PR15 rilascio senza autore né motivo accettato
+UCCISO PR16 tentativo anche dopo l'autorizzazione
+UCCISO PR17 ritentativo identico duplicato
+UCCISO PR18 tentativo senza snapshot dei registri
+UCCISO MF01 date accessorie ignorate
+UCCISO MF02 voce doppia non vista
+UCCISO MF03 giorno omesso non visto
+UCCISO MF04 riga dell'altro lato accettata
+UCCISO MF05 indirizzo dell'altro lato accettato
+UCCISO MF06 altro mercato accettato
+UCCISO MF07 esiti http accettati come dati
+UCCISO MF08 quarantena ignorata
+VIVO   MF09 insieme atteso senza ordinamento (atteso EQUIVALENTE: lati e giorni sono già generati in ordine)
+UCCISO MF10 indirizzo non confrontato con quello atteso (#147)
+UCCISO MF11 impronta della riga non controllata (#147)
+UCCISO MF12 impronta controllata solo se non vuota (#147)
+UCCISO MF13 impronta senza distinzione di maiuscole (#147)
+UCCISO CB01 byte non confrontati
+UCCISO CB02 giorno fuori dal manifesto letto
+UCCISO CB03 file sparito contato come mancante
+UCCISO CB04 lato scambiato nel controllo
+UCCISO EV01 contratto senza modello H-003
+UCCISO EV02 metro non controllato
+UCCISO EV03 prenotazione di un'altra scheda
+UCCISO EV04 ripresa senza controllo d'identità
+UCCISO EV05 sigillo non controllato
+UCCISO EV17 variante non controllata prima di leggere
+UCCISO EV18 sedute fuori dall'impegno
+UCCISO EV20 sviluppo letto senza i byte attesi
+UCCISO EV21 manifesto dello sviluppo con anomalie accettato
+UCCISO EV22 impronta dello sviluppo non confrontata
+UCCISO EV23 ancora spenta nel codice
+UCCISO EV24 registro della riserva non canonico accettato
+UCCISO EV25 riserva non ancorata a GitHub
+UCCISO EV26 prenotazione consumata altrove accettata
+UCCISO EV27 N della sola versione corrente
+UCCISO EV28 aperture perse rispetto a un'altra versione
+UCCISO EV29 seconda verifica della stessa variante ammessa
+UCCISO EV30 esecutore senza lanciatore
+UCCISO EV31 ambiente non ricontrollato prima di leggere
+UCCISO EV32 controllo dell'ambiente spento nel codice
+UCCISO EV33 ripresa senza riconciliare il registro delle prove
+UCCISO EV34 lanciatore fuori dal codice sigillato
+UCCISO EV35 metriche descrittive di H-002 etichettate MISURA (#141)
+UCCISO EV36 tentativo rifiutato non registrato
+UCCISO EV37 impegno senza i tentativi precedenti
+UCCISO EV40 rapporto cartella accettato (#148)
+UCCISO EV41 cartella del rapporto che è un file accettata (#148)
+UCCISO EV42 una sola verifica senza la storia del registro delle prove (#145)
+UCCISO EV43 α totale non controllato (#145)
+UCCISO EV44 testa della riserva non confrontata fra le versioni (#145)
+UCCISO EV45 date consumate altrove non controllate (#145)
+UCCISO EV46 sovrapposizione anche con la stessa prenotazione (#145)
+UCCISO EV47 fuso non controllato nel percorso ordinario (#146 a)
+UCCISO EV48 fuso controllato solo sulla finestra di lettura (#146 a)
+UCCISO EV49 ambiente non ricontrollato prima dell'esito (#146 b)
+UCCISO EV50 ambiente non ricontrollato alla ripresa (#146 b)
+UCCISO EV51 formato dell'ora non controllato (#146 c)
+UCCISO EV52 data e ora impossibili accettate (#146 c)
+UCCISO EV53 ora con cifre non ASCII (#146 c)
+UCCISO EV54 soglia del veto non finita accettata (#146 d)
+UCCISO EV55 ipotesi non controllata (#146 e)
+UCCISO EV56 ipotesi vuota accettata (#146 e)
+UCCISO EV57 ipotesi con spazi ai bordi accettata (#146 e)
+UCCISO EV58 ipotesi con caratteri di controllo accettata (#146 e)
+UCCISO EV59 tipo dell'ipotesi non controllato (#146 e)
+UCCISO EV60 periodi del fuso ignorati: sempre quelli di H-002 (#146 a)
+UCCISO PR20 ipotesi della prenotazione non controllata (#150)
+UCCISO PR21 prenotazione con ipotesi vuota (#150)
+UCCISO PR22 prenotazione con spazi ai bordi (#150)
+UCCISO PR23 prenotazione con caratteri di controllo (#150)
+UCCISO PR24 tipo dell'ipotesi della prenotazione non controllato (#150)
+UCCISO MF14 doppioni discordanti accettati (D-59)
+UCCISO MF15 identità senza impronta (D-59)
+UCCISO MF16 identità senza byte (D-59)
+UCCISO MF17 identità senza classe del contenuto (D-59)
+UCCISO MF18 identità con l'esito esatto invece della classe (D-59)
+UCCISO MF19 ora del tentativo nell'identità (D-59)
+UCCISO MF20 passaggio vuoto → dati senza il suo motivo (D-59)
+UCCISO MF21 doppioni non tracciati (D-59)
+UCCISO EV61 doppioni della lettura fuori dall'impegno (D-59)
+UCCISO EV62 doppioni dello sviluppo fuori dall'impegno (D-59)
+UCCISO EV63 opzione ripetuta non controllata (#153)
+UCCISO EV64 forma =X non contata come ripetizione (#153)
+UCCISO EV65 file temporaneo non rimosso (#152)
+UCCISO EV66 consegna mancata non gestita da main (#152)
+UCCISO EV67 errore di scrittura non convertito (#152)
+UCCISO EV68 date in comune: confronto stretto sull'inizio (#145, DGS-22)
+UCCISO EV69 date in comune: confronto stretto sulla fine (#145, DGS-22)
+UCCISO MF22 osservazioni dei doppioni non conservate (DGS-25)
+UCCISO EV70 seduta attesa senza dati non vista nel catalogo (#144)
+UCCISO EV71 catalogo e lacune solo sulla finestra di verifica (#144)
+UCCISO EV72 lacune ignorate nel verdetto (#144)
+UCCISO EV73 storico del segnale non esteso dopo la lacuna (#144)
+UCCISO EV74 lacune cercate solo sul BID (#144)
+UCCISO EV75 seduta vuota non distinta (#144)
+UCCISO EV76 causa non dichiarata per le sedute non valutabili (#144)
+UCCISO EV77 la lacuna sovrascrive la causa del veto (#144)
+UCCISO EV78 lo stato visto all inizio non arriva al registro (#154)
+UCCISO EV79 nessuna esclusiva di lettura (#154 residuo)
+UCCISO EV80 esclusiva occupata non trasformata in rifiuto (#154 residuo)
+UCCISO EV81 lacuna alle 08:45 contata come precedente (#109, D-62)
+UCCISO EV82 propagazione sempre di 20 sedute (#109, D-62)
+UCCISO EV83 minuto fermo su un solo lato ignorato (#109, D-63)
+UCCISO EV84 minuto fermo su entrambi i lati contato come lacuna (#109, D-63)
+UCCISO EV85 regola dei dati indispensabili non confrontata (#109, D-63)
+UCCISO EV86 storia della variante non confrontata (#109, DGS-26)
+UCCISO EV87 uscita del simulatore non confrontata (#109, DGS-26)
+UCCISO EV88 confine delle 08:45 non confrontato (#109, DGS-26)
+UCCISO EV89 record mancante non visto (#109, D-63)
+UCCISO CR01 record senza scambi trattati come mancanti (#109, D-63)
+UCCISO CR02 file non decodificabile non convertito in I (#155)
+UCCISO CR03 testo libero dell eccezione nella causa (#155, DGS-27)
+UCCISO CR05 categoria sempre di riserva (#155, DGS-27)
+UCCISO CR04 ASK identico al BID dopo l autorizzazione non convertito in I (#155)
+UCCISO EV93 lacuna fino al minuto dello spread non propagata (#156)
+UCCISO EV94 seduta senza minuto dello spread non propagata (#156)
+UCCISO EV95 propagazione ancora dal solo confine delle 08:45 (#156)
+UCCISO EV90 fermata dopo l autorizzazione non segnata (#155)
+UCCISO EV91 fermata segnata anche prima dell autorizzazione (#155)
+UCCISO EV92 fermata dopo l autorizzazione detta come rifiuto (#155)
+UCCISO PR25 secondo lavoratore trattato come ripresa (#154)
+UCCISO PR26 anche la ripresa vera rifiutata (#154)
+UCCISO AV01 verifica senza leggere il contratto
+UCCISO AV02 codice sigillato di H-002 per ogni verifica
+UCCISO AV03 doppia --scheda accettata (#143)
+UCCISO AV04 sigillo senza esegui_verifica.py accettato (#143)
+UCCISO AV05 forma --scheda=X ignorata (#143)
+UCCISO AV06 nessuna scheda controllata registrata (#143)
+UCCISO EV38 esecutore senza controllo dell'identità della scheda (#143)
+UCCISO EV39 abbreviazioni delle opzioni accettate (#143)
+UCCISO EV19 coppie del record senza le sedute in ordine
+UCCISO EV06 sedute non controllate
+UCCISO EV07 quota non controllata prima della lettura
+UCCISO EV08 manifesto con anomalie accettato
+UCCISO EV09 autorizzazione senza quota attesa
+UCCISO EV10 lettura senza i byte attesi
+UCCISO EV11 date accessorie dentro le coppie
+UCCISO EV12 verdetto senza veto per blocchi
+UCCISO EV13 esito senza record
+UCCISO EV14 screening non bloccante
+UCCISO EV15 rifiuto non scritto al ricontrollo
+UCCISO EV16 file difforme non registrato
+
+157/158 mutanti uccisi (3.9.25); equivalenti dichiarati vivi: 1
+rc=0

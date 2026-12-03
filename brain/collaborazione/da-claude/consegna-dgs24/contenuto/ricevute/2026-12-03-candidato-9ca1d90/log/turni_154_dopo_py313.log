@@ -1,0 +1,16 @@
+T1 B eccezione: ValueError verifica in corso in un altro processo sulla stessa riserva: nessuna lettura né scrittura; riprovare quando è finita (se quel processo è morto, il blocco è già libero)
+T1 chiamate totali: ['sviluppo']
+T1 aperture: []
+T1 esecuzioni: [('sviluppo', None)]
+.
+T2 B eccezione: ValueError verifica in corso in un altro processo sulla stessa riserva: nessuna lettura né scrittura; riprovare quando è finita (se quel processo è morto, il blocco è già libero)
+T2 chiamate dopo B: ['sviluppo']
+T2 A: completata promossa
+T2 chiamate totali: ['sviluppo', 'verifica']
+T2 aperture: [('P1', 1, 'promossa')]
+T2 esecuzioni: [('sviluppo', None), ('verifica', 'P1'), ('esito', None)]
+.
+----------------------------------------------------------------------
+Ran 2 tests in 38.533s
+
+OK
