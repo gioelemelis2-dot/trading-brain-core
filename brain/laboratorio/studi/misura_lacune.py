@@ -14,7 +14,16 @@ Due letture della regola di D-62 (tolleranza zero, entrambi i lati):
 Propagazione di D-62: una lacuna prima delle 08:45 rende non valutabili la seduta e le 20 successive della finestra
 (lo storico di H-002 usa il range 08:00–08:30 e lo spread dalle 08:30); dalle 08:45 solo la seduta.
 
-Legge SOLO orari e volumi dei record: i prezzi non si convertono e non si stampano. Uscita: SOLO conteggi (mai date,
+Integrazione di D-64 (3), DGS-27, 03/12/2026, sullo stesso sviluppo:
+- **R+** (D-63) minuto per minuto: lacuna = record mancante su un lato, o minuto senza scambi su un lato solo mentre
+  l'altro ha scambi; un minuto senza scambi su entrambi i lati non è lacuna (contato a parte). Propagazione di D-64
+  (1): la lacuna tocca lo storico se è prima delle 08:45, o fino al minuto da cui viene lo spread (il primo eseguibile
+  dalle 08:30), o se la seduta non ha minuti eseguibili dalle 08:30;
+- **minuti contraddittori**: con scambi su entrambi i lati e l'ASK sotto il BID su apertura, massimo, minimo o
+  chiusura; «solo_estremi» quelli con apertura e chiusura in regola (diventati non eseguibili con #108, D-64 (2)).
+
+Legge orari e volumi dei record; i prezzi interi grezzi servono SOLO a confrontare ASK e BID dello stesso minuto
+(D-64): non si convertono e non si stampano. Uscita: SOLO conteggi (mai date,
 tranne quelle della finestra chiesta). Rifiuta, prima di aprire qualunque file, ogni data prima del 15/11/2023: la
 riserva non si legge. Codici d'uscita: 0 misura fatta, 2 argomenti non validi.
 Uso (dalla radice del repository; --cache = cartella con XAUUSD e XAUUSD_ASK):
@@ -45,7 +54,8 @@ def _secondi(g: date, ora: time) -> int:
 
 
 def _record(f: Path, giorno: date) -> dict:
-    """secondo del giorno UTC → volume, dai soli campi orario e volume. File assente o vuoto: nessun record."""
+    """secondo del giorno UTC → (apertura, chiusura, minimo, massimo, volume) grezzi. File assente o vuoto: nessun
+    record. I prezzi servono solo al confronto fra i lati (D-64)."""
     if not f.is_file():
         return {}
     dati = f.read_bytes()
@@ -57,7 +67,13 @@ def _record(f: Path, giorno: date) -> dict:
         raise ValueError(f"{f.parent.name} {giorno}: file non leggibile ({type(e).__name__})") from None
     if len(grezzo) % DK.RECORD.size:
         raise ValueError(f"{f.parent.name} {giorno}: file troncato")
-    return {r[0]: r[5] for r in DK.RECORD.iter_unpack(grezzo)}
+    return {r[0]: r[1:] for r in DK.RECORD.iter_unpack(grezzo)}
+
+
+def _eseguibile(b: tuple, a: tuple) -> bool:
+    """Come `orb_londra.quote_eseguibili` (#108, D-64): scambi su entrambi i lati e l'ASK non sotto il BID su apertura,
+    chiusura, minimo e massimo."""
+    return b[4] > 0 and a[4] > 0 and all(x >= y for x, y in zip(a[:4], b[:4]))
 
 
 def misura(cache: Path, simbolo: str, inizio: date, fine: date) -> dict:
@@ -71,45 +87,68 @@ def misura(cache: Path, simbolo: str, inizio: date, fine: date) -> dict:
     m = {"simbolo": simbolo, "inizio": inizio.isoformat(), "fine": fine.isoformat(), "sedute": len(calendario),
          "feriali_esclusi": feriali - len(calendario), "minuti_attesi_per_lato": 0,
          "minuti": {lato: {"scambi": 0, "fermi": 0, "assenti": 0} for lato in ("BID", "ASK")},
-         "file": {lato: {"mancanti": 0, "vuoti": 0} for lato in ("BID", "ASK")}}
-    lacune = {"R": [], "S": []}                     # per seduta: (indice, lati, prima delle 08:45, minuti per lato)
+         "senza_scambi_su_un_lato_solo": {"BID": 0, "ASK": 0},
+         "file": {lato: {"mancanti": 0, "vuoti": 0} for lato in ("BID", "ASK")},
+         "fermi_su_entrambi_i_lati": 0, "contraddittori": {"minuti": 0, "sedute": 0, "solo_estremi": 0}}
+    lacune = {"R": [], "S": [], "Rpiu": []}  # per seduta: (indice, lati, prima delle 08:45, minuti per lato, storico)
     for i, g in enumerate(calendario):
         a, b, confine = _secondi(g, SESSIONE[0]), _secondi(g, SESSIONE[1]), _secondi(g, CONFINE)
         attesi = range(a, b, 60)
         m["minuti_attesi_per_lato"] += len(attesi)
-        per_regola = {"R": {}, "S": {}}
+        per_regola = {"R": {}, "S": {}, "Rpiu": {}}
+        recs = {}
         for lato in ("BID", "ASK"):
             f = cache / CARTELLE[lato].format(simbolo=simbolo) / f"{g.isoformat()}.bi5"
             if not f.is_file():
                 m["file"][lato]["mancanti"] += 1
             elif f.stat().st_size == 0:
                 m["file"][lato]["vuoti"] += 1
-            rec = _record(f, g)
+            rec = recs[lato] = _record(f, g)
             assenti = [s for s in attesi if s not in rec]
-            fermi = [s for s in attesi if s in rec and not rec[s] > 0]
+            fermi = [s for s in attesi if s in rec and not rec[s][4] > 0]
             m["minuti"][lato]["assenti"] += len(assenti)
             m["minuti"][lato]["fermi"] += len(fermi)
             m["minuti"][lato]["scambi"] += len(attesi) - len(assenti) - len(fermi)
             for regola, buchi in (("R", assenti), ("S", sorted(assenti + fermi))):
                 if buchi:
                     per_regola[regola][lato] = buchi
+        rb, ra = recs["BID"], recs["ASK"]
+        for lato, mio, altro in (("BID", rb, ra), ("ASK", ra, rb)):
+            soli = [s for s in attesi if s in mio and not mio[s][4] > 0 and s in altro and altro[s][4] > 0]
+            m["senza_scambi_su_un_lato_solo"][lato] += len(soli)
+            buchi = sorted([s for s in attesi if s not in mio] + soli)
+            if buchi:
+                per_regola["Rpiu"][lato] = buchi
+        m["fermi_su_entrambi_i_lati"] += sum(1 for s in attesi if s in rb and s in ra
+                                             and not rb[s][4] > 0 and not ra[s][4] > 0)
+        contraddittori = [s for s in attesi if s in rb and s in ra and rb[s][4] > 0 and ra[s][4] > 0
+                          and not all(x >= y for x, y in zip(ra[s][:4], rb[s][:4]))]
+        m["contraddittori"]["minuti"] += len(contraddittori)
+        m["contraddittori"]["sedute"] += 1 if contraddittori else 0
+        m["contraddittori"]["solo_estremi"] += sum(1 for s in contraddittori
+                                                   if ra[s][0] >= rb[s][0] and ra[s][1] >= rb[s][1])
+        dalle = _secondi(g, time(8, 30))
+        spread = next((s for s in sorted(rb) if s >= dalle and s in ra and _eseguibile(rb[s], ra[s])), None)
         for regola, lati in per_regola.items():
             if lati:
-                presto = any(s < confine for buchi in lati.values() for s in buchi)
-                lacune[regola].append((i, sorted(lati), presto, [len(x) for x in lati.values()]))
+                primo = min(s for buchi in lati.values() for s in buchi)
+                presto = primo < confine
+                storico = presto or (regola == "Rpiu" and (spread is None or primo <= spread))
+                lacune[regola].append((i, sorted(lati), presto, [len(x) for x in lati.values()], storico))
     for regola, elenco in lacune.items():
         colpite = set()
         dirette = {"solo_BID": 0, "solo_ASK": 0, "entrambi": 0}
         fasce = {nome: 0 for nome, _, _ in FASCE}
         per_anno = {}
-        for i, lati, presto, quanti in elenco:
+        for i, lati, presto, quanti, storico in elenco:
             dirette["entrambi" if len(lati) == 2 else f"solo_{lati[0]}"] += 1
-            colpite.update(range(i, min(i + STORIA, len(calendario) - 1) + 1) if presto else [i])
+            colpite.update(range(i, min(i + STORIA, len(calendario) - 1) + 1) if storico else [i])
             for n in quanti:
                 fasce[next(nome for nome, lo, hi in FASCE if lo <= n <= hi)] += 1
             anno = str(calendario[i].year)
             per_anno[anno] = per_anno.get(anno, 0) + 1
         m[regola] = {"dirette": dirette, "prima_delle_0845": sum(1 for x in elenco if x[2]),
+                     "tocca_lo_storico": sum(1 for x in elenco if x[4]),
                      "propagate": len(colpite) - len(elenco), "totale_non_valutabili": len(colpite),
                      "percentuale_non_valutabili": (f"{100 * len(colpite) / len(calendario):.1f}%".replace(".", ",")
                                                     if calendario else None),
@@ -126,9 +165,18 @@ def tabella(m: dict) -> str:
     for lato in ("BID", "ASK"):
         x = m["minuti"][lato]
         righe.append(f"minuti {lato}: con scambi {x['scambi']}, senza scambi {x['fermi']}, senza record {x['assenti']}")
-    for regola, nome in (("R", "R (lacuna = record mancante)"), ("S", "S (lacuna = minuto senza scambi)")):
+    for lato in ("BID", "ASK"):
+        righe.append(f"minuti {lato} senza scambi su un lato solo (l'altro ha scambi): "
+                     f"{m['senza_scambi_su_un_lato_solo'][lato]}")
+    righe.append(f"minuti senza scambi su entrambi i lati (non lacune per R+): {m['fermi_su_entrambi_i_lati']}")
+    x = m["contraddittori"]
+    righe.append(f"minuti contraddittori (ASK sotto BID): {x['minuti']} in {x['sedute']} sedute; "
+                 f"di cui solo sugli estremi: {x['solo_estremi']}")
+    for regola, nome in (("R", "R (lacuna = record mancante)"), ("S", "S (lacuna = minuto senza scambi)"),
+                         ("Rpiu", "R+ (D-63, propagazione di D-64)")):
         x = m[regola]
-        righe.append(f"regola {nome}: dirette {x['dirette']}, di cui prima delle 08:45 {x['prima_delle_0845']}; "
+        righe.append(f"regola {nome}: dirette {x['dirette']}, di cui prima delle 08:45 {x['prima_delle_0845']}, "
+                     f"che toccano lo storico {x['tocca_lo_storico']}; "
                      f"propagate {x['propagate']}; NON VALUTABILI {x['totale_non_valutabili']} su {m['sedute']} "
                      f"({x['percentuale_non_valutabili']}); minuti mancanti per lato e seduta {x['fasce_minuti_per_lato']}; "
                      f"dirette per anno {x['dirette_per_anno']}")

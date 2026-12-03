@@ -11,6 +11,18 @@
 - Scrive **solo conteggi**: nessuna data, tranne inizio e fine della finestra chiesta.
 - Distingue i minuti **senza record** (buco vero) da quelli **senza scambi** (record con volume zero, prezzo fermo), e misura le due letture della regola: R (lacuna = record mancante) e S (lacuna = minuto senza scambi).
 
+## Integrazione del 03/12 (D-64 punto 3)
+
+**Perché.** DGS-27: dai conteggi per lato della prima misura non si ricava quante sedute scarta la regola R+, perché non dicono se i minuti fermi di BID e ASK sono gli stessi. Il titolare ha deciso di ripetere la misura **sullo stesso sviluppo e con lo stesso comando**, con lo strumento aggiornato.
+
+**Che cosa aggiunge** (sempre solo conteggi):
+- per ogni lato, i minuti **senza scambi su quel lato solo** mentre l'altro ha scambi (lacune per R+);
+- i minuti **senza scambi su entrambi i lati** (non lacune per R+);
+- la regola **R+** con la propagazione di D-64: anche le lacune fino al minuto da cui viene lo spread dello storico;
+- i minuti **contraddittori** (ASK sotto il BID su apertura, massimo, minimo o chiusura), e quanti lo sono solo sugli estremi. Per questo confronta fra loro i prezzi interi dei due lati dello stesso minuto: i prezzi non si convertono e non si stampano.
+
+**Come:** i passi 0 e 1 qui sotto, identici; i file di uscita si chiamano come prima, quindi prima rinomina quelli del 02/12 (`misura_lacune.txt` → `misura_lacune_0212.txt`, `misura_lacune.json` → `misura_lacune_0212.json`). Al passo 0 annota il commit stampato.
+
 ## 0. Codice aggiornato in una copia separata
 ```
 git -C ~/Downloads/trading-brain-core fetch origin feat/esecutore-h002

@@ -78,7 +78,7 @@ class TestMisura(unittest.TestCase):
         self.assertEqual(m["S"]["totale_non_valutabili"], 1)
         self.assertEqual(m["Rpiu"]["totale_non_valutabili"], 0)
         self.assertEqual(m["fermi_su_entrambi_i_lati"], 1)
-        self.assertEqual(m["minuti"]["BID"]["senza_scambi_su_un_lato_solo"], 0)
+        self.assertEqual(m["senza_scambi_su_un_lato_solo"]["BID"], 0)
 
     def test_rpiu_fermi_sfalsati_sono_lacune(self):
         g = self.sedute[10]
@@ -87,8 +87,8 @@ class TestMisura(unittest.TestCase):
         m = self.misura()
         self.assertEqual(m["Rpiu"]["dirette"], {"solo_BID": 0, "solo_ASK": 0, "entrambi": 1})
         self.assertEqual((m["Rpiu"]["totale_non_valutabili"], m["Rpiu"]["tocca_lo_storico"]), (1, 0))
-        self.assertEqual(m["minuti"]["BID"]["senza_scambi_su_un_lato_solo"], 1)
-        self.assertEqual(m["minuti"]["ASK"]["senza_scambi_su_un_lato_solo"], 1)
+        self.assertEqual(m["senza_scambi_su_un_lato_solo"]["BID"], 1)
+        self.assertEqual(m["senza_scambi_su_un_lato_solo"]["ASK"], 1)
         self.assertEqual(m["fermi_su_entrambi_i_lati"], 0)
 
     def test_rpiu_propagazione_fino_al_minuto_dello_spread(self):
@@ -104,6 +104,8 @@ class TestMisura(unittest.TestCase):
 
     def test_minuti_contraddittori_contati(self):
         g, h = self.sedute[10], self.sedute[20]
+        for x in (g, h):
+            self.riscrivi("BID", x)                                        # i due lati dalla stessa giornata
         self.riscrivi("ASK", g, minimo_sotto={locale(g, 10, 0)})           # solo un estremo: nuovo con #108
         self.riscrivi("ASK", h, apertura_sotto={locale(h, 11, 0)})          # apertura: era già non eseguibile
         m = self.misura()
