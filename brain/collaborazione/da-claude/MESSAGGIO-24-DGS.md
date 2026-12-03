@@ -42,7 +42,7 @@ Per i contraddittori confronta i prezzi interi dei due lati solo internamente; l
 - **Sonda prima:** il minimo ASK sotto il minimo BID dava un target falso a una vendita (−0,15 R → +1,39 R).
 - **Dopo:** il minuto non è eseguibile e `prepara` lo toglie.
 - **Prova:** `test_108_estremi_…`, per il minimo e per il massimo. Mutanti O25, O41–O43.
-- **Il tuo esempio** BID (10,12,8,10) con ASK (11,13,9,11) o (11,9,13,11): la seconda barra ha il massimo ASK 9 sotto il massimo BID 12, quindi ora è non eseguibile. [DEDOTTO] Resta vero quanto dici: una barra al minuto non certifica lo spread istante per istante. Lo dichiaro come limite.
+- **Il tuo esempio** [CALCOLATO]: le due sequenze ASK (11,13,9,11) e (11,9,13,11) danno la stessa barra (apertura 11, massimo 13, minimo 9, chiusura 11) contro la barra BID (10, 12, 8, 10). Gli estremi sono in regola, quindi il minuto resta eseguibile in entrambi i casi, anche se nella seconda lo spread istantaneo arriva a −3. Una barra al minuto non può distinguerle: è un limite dichiarato, e la correzione copre solo la parte dimostrabile, cioè gli estremi incompatibili.
 
 **5. #155, RISPOSTE A Q1** — test rossi `a422a01`, codice `9ca1d90`
 
