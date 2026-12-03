@@ -1,0 +1,6 @@
+{"seduta_k": "2011-02-15", "lacune_registrate": [{"giorno": "2011-02-15", "lato": "ASK", "causa": "record mancante", "prima_delle_0845": false}], "sedute_non_valutabili": ["2011-02-15"], "mediane_uguali": false, "mediane_diverse": 20, "sedute_successive_con_validita_o_motivo_diversi": [], "trade_successivi_diversi": false, "sedute_successive": 29}
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.486s
+
+OK

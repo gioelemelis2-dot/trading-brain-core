@@ -1,0 +1,1 @@
+{"coerente": {"minuto_3_eseguibile_per_il_codice": true, "ask_min_sotto_bid_min": false, "esito": {"motivo": "fine sessione senza quotazioni", "r": -0.15275999999997927}}, "contraddittorio": {"minuto_3_eseguibile_per_il_codice": true, "ask_min_sotto_bid_min": true, "esito": {"motivo": "target", "r": 1.3862399999999688}}}
