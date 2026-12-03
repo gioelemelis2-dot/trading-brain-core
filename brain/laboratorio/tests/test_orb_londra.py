@@ -385,6 +385,22 @@ class TestRiletturaGemini(unittest.TestCase):
         self.assertNotIn(datetime(2026, 1, 7, 9, 0, tzinfo=UTC), [x[0] for x in g.minuti])
         self.assertEqual(g.minuti_scartati, 1)
 
+    def test_108_estremi_ask_sotto_bid_minuto_non_eseguibile(self):
+        """#108, D-64 (2): con apertura e chiusura in regola, un minimo o un massimo ASK sotto quelli BID è comunque
+        incompatibile con ASK ≥ BID istante per istante: il minuto non è eseguibile e si conta fra gli scartati. Prima
+        lo si usava: con il minimo ASK sotto il minimo BID una vendita prendeva un target falso (sonda del 02/12)."""
+        t9 = datetime(2026, 1, 7, 9, 0, tzinfo=UTC)
+        for indice, nome in ((2, "minimo"), (1, "massimo")):
+            with self.subTest(estremo=nome):
+                def rompi(m, i=indice):
+                    a = list(m.ask[t9])
+                    a[i] = m.bid[t9][i] - 0.5
+                    m.ask[t9] = tuple(a)
+                g = self.prepara(rialzo, modifica=rompi)[0]
+                self.assertTrue(g.valido)
+                self.assertNotIn(t9, [x[0] for x in g.minuti])
+                self.assertEqual(g.minuti_scartati, 1)
+
     def test_minimo_dell_ampiezza_dai_costi_veri(self):
         """Storia con spread 0,3: costo di riferimento 0,3 + 0,07 + 0,1 + 0,2 = 0,67, minimo 4,02 USD; oggi A = 4:
         escluso. Con spread 0,1 (minimo 2,82) lo stesso giorno è valido."""

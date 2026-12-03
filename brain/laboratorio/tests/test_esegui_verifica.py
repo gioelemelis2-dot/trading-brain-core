@@ -42,7 +42,8 @@ SVILUPPO = (date(2024, 1, 1), date(2024, 12, 31))
 # non presa dal codice: un codice che applicasse un'altra regola deve far fallire i test
 DATI_INDISPENSABILI = {"fuso": "Europe/London", "sessione": ["08:00", "16:45"], "lati": ["BID", "ASK"],
                        "barre": "un record per minuto, orario all'inizio del minuto", "regola": "R+",
-                       "tolleranza_minuti": 0, "storia": {"lacune_prima_delle": "08:45", "sedute": 20}}
+                       "tolleranza_minuti": 0, "storia": {"lacune_prima_delle": "08:45", "sedute": 20,
+                                                                  "fino_al_minuto_dello_spread": True}}
 
 
 def contratto(ipotesi, **k):
@@ -779,6 +780,67 @@ class TestDatiIndispensabiliNelContratto(unittest.TestCase):
         with mock.patch.object(EV, "CONFINE_STORIA", time(8, 30)):
             with self.assertRaisesRegex(EV.SchedaNonConforme, "incoerenti con il simulatore"):
                 EV.leggi_contratto(self.scrivi(contratto("H-X")))
+
+
+class TestConfineDelloStorico(unittest.TestCase):
+    """#156, D-64 (1), DGS-27: lo spread dello storico viene dal primo minuto eseguibile dalle 08:30, senza limite
+    superiore. Una lacuna che tocca un minuto fino a quello tocca lo storico, anche se è dalle 08:45: la seduta e le 20
+    successive diventano non valutabili. Se la seduta non ha minuti eseguibili dalle 08:30, ogni lacuna tocca lo storico.
+    Prima: una lacuna alle 08:45 con 08:30–08:44 fermi su entrambi i lati rendeva non valutabile solo la sua seduta e
+    cambiava 20 mediane dello storico delle successive (sonda del 02/12)."""
+
+    def dati(self, sedute, k, fermi_dalle_0830=0, togli=(), tutti_non_eseguibili=False):
+        from datetime import datetime, time as ora_, timezone
+        bid, ask, registrati = {}, {}, {"BID": {}, "ASK": {}}
+        for i, g in enumerate(sedute):
+            mezz = datetime(g.year, g.month, g.day, tzinfo=timezone.utc)
+            fermi = {M.O._utc(g, ora_(8, 30 + m)) for m in range(fermi_dalle_0830)} if g == k else set()
+            via = {(lato, M.O._utc(g, ora_(*map(int, hhmm.split(":"))))) for lato, hhmm in togli} if g == k else set()
+            dalle_0830 = M.O._utc(g, ora_(8, 30))
+            regs = {"BID": set(), "ASK": set()}
+            for s, o, c, lo, hi, _v in M._minuti(g, True):
+                t = mezz + timedelta(seconds=s)
+                for lato, d, sp in (("BID", bid, 0), ("ASK", ask, M.SPREAD)):
+                    if (lato, t) in via:
+                        continue                                          # record mancante
+                    regs[lato].add(s)
+                    if t in fermi:
+                        continue                                          # senza scambi su entrambi i lati
+                    if g == k and tutti_non_eseguibili and lato == "ASK" and t >= dalle_0830:
+                        sp = -M.SPREAD                                    # ASK sotto il BID: mai eseguibile
+                    d[t] = tuple((x + sp) / 1000 for x in (o, hi, lo, c))
+            for lato in regs:
+                registrati[lato][g] = frozenset(regs[lato])
+        return bid, ask, registrati
+
+    def setUp(self):
+        self.sedute = M.sedute(date(2011, 1, 3), M.fine_per_sedute(date(2011, 1, 3), 60))
+        self.k = self.sedute[30]
+
+    def esito(self, **kw):
+        bid, ask, reg = self.dati(self.sedute, self.k, **kw)
+        lac = EV.lacune_nei_dati(bid, ask, self.sedute, reg)
+        return lac, EV.non_valutabili(lac, self.sedute, self.sedute, 20)
+
+    def test_156_lacuna_nel_minuto_dello_spread_dopo_le_0845(self):
+        lac, nv = self.esito(fermi_dalle_0830=15, togli=[("ASK", "08:45")])
+        self.assertEqual(nv, self.sedute[30:51])                                # la seduta e le 20 successive
+        self.assertEqual([(x["prima_delle_0845"], x["tocca_lo_storico"]) for x in lac], [(False, True)])
+
+    def test_156_lacuna_dopo_il_minuto_dello_spread_solo_la_seduta(self):
+        lac, nv = self.esito(fermi_dalle_0830=15, togli=[("ASK", "08:46")])    # lo spread viene dalle 08:45
+        self.assertEqual([(x["prima_delle_0845"], x["tocca_lo_storico"]) for x in lac], [(False, False)])
+        self.assertEqual(nv, [self.k])
+
+    def test_156_controllo_seduta_normale_lacuna_alle_0845_solo_la_seduta(self):
+        lac, nv = self.esito(togli=[("BID", "08:45")])                          # lo spread viene dalle 08:30
+        self.assertEqual([x["tocca_lo_storico"] for x in lac], [False])
+        self.assertEqual(nv, [self.k])
+
+    def test_156_nessun_minuto_eseguibile_dalle_0830_ogni_lacuna_tocca_lo_storico(self):
+        lac, nv = self.esito(togli=[("BID", "15:00")], tutti_non_eseguibili=True)
+        self.assertEqual(nv, self.sedute[30:51])
+        self.assertEqual([x["tocca_lo_storico"] for x in lac], [True])
 
 
 class TestDipendenzaDelloStorico(unittest.TestCase):
@@ -1888,7 +1950,7 @@ class TestLacuneNeiDati(Percorso):
                 self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "non decidibile"))
                 rec = RV.record_esito(self.riserva, "P1")
                 self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": lato, "causa": causa,
-                                                  "prima_delle_0845": True}])
+                                                  "prima_delle_0845": True, "tocca_lo_storico": True}])
                 attese = [x.isoformat() for x in self.verifica[300:321]]          # la seduta e le 20 successive
                 self.assertEqual(rec["sedute_non_valutabili"], attese)
                 self.assertEqual([c for c in rec["coppie"] if c[0] in attese], [[x, None, None] for x in attese])
@@ -1907,7 +1969,7 @@ class TestLacuneNeiDati(Percorso):
         self.assertEqual(r["esito"], "non decidibile")
         rec = RV.record_esito(self.riserva, "P1")
         self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": "BID", "causa": "record mancante",
-                                          "prima_delle_0845": True}])
+                                          "prima_delle_0845": True, "tocca_lo_storico": True}])
         self.assertEqual(rec["sedute_non_valutabili"], [x.isoformat() for x in self.verifica[:20]])
 
     def test_veto_accertato_su_blocchi_completi_prevale_sulla_lacuna(self):
@@ -1946,7 +2008,7 @@ class TestLacuneNeiDati(Percorso):
                 r, rec = self.esito_con([(lato, g, apertura, ())])
                 self.assertEqual(r["esito"], "non decidibile")
                 self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": lato, "causa": "record mancante",
-                                                  "prima_delle_0845": True}])
+                                                  "prima_delle_0845": True, "tocca_lo_storico": True}])
                 self.assertEqual(rec["sedute_non_valutabili"], [x.isoformat() for x in self.verifica[300:321]])
 
     def test_109_un_minuto_dopo_l_ingresso_solo_quella_seduta(self):
@@ -1956,7 +2018,7 @@ class TestLacuneNeiDati(Percorso):
                 r, rec = self.esito_con([(lato, g, ["10:00"], ())])
                 self.assertEqual(r["esito"], "non decidibile")
                 self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": lato, "causa": "record mancante",
-                                                  "prima_delle_0845": False}])
+                                                  "prima_delle_0845": False, "tocca_lo_storico": False}])
                 self.assertEqual(rec["sedute_non_valutabili"], [g.isoformat()])
                 self.assertIn([g.isoformat(), None, None], rec["coppie"])
 
@@ -1979,7 +2041,7 @@ class TestLacuneNeiDati(Percorso):
             with self.subTest(lato=lato):
                 r, rec = self.esito_con([(lato, g, (), ["10:00"])])
                 self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": lato,
-                                                  "causa": "senza scambi su un solo lato", "prima_delle_0845": False}])
+                                                  "causa": "senza scambi su un solo lato", "prima_delle_0845": False, "tocca_lo_storico": False}])
                 self.assertEqual(r["esito"], "non decidibile")
 
     def test_109_minuto_senza_scambi_su_entrambi_i_lati_non_e_lacuna(self):
