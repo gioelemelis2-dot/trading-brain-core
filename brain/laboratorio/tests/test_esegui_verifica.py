@@ -1319,8 +1319,7 @@ class TestAvvioVerifica(unittest.TestCase):
         self.assertEqual([(a["id"], a["esito"]) for a in s["aperture"]], [("P1", "non decidibile")])
         self.assertEqual(s["giorni"]["consumato"], (FINE - LETTURA).days + 1)               # il consumo resta
         causa = RV.record_esito(riserva, "P1")["causa"]
-        self.assertIn(f"ASK {giorno}: file non decodificabile", causa)
-        self.assertIn("minuto ripetuto", causa)
+        self.assertEqual(causa, f"file difforme: ASK {giorno}: file non decodificabile (minuto ripetuto)")   # DGS-27
         self.assertIn(causa, rapporto.read_text(encoding="utf-8"))
 
     def test_esclusiva_occupata_dal_processo_codice_2(self):
@@ -2079,7 +2078,7 @@ class TestLacuneNeiDati(Percorso):
     def test_155_file_non_decodificabile_dopo_l_autorizzazione_e_I(self):
         g = self.verifica[300]
         for lato, come, parola in (("ASK", "ripetuto", "minuto ripetuto"), ("BID", "ohlc", "OHLC incoerente"),
-                                   ("ASK", "troncato", "danneggiato")):
+                                   ("ASK", "troncato", "file compresso danneggiato")):
             with self.subTest(come=come):
                 self.ricomincia()
                 self.sostituisci(lato, g, self.non_decodificabile(lato, g, come), "dati")   # registro coerente
@@ -2091,8 +2090,8 @@ class TestLacuneNeiDati(Percorso):
                 self.assertEqual(self.chiamate, ["sviluppo", "verifica"])
                 self.assertEqual(self.eventi(), ["prenotazione", "autorizzazione", "esito"])
                 causa = RV.record_esito(self.riserva, "P1")["causa"]
-                self.assertIn(f"{lato} {g.isoformat()}: file non decodificabile", causa)
-                self.assertIn(parola, causa)
+                # DGS-27 Q1: causa a categoria fissa, lato e data; nessun testo libero dell'eccezione (03/12)
+                self.assertEqual(causa, f"file difforme: {lato} {g.isoformat()}: file non decodificabile ({parola})")
                 self.assertNotRegex(causa, r"\d+\.\d+")                    # nessun prezzo (#73)
                 self.assertIn(causa, Path(r["rapporto"]).read_text(encoding="utf-8"))   # la stessa causa, ripulita
 
