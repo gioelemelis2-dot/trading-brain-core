@@ -401,6 +401,20 @@ class TestRiletturaGemini(unittest.TestCase):
                 self.assertNotIn(t9, [x[0] for x in g.minuti])
                 self.assertEqual(g.minuti_scartati, 1)
 
+    def test_spread_dello_storico_dal_minuto_delle_0830_compreso(self):
+        """§3, #156 (03/12, scritta DOPO il codice per il mutante O44 sopravvissuto: dichiarato): lo spread dello storico
+        viene dal minuto delle 08:30 compreso, non dal successivo. Nelle 20 sedute precedenti lo spread vale 2,0 solo
+        alle 08:30: costo 2,0 + 0,37, minimo dell'ampiezza 14,22 > A = 4, giorno escluso. Controllo: lo stesso spread
+        alle 08:29 non conta (lo storico usa 0,1) e il giorno resta valido."""
+        for ora, atteso in ((time(8, 30), "range sotto il minimo dei costi"), (time(8, 29), "valido")):
+            with self.subTest(ora=ora):
+                def largo(m, ora=ora):
+                    for d in giorni_lavorativi_prima(G, 20):
+                        t = datetime(d.year, d.month, d.day, ora.hour, ora.minute, tzinfo=UTC)
+                        b = m.bid[t]
+                        m.ask[t] = tuple(x + 2.0 for x in b)
+                self.assertEqual(self.prepara(rialzo, modifica=largo)[0].motivo, atteso)
+
     def test_minimo_dell_ampiezza_dai_costi_veri(self):
         """Storia con spread 0,3: costo di riferimento 0,3 + 0,07 + 0,1 + 0,2 = 0,67, minimo 4,02 USD; oggi A = 4:
         escluso. Con spread 0,1 (minimo 2,82) lo stesso giorno è valido."""
