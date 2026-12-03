@@ -4,12 +4,12 @@
 
 **Perimetro letto** [CALCOLATO con `git diff --stat 7076374 f72acf6`], codice:
 
-| File | Righe | Commit che lo toccano |
+| File | Righe (aggiunte / tolte) | Commit che lo toccano |
 |---|---|---|
-| `esecuzione/esegui_verifica.py` | +134 / −… | `fd9186f` (#154 esclusiva), `ed4d0f8` e `928f155` (#109 R+), `0989386` (#155), `9ca1d90` (#156) |
-| `esecuzione/caricatore.py` | +49 | `ed4d0f8` (secondi dei record), `0989386` e `9ca1d90` (#155) |
-| `simulatori/orb_londra.py` | +22 | `9ca1d90` (#108, minuto dello spread) |
-| `studi/misura_lacune.py` | +209 | `39961bf`…`1116a10` (strumento di contorno, fuori dal perimetro) |
+| `esecuzione/esegui_verifica.py` | +117 / −17 | `fd9186f` (#154 esclusiva), `ed4d0f8` e `928f155` (#109 R+), `0989386` (#155), `9ca1d90` (#156) |
+| `esecuzione/caricatore.py` | +43 / −6 | `ed4d0f8` (secondi dei record), `0989386` e `9ca1d90` (#155) |
+| `simulatori/orb_londra.py` | +18 / −4 | `9ca1d90` (#108, minuto dello spread) |
+| `studi/misura_lacune.py` | +209 / −0 | `39961bf`…`1116a10` (strumento di contorno, fuori dal perimetro) |
 
 `riserva.py`, `manifesto.py`, `verdetto_d31.py`, `sigillo.py` e `dukascopy.py` non cambiano nel tratto. Fra `9ca1d90` e `f72acf6` cambiano solo una prova (`test_orb_londra.py`) e una sonda nelle ricevute.
 
