@@ -1704,3 +1704,17 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - le due sonde di DGS-27 non erano ancora salvate nel repository quando il contenitore si è riavviato. Erano rimaste su disco: le ho salvate subito dopo (`10e6997`), nessuna persa. Nella prima stesura di questa voce avevo scritto, al loro posto, una frase fra virgolette mai detta: corretta.
 - **Campagna su `8f034e3` fermata** a metà del percorso: 76/154 su 3.13 e 70/154 su 3.9, nessun mutante vivo oltre gli equivalenti dichiarati. Il codice cambiava. Esiti salvati come `…FERMATO`.
 - **In corsa, staccate, sulla copia fissa di `9ca1d90`:** campagna completa (676 mutanti, bersagli controllati) e ricevute sul candidato.
+
+## 2026-12-03 · v2.31 (campagna completa sul candidato `f72acf6`; consegna 24)
+
+- **Campagna completa** dalla copia fissa di `9ca1d90`, simulatore rifatto su `f72acf6`: **674 uccisi + 2 equivalenti dichiarati (VD13, MF09) su 676**, su 3.13.18 e 3.9.25. 0 sopravvissuti, 0 tempi scaduti, 0 mutanti non validi. Consuntivo: `ricevute/2026-12-03-candidato-9ca1d90/CONSUNTIVO-CAMPAGNA.md`.
+- **O44** («spread cercato da dopo le 08:30») era sopravvissuto su `9ca1d90`: nessuna prova distingueva il minuto delle 08:30 da quello delle 08:31. Aggiunta la prova (`f72acf6`, scritta dopo il codice: dichiarato); ora 44/44.
+- **Ricevute sul candidato:** 19 prove del gruppo su 3.13 e 3.9; sonde r20 26/26, identiche; sonde prima e dopo di #156, #108, #155, #154, #109. **Revisione interna** del tratto `7076374 → f72acf6`: nessun difetto nuovo.
+- **#108, #156 CORRETTI**, #155 a categoria fissa. Scheda D-56 aggiornata.
+- **Consegna 24 al DGS** pronta: `collaborazione/da-claude/consegna-dgs24/` (zip sha256 `9ae950fc…af16`, 47 prove) e testo da incollare.
+- **Errori di Claude in questo tratto:**
+  - nella bozza del messaggio 24 avevo letto male l'esempio ASK/BID del DGS: le due sequenze hanno la stessa barra;
+  - nel consuntivo e nel messaggio avevo scritto che fra `9ca1d90` e `f72acf6` «cambiano solo» una prova e una sonda: vale per i file Python, il resto sono documenti e log;
+  - la sonda di #108 calcolava «eseguibile» con la regola vecchia.
+  Tutti corretti prima dell'invio.
+- **Da fare dal titolare:** integrazione della misura sul Mac (D-64, 3).

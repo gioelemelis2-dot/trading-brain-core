@@ -1,6 +1,8 @@
 MANDATO PER GEMINI · GIRO CONTATO 1 (D-56) — BOZZA del 02/12/2026
 NON MANDARE finché: (1) il DGS non ha risposto al messaggio 23, (2) il titolare non ha deciso di congelare,
-(3) Claude non ha scritto qui il commit candidato e l'indice unico. Al posto di <CANDIDATO> va il commit.
+(3) Claude non ha scritto qui il commit candidato e l'indice unico. Candidato PROPOSTO (03/12): f72acf6
+(campagna completa 674 + 2 equivalenti su 676; ricevute in brain/laboratorio/ricevute/2026-12-03-candidato-9ca1d90/);
+da confermare dopo la risposta del DGS al messaggio 24.
 (modello: il più capace disponibile, ragionamento approfondito)
 
 CONTESTO
