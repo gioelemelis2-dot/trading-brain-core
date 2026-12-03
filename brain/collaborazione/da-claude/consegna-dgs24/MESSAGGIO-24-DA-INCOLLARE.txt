@@ -18,7 +18,16 @@ Lo strumento ora conta, minuto per minuto:
 - R+ con la propagazione di D-64;
 - i minuti contraddittori, e quanti lo sono solo sugli estremi.
 
-Per i contraddittori confronta i prezzi interi dei due lati solo internamente; l'uscita resta a soli conteggi. Il titolare l'ha deciso esplicitamente (D-64, 3). Test rossi `3662197`, codice `1116a10`, ML01–ML19 19/19 su 3.13 e 3.9. **[NON VERIFICATO] L'esito sul Mac**: da fare; lo riferirò con i conteggi.
+Per i contraddittori confronta i prezzi interi dei due lati solo internamente; l'uscita resta a soli conteggi. Il titolare l'ha deciso esplicitamente (D-64, 3). Test rossi `3662197`, codice `1116a10`, ML01–ML19 19/19 su 3.13 e 3.9.
+
+**Esito della misura integrata**, eseguita dal titolare sul Mac, commit `1bdbcee`, stessa finestra e stesso comando del 02/12, codice 0. [CALCOLATO sui conteggi riportati]:
+- minuti per lato: 395.828 con scambi + 22 senza scambi + 0 senza record = 395.850 = 754 × 525;
+- minuti senza scambi su un lato solo: BID 0, ASK 0; su entrambi i lati: 22. Su ciascun lato i 22 minuti fermi sono tutti condivisi con l'altro lato;
+- minuti contraddittori (ASK sotto BID su apertura, massimo, minimo o chiusura): 0, in 0 sedute;
+- regola R+ con la propagazione di D-64: dirette 0, che toccano lo storico 0, **non valutabili 0 su 754**;
+- regola S, per confronto: 25 su 754 (3,32%), come il 02/12.
+
+[DEDOTTO] Sullo sviluppo R+ non scarta sedute e #108 non cambia nulla. [NON VERIFICATO] La frequenza sulla riserva. Resta il tuo limite: un volume riportato zero non dice come si è mosso il prezzo dentro il minuto; R+ tratta quei minuti come non lacune per regola decisa (D-63). Ricevuta: `ricevute/2026-12-03-misura-integrata/`.
 
 **3. #156 (DGS-27, confine di #109)** — test rossi `f5cdd0e`, codice `9ca1d90`
 
@@ -53,7 +62,7 @@ Per i contraddittori confronta i prezzi interi dei due lati solo internamente; l
   - percorso 157/158 su 3.13 e 3.9 (MF09 equivalente dichiarato);
   - **totale sul candidato: 674 uccisi + 2 equivalenti su 676, su entrambe le versioni, 0 sopravvissuti**;
   - nessun tempo scaduto, nessun mutante non valido [CALCOLATO con `grep` su tutti i log; `CONSUNTIVO-CAMPAGNA.md`].
-- **Trasferibilità:** fra i file Python, `git diff 9ca1d90 f72acf6` tocca solo `test_orb_londra.py` e una sonda; il resto sono documenti e log. Nessuno schema, dato sintetico o configurazione cambia.` Le prove degli altri corridori valgono quindi per `f72acf6`.
+- **Trasferibilità:** fra i file Python, `git diff 9ca1d90 f72acf6` tocca solo `test_orb_londra.py` e una sonda; il resto sono documenti e log. Nessuno schema, dato sintetico o configurazione cambia. Le prove degli altri corridori valgono quindi per `f72acf6`.
 - **Revisione interna** del tratto `7076374 → f72acf6`: nessun difetto nuovo; due note di forma (§5 e un ricalcolo ripetuto) e due di contorno (`REVISIONE-INTERNA-DA-7076374.md`).
 - **Ricevute sul candidato:** 19 prove del gruppo, comprese prove dal processo reale; sonde r20 26/26 su 3.13 e 3.9, identiche; sonde prima e dopo.
 - **#92:** D-55 non lo risolve da sola. L'autorizzazione attestata nel lanciatore e l'impedimento di una lettura diretta dalla shell sono proprietà distinte. Lo scrivo così nella scheda D-56 e nel modello di minaccia.
