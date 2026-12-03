@@ -1701,6 +1701,6 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Errori di Claude in questo giro:**
   - due test nuovi della misura corretti dopo il rosso: un campo spostato fuori da «minuti», che due prove vecchie confrontano per intero; il BID riscritto nel test dei contraddittori;
   - la prova delle categorie di #155 scritta dopo il codice;
-  - l'affermazione «nessun processo tocca la sonda»: le prime sonde di DGS-27 erano rimaste fuori dal repository al riavvio del contenitore. Salvate al riavvio, nessuna persa.
+  - le due sonde di DGS-27 non erano ancora salvate nel repository quando il contenitore si è riavviato. Erano rimaste su disco: le ho salvate subito dopo (`10e6997`), nessuna persa. Nella prima stesura di questa voce avevo scritto, al loro posto, una frase fra virgolette mai detta: corretta.
 - **Campagna su `8f034e3` fermata** a metà del percorso: 76/154 su 3.13 e 70/154 su 3.9, nessun mutante vivo oltre gli equivalenti dichiarati. Il codice cambiava. Esiti salvati come `…FERMATO`.
 - **In corsa, staccate, sulla copia fissa di `9ca1d90`:** campagna completa (676 mutanti, bersagli controllati) e ricevute sul candidato.
