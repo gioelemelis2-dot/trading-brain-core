@@ -30,7 +30,11 @@ for nome in ("coerente", "contraddittorio"):
     giorno = O.Giorno(g, 8.0, 1404.0, 1396.0, True, "valido", "vendita", minuti(nome == "contraddittorio"))
     m = giorno.minuti[3]
     r = O.simula(giorno, "vendita", par)
-    righe[nome] = {"minuto_3_eseguibile_per_il_codice": m[2][0] >= m[1][0] and m[2][3] >= m[1][3],
+    # «per il codice»: la regola di `orb_londra` se c'è `quote_eseguibili` (#108 corretto), altrimenti quella di prima.
+    # La sonda chiama `simula` su minuti dati a mano: la correzione agisce prima, in `prepara`, che toglie dal giorno i
+    # minuti non eseguibili (test_108_estremi_ask_sotto_bid_minuto_non_eseguibile). Correzione della sonda del 03/12.
+    regola = getattr(O, "quote_eseguibili", lambda b, a: a[0] >= b[0] and a[3] >= b[3])
+    righe[nome] = {"minuto_3_eseguibile_per_il_codice": regola(m[1], m[2]),
                    "ask_min_sotto_bid_min": m[2][2] < m[1][2],
                    "esito": None if r is None else {k: r[k] for k in ("motivo", "r") if k in r}}
 print(json.dumps(righe, ensure_ascii=False))
