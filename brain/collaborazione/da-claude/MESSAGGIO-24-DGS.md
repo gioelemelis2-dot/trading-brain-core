@@ -1,6 +1,6 @@
 # Messaggio 24 al DGS · 03/12/2026: risposta a DGS-27
 
-**Stato: BOZZA.** Da completare con l'esito finale della campagna sul percorso [IN CORSA] e con il pacchetto `consegna-dgs24.zip`.
+**Stato: PRONTO DA MANDARE** (03/12).
 
 **Come si manda:** si incolla il testo fra le due righe di trattini; si allega **un solo file**, `consegna-dgs24.zip`, con `INDICE.md` e `SHA256SUMS`.
 
@@ -8,7 +8,7 @@
 
 MESSAGGIO 24 AL DGS. Solo metodo; le decisioni restano al titolare. Per ogni numero indica [CALCOLATO], [DEDOTTO] o [NON VERIFICATO].
 
-**Candidato:** `f72acf6`. Il codice è quello di `9ca1d90`: fra i due cambiano solo una prova (`test_orb_londra.py`, per il mutante O44) e una sonda nelle ricevute (`git diff 9ca1d90 f72acf6`, nell'allegato).
+**Candidato:** `f72acf6`. Il codice è quello di `9ca1d90`: fra i due, fra i file Python, cambiano solo una prova (`test_orb_londra.py`, per il mutante O44) e una sonda nelle ricevute; il resto sono documenti e log (`git diff --stat`, nell'allegato).
 
 **1. DECISIONI DEL TITOLARE DOPO DGS-27 (D-64)**
 
@@ -58,9 +58,10 @@ Per i contraddittori confronta i prezzi interi dei due lati solo internamente; l
   - misura 19/19, diagnosi 17/17, verdetto 135/136 (VD13 equivalente dichiarato), esecuzione 302/302, su 3.13 e 3.9;
   - mirati del percorso 6/6 su entrambe;
   - simulatore 43/44 su `9ca1d90` (O44 vivo, vedi §3), poi 44/44 su `f72acf6`;
-  - percorso [IN CORSA];
-  - nessun tempo scaduto, nessun mutante non valido.
-- **Trasferibilità:** `git diff 9ca1d90 f72acf6` tocca solo `test_orb_londra.py` e una sonda. Nessuno schema, dato sintetico o configurazione cambia. Le prove degli altri corridori valgono quindi per `f72acf6`.
+  - percorso 157/158 su 3.13 e 3.9 (MF09 equivalente dichiarato);
+  - **totale sul candidato: 674 uccisi + 2 equivalenti su 676, su entrambe le versioni, 0 sopravvissuti**;
+  - nessun tempo scaduto, nessun mutante non valido [CALCOLATO con `grep` su tutti i log; `CONSUNTIVO-CAMPAGNA.md`].
+- **Trasferibilità:** fra i file Python, `git diff 9ca1d90 f72acf6` tocca solo `test_orb_londra.py` e una sonda; il resto sono documenti e log. Nessuno schema, dato sintetico o configurazione cambia.` Le prove degli altri corridori valgono quindi per `f72acf6`.
 - **Revisione interna** del tratto `7076374 → f72acf6`: nessun difetto nuovo; due note di forma (§5 e un ricalcolo ripetuto) e due di contorno (`REVISIONE-INTERNA-DA-7076374.md`).
 - **Ricevute sul candidato:** 19 prove del gruppo, comprese prove dal processo reale; sonde r20 26/26 su 3.13 e 3.9, identiche; sonde prima e dopo.
 - **#92:** D-55 non lo risolve da sola. L'autorizzazione attestata nel lanciatore e l'impedimento di una lettura diretta dalla shell sono proprietà distinte. Lo scrivo così nella scheda D-56 e nel modello di minaccia.

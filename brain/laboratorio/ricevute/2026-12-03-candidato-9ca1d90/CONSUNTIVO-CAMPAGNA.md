@@ -2,7 +2,7 @@
 
 **Come:** copia fissa di `9ca1d90` (`git worktree`), Python 3.13.18 e 3.9.25, due processi per versione, rete bloccata. Prima della corsa i bersagli di tutti i 676 mutanti sono stati controllati: ogni sostituzione compare una sola volta e ogni file mutato compila, su entrambe le versioni. Per ogni corridore la copia non mutata (M00) passa la suite prima dei mutanti. Il simulatore è stato rifatto sulla copia fissa di `f72acf6`, dopo la prova aggiunta per O44.
 
-**Trasferibilità** [CALCOLATO con `git diff 9ca1d90 f72acf6`]: cambiano solo `tests/test_orb_londra.py` (+14) e la sonda `ricevute/2026-12-02-dgs27/sonda_estremi_108.py`. Nessun file di codice, schema, dato sintetico o configurazione. `test_orb_londra` è nella suite del solo corridore del simulatore, che infatti è stato rifatto.
+**Trasferibilità** [CALCOLATO con `git diff --stat 9ca1d90 f72acf6 -- '*.py'`]: fra i file Python cambiano solo `tests/test_orb_londra.py` (+14) e la sonda `ricevute/2026-12-02-dgs27/sonda_estremi_108.py`. Il resto del diff sono documenti, registri e log di ricevute. Nessun file di codice, schema, dato sintetico o configurazione. `test_orb_londra` è nella suite del solo corridore del simulatore, che infatti è stato rifatto.
 
 | Corridore | Mutanti | 3.13.18 | 3.9.25 | Vivi | Log |
 |---|---|---|---|---|---|

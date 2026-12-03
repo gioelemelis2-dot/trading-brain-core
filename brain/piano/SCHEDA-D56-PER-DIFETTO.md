@@ -1,4 +1,4 @@
-# Scheda D-56 per difetto e requisito aperto · BOZZA del 02/12/2026
+# Scheda D-56 per difetto e requisito aperto · BOZZA del 02/12/2026, aggiornata il 03/12 (DGS-27, candidato `f72acf6`)
 
 **Che cosa è.** D-56 chiede, prima del giro contato di Gemini, di dire per ogni punto aperto se blocca il congelamento o se si può rinviare, e perché. Qui c'è la **proposta di Claude**: le classificazioni le decide il titolare, con il parere del DGS (messaggio 23).
 
@@ -12,12 +12,13 @@ Un punto può non bloccare il primo e bloccare il secondo.
 
 | Difetto | Stato | Proposta per la revisione | Proposta per l'accesso reale | Motivo |
 |---|---|---|---|---|
-| #109 lacune nei minuti | corretto (R+, D-63); 20/20 mutanti mirati uccisi su 3.13 e 3.9 | chiuso; conferma nella campagna completa sul candidato | bloccante | cambiava l'esito in silenzio |
+| #109 lacune nei minuti | corretto (R+, D-63, confine D-64) | chiuso (campagna completa sul candidato `f72acf6`) | chiuso | cambiava l'esito in silenzio |
 | #144 sedute senza dati | corretto (02/12) | chiuso | chiuso | — |
-| #154 stessa prenotazione, due processi | corretto (esclusiva, D-62); mutanti mirati uccisi su 3.13 e 3.9 | chiuso; conferma nella campagna completa sul candidato | bloccante | letture doppie della riserva |
-| #155 file non decodificabile dopo l'autorizzazione; messaggio falso del lanciatore | trovato e corretto il 02/12 (regola I/T da confermare col DGS); 9/9 mutanti mirati uccisi su 3.13 e 3.9 | chiuso, se il DGS conferma la regola; conferma nella campagna completa | bloccante | autorizzazione senza esito, ripresa che rilegge, possibile fuga di prezzi nella causa |
-| #92 nessuna barriera fisica alla lettura | aperto, da dichiarare | rinviabile, **dichiarato** nel mandato | coperto da D-55 | è il tema del testimone |
-| #108 ASK ≥ BID solo su apertura e chiusura | aperto, «da decidere» | rinviabile | da decidere prima | cambia quali minuti sono eseguibili: è una scelta di metodo |
+| #154 stessa prenotazione, due processi | corretto (esclusiva, D-62) | chiuso (campagna completa sul candidato `f72acf6`) | chiuso | letture doppie della riserva |
+| #155 file non decodificabile dopo l'autorizzazione; messaggio falso del lanciatore | corretto (02–03/12), regola I/T confermata da DGS-27; causa a categoria fissa | chiuso (campagna completa sul candidato) | chiuso | — |
+| #156 lacuna fino al minuto dello spread non propagata (confine di #109) | corretto (03/12, D-64) | chiuso (campagna completa) | chiuso | cambiava lo storico delle successive |
+| #92 nessuna barriera fisica alla lettura | aperto, da dichiarare | rinviabile, **dichiarato** nel mandato | **bloccante**: D-55 da sola non basta (DGS-27): l'autorizzazione attestata nel lanciatore e l'impedimento di una lettura diretta dalla shell sono proprietà distinte; va scritto nel modello di minaccia | è il tema del testimone |
+| #108 estremi ASK sotto BID | corretto per la parte dimostrabile (03/12, D-64): estremi contraddittori non eseguibili | chiuso; **limite dichiarato**: una barra al minuto non certifica lo spread istante per istante | da dichiarare nella scheda sigillata | target falso dimostrato (−0,15 R → +1,39 R) |
 | #116 limiti bootstrap a filo (protocollo IA-02) | aperto, contorno | fuori dal perimetro | fuori dal perimetro | strumento di contorno |
 | #121 robustezza degli input (protocollo IA-02) | aperto, contorno | fuori dal perimetro | fuori dal perimetro | strumento di contorno |
 
@@ -34,4 +35,5 @@ Un punto può non bloccare il primo e bloccare il secondo.
 
 ## Da decidere (titolare, con il DGS)
 1. Se il giro contato si fa sul codice di oggi, con D-55 e D-54 **dichiarati come fuori dal giro**, oppure dopo averli implementati.
-2. #108: lasciarlo com'è, dichiarato, o correggerlo prima.
+2. ~~#108~~ deciso il 03/12 (D-64): corretta la parte dimostrabile, il resto dichiarato.
+3. Il DGS (DGS-27) è favorevole al congelamento per la revisione, a condizione del consuntivo della campagna (fatto: `ricevute/2026-12-03-candidato-9ca1d90/CONSUNTIVO-CAMPAGNA.md`) e del perimetro D-56 deciso prima.
