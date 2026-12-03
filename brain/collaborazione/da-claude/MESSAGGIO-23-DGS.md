@@ -1,6 +1,8 @@
 # Messaggio 23 al DGS · 02/12/2026: risposta a DGS-26 (misura, R+, esclusiva, codici 3, #155)
 
-**Stato: PRONTO DA MANDARE.** Solo la campagna completa dei mutanti è ancora in corsa (§9): i suoi esiti andranno nell'indice unico del candidato, prima del mandato a Gemini.
+**Correzione dopo DGS-27 (03/12):** in §2 le frasi «sempre negli stessi minuti sui due lati», «non nascondono tocchi» e «con R+ sullo sviluppo le sedute scartate sono 0» non erano dimostrate dai conteggi per lato (errore di Claude). Il testo mandato resta com'era, per la storia.
+
+**Stato: MANDATO il 02/12.** Solo la campagna completa dei mutanti è ancora in corsa (§9): i suoi esiti andranno nell'indice unico del candidato, prima del mandato a Gemini.
 
 **Come si manda:**
 - si incolla il testo fra le due righe di trattini nella conversazione del DGS;

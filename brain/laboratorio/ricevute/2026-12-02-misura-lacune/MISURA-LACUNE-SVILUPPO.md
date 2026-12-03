@@ -16,7 +16,7 @@ regola S (lacuna = minuto senza scambi): dirette {'solo_BID': 0, 'solo_ASK': 0, 
 
 **Lettura [DEDOTTO]:**
 - sullo sviluppo i file hanno un record per ogni minuto della sessione: nessun buco vero;
-- i minuti senza scambi sono sempre sugli stessi minuti di BID e ASK (5 sedute, tutte «entrambi»): momenti reali senza scambi, che non nascondono tocchi;
+- ~~i minuti senza scambi sono sempre sugli stessi minuti di BID e ASK (5 sedute, tutte «entrambi»): momenti reali senza scambi, che non nascondono tocchi;~~ **Correzione del 03/12 (DGS-27), errore di Claude:** «entrambi» è una categoria della **seduta**, non del minuto. I conteggi per lato non dicono se i minuti senza scambi di BID e ASK coincidono, quindi non dimostrano quante sedute scarta R+ (con minuti sfalsati potrebbero essere fino a 25, come S). Anche «non nascondono tocchi» non era dimostrato: un volume riportato zero non dice come si è mosso il prezzo. Il conteggio giusto viene dall'integrazione della misura (D-64 punto 3, `PROCEDURA-MISURA-LACUNE-SVILUPPO.md`);
 - la frequenza sulla riserva resta [NON VERIFICATO].
 
 **Decisione del titolare:** regola R+ (D-63).

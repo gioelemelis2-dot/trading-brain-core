@@ -1688,3 +1688,19 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **In corsa, staccate, sulla copia fissa di `0989386`:** ricevute dal processo vero, sonde r20, sonde #109/#154/#155 prima e dopo; campagna completa dei mutanti su 3.13 e 3.9.
 - **Campagna rilanciata su `8f034e3`** (14:30 UTC). Nella prima partenza, su `0989386`, il corridore del percorso si è fermato da solo: la copia non mutata (M00) superava il tempo massimo di 900 s sulla macchina carica. Nessun esito falso: il corridore non prosegue se M00 non passa. Tempo massimo portato a 3.600 s (`8f034e3`, solo nello strumento di prova; `git diff 0989386 8f034e3 -- '*.py'` tocca solo `mutazioni_percorso.py`). Nella partenza fermata, i mutanti mirati dell'esecuzione Q08, N71 e N72 erano già stati uccisi su 3.13 e 3.9 (log in `scratchpad`, rifatti nella campagna nuova).
 - **Campagna interrotta dal riavvio del contenitore** (verso le 15:12 UTC, poco dopo la fine del turno di Claude). Esiti completi salvati in `ricevute/2026-12-02-candidato-0989386/log/campagna_8f034e3_*`: misura 13/13 e diagnosi 17/17 su 3.13 e 3.9; simulatore 40/40 su 3.13. Corridori interrotti a metà (verdetto su 3.13, simulatore su 3.9): rifatti da capo, non uniti; i log interrotti sono conservati con il suffisso `.interrotto`. Ripresa alle 17:12 UTC dalla stessa copia fissa di `8f034e3`. **Lezione:** le corse staccate non sopravvivono a un contenitore inattivo; Claude resta attivo durante la corsa e salva gli esiti a ogni corridore finito.
+
+## 2026-12-03 · v2.30 (DGS-27, D-64; candidato `9ca1d90`)
+
+- **DGS-27** archiviato con il suo script di verifica documentale. Il DGS conferma la regola di #155 e dà un parere favorevole, condizionato, al congelamento per la revisione.
+- **Errore di Claude, trovato dal DGS:** nella misura sullo sviluppo avevo scritto che i minuti senza scambi erano «sempre negli stessi minuti sui due lati» e che R+ «scarta 0 sedute». «Entrambi» era una categoria della seduta: i conteggi per lato non lo dimostrano. Corretto nella ricevuta della misura, nel registro dei difetti (#109) e con una nota nel messaggio 23. Il conteggio giusto viene dall'integrazione della misura (D-64 punto 3), da far girare sul Mac.
+- **Sonde di Claude** (`ricevute/2026-12-02-dgs27/`, su `8f034e3`):
+  - #109: una lacuna alle 08:45, con 08:30–08:44 fermi, rendeva non valutabile solo la sua seduta ma cambiava **20 mediane** dello storico delle successive → nuovo **#156**;
+  - #108: un minimo ASK sotto il minimo BID dava un **target falso** (−0,15 R → +1,39 R).
+- **D-64** (titolare): propagazione fino al minuto dello spread; estremi contraddittori non eseguibili; misura da correggere e integrare.
+- **TDD:** test rossi `f5cdd0e` (#108, #156), `a422a01` (#155 a categoria fissa), `3662197` (misura); correzioni `9ca1d90` e `1116a10`. Suite del perimetro 439 verdi su 3.13 e 3.9 prima del salvataggio; misura 17 prove, ML01–ML19 19/19 su entrambe.
+- **Errori di Claude in questo giro:**
+  - due test nuovi della misura corretti dopo il rosso: un campo spostato fuori da «minuti», che due prove vecchie confrontano per intero; il BID riscritto nel test dei contraddittori;
+  - la prova delle categorie di #155 scritta dopo il codice;
+  - l'affermazione «nessun processo tocca la sonda»: le prime sonde di DGS-27 erano rimaste fuori dal repository al riavvio del contenitore. Salvate al riavvio, nessuna persa.
+- **Campagna su `8f034e3` fermata** a metà del percorso: 76/154 su 3.13 e 70/154 su 3.9, nessun mutante vivo oltre gli equivalenti dichiarati. Il codice cambiava. Esiti salvati come `…FERMATO`.
+- **In corsa, staccate, sulla copia fissa di `9ca1d90`:** campagna completa (676 mutanti, bersagli controllati) e ricevute sul candidato.
