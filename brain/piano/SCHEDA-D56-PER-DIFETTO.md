@@ -1,4 +1,6 @@
-# Scheda D-56 per difetto e requisito aperto · BOZZA del 02/12/2026, aggiornata il 03/12 (DGS-27, candidato `f72acf6`)
+# Scheda D-56 per difetto e requisito aperto · APPROVATA dal titolare il 03/12/2026 (D-65), candidato `f72acf6`
+
+**Perimetro del primo giro contato (D-65):** il codice di `f72acf6` su dati sintetici. Fuori dal giro e **bloccanti per l'accesso reale**: D-54, D-55 e la barriera di #92. Restano tracciati: procedura di potenza, stati dei file (in parte), provenienza B1, quote successive. La riserva resta chiusa.
 
 **Che cosa è.** D-56 chiede, prima del giro contato di Gemini, di dire per ogni punto aperto se blocca il congelamento o se si può rinviare, e perché. Qui c'è la **proposta di Claude**: le classificazioni le decide il titolare, con il parere del DGS (messaggio 23).
 
@@ -33,7 +35,8 @@ Un punto può non bloccare il primo e bloccare il secondo.
 | 7 · B1, inventario attestato | aperto, serve il sì del titolare | rinviabile | da decidere |
 | 11 · collaudo delle quote successive | aperto | rinviabile (oggi solo la prima quota, 2,5%, è ammessa) | serve solo per una seconda apertura |
 
-## Da decidere (titolare, con il DGS)
-1. Se il giro contato si fa sul codice di oggi, con D-55 e D-54 **dichiarati come fuori dal giro**, oppure dopo averli implementati.
-2. ~~#108~~ deciso il 03/12 (D-64): corretta la parte dimostrabile, il resto dichiarato.
-3. Il DGS (DGS-27) è favorevole al congelamento per la revisione, a condizione del consuntivo della campagna (fatto: `ricevute/2026-12-03-candidato-9ca1d90/CONSUNTIVO-CAMPAGNA.md`) e del perimetro D-56 deciso prima.
+## Decisioni prese
+
+1. **Giro contato sul codice di oggi** (`f72acf6`), con D-55 e D-54 dichiarati fuori dal giro e bloccanti per l'accesso reale (D-65, 03/12).
+2. **#108:** corretta la parte dimostrabile, il resto dichiarato (D-64, 03/12).
+3. **Parere del DGS:** favorevole (DGS-28). Il consuntivo della campagna è in `ricevute/2026-12-03-candidato-9ca1d90/CONSUNTIVO-CAMPAGNA.md`.

@@ -1729,3 +1729,5 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Sonde nuove** (`ricevute/2026-12-03-dgs28/`):
   - #108 da `prepara` all'esito del trade: prima +1,413 R per un target falso invece di −0,118 R; sul candidato −0,118 R;
   - concordanza delle due regole «eseguibile»: 324 casi, 0 discordanze.
+- **D-65 (titolare):** congelamento di `f72acf6ad2bd0daa32b2536780aba8c4b98b4e85` per il primo giro contato D-56, su dati sintetici; D-54, D-55 e #92 restano aperti e bloccanti per l'accesso reale; la riserva resta chiusa. Il messaggio di fermo approvato da DGS-28 va nel mandato come nota; il codice non cambia prima del giro.
+- **Scheda D-56 approvata** (perimetro scritto in testa). **Mandato per Gemini, giro contato 1**, pronto (`collaborazione/da-claude/MANDATO-GIRO-CONTATO-1-GEMINI.txt`), con i controlli indipendenti chiesti da DGS-28 (#108 da `prepara` alla simulazione, #156, #155, #154).

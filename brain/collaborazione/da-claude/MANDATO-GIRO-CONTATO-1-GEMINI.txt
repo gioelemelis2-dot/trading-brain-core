@@ -1,58 +1,80 @@
-MANDATO PER GEMINI · GIRO CONTATO 1 (D-56) — BOZZA del 02/12/2026
-NON MANDARE finché: (1) il DGS non ha risposto al messaggio 23, (2) il titolare non ha deciso di congelare,
-(3) Claude non ha scritto qui il commit candidato e l'indice unico. Candidato PROPOSTO (03/12): f72acf6
-(campagna completa 674 + 2 equivalenti su 676; ricevute in brain/laboratorio/ricevute/2026-12-03-candidato-9ca1d90/);
-da confermare dopo la risposta del DGS al messaggio 24.
+MANDATO PER GEMINI · GIRO CONTATO 1 (D-56) · 03/12/2026
+Pronto da mandare: il DGS ha dato parere favorevole (DGS-28) e il titolare ha approvato il congelamento (D-65).
 (modello: il più capace disponibile, ragionamento approfondito)
 
 CONTESTO
 - D-56: per uscire dal cancello servono 2 giri contati PULITI di fila (nessun difetto critico o importante, di
-  qualunque costo), al massimo 4. Questo è il giro 1.
-- CANDIDATO: <CANDIDATO> (ramo feat/esecutore-h002). Indice unico delle prove, con commit e SHA256SUMS:
-  brain/laboratorio/ricevute/<CARTELLA-CANDIDATO>/INDICE.md
-- Novità dal tuo giro R19 e dalle sonde di chiusura r20:
+  qualunque costo), al massimo 4. Questo è il giro 1. Un giro diventa «pulito» solo dopo che la sua ricevuta è stata
+  valutata secondo D-56: la tua frase finale è un parere, non il verdetto.
+- CANDIDATO CONGELATO (D-65): f72acf6ad2bd0daa32b2536780aba8c4b98b4e85 (ramo feat/esecutore-h002).
+- PERIMETRO (D-65): il codice di quel commit, SOLO su dati sintetici. Una copia, una macchina (D-62).
+  FUORI DAL GIRO, dichiarati, bloccanti per l'accesso reale: D-54 (ambiente di riferimento), D-55 (testimone, lettura
+  solo dopo l'autorizzazione pubblicata), la barriera di #92 (D-55 da sola non la risolve: l'autorizzazione attestata
+  nel lanciatore e l'impedimento di una lettura diretta dalla shell sono proprietà distinte). Restano tracciati, non
+  sono oggetto del giro: procedura di potenza, stati dei file (in parte), provenienza B1, quote successive.
+- INDICE UNICO delle prove, con commit e SHA256SUMS:
+  brain/collaborazione/da-claude/consegna-dgs24/contenuto/INDICE.md
+  Ricevute: brain/laboratorio/ricevute/2026-12-03-candidato-9ca1d90/ (consuntivo della campagna: 674 uccisi + 2
+  equivalenti dichiarati su 676, su 3.13 e 3.9; revisione interna del tratto 7076374 → f72acf6) e
+  brain/laboratorio/ricevute/2026-12-03-dgs28/.
+- Novità dal tuo giro R19 e dalle sonde r20:
   - #144 seduta attesa senza dati → G; lacune scoperte nei dati → sedute non valutabili, «non decidibile» salvo veto
     accertato su blocchi completi;
   - #109 regola R+ (D-63): lacuna se manca il record di un minuto su un lato, o se un minuto è senza scambi su un lato
-    solo; sessione 08:00–16:45 di Londra; propagazione di 20 sedute solo prima delle 08:45 (D-62); la regola è
-    dichiarata nel contratto H-003 (campo dati_indispensabili) e confrontata con il codice e con il simulatore;
+    solo; sessione 08:00–16:45 di Londra; dichiarata nel contratto H-003 (campo dati_indispensabili);
+  - #156 (D-64): la lacuna tocca lo storico, e si propaga a 20 sedute, se è prima delle 08:45, o fino al minuto da cui
+    viene lo spread (il primo eseguibile dalle 08:30, orb_londra.minuto_dello_spread), o in una seduta senza minuti
+    eseguibili dalle 08:30;
+  - #108 (D-64): un minuto con apertura, massimo, minimo o chiusura ASK sotto quelli BID non è eseguibile
+    (orb_londra.quote_eseguibili). Limite dichiarato: una barra al minuto non certifica lo spread istante per istante;
   - #154 esclusiva di lettura della riserva: flock su <registro>.lettura dall'inizio dell'esecuzione al ritorno;
-  - #155 errori dopo l'autorizzazione: file con i byte del manifesto ma non decodificabile, o ASK identico al BID
-    → arresto I (codice 3, senza prezzi nella causa); errore rimediabile (es. T) → fermo senza esito con il
-    messaggio «FERMATA DOPO L'AUTORIZZAZIONE…» (codice 2);
+  - #155 errori dopo l'autorizzazione: file con i byte del manifesto ma non decodificabile, o ASK identico al BID per
+    un giorno intero → arresto I (codice 3), causa a categoria fissa con lato e data; errore rimediabile (es. T) →
+    fermo senza esito, «FERMATA DOPO L'AUTORIZZAZIONE…» (codice 2);
   - #152 rapporto non consegnato → codice 2; #153 opzioni ripetute rifiutate; D-59 doppioni identici;
-  - strumenti di contorno: studi/diagnosi_manifesto.py, studi/misura_lacune.py.
-  Leggi: piano/ACCETTAZIONE-ULTIMO-LOTTO.md, piano/SCHEDA-D56-PER-DIFETTO.md, governance/DECISIONI.md (D-59…D-63),
-  collaborazione/da-chatgpt/DGS-20261202-26-*.md.
-- FUORI DAL GIRO, dichiarati (scheda D-56): D-55 (testimone, lettura solo dopo l'autorizzazione pubblicata), D-54
-  (ambiente di riferimento), procedura di potenza, B1, collaudo delle quote successive, #108, #92.
-  [DA CONFERMARE con la decisione del titolare.]
+  - strumenti di contorno (fuori dal perimetro): studi/diagnosi_manifesto.py, studi/misura_lacune.py.
+  Leggi: piano/ACCETTAZIONE-ULTIMO-LOTTO.md, piano/SCHEDA-D56-PER-DIFETTO.md, governance/DECISIONI.md (D-59…D-65),
+  collaborazione/da-chatgpt/DGS-20261202-26-*.md, DGS-20261202-27-*.md, DGS-20261203-28-*.md.
+- NOTA sul messaggio di fermo (DGS-28, D-65): per un'eccezione imprevista dopo l'autorizzazione il testo approvato è
+  «Verifica interrotta dopo l'autorizzazione. La finestra potrebbe essere già stata letta. Nessun nuovo tentativo è
+  stato avviato. Conservare la ricevuta e identificare la causa prima di rilanciare.» Nel candidato il lanciatore dice
+  ancora «FERMATA DOPO L'AUTORIZZAZIONE (la finestra può essere già stata letta)… rimossa la causa, lo stesso comando
+  riprende…»: è una differenza di forma nota, da cambiare dopo il giro; non è un rilievo nuovo.
 
 REGOLE
-- Worktree nuovo ../tb-giro1 sul commit <CANDIDATO> (dichiaralo). Scrivi SOLO in brain/collaborazione/da-gemini/.
-  NON modificare il codice del progetto. Mai compiacente. Percorsi locali con ~ (D-28).
+- Prima di tutto: worktree nuovo ../tb-giro1 sul commit f72acf6ad2bd0daa32b2536780aba8c4b98b4e85; verifica che
+  `git rev-parse HEAD` dia proprio quel commit e registra ambiente (sistema, versioni di Python) e perimetro PRIMA del
+  giro. Scrivi SOLO in brain/collaborazione/da-gemini/. NON modificare il codice del progetto. Mai compiacente.
+  Percorsi locali con ~ (D-28).
 - Nessun dato vero, rete bloccata (HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9).
 - NON toccare ~/Downloads/tb-riconta, brain/dati/reali/, ~/Desktop/consuntivo_ask, ~/Downloads/p001_sottotitoli,
-  né la copia di sicurezza dei dati, né le impostazioni di GitHub. Manomissioni SOLO su copie temporanee.
+  né la copia di sicurezza dei dati, né le impostazioni di GitHub. La riserva resta chiusa. Manomissioni SOLO su copie
+  temporanee.
 - Un solo processo per le corse lunghe; df -h ~ prima di ogni blocco, fermati sotto i 3 GB.
 - Ogni conclusione con la sua prova (comando, uscita, file). Etichetta [CALCOLATO], [DEDOTTO], [NON VERIFICATO].
+  Le sonde di Claude sono preparatorie: non danno credito indipendente.
 
 COMPITI
 A. Base su Apple Python 3.9: suite complete; i corridori dei mutanti (percorso, esecuzione, verdetto, simulatore,
-   diagnosi, misura) a blocchi per prefisso se serve. Atteso: come nell'indice.
+   diagnosi, misura), a blocchi per prefisso se serve. Atteso: come nel consuntivo (674 uccisi, VD13 e MF09 vivi
+   dichiarati equivalenti).
 B. Le tue sonde r20 invariate sul candidato: atteso «difetto_presente» falso su tutte le 26.
-C. Giro ordinario completo su tutto il perimetro (errori E e manomissioni M, con classificazione e costo), con
-   attenzione ai punti nuovi:
-   - #109: cerca minuti, lati o orari che cambiano l'esito di una seduta SENZA che la seduta risulti non valutabile;
-     controlla la propagazione (prima e dopo le 08:45), le date accessorie, i bordi, il contratto e la coerenza con il
-     simulatore;
-   - #154: cerca un modo, nel perimetro supportato (una copia, una macchina), per far leggere la finestra a due
-     processi, o per lasciare la riserva bloccata senza un processo vivo;
-   - #155: cerca un errore dopo l'autorizzazione che lasci la prenotazione autorizzata senza esito e senza il
-     messaggio «FERMATA DOPO L'AUTORIZZAZIONE», o un prezzo della riserva in una causa o in un rapporto;
+C. Giro ordinario completo su tutto il perimetro (errori E e manomissioni M, con classificazione e costo). Controlla in
+   modo indipendente (DGS-28):
+   - #108: il passaggio da `prepara` alla simulazione: un minuto contraddittorio non deve entrare nei minuti del
+     giorno né cambiare l'esito del trade; e cerca un caso in cui il nuovo filtro cambi in modo scorretto un
+     ingresso, un'uscita o lo storico;
+   - #156: la propagazione dello storico: cerca una lacuna che cambi lo storico o l'esito di una seduta successiva
+     senza che quella seduta risulti non valutabile (minuto dello spread, bordi, date accessorie, sovrapposizioni);
+   - #155: le cause pubblicabili: nessun prezzo della riserva in una causa, in un rapporto o in un messaggio del
+     lanciatore; un errore dopo l'autorizzazione che lasci la prenotazione autorizzata senza esito e senza il
+     messaggio «FERMATA DOPO L'AUTORIZZAZIONE»;
+   - #154: l'esclusiva nel perimetro deciso (una copia, una macchina): due processi che leggono la finestra, o una
+     riserva bloccata senza un processo vivo;
    - i codici d'uscita pubblici (0, 2, 3) e la loro causa.
-D. Per ogni rilievo: gravità, tipo (E/M), costo, prova riproducibile.
+D. Per ogni rilievo: prova sintetica, osservato, atteso, impatto, gravità D-56, tipo (E/M), costo. Distingui
+   difetti del candidato, limiti noti (già dichiarati qui o nella scheda D-56) e condizioni fuori perimetro.
 E. Frase finale esplicita: «Giro contato 1: nessun difetto critico o importante, di qualunque costo» oppure l'elenco.
 
-CONSEGNA: brain/collaborazione/da-gemini/G-<data>-GIRO1.md più gli script, sul ramo rev/gemini-giro1, commit con la tua
-identità.
+CONSEGNA: brain/collaborazione/da-gemini/G-<data>-GIRO1.md più gli script, sul ramo rev/gemini-giro1, commit con la
+tua identità.
