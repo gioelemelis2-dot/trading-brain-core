@@ -8,7 +8,6 @@ Due modalità (DA-26):
 """
 import hashlib
 import math
-import re
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from typing import Dict, Optional, Tuple
@@ -63,6 +62,19 @@ def impronta_cache(cartella_bid: Path, cartella_ask: Path, inizio: date, fine: d
     return impronta.hexdigest()
 
 
+# #155, DGS-27 Q1: nella causa di un file non decodificabile va solo una categoria fissa (con lato e data), mai il testo
+# dell'eccezione, che può contenere prezzi. Le chiavi sono parti dei messaggi di `dukascopy.decodifica`.
+CATEGORIE_DECODIFICA = (("compresso danneggiato", "file compresso danneggiato"), ("troppo grande", "file troppo grande"),
+                        ("non multiplo", "file troncato"), ("fuori dal giorno", "secondi fuori dal giorno"),
+                        ("non allineato", "record non allineato al minuto"), ("minuto ripetuto", "minuto ripetuto"),
+                        ("fuori ordine", "record fuori ordine"), ("volume non finito", "volume non finito"),
+                        ("prezzo non positivo", "prezzo non positivo"), ("OHLC incoerente", "OHLC incoerente"))
+
+
+def categoria_decodifica(messaggio: str) -> str:
+    return next((c for k, c in CATEGORIE_DECODIFICA if k in messaggio), "formato non riconosciuto")
+
+
 class FileDifforme(ValueError):
     """DGS-14 Q1: un file della finestra mancante, non previsto o con byte diversi dal manifesto autorizzato."""
 
@@ -105,10 +117,9 @@ def _leggi_cache(cartella: Path, inizio: date, fine: date, simbolo: str, impront
             except DK.ErroreDati as e:
                 if atteso is None:
                     raise
-                # #155 (DGS-26 Q3): dopo l'autorizzazione un file con i byte del manifesto ma non decodificabile è un
-                # errore d'integrità, quindi l'arresto I; nel motivo nessun prezzo della riserva (#73)
-                motivo = re.sub(r"\d+\.\d+", "#", str(e))
-                raise FileDifforme(f"{lato} {giorno}: file non decodificabile ({motivo})") from None
+                # #155 (DGS-26 Q3, DGS-27 Q1): dopo l'autorizzazione un file con i byte del manifesto ma non
+                # decodificabile è un errore d'integrità, quindi l'arresto I; nella causa solo una categoria fissa
+                raise FileDifforme(f"{lato} {giorno}: file non decodificabile ({categoria_decodifica(str(e))})") from None
             if registrati is not None:                               # #109: anche i record senza scambi
                 registrati[giorno] = _secondi_registrati(dati) if dati else frozenset()
             for t, o, h, l, c, _v in minuti:

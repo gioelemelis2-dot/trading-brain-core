@@ -115,6 +115,21 @@ def _utc(giorno: date, ora: time) -> datetime:
     return datetime.combine(giorno, ora, tzinfo=LONDRA).astimezone(timezone.utc)
 
 
+def quote_eseguibili(b: Quota, a: Quota) -> bool:
+    """#108, D-64 (2): un minuto è eseguibile solo se l'ASK non è sotto il BID su apertura, massimo, minimo e chiusura.
+    In ogni istante ASK ≥ BID: un estremo ASK sotto quello BID è un dato contraddittorio (prima si guardavano solo
+    apertura e chiusura, e un minimo ASK sotto il minimo BID poteva dare un target falso a una vendita)."""
+    return all(x >= y for x, y in zip(a, b))
+
+
+def minuto_dello_spread(g: date, minuti_bid: List[datetime], bid: Dict[datetime, Quota],
+                        ask: Dict[datetime, Quota]) -> Optional[datetime]:
+    """§3: il minuto da cui viene lo spread dello storico, il primo eseguibile dalle 08:30 fra i minuti BID della
+    seduta (in ordine), senza limite superiore. Una sola fonte per il simulatore e per l'esecutore (#156, D-64 (1))."""
+    dalle = _utc(g, time(8, 30))
+    return next((t for t in minuti_bid if t >= dalle and t in ask and quote_eseguibili(bid[t], ask[t])), None)
+
+
 @dataclass
 class Giorno:
     data: date
@@ -140,7 +155,7 @@ def prepara(bid: Dict[datetime, Quota], ask: Dict[datetime, Quota], par: Paramet
     ask_t = set(ask)
 
     def eseguibile(t):
-        return t in ask_t and ask[t][0] >= bid[t][0] and ask[t][3] >= bid[t][3]
+        return t in ask_t and quote_eseguibili(bid[t], ask[t])
     for g in sorted(per_data):
         inizio, fine_or = _utc(g, time(8, 0)), _utc(g, time(8, 0)) + timedelta(minutes=par.or_minuti)
         fine = _utc(g, par.fine_sessione)
@@ -152,9 +167,8 @@ def prepara(bid: Dict[datetime, Quota], ask: Dict[datetime, Quota], par: Paramet
         rif = median(storico_a[-par.sessioni_rif:]) if len(storico_a) >= par.sessioni_rif else None
         spread_prec = [s for s in storico_spread[-par.sessioni_rif:] if s is not None]
         storico_a.append(a)                                     # mediane: solo le sessioni PRECEDENTI
-        inizio_spread = _utc(g, time(8, 30))                    # §3: dalle 08:30, qualunque sia il range
-        primo_eseguibile = [t for t in per_data[g] if t >= inizio_spread and eseguibile(t)][:1]
-        storico_spread.append((ask[primo_eseguibile[0]][0] - bid[primo_eseguibile[0]][0]) if primo_eseguibile else None)
+        t_spread = minuto_dello_spread(g, per_data[g], bid, ask)  # §3: dalle 08:30, qualunque sia il range
+        storico_spread.append((ask[t_spread][0] - bid[t_spread][0]) if t_spread else None)
         if rif is None:
             out.append(Giorno(g, a, alto, basso, False, "meno di 20 sessioni precedenti"))
             continue

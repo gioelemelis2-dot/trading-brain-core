@@ -61,10 +61,11 @@
   ```
   "dati_indispensabili": {"fuso": "Europe/London", "sessione": ["08:00", "16:45"], "lati": ["BID", "ASK"],
                           "barre": "un record per minuto, orario all'inizio del minuto", "regola": "R+",
-                          "tolleranza_minuti": 0, "storia": {"lacune_prima_delle": "08:45", "sedute": 20}}
+                          "tolleranza_minuti": 0, "storia": {"lacune_prima_delle": "08:45", "sedute": 20,
+                                                             "fino_al_minuto_dello_spread": true}}
   ```
   - **Regola R+:** nella sessione, una seduta ha una lacuna se su un lato **manca il record** di un minuto, oppure se un minuto è **senza scambi su un solo lato** mentre l'altro ha scambi. Un minuto senza scambi su entrambi i lati non è una lacuna (il prezzo è fermo e non nasconde tocchi).
-  - **Conseguenza:** la seduta è non valutabile (S e K ignoti); se la lacuna tocca un minuto prima delle 08:45 lo sono anche le 20 sedute successive, il cui storico (range 08:00–08:30, spread dalle 08:30) la comprende. Una lacuna vista nel catalogo prima dell'autorizzazione ferma la richiesta (G); una scoperta leggendo i dati dà «non decidibile», salvo un veto accertato su blocchi completi (#144).
+  - **Conseguenza:** la seduta è non valutabile (S e K ignoti); se la lacuna tocca lo storico lo sono anche le 20 sedute successive. Tocca lo storico una lacuna prima delle 08:45 (range 08:00–08:30), oppure fino al minuto da cui viene lo spread (il primo eseguibile dalle 08:30, anche dopo le 08:45), oppure qualunque lacuna se la seduta non ha minuti eseguibili dalle 08:30 (D-64, #156). Un minuto è eseguibile se l'ASK non è sotto il BID su apertura, massimo, minimo e chiusura (D-64, #108). Una lacuna vista nel catalogo prima dell'autorizzazione ferma la richiesta (G); una scoperta leggendo i dati dà «non decidibile», salvo un veto accertato su blocchi completi (#144).
   - **Costo misurato sullo sviluppo** (`ricevute/2026-12-02-misura-lacune/`): 0 sedute su 754. Sulla riserva: [NON VERIFICATO].
   - Un'altra ipotesi con altri orari o altri ingressi dichiara la propria regola; il codice va adeguato e provato **prima** del sigillo.
 

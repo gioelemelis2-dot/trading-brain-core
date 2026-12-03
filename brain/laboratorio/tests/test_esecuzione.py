@@ -664,6 +664,19 @@ class TestCompletezzaDeiGiorni(Cartella):
         self.assertNotIsInstance(e.exception, C.FileDifforme)
         self.assertIn("danneggiato", str(e.exception))
 
+    def test_155_ogni_errore_della_decodifica_ha_la_sua_categoria(self):
+        # #155, DGS-27 Q1 (03/12, scritto DOPO il codice: dichiarato): ogni messaggio di `dukascopy.decodifica` cade in
+        # una categoria fissa, non in «formato non riconosciuto»; un messaggio nuovo senza categoria fa fallire qui
+        import inspect
+        import re
+        sorgente = inspect.getsource(DK.decodifica)
+        messaggi = re.findall(r'raise ErroreDati\(f"([^"]+)"', sorgente)
+        self.assertEqual(len(messaggi), 10)
+        for m in messaggi:
+            self.assertNotEqual(C.categoria_decodifica(m), "formato non riconosciuto", m)
+        self.assertEqual(len({C.categoria_decodifica(m) for m in messaggi}), 10)          # una per messaggio
+        self.assertEqual(C.categoria_decodifica("qualcosa di nuovo"), "formato non riconosciuto")
+
 class TestCompletezzaPerTerzi(TestCompletezzaDeiGiorni):
     """#63 (R13-B-03): il totale non basta; ogni terzo della sessione deve avere minuti; le vigilie il mattino."""
 

@@ -49,7 +49,8 @@ ALFA_TOTALE = 0.05                                                     # D-38; #
 # D-62, D-63 (#109): la regola di valutabilità di una seduta che questo codice applica; la scheda la dichiara uguale
 DATI_INDISPENSABILI = {"fuso": "Europe/London", "sessione": ["08:00", "16:45"], "lati": ["BID", "ASK"],
                        "barre": "un record per minuto, orario all'inizio del minuto", "regola": "R+",
-                       "tolleranza_minuti": 0, "storia": {"lacune_prima_delle": "08:45", "sedute": 20}}
+                       "tolleranza_minuti": 0, "storia": {"lacune_prima_delle": "08:45", "sedute": 20,
+                                                          "fino_al_minuto_dello_spread": True}}
 BLOCCO = re.compile(r"```json contratto-h003\n(.*?)\n```", re.S)
 DESTINAZIONI = ("test", "verifica")
 ESITI_TECNICI = ("completata", "rapporto rigenerato", "rifiutata per quota", "file difforme")
@@ -172,12 +173,17 @@ def lacune_nei_dati(bid: dict, ask: dict, giorni: List[date], registrati: dict) 
     - «vuoto»: nessun record nella sessione;
     - «record mancante»: manca il record di almeno un minuto;
     - «senza scambi su un solo lato»: un minuto ha il record ma nessuno scambio su questo lato, e scambi sull'altro.
-    Un minuto senza scambi su entrambi i lati non è una lacuna. `prima_delle_0845`: un minuto toccato prima delle 08:45,
-    quindi anche lo storico del segnale (D-62). Scoperte solo leggendo i dati: il catalogo le dava come «dati»."""
+    Un minuto senza scambi su entrambi i lati non è una lacuna. `prima_delle_0845`: un minuto toccato prima delle 08:45.
+    `tocca_lo_storico` (#156, D-64): un minuto toccato prima delle 08:45, oppure fino al minuto da cui viene lo spread
+    dello storico (il primo eseguibile dalle 08:30, che può essere dopo le 08:45), oppure qualunque minuto se la seduta
+    non ha minuti eseguibili dalle 08:30. Scoperte solo leggendo i dati: il catalogo le dava come «dati»."""
     scambi = {"BID": set(), "ASK": set()}
     for lato, minuti in (("BID", bid), ("ASK", ask)):
         for t in minuti:
             scambi[lato].add(t)
+    minuti_bid: Dict[date, List[datetime]] = {}                    # come `orb_londra.prepara`: per data di Londra
+    for t in sorted(bid):
+        minuti_bid.setdefault(t.astimezone(O.LONDRA).date(), []).append(t)
     out = []
     for g in giorni:
         mezzanotte = datetime(g.year, g.month, g.day, tzinfo=timezone.utc)
@@ -197,20 +203,24 @@ def lacune_nei_dati(bid: dict, ask: dict, giorni: List[date], registrati: dict) 
                 causa, toccati = "senza scambi su un solo lato", soli
             else:
                 continue
+            t_spread = O.minuto_dello_spread(g, minuti_bid.get(g, []), bid, ask)
+            spread = None if t_spread is None else int((t_spread - mezzanotte).total_seconds())
             out.append({"giorno": g.isoformat(), "lato": lato, "causa": causa,
-                        "prima_delle_0845": min(toccati) < confine})
+                        "prima_delle_0845": min(toccati) < confine,
+                        "tocca_lo_storico": min(toccati) < confine or spread is None or min(toccati) <= spread})
     return out
 
 
 def non_valutabili(lacune: List[dict], tutte: List[date], giorni_verifica: List[date], storia: int) -> List[date]:
-    """#144 (DGS-22), D-62: una lacuna che tocca un minuto prima delle 08:45 rende non valutabile la sua seduta e le
-    `storia` sedute successive, il cui segnale usa lo storico che la comprende (range 08:00–08:30 e spread dalle 08:30);
-    una lacuna solo dalle 08:45 in poi tocca la sua seduta. Si restituiscono quelle della finestra di verifica."""
+    """#144 (DGS-22), D-62, D-64 (#156): una lacuna che tocca lo storico (prima delle 08:45, o fino al minuto da cui
+    viene lo spread, o in una seduta senza minuti eseguibili dalle 08:30) rende non valutabili la sua seduta e le
+    `storia` sedute successive, il cui segnale usa lo storico che la comprende; ogni altra lacuna tocca solo la sua
+    seduta. Si restituiscono quelle della finestra di verifica."""
     indice = {g: i for i, g in enumerate(tutte)}
     colpite = set()
     for x in lacune:
         i = indice[date.fromisoformat(x["giorno"])]
-        colpite.update(tutte[i:i + storia + 1] if x["prima_delle_0845"] else [tutte[i]])
+        colpite.update(tutte[i:i + storia + 1] if x["tocca_lo_storico"] else [tutte[i]])
     return [g for g in giorni_verifica if g in colpite]
 
 

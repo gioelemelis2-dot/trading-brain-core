@@ -44,7 +44,7 @@ M = {
     "O22 stop della vendita in salto eseguito al livello": [(F, "(max(stop, a[0]) + par.slip_uscita", "(stop + par.slip_uscita")],
     "O23 uscita di fine sessione senza limite di attesa": [(F, "fine <= t < fine + par.attesa_max", "fine <= t")],
     "O24 ingresso in ritardo ammesso": [(F, "elif sessione[0] >= fine_candela + par.attesa_max:", "elif False:")],
-    "O25 spread negativo eseguibile": [(F, "return t in ask_t and ask[t][0] >= bid[t][0] and ask[t][3] >= bid[t][3]",
+    "O25 spread negativo eseguibile": [(F, "return t in ask_t and quote_eseguibili(bid[t], ask[t])",
                                          "return t in ask_t")],
     "O26 costo di riferimento senza lo spread": [(F, "costo = median(spread_prec) + par.commissione", "costo = par.commissione")],
     "O27 festivi inglesi ignorati": [(F, "return festivi_inglesi(anno) | {", "return set() | {")],
@@ -54,7 +54,7 @@ M = {
     "O32 ultimi anni contati male": [(F, 'if x["data"].year > ultimo - anni)', 'if x["data"].year >= ultimo - anni)')],
     "O33 resoconto senza minuti con spread negativo": [(F, "            negativi += sum(", "            negativi += 0 * sum(")],
     "O34 spread di riferimento dalla fine del range (D1 di Gemini)": [
-        (F, "if t >= inizio_spread and eseguibile(t)", "if t >= fine_or and eseguibile(t)")],
+        (F, "minuto_dello_spread(g, per_data[g], bid, ask)", "minuto_dello_spread(g, [t for t in per_data[g] if t >= fine_or], bid, ask)")],
     "O35 once in virgola mobile (D2 di Gemini)": [
         (F, "once = round(par.rischio_usd * MICRO) // round((perdita_allo_stop + par.commissione) * MICRO)",
          "once = int(par.rischio_usd // (perdita_allo_stop + par.commissione))")],
@@ -69,6 +69,13 @@ M = {
         (F, "len(or_t) < par.minuti_or_min * par.or_minuti", "len(or_t) <= par.minuti_or_min * par.or_minuti")],
     "O40 vendita con ASK già allo stop ammessa": [(F, "if a0[0] >= stop:", "if a0[0] > stop:")],
     "O29 festivi spostati ignorati": [(F, "        s.discard(vecchio)\n        s.add(nuovo)", "        pass")],
+    "O41 estremi ASK non controllati (#108)": [(F, "return all(x >= y for x, y in zip(a, b))",
+                                                "return a[0] >= b[0] and a[3] >= b[3]")],
+    "O42 minimo ASK non controllato (#108)": [(F, "return all(x >= y for x, y in zip(a, b))",
+                                               "return all(x >= y for i, (x, y) in enumerate(zip(a, b)) if i != 2)")],
+    "O43 massimo ASK non controllato (#108)": [(F, "return all(x >= y for x, y in zip(a, b))",
+                                                "return all(x >= y for i, (x, y) in enumerate(zip(a, b)) if i != 1)")],
+    "O44 spread cercato da dopo le 08:30 (#156)": [(F, "if t >= dalle and t in ask", "if t > dalle and t in ask")],
 }
 
 
