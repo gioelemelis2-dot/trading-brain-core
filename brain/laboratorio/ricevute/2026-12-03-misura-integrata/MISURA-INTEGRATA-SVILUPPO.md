@@ -28,3 +28,5 @@ regola R+ (D-63, propagazione di D-64): dirette {'solo_BID': 0, 'solo_ASK': 0, '
 - [CALCOLATO] Sullo sviluppo nessun minuto ha l'ASK sotto il BID su apertura, massimo, minimo o chiusura, quindi #108 non cambia nulla qui.
 - [NON VERIFICATO] La frequenza sulla riserva.
 - [DEDOTTO] «Volume riportato zero su entrambi i lati» non dice come si è mosso il prezzo dentro il minuto (DGS-27): R+ li tratta come non lacune per regola decisa (D-63).
+
+**JSON della misura** (03/12, mandato dal titolare): `misura_lacune_1bdbcee.json`, sha256 `7be1516ee57c0632389ad15c7e9453b3f39b8b9c462bc0f03956113d3f6fd847`. Coerente con la trascrizione [CALCOLATO]. Verificato anche dal DGS (DGS-29).

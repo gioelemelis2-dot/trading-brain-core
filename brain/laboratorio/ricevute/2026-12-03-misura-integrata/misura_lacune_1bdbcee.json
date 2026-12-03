@@ -1,0 +1,102 @@
+{
+ "simbolo": "XAUUSD",
+ "inizio": "2023-11-15",
+ "fine": "2026-11-12",
+ "sedute": 754,
+ "feriali_esclusi": 28,
+ "minuti_attesi_per_lato": 395850,
+ "minuti": {
+  "BID": {
+   "scambi": 395828,
+   "fermi": 22,
+   "assenti": 0
+  },
+  "ASK": {
+   "scambi": 395828,
+   "fermi": 22,
+   "assenti": 0
+  }
+ },
+ "senza_scambi_su_un_lato_solo": {
+  "BID": 0,
+  "ASK": 0
+ },
+ "file": {
+  "BID": {
+   "mancanti": 0,
+   "vuoti": 0
+  },
+  "ASK": {
+   "mancanti": 0,
+   "vuoti": 0
+  }
+ },
+ "fermi_su_entrambi_i_lati": 22,
+ "contraddittori": {
+  "minuti": 0,
+  "sedute": 0,
+  "solo_estremi": 0
+ },
+ "R": {
+  "dirette": {
+   "solo_BID": 0,
+   "solo_ASK": 0,
+   "entrambi": 0
+  },
+  "prima_delle_0845": 0,
+  "tocca_lo_storico": 0,
+  "propagate": 0,
+  "totale_non_valutabili": 0,
+  "percentuale_non_valutabili": "0,0%",
+  "fasce_minuti_per_lato": {
+   "1": 0,
+   "2-5": 0,
+   "6-30": 0,
+   "31+": 0
+  },
+  "dirette_per_anno": {}
+ },
+ "S": {
+  "dirette": {
+   "solo_BID": 0,
+   "solo_ASK": 0,
+   "entrambi": 5
+  },
+  "prima_delle_0845": 1,
+  "tocca_lo_storico": 1,
+  "propagate": 20,
+  "totale_non_valutabili": 25,
+  "percentuale_non_valutabili": "3,3%",
+  "fasce_minuti_per_lato": {
+   "1": 4,
+   "2-5": 4,
+   "6-30": 2,
+   "31+": 0
+  },
+  "dirette_per_anno": {
+   "2023": 1,
+   "2024": 1,
+   "2025": 2,
+   "2026": 1
+  }
+ },
+ "Rpiu": {
+  "dirette": {
+   "solo_BID": 0,
+   "solo_ASK": 0,
+   "entrambi": 0
+  },
+  "prima_delle_0845": 0,
+  "tocca_lo_storico": 0,
+  "propagate": 0,
+  "totale_non_valutabili": 0,
+  "percentuale_non_valutabili": "0,0%",
+  "fasce_minuti_per_lato": {
+   "1": 0,
+   "2-5": 0,
+   "6-30": 0,
+   "31+": 0
+  },
+  "dirette_per_anno": {}
+ }
+}
