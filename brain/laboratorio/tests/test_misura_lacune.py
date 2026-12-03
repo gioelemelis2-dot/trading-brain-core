@@ -50,19 +50,64 @@ class TestMisura(unittest.TestCase):
     def tearDown(self):
         self._t.cleanup()
 
-    def riscrivi(self, lato, g, togli=(), fermi=()):
-        """Il file del giorno g con i minuti `togli` senza record e i minuti `fermi` con volume zero."""
+    def riscrivi(self, lato, g, togli=(), fermi=(), minimo_sotto=(), apertura_sotto=()):
+        """Il file del giorno g con i minuti `togli` senza record e i minuti `fermi` con volume zero. Solo per l'ASK:
+        `minimo_sotto` e `apertura_sotto`, minuti con il minimo o l'apertura sotto quelli BID (dati contraddittori)."""
         spread = 0 if lato == "BID" else MS.SPREAD
         grezzo = b""
         for s, o, c, lo, hi, v in MS._minuti(g, True):
             if s in togli:
                 continue
-            grezzo += DK.RECORD.pack(s, o + spread, c + spread, lo + spread, hi + spread, 0.0 if s in fermi else v)
+            lo2 = lo - 100 if s in minimo_sotto else lo + spread
+            o2 = o - 100 if s in apertura_sotto else o + spread
+            grezzo += DK.RECORD.pack(s, o2, c + spread, min(lo2, o2), hi + spread, 0.0 if s in fermi else v)
         cartella = "XAUUSD" if lato == "BID" else "XAUUSD_ASK"
         (self.cache / cartella / f"{g.isoformat()}.bi5").write_bytes(lzma.compress(grezzo, format=lzma.FORMAT_ALONE))
 
     def misura(self, inizio=INIZIO, fine=FINE):
         return ML.misura(self.cache, "XAUUSD", inizio, fine)
+
+    # D-64 (3), DGS-27: integrazione sullo stesso sviluppo. R+ si conta minuto per minuto confrontando i due lati; la
+    # propagazione è quella di D-64 (1): fino al minuto da cui viene lo spread dello storico. Minuti contraddittori:
+    # ASK sotto il BID su apertura, massimo, minimo o chiusura (confronto solo interno; uscita a soli conteggi).
+    def test_rpiu_fermi_negli_stessi_minuti_non_sono_lacune(self):
+        g = self.sedute[10]
+        for lato in ("BID", "ASK"):
+            self.riscrivi(lato, g, fermi={locale(g, 10, 0)})
+        m = self.misura()
+        self.assertEqual(m["S"]["totale_non_valutabili"], 1)
+        self.assertEqual(m["Rpiu"]["totale_non_valutabili"], 0)
+        self.assertEqual(m["fermi_su_entrambi_i_lati"], 1)
+        self.assertEqual(m["minuti"]["BID"]["senza_scambi_su_un_lato_solo"], 0)
+
+    def test_rpiu_fermi_sfalsati_sono_lacune(self):
+        g = self.sedute[10]
+        self.riscrivi("BID", g, fermi={locale(g, 10, 0)})
+        self.riscrivi("ASK", g, fermi={locale(g, 10, 1)})
+        m = self.misura()
+        self.assertEqual(m["Rpiu"]["dirette"], {"solo_BID": 0, "solo_ASK": 0, "entrambi": 1})
+        self.assertEqual((m["Rpiu"]["totale_non_valutabili"], m["Rpiu"]["tocca_lo_storico"]), (1, 0))
+        self.assertEqual(m["minuti"]["BID"]["senza_scambi_su_un_lato_solo"], 1)
+        self.assertEqual(m["minuti"]["ASK"]["senza_scambi_su_un_lato_solo"], 1)
+        self.assertEqual(m["fermi_su_entrambi_i_lati"], 0)
+
+    def test_rpiu_propagazione_fino_al_minuto_dello_spread(self):
+        g = self.sedute[10]
+        fermi = {locale(g, 8, k) for k in range(30, 45)}                # 08:30–08:44 fermi su entrambi i lati
+        self.riscrivi("BID", g, fermi=fermi)
+        self.riscrivi("ASK", g, fermi=fermi, togli={locale(g, 8, 45)})    # e il record ASK delle 08:45 manca
+        m = self.misura()
+        self.assertEqual(m["Rpiu"]["prima_delle_0845"], 0)
+        self.assertEqual(m["Rpiu"]["tocca_lo_storico"], 1)
+        self.assertEqual(m["Rpiu"]["totale_non_valutabili"], 21)
+        self.assertEqual(m["R"]["totale_non_valutabili"], 1)               # la lettura R di prima: solo la seduta
+
+    def test_minuti_contraddittori_contati(self):
+        g, h = self.sedute[10], self.sedute[20]
+        self.riscrivi("ASK", g, minimo_sotto={locale(g, 10, 0)})           # solo un estremo: nuovo con #108
+        self.riscrivi("ASK", h, apertura_sotto={locale(h, 11, 0)})          # apertura: era già non eseguibile
+        m = self.misura()
+        self.assertEqual(m["contraddittori"], {"minuti": 2, "sedute": 2, "solo_estremi": 1})
 
     def test_dati_completi_nessuna_lacuna(self):
         m = self.misura()
