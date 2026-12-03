@@ -1,0 +1,10 @@
+M00 copia non mutata: suite verde
+UCCISO EV82 propagazione sempre di 20 sedute (#109, D-62)
+UCCISO CR03 testo libero dell eccezione nella causa (#155, DGS-27)
+UCCISO CR05 categoria sempre di riserva (#155, DGS-27)
+UCCISO EV93 lacuna fino al minuto dello spread non propagata (#156)
+UCCISO EV94 seduta senza minuto dello spread non propagata (#156)
+UCCISO EV95 propagazione ancora dal solo confine delle 08:45 (#156)
+
+6/6 mutanti uccisi (3.13.18); equivalenti dichiarati vivi: 0
+rc=0
