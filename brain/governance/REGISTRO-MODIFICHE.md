@@ -1719,3 +1719,13 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   Tutti corretti prima dell'invio.
 - **Da fare dal titolare:** integrazione della misura sul Mac (D-64, 3).
 - **Misura integrata sullo sviluppo** (D-64, 3), eseguita dal titolare su `1bdbcee`, codice 0. Su ciascun lato i 22 minuti senza scambi sono tutti su entrambi i lati (0 su un lato solo): **R+ scarta 0 sedute su 754**; 0 minuti contraddittori; S 25 su 754, come il 02/12. Ricevuta: `ricevute/2026-12-03-misura-integrata/`. Prima del giro buono, il titolare aveva rimandato per sbaglio il `cat` del file del 02/12 da una copia ferma a `5f69870` (senza l'integrazione): visto dal formato, nessun numero usato.
+
+## 2026-12-03 · v2.32 (DGS-28)
+
+- **DGS-28** archiviato con il suo script: candidato `f72acf6` tecnicamente pronto per il congelamento per la revisione; manca la decisione del titolare sul perimetro D-56. Approvata la forma prudente del messaggio di fermo.
+- Lo **script del DGS** gira sul pacchetto 24 su 3.13 e 3.9 con lo stesso consuntivo.
+- Il DGS ha ricevuto la versione del messaggio 24 senza la misura integrata («il nuovo conteggio sul Mac manca»): l'esito va mandato nel prossimo messaggio.
+- **Correzioni documentali:** modello H-003 (frase su R+), rettifica datata di D-63.
+- **Sonde nuove** (`ricevute/2026-12-03-dgs28/`):
+  - #108 da `prepara` all'esito del trade: prima +1,413 R per un target falso invece di −0,118 R; sul candidato −0,118 R;
+  - concordanza delle due regole «eseguibile»: 324 casi, 0 discordanze.
