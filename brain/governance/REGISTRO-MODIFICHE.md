@@ -1718,3 +1718,4 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - la sonda di #108 calcolava «eseguibile» con la regola vecchia.
   Tutti corretti prima dell'invio.
 - **Da fare dal titolare:** integrazione della misura sul Mac (D-64, 3).
+- **Misura integrata sullo sviluppo** (D-64, 3), eseguita dal titolare su `1bdbcee`, codice 0. Su ciascun lato i 22 minuti senza scambi sono tutti su entrambi i lati (0 su un lato solo): **R+ scarta 0 sedute su 754**; 0 minuti contraddittori; S 25 su 754, come il 02/12. Ricevuta: `ricevute/2026-12-03-misura-integrata/`. Prima del giro buono, il titolare aveva rimandato per sbaglio il `cat` del file del 02/12 da una copia ferma a `5f69870` (senza l'integrazione): visto dal formato, nessun numero usato.
