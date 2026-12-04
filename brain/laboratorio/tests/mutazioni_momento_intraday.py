@@ -35,8 +35,8 @@ MUTANTI = [
     ("MI19 ingresso alla chiusura del minuto", "prezzo_ingresso = ask[0] if direzione == 1 else bid[0]", "prezzo_ingresso = ask[3] if direzione == 1 else bid[3]"),
     ("MI20 uscita alla chiusura del minuto", "prezzo_uscita = bid[0] if direzione == 1 else ask[0]", "prezzo_uscita = bid[3] if direzione == 1 else ask[3]"),
     ("MI21 prezzo a E mancante non controllato", "        if medio is None:\n", "        if False:\n"),
-    ("MI22 senza uscita trattato come chiuso a zero", "        if uscita is None:\n            out.append(Esito(g, \"senza_uscita\"",
-     "        if uscita is None:\n            uscita = t_ingresso\n            out.append(Esito(g, \"senza_uscita\""),
+    ("MI22 senza uscita con un'uscita inventata a prezzo d'ingresso", 'out.append(Esito(g, "senza_uscita", direzione, predittore, t_ingresso, prezzo_ingresso))',
+     'out.append(Esito(g, "senza_uscita", direzione, predittore, t_ingresso, prezzo_ingresso, t_ingresso, prezzo_ingresso, 0.0))'),
 ]
 
 
