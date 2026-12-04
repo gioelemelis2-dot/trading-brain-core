@@ -1,4 +1,4 @@
-# Aggiunte proposte al modello di scheda H-003 · 04/12/2026 · PROPOSTA di Claude, da approvare
+# Aggiunte proposte al modello di scheda H-003 · 04/12/2026 · **APPROVATE dal titolare (D-68) e applicate** a `MODELLO-SCHEDA-H-003.md`
 
 **Perché.** La valutazione del 03/12 (`piano/VALUTAZIONE-IDEE-RICERCA-SPAZIO-AUTOMIGLIORAMENTO.md`) e D-67. Il modello ha già §0 «Origine e contaminazione» e §10 «Casi d'oro»: le aggiunte si innestano lì. Nulla di questo tocca il codice del candidato congelato.
 

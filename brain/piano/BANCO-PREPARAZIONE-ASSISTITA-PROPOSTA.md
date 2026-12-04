@@ -20,7 +20,7 @@
 | Errori che cambiano un'operazione | confronto con la «verità» della busta su un banco di giornate inventate |
 | Minuti del titolare | tempo per rispondere alle domande e controllare l'elenco |
 
-**Criteri di successo della preparazione assistita** (proposta, da fissare prima della prova):
+**Criteri di successo della preparazione assistita** (fissati dal titolare il 04/12, D-68, prima della prova):
 - almeno 6 ambiguità su 7 trovate;
 - al massimo 1 falso allarme sulle fonti pulite;
 - 0 scelte silenziose;

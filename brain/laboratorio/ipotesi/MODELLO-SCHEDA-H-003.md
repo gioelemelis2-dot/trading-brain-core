@@ -1,6 +1,6 @@
 # Modello di scheda per H-003 (e ipotesi successive)
 
-**Stato del modello:** bozza di Claude, 16/11/2026. **Non ancora approvato nel suo insieme.** Il 19/11/2026 il titolare ha approvato e fatto applicare tre parti, nel testo di DGS-10 §3 (D-32): §0 «Provenienza» (G), §2 «Stato della finestra» (H) e §11 «Tracciabilità dei giri» (F). Le altre modifiche proposte (A–E, I, J) restano in `MODELLO-SCHEDA-H-003-BOZZA-P3.md` e in DGS-10. Il 19–20/11 il titolare ha preso le decisioni che le riguardano (D-35 esiti, D-36 screening, D-37 minimi e anni, D-42 obiettivo, D-43 code). **Il 20/11 è stata applicata solo la clausola sulle code (D-43, §5);** il testo delle altre si integra dopo la risposta del DGS al messaggio 10. Non contiene nessuna idea: la parte «Ipotesi» la scrive l'utente.
+**Stato del modello:** bozza di Claude, 16/11/2026. **Non ancora approvato nel suo insieme.** Il 19/11/2026 il titolare ha approvato e fatto applicare tre parti, nel testo di DGS-10 §3 (D-32): §0 «Provenienza» (G), §2 «Stato della finestra» (H) e §11 «Tracciabilità dei giri» (F). Le altre modifiche proposte (A–E, I, J) restano in `MODELLO-SCHEDA-H-003-BOZZA-P3.md` e in DGS-10. Il 19–20/11 il titolare ha preso le decisioni che le riguardano (D-35 esiti, D-36 screening, D-37 minimi e anni, D-42 obiettivo, D-43 code). **Il 20/11 è stata applicata solo la clausola sulle code (D-43, §5);** il testo delle altre si integra dopo la risposta del DGS al messaggio 10. **Il 04/12 sono state applicate le aggiunte A–F di D-67** (D-68; proposta in `MODELLO-SCHEDA-H-003-AGGIUNTE-D67-PROPOSTA.md`): famiglia di meccanismo e «che cosa ha visto chi propone» al §0, controllo di fattibilità al §0-bis, stato «in attesa di banco», doppia lettura indipendente al §10, scelte non prese dalla fonte al §12. Non contiene nessuna idea: la parte «Ipotesi» la scrive l'utente.
 **Da dove viene:** struttura di H-002 v3.1, più le lezioni pagate con H-002:
 - la soglia IA-02 (`governance/IMPEGNI-ANTICIPATI.md`);
 - il difetto DGS-03 (uscita scelta guardando il futuro, #42);
@@ -18,10 +18,26 @@
 # H-003 v1 · [DA COMPILARE: titolo in una riga]
 
 **Stato:** bozza; **da sigillare** solo alle condizioni del §11.
+- **Stato «in attesa di banco» (D-68, aggiunta E).** La scheda può fermarsi prima del sigillo in questo stato, dicendo che cosa manca: dati, precisione temporale, numero minimo di trade (D-37), altro mercato, strumenti del simulatore. Non conta come prova e non entra nel registro delle prove finché non viene provata. [DA COMPILARE se applicabile.]
 
 ## 0. Origine e contaminazione (OBBLIGATORIO, prima di tutto il resto)
 - **Chi ha avuto l'idea, quando, guardando cosa:** [DA COMPILARE: persona, data, strumento (es. TradingView), mercato, **periodo esatto guardato**].
   - Guardare solo dal 15/11/2023 in avanti. Uno sguardo a grafici dal 2005 al 31/10/2023 va dichiarato qui. Se riguarda l'idea, la riserva per questa ipotesi è compromessa.
+- **Famiglia di meccanismo (OBBLIGATORIO, D-68, aggiunta A).** Una sola, dall'elenco chiuso (si allunga solo con una decisione): [DA COMPILARE]
+
+  | Codice | Famiglia |
+  |---|---|
+  | F1 | rottura di un intervallo (d'apertura, di sessione, notturno) |
+  | F2 | momento (intraday o di serie storica) |
+  | F3 | ritorno alla media |
+  | F4 | stagionalità oraria o di calendario |
+  | F5 | microstruttura e aste |
+  | F6 | notizie e annunci |
+  | F7 | relazioni fra mercati |
+
+  - La assegnano **due modelli diversi**, ciascuno senza vedere l'altro; se non concordano decide il titolare. Registrare entrambe le assegnazioni.
+  - Le varianti della stessa famiglia si contano insieme nel registro unico delle prove; una famiglia già provata rende il metro più severo per le nuove varianti.
+- **Che cosa ha visto chi propone (D-68, aggiunta B).** Oltre al periodo esatto guardato: fonti lette; screening precedenti della stessa famiglia; grafici e risultati visti, e da chi; data. [DA COMPILARE] Se chi propone ha visto risultati dello sviluppo per la stessa famiglia, lo sviluppo **non** conta come prova pulita: la scheda lo dice e la potenza si calcola sulla sola riserva e sulla prova in avanti.
 - **Chi ha scritto la scheda:** [DA COMPILARE]. Il revisore che giudica l'idea (il DGS, Gemini) **non** può esserne anche l'autore.
 - **Esplorazioni già fatte sugli stessi dati** (`studi/REGISTRO-ESPLORAZIONI.md`):
   - E-001 sessioni;
@@ -36,6 +52,19 @@
 
   Separare gli elementi ereditati dalle aggiunte del titolare. Collegare esplorazioni pregresse, eventuale dipendenza da H-002, voci di N e censimento del mercato.
 - **Revisore (DGS-10 §3 G).** Per il revisore dichiarare i contributi alla progettazione e le informazioni ricevute prima del fascicolo congelato. Chi ha scelto la variante non firma il giudizio indipendente su quella scheda. In caso di esposizione passiva a dettagli rilevanti, dichiarare quali giudizi restano indipendenti e affidare gli altri a un revisore idoneo.
+
+## 0-bis. Controllo di fattibilità (OBBLIGATORIO prima di coinvolgere il titolare; D-68, aggiunta F)
+
+| Domanda | Risposta richiesta |
+|---|---|
+| Abbiamo i dati? | mercato, lati, periodo, risoluzione: [DA COMPILARE] |
+| La risoluzione basta? | per esempio: la regola dipende dall'ordine dei prezzi dentro un minuto? Con barre al minuto non è decidibile (#108): [DA COMPILARE] |
+| Il numero di trade raggiunge i minimi di D-37 (300 trade, 200 sedute)? | stima e incertezza: [DA COMPILARE] |
+| I costi sono misurabili? | spread dai dati; slittamento solo dalla demo: [DA COMPILARE] |
+| Il simulatore lo sa fare? | se no, lavoro mancante: [DA COMPILARE] |
+| Regole del broker e di FTMO? | orari, notizie, weekend: [DA COMPILARE] |
+
+Se una risposta è «no», la scheda va nello stato «in attesa di banco».
 
 ## 1. Ipotesi
 [DA COMPILARE: una frase che possa risultare falsa.] Esempio di forma: «Dopo X, il prezzo fa Y più spesso di quanto serva a pagare i costi.»
@@ -148,6 +177,15 @@ Almeno [DA COMPILARE, minimo 10] giornate inventate con il risultato calcolato a
 
 Ognuna diventa un test che il simulatore e la replica indipendente devono riprodurre (modello: proposta v3.2 §B).
 
+**Doppia lettura indipendente (OBBLIGATORIO prima del sigillo; D-68, aggiunta C).**
+1. Due modelli diversi traducono la **stessa fonte** in regole eseguibili, ciascuno senza vedere l'altro.
+2. Le due versioni girano sul banco di giornate inventate (`laboratorio/studi/doppia_lettura.py`, `giornate_limite`), che contiene i casi limite tipici: rottura toccata e rientrata, stop e target nello stesso minuto, apertura con salto, minuto senza scambi, ASK sotto BID, cambio dell'ora legale, mezza giornata. Si aggiungono le giornate proprie della scheda.
+3. Ogni giornata in cui le due versioni agiscono diversamente è un'ambiguità trovata, con il suo esempio minimo.
+4. Per ogni ambiguità si cerca la risposta nella fonte; se manca va al titolare, con una riga di domanda e l'esempio.
+5. Ogni ambiguità decisa diventa un **caso d'oro** di questa sezione.
+
+Limite dichiarato: due letture che sbagliano nello stesso modo non si accorgono dell'errore; per questo i modelli devono essere diversi.
+
 ## 11. Sigillo e regola d'uscita (OBBLIGATORIO, proposta v3.2 §C)
 Il sigillo si fa solo quando **tutte** queste condizioni sono vere, ognuna con una prova scritta:
 1. ogni `[DA COMPILARE]` e `[DA SCEGLIERE]` è deciso dall'utente;
@@ -165,7 +203,10 @@ Il sigillo si fa solo quando **tutte** queste condizioni sono vere, ognuna con u
 **Prima del sigillo nessuno esegue la strategia sui dati veri**, né lo sviluppo né la riserva: è la lezione dell'incidente del 14/11 (#41). Le prove si fanno solo su dati inventati.
 
 ## 12. Controlli prima del sigillo (OBBLIGATORIO)
-- [ ] §0 compilato, con il periodo esatto guardato e chi ha guardato
+- [ ] §0 compilato, con il periodo esatto guardato e chi ha guardato, la famiglia assegnata da due modelli e che cosa ha visto chi propone
+- [ ] controllo di fattibilità del §0-bis con tutte le risposte
+- [ ] doppia lettura indipendente fatta, ambiguità risolte e trasformate in casi d'oro (§10)
+- [ ] **elenco delle scelte non prese dalla fonte** (D-68, aggiunta D): ogni scelta interpretativa che non viene dalla fonte né da una decisione del titolare, con che cosa si è scelto, perché e quale caso d'oro la fissa. Il titolare vede l'elenco completo, anche le scelte ritenute innocue; una scheda con scelte non elencate non si sigilla
 - [ ] meccanismo e falsificazione scritti (§1)
 - [ ] nessuna regola guarda il futuro, nemmeno l'assenza di quotazioni (§4)
 - [ ] potenza stimata a +0,25 R con procedura congelata e controllo di fattibilità su σ (§8)

@@ -1,0 +1,91 @@
+# H-003 v0 · I-03 · Momento intraday sull'oro: il resto della giornata predice l'ultimo tratto · BOZZA di Claude, 04/12/2026
+
+**Stato:** bozza di lavoro (D-68: I-03 è la prima idea scelta dal titolare). Compilata sul modello `MODELLO-SCHEDA-H-003.md` con le aggiunte A–F. **Non è sigillabile**: restano le scelte segnate [DA SCEGLIERE], i casi d'oro, la doppia lettura, la procedura di potenza (requisito 3 dell'ultimo lotto) e la certificazione della macchina (D-33). **Nessun dato è stato toccato per scriverla.** Nessun lavoro sui dati prima della certificazione della macchina.
+
+## 0. Origine e contaminazione
+
+- **Chi ha avuto l'idea, quando, guardando cosa:** Claude, 03–04/12/2026, nel catalogo D-67 (`CATALOGO-IDEE-D67.md`). Fonti lette: riassunti pubblici di Baltussen, Da, Lammers, Martens, «Hedging demand and market intraday momentum», *Journal of Financial Economics* 142 (2021), su IDEAS/RePEc. Il testo completo **non** è stato letto (sito non raggiungibile da questo ambiente il 04/12). Nessun grafico né dato dell'oro guardato da Claude per questa idea.
+- **Famiglia di meccanismo:** **F2, momento intraday** [assegnazione di Claude]. Serve la seconda assegnazione da un altro modello, senza vedere questa [DA FARE].
+- **Che cosa ha visto chi propone:**
+  - risultati di H-002 sullo sviluppo (famiglia F1, rottura d'intervallo): noti, ma di un'altra famiglia;
+  - **E-001 (14/11, studio delle sessioni, sviluppo dal 13/11/2025 al 12/11/2026):** ha guardato la «stessa direzione» fra sessioni e la volatilità per ora. Esito: nessuna struttura direzionale chiaramente diversa dal caso; un indizio debole, Londra nella stessa direzione di Tokyo (56,2% contro 50,4% casuale), non significativo con molti confronti. **È un'esplorazione della stessa famiglia (persistenza della direzione nella giornata) sull'ultimo anno dello sviluppo.** Conseguenza proposta: quell'anno non conta come prova pulita; il taglio E-001 entra in N (§7);
+  - nessuno screening precedente su I-03.
+- **Chi ha scritto la scheda:** Claude. Il DGS scrive le obiezioni e rivede la probabilità a priori (D-68); per questo non può firmare il giudizio indipendente sulla scheda.
+- **Provenienza:** da registrare in `PROVENIENZA-IDEE.md` come idea da letteratura accademica, con l'articolo come fonte [DA FARE].
+
+## 0-bis. Controllo di fattibilità
+
+| Domanda | Risposta |
+|---|---|
+| Abbiamo i dati? | Sì: XAUUSD Dukascopy, candele da 1 minuto BID e ASK, giornata intera, sviluppo dal 15/11/2023. |
+| La risoluzione basta? | Sì: ingresso e uscita a orari fissi, nessuna regola dipende dall'ordine dei prezzi dentro un minuto (non c'è stop intraday nella variante base). |
+| Trade sufficienti (D-37: 300 trade, 200 sedute)? | Circa uno per seduta: ~1.000 in 1.000 sedute se si entra ogni giorno; ~900 se si saltano i giorni con il primo tratto quasi piatto [STIMA]. Sopra i minimi. |
+| Costi misurabili? | Spread dai dati BID/ASK al minuto d'ingresso e d'uscita; slittamento solo dalla demo. Un'operazione di 30 minuti paga lo spread intero contro un movimento atteso piccolo: è il rischio principale dell'idea. |
+| Il simulatore lo sa fare? | **No.** Serve un simulatore nuovo: ingresso a orario, uscita a orario, niente range né stop; sessione diversa da H-002, quindi anche `dati_indispensabili` e la regola delle lacune vanno riscritti e provati. Lavoro medio-alto, in TDD. |
+| Regole del broker e di FTMO? | Operazione dentro la giornata, niente notte né weekend. Notizie: gli annunci delle 14:00 di New York (FOMC) cadono dopo la finestra se si chiude alle 13:30; quelli delle 08:30 cadono nel tratto predittore, non nel trade. Da verificare sul regolamento FTMO in vigore [DA FARE]. |
+
+Esito: fattibile, con un simulatore nuovo. Non è «in attesa di banco».
+
+## 1. Ipotesi
+
+«Sull'oro, nei giorni in cui il rendimento dal riferimento di chiusura precedente fino a 30 minuti prima della chiusura di riferimento è positivo (negativo), il rendimento degli ultimi 30 minuti è positivo (negativo) più spesso e in misura maggiore di quanto serva a pagare lo spread.»
+- **Meccanismo:** chi ha venduto opzioni e copre il gamma negativo deve comprare quando il prezzo sale e vendere quando scende, e lo fa soprattutto verso la chiusura; il flusso spinge nella direzione del resto della giornata (Baltussen e altri, 2021, dai riassunti).
+- **Che cosa la renderebbe falsa:** R medio netto ≤ 0 nella verifica, o L ≤ +0,20 R secondo D-31.
+- **Punto debole dichiarato:** la definizione esatta di predittore e intervallo predetto per le materie prime va presa dal testo dell'articolo, non dai riassunti [DA VERIFICARE nel testo].
+
+## 2. Dati
+
+- Come il modello: XAUUSD Dukascopy 1 minuto, BID e ASK; sviluppo dal 15/11/2023 al 12/11/2026; verifica su una finestra della riserva assegnata dal registro; esecuzioni solo su minuti eseguibili (ASK non sotto BID su apertura, massimo, minimo e chiusura).
+- **Dati indispensabili:** [DA COMPILARE dopo le scelte del §3]. La regola R+ di H-002 è scritta per la sessione 08:00–16:45 di Londra; qui servono i minuti del tratto predittore e della finestra del trade. Il codice va adeguato e provato prima del sigillo.
+
+## 3. Definizioni [DA SCEGLIERE con il titolare, dopo la lettura del testo]
+
+| Scelta | Opzioni | Proposta di Claude |
+|---|---|---|
+| Chiusura di riferimento | (a) fissaggio del COMEX alle 13:30 di New York; (b) chiusura del future alle 17:00 di New York; (c) chiusura di Londra alle 16:30 | (a): è il momento in cui si concentrano le coperture sul future, ed è quello che un articolo sui futures usa con più probabilità [DA VERIFICARE nel testo] |
+| Tratto predittore | dalla chiusura di riferimento del giorno prima fino a 30 minuti prima di quella di oggi; oppure solo il primo tratto della seduta | il primo, se il testo lo conferma |
+| Prezzo per i rendimenti | BID, oppure punto medio fra BID e ASK | il punto medio per il segnale; BID e ASK veri per l'esecuzione |
+| Giorni piatti | entrare sempre o saltare i giorni con predittore sotto una soglia | entrare sempre (nessun parametro in più, più trade) |
+
+Fuso: America/New_York per gli orari di riferimento, con il cambio d'ora americano (diverso da quello europeo per alcune settimane l'anno: caso d'oro obbligatorio).
+
+## 4. Regole (bozza, variante base)
+
+1. Al minuto T − 30 (T = chiusura di riferimento) si calcola il rendimento del tratto predittore con prezzi già noti.
+2. Se è positivo si compra all'ASK del minuto T − 30; se è negativo si vende al BID; se è zero non si opera.
+3. Si esce al minuto T: l'acquisto al BID, la vendita all'ASK. Se manca la quotazione, alla **prima successiva** (mai a una precedente), entro [DA COMPILARE] minuti.
+4. Un trade al giorno. Nessuno stop intraday nella variante base.
+
+## 5. Costi e dimensione
+
+- Spread dai dati; commissione del conto [DA COMPILARE]; slittamento [DA COMPILARE]; stress +50% dei costi.
+- **Unità R senza stop:** il modello (DGS-12 §2) chiede, per una posizione senza stop, l'esposizione come perdita di scenario ÷ budget di rischio fissato all'ingresso. Proposta: 1 R = una misura della volatilità di 30 minuti nota all'ingresso (per esempio la mediana dei movimenti assoluti degli ultimi 20 giorni nella stessa finestra), dichiarata e congelata. [DA SCEGLIERE]
+- **Esposizione alle code:** il salto peggiore plausibile in 30 minuti, misurato sullo sviluppo autorizzato [DA COMPILARE].
+
+## 6–7. Metriche, prove e N
+
+- Metriche come il modello. In più: confronto con «stessa operazione in direzione casuale» e con «compro sempre negli ultimi 30 minuti».
+- **Varianti:** al massimo 2, da dichiarare al sigillo [DA SCEGLIERE].
+- **N:** prove del registro unico (H-002 compresa) **più E-001** (stessa famiglia).
+
+## 8. Criteri
+
+Quelli del modello (D-31, D-35, D-36, D-37, D-42), senza modifiche. Potenza [CALCOLATO, catalogo D-67, normale, solo metro]: con ~900 trade e σ = 1,0 R, 32,3% a +0,25 R e 85,1% a +0,30 R; sotto il 50% richiesto allo screening a +0,25 R. **σ = 1,0 R è una stima:** se la dispersione vera per trade è più alta, la potenza scende. Va misurata con la procedura congelata (requisito 3).
+
+## 9. Limiti noti
+
+- Le prove pubblicate sono su futures, non su un CFD al dettaglio: orari, costi e liquidità possono differire.
+- Il vantaggio medio per trade negli studi è piccolo rispetto alla dispersione; +0,25 R per trade è probabilmente più di quanto suggeriscano [STIMA, da verificare con le cifre del testo].
+- Un'idea pubblicata dal 2021 può essersi indebolita dopo la pubblicazione.
+
+## 10. Casi d'oro e doppia lettura [DA FARE]
+
+Casi minimi da calcolare a mano: predittore positivo e negativo; predittore esattamente zero; minuto d'ingresso senza scambi; uscita senza quotazione (prima successiva); ASK sotto BID all'ingresso; settimane in cui l'ora legale americana ed europea non coincidono; mezza giornata (vigilie americane); giorno festivo americano con Londra aperta.
+
+## Lavoro che segue (proposta)
+
+1. Lettura del testo dell'articolo per le cifre sull'oro e la definizione esatta (chiesta al DGS nel messaggio 26).
+2. Obiezioni vere e probabilità a priori dal DGS.
+3. Seconda assegnazione della famiglia da un altro modello.
+4. Scelte del §3 e §5 dal titolare.
+5. Simulatore nuovo in TDD, solo su dati inventati, con i casi d'oro e la doppia lettura.

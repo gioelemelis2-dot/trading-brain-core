@@ -1757,3 +1757,11 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Cruscotto «Trading Brain oggi»** (spazio di lavoro v0, sola lettura): istantanea dei registri, nessun comando né credenziale. Copia dei dati e della pagina con impronte in `laboratorio/ricevute/2026-12-04-cruscotto/`.
 - Rapporto di Gemini del giro contato 1: il ramo `rev/gemini-giro1` non c'è ancora (controllato alle 00:04 e alle 00:09 UTC).
 - Il codice del candidato congelato `f72acf6` non è stato toccato.
+
+## 2026-12-04 · v2.35 (D-68: le quattro scelte del titolare; modello H-003 aggiornato; bozza della scheda I-03; messaggio 26)
+
+- **D-68** in `governance/DECISIONI.md`: approvate con «ok procedi» le quattro raccomandazioni del riepilogo del mattino (prima I-03, poi I-04 e I-02; aggiunte A–F; criteri del banco della preparazione assistita; obiezioni e probabilità a priori al DGS).
+- **Modello H-003** (`laboratorio/ipotesi/MODELLO-SCHEDA-H-003.md`): applicate le aggiunte A–F (§0 famiglia e che cosa ha visto chi propone; §0-bis controllo di fattibilità; stato «in attesa di banco»; §10 doppia lettura; §12 scelte non prese dalla fonte). La proposta è segnata come approvata.
+- **Bozza della scheda I-03** (`laboratorio/ipotesi/H-003-I03-MOMENTO-INTRADAY-BOZZA.md`): nessun dato toccato. Dichiarata la contaminazione da E-001 (stessa famiglia, ultimo anno dello sviluppo). Scelte aperte: chiusura di riferimento, tratto predittore, unità R senza stop, giorni piatti. Serve un simulatore nuovo.
+- **Messaggio 26 al DGS** (`collaborazione/da-claude/MESSAGGIO-26-DA-INCOLLARE.txt`): obiezioni e probabilità a priori per I-01…I-06, lettura dell'articolo di I-03 (il testo non è raggiungibile da questo ambiente il 04/12: tentati due indirizzi, entrambi rifiutati dalla rete), E-001 come contaminazione.
+- Catalogo e banco della preparazione assistita aggiornati con la scelta del titolare.

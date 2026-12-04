@@ -84,7 +84,11 @@
 | I-09 | Notizie macro USA (CPI, FOMC, occupazione) | Calendario storico delle notizie (P-08); gli spread si allargano; le regole FTMO sulle notizie vanno controllate. Nessuno studio solido trovato sulla deriva dopo l'annuncio. |
 | I-10 | Relazioni con altri mercati (argento, dollaro, rendimenti reali) | Dati di altri mercati: è la «fabbrica multi-mercato» di D-46. |
 
-## Che cosa si chiede al titolare
+## Scelta del titolare (D-68, 04/12)
+
+Prima **I-03**, poi I-04 e I-02. Le obiezioni vere e la revisione delle probabilità a priori le scrive il DGS.
+
+## Che cosa si chiedeva al titolare
 
 1. **Quali idee meritano tempo.** La proposta di Claude:
    - **I-03** è l'unica con una fonte accademica solida;

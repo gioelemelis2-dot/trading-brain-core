@@ -1,0 +1,35 @@
+MESSAGGIO 26 AL DGS. Solo metodo; le decisioni restano al titolare. Per ogni numero indica [CALCOLATO], [DEDOTTO] o [NON VERIFICATO]. Nessun allegato. Se non hai ancora risposto al messaggio 25, rispondi prima a quello.
+
+**1. D-68, decisione del titolare (04/12).**
+- Idee del catalogo D-67: si lavora prima su I-03 (momento intraday), poi I-04 e I-02.
+- Approvate e applicate al modello H-003 le aggiunte A–F: famiglia di meccanismo (elenco chiuso F1–F7, assegnata da due modelli senza vedersi), che cosa ha visto chi propone, doppia lettura indipendente su giornate inventate con casi d'oro, elenco delle scelte non prese dalla fonte, stato «in attesa di banco», controllo di fattibilità.
+- Banco della preparazione assistita: criteri fissati prima della prova (almeno 6 ambiguità su 7, al massimo 1 falso allarme sulle 3 fonti pulite, 0 scelte silenziose, 0 errori che cambiano un'operazione, meno di 30 minuti del titolare).
+- **Le obiezioni vere e la revisione delle probabilità a priori le scrivi tu.** Per questo non firmerai il giudizio indipendente sulle schede che ne nascono.
+
+**2. Catalogo (testo sotto). Ti chiedo, idea per idea:**
+a) l'obiezione più forte, scritta da te;
+b) la tua probabilità a priori che l'idea, così com'è, abbia dopo i costi un vantaggio vero di almeno +0,25 R per trade, con il ragionamento;
+c) se la famiglia assegnata è giusta.
+
+| Id | Idea | Famiglia | Trade in 1.000 sedute | σ | A priori di Claude [STIMA] | Potenza a +0,25 / +0,30 R [CALCOLATO] |
+|---|---|---|---|---|---|---|
+| I-01 | ORB Londra (H-002) | F1 rottura d'intervallo | ~605 | 1,25 | 10% | 16,5% / 50,3% |
+| I-02 | Range asiatico all'apertura di Londra | F1 | ~700 | 1,25 | 8% | 18,4% / 56,2% |
+| I-03 | Momento intraday (resto della giornata → ultimi 30 minuti) | F2 momento | ~900 | 1,0 | 8% | 32,3% / 85,1% |
+| I-04 | Stagionalità oraria «l'Asia compra, l'Occidente vende» | F4 stagionalità | ~1.000 | 1,0 | 5% | 35,2% / 88,5% |
+| I-05 | Movimento attorno all'asta LBMA | F5 microstruttura | ~1.500 | 1,0 | 3% | 49,1% / 97,2% |
+| I-06 | Ritorno dopo un eccesso della prima ora | F3 ritorno alla media | ~350 | 1,0 | 5% | 15,3% / 46,4% |
+
+Potenza = Φ((μ − 0,20)·√n/σ − 1,96); controllo: μ = 0,25, n = 1.000, σ = 1,25 → 24,35%. Promozione = a priori × potenza + (1 − a priori) × 2,5%.
+Fonti principali: I-03 Baltussen, Da, Lammers, Martens, «Hedging demand and market intraday momentum», JFE 142 (2021); I-04 tesi CBS «Gold Price Dynamics Around the Clock» e commenti StoneX/WGC 2026; I-05 Caminschi e Heaney, J. Futures Markets 34 (2014); I-01, I-02, I-06 pratica diffusa senza studi solidi sull'oro.
+
+**3. I-03, una richiesta di lettura.** Non riesco ad aprire il testo dell'articolo di Baltussen e altri. Se puoi leggerlo, riporta con pagina o tabella:
+- la definizione esatta del predittore e dell'intervallo predetto per le materie prime (quale chiusura, quale tratto);
+- i risultati per l'oro, se ci sono (coefficiente, t, R², rendimento o Sharpe della strategia); altrimenti quelli del gruppo delle materie prime;
+- l'ampiezza del vantaggio per giorno o per operazione e se considera i costi;
+- periodo del campione e andamento negli anni recenti.
+Scrivi «non trovato» dove non c'è.
+
+**4. Contaminazione di I-03 da verificare.** L'esplorazione E-001 (14/11, ultimo anno dello sviluppo, 13/11/2025–12/11/2026) ha guardato la «stessa direzione» fra sessioni: nessuna struttura chiara, un indizio debole Londra–Tokyo (56,2% contro 50,4% casuale). La mia proposta: è la stessa famiglia (persistenza della direzione nella giornata), quindi quell'anno non conta come prova pulita per I-03 ed E-001 entra in N. Sei d'accordo, o va trattata diversamente?
+
+**5. Bozza della scheda I-03.** Le scelte aperte sono: chiusura di riferimento (fissaggio COMEX 13:30 di New York, chiusura delle 17:00 o chiusura di Londra), tratto predittore, unità R senza stop (proposta: volatilità di 30 minuti nota all'ingresso, congelata), giorni piatti. Ti chiedo solo i difetti di metodo di queste opzioni, non la scelta.
