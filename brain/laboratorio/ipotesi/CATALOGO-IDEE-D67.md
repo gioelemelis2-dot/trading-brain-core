@@ -80,7 +80,7 @@
 | Id | Idea | Che cosa manca |
 |---|---|---|
 | I-07 | Compressione della volatilità e rottura (giornate NR4 o NR7) | **Troppi pochi trade:** circa 140–250 in 1.000 sedute, sotto il minimo di 300 (D-37). Servirebbe una finestra più lunga o più mercati. |
-| I-08 | Momento di serie storica su orizzonte di settimane (Moskowitz, Ooi, Pedersen, *Journal of Financial Economics* 2012, documentato anche sull'oro) | Troppi pochi trade per il metro con 1.000 sedute; è una strategia da portafoglio multi-mercato. |
+| I-08 | Momento di serie storica su orizzonte di mesi (Moskowitz, Ooi, Pedersen, *Journal of Financial Economics* 2012: 58 futures, materie prime comprese; cifre per l'oro da leggere nel testo) | Troppi pochi trade per il metro con 1.000 sedute; è una strategia da portafoglio multi-mercato. |
 | I-09 | Notizie macro USA (CPI, FOMC, occupazione) | Calendario storico delle notizie (P-08); gli spread si allargano; le regole FTMO sulle notizie vanno controllate. Nessuno studio solido trovato sulla deriva dopo l'annuncio. |
 | I-10 | Relazioni con altri mercati (argento, dollaro, rendimenti reali) | Dati di altri mercati: è la «fabbrica multi-mercato» di D-46. |
 
@@ -99,4 +99,4 @@
 - [Gold Price Dynamics Around the Clock, tesi CBS](https://research.cbs.dk/en/studentProjects/gold-price-dynamics-around-the-clock/)
 - [StoneX, «Asia buys the dip, US hammers the rip», 16/11/2026](https://www.stonex.com/en-gb/news-and-analysis/gold-outlook-asia-buys-the-dip-us-hammers-the-rip-2026-11-16/)
 - [Replica non accademica dell'ORB su cinque indici (MQL5)](https://www.mql5.com/en/blogs/post/776235)
-- Moskowitz, Ooi, Pedersen, «Time series momentum», JFE 2012: citato a memoria, **da verificare**.
+- [Moskowitz, Ooi, Pedersen, «Time series momentum», JFE 104(2), 2012, 228–250 (EconPapers)](https://econpapers.repec.org/RePEc:eee:jfinec:v:104:y:2012:i:2:p:228-250): 58 futures e forward (indici, valute, materie prime, obbligazioni), persistenza da 1 a 12 mesi. Le cifre specifiche per l'oro non sono nei riassunti: da leggere nel testo.
