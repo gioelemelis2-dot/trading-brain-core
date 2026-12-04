@@ -218,16 +218,15 @@ dash.draw('grafico-campagna', (el) => {
   el.replaceChildren();
   if (d.status !== 'ok') { if (d.status === 'error') { const p = document.createElement('p'); p.className = 'tb-fail'; p.textContent = 'Il grafico della campagna non si è caricato.'; el.appendChild(p); } return; }
   const rows = d.data, [c0, c1] = window.tbColori();
-  const W = el.clientWidth, riga = 40, H = rows.length * riga + 24;
+  const W = el.clientWidth, riga = 54, H = rows.length * riga + 8;
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
     .attr('aria-label', 'Mutanti uccisi per corridore su Python 3.13 e 3.9, con gli equivalenti dichiarati');
-  const ml = Math.ceil(window.tbMisuraTesto(svg, rows.map((r) => r.corridore))) + 10;
-  const mr = 70;
+  const ml = 0, mr = 64;
   const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r.mutanti)]).range([ml, Math.max(ml + 40, W - mr)]);
   const tip = window.tbTip(el);
   rows.forEach((r, i) => {
-    const y0 = i * riga + 6;
-    svg.append('text').attr('class', 'tb-lab').attr('x', ml - 10).attr('y', y0 + 15).attr('text-anchor', 'end').text(r.corridore);
+    const y0 = i * riga + 20;
+    svg.append('text').attr('class', 'tb-lab').attr('x', 0).attr('y', y0 - 6).text(r.corridore);
     [['uccisi_313', c0, 0, '3.13'], ['uccisi_39', c1, 12, '3.9']].forEach(([k, col, dy, py]) => {
       svg.append('rect').attr('x', ml).attr('y', y0 + dy).attr('height', 10).attr('width', Math.max(0, x(+r[k]) - ml)).style('fill', col)
         .on('pointermove', (ev) => tip.show(ev, [r.corridore + ' · Python ' + py, window.tbFmt(r[k]) + ' uccisi su ' + window.tbFmt(r.mutanti), +r.equivalenti ? window.tbFmt(r.equivalenti) + ' equivalente dichiarato' + (r.nota ? ' (' + r.nota + ')' : '') : (r.nota || 'nessun equivalente')]))
@@ -268,21 +267,22 @@ dash.draw('grafico-catalogo', (el) => {
   el.replaceChildren();
   if (d.status !== 'ok') { if (d.status === 'error') { const p = document.createElement('p'); p.className = 'tb-fail'; p.textContent = 'Il grafico del catalogo non si è caricato.'; el.appendChild(p); } return; }
   const rows = d.data.slice().sort((a, b) => b.promozione_pct - a.promozione_pct), [c0, c1] = window.tbColori();
-  const W = el.clientWidth, riga = 34, top = 8, H = rows.length * riga + top + 30;
+  const W = el.clientWidth, riga = 46, top = 4, H = rows.length * riga + top + 26;
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
     .attr('aria-label', 'Potenza della verifica a +0,25 e +0,30 R per trade per le sei idee studiabili');
   const etich = (r) => r.id + ' · promozione ' + window.tbPct(r.promozione_pct);
-  const ml = Math.ceil(window.tbMisuraTesto(svg, rows.map(etich))) + 14;
+  const ml = 8;
   const x = d3.scaleLinear().domain([0, 100]).range([ml, Math.max(ml + 60, W - 16)]);
+  const tacche = W < 420 ? [0, 50, 100] : [0, 25, 50, 75, 100];
   const g = svg.append('g');
-  [0, 25, 50, 75, 100].forEach((t) => {
+  tacche.forEach((t) => {
     g.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', top - 4).attr('y2', rows.length * riga + top).style('stroke', 'var(--cds-chart-grid)');
     g.append('text').attr('x', x(t)).attr('y', rows.length * riga + top + 18).attr('text-anchor', t === 0 ? 'start' : t === 100 ? 'end' : 'middle').text(t + '%');
   });
   const tip = window.tbTip(el);
   rows.forEach((r, i) => {
-    const y = top + i * riga + riga / 2;
-    svg.append('text').attr('class', 'tb-lab').attr('x', ml - 12).attr('y', y + 4).attr('text-anchor', 'end').text(etich(r));
+    const y = top + i * riga + 32;
+    svg.append('text').attr('class', 'tb-lab').attr('x', 0).attr('y', y - 12).text(etich(r));
     svg.append('line').attr('x1', x(+r.potenza_025_pct)).attr('x2', x(+r.potenza_030_pct)).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-axis)').style('stroke-width', 2);
     [['potenza_025_pct', c0, '+0,25 R'], ['potenza_030_pct', c1, '+0,30 R']].forEach(([k, col, lab]) => {
       svg.append('circle').attr('cx', x(+r[k])).attr('cy', y).attr('r', 6).style('fill', col)
