@@ -14,6 +14,6 @@
 
 **Suite completa del laboratorio** (tutti i `tests/test_*.py`, `-W error`, rete bloccata), su `ab079f2`:
 - 3.13.18: 678 prove in 960 s, **1 fallimento**: `test_ci`, perché `test_doppia_lettura`, `test_misura_lacune` e `test_momento_intraday` non erano nell'elenco delle suite attese. Ha portato alla scoperta di #157 (test automatici su GitHub rossi dal 01/12). Elenco corretto; `test_ci` verde su 3.13 e 3.9;
-- 3.9.25: corsa locale **fermata dal limite di tempo** prima della fine, quindi senza esito locale. L'esito su entrambe le versioni si legge sui test automatici di GitHub del commit con la correzione (sotto).
+- 3.9.25: corsa locale **fermata dal limite di tempo** prima della fine, quindi senza esito locale. L'esito su entrambe le versioni viene dai test automatici di GitHub sul commit con la correzione, `3abd8ac`: **verdi su 3.13 e 3.9**, 34 suite e 898 prove per versione, `test_momento_intraday` 23 prove (lavori 144956594313 e 144956594833).
 
 **Che cosa non prova:** il simulatore non dice nulla sull'oro vero. Le scelte del §3 (chiusura di riferimento, tratto predittore), l'unità R, i costi, i casi d'oro e la doppia lettura della scheda restano da fare.
