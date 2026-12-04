@@ -1,32 +1,32 @@
 [
 {
 "ordine": 1,
-"chi": "Titolare",
-"cosa": "Scegliere quali idee del catalogo meritano tempo (proposta: I-03, poi I-04 e I-02)",
-"stato": "da decidere"
+"chi": "DGS",
+"cosa": "Messaggio 26: obiezioni vere e probabilità a priori per I-01…I-06, lettura dell'articolo di I-03, contaminazione E-001",
+"stato": "da mandare"
 },
 {
 "ordine": 2,
-"chi": "Titolare",
-"cosa": "Approvare le aggiunte A–F al modello di scheda H-003",
-"stato": "da decidere"
+"chi": "DGS",
+"cosa": "Risposta al messaggio 25 (piano, taratura, D-66)",
+"stato": "in attesa"
 },
 {
 "ordine": 3,
-"chi": "Titolare",
-"cosa": "Approvare il banco di prova della preparazione assistita (criteri scritti prima)",
-"stato": "da decidere"
-},
-{
-"ordine": 4,
 "chi": "Gemini",
 "cosa": "Rapporto del giro contato 1 sul candidato f72acf6 (ramo rev/gemini-giro1)",
 "stato": "non ancora arrivato"
 },
 {
+"ordine": 4,
+"chi": "Titolare",
+"cosa": "Scelte aperte della scheda I-03: chiusura di riferimento, tratto predittore, unità R senza stop (dopo la lettura dell'articolo)",
+"stato": "più avanti"
+},
+{
 "ordine": 5,
-"chi": "DGS",
-"cosa": "Risposta al messaggio 25 (piano, taratura, D-66) e parere su famiglie e giornate limite",
-"stato": "in attesa"
+"chi": "Claude",
+"cosa": "Simulatore di I-03 in TDD su dati inventati, con casi d'oro e doppia lettura",
+"stato": "da fare"
 }
 ]
