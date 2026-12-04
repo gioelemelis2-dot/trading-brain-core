@@ -1,0 +1,12 @@
+M00 copia non mutata: suite verde
+UCCISO DL01 differenze non registrate
+UCCISO DL02 lettura rotta non segnalata come errore
+UCCISO DL04 rottura che chiude sopra il livello
+UCCISO DL05 stop e target non entrambi nello stesso minuto
+UCCISO DL06 minuto senza scambi senza buco
+UCCISO DL07 ASK sopra il BID nella giornata contraddittoria
+UCCISO DL08 ora legale in un giorno qualunque
+UCCISO DL09 orari non in UTC
+UCCISO DL10 ASK sotto il BID ovunque
+uccisi 9/9 (3.9.25)
+rc=0

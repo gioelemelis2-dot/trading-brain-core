@@ -1734,3 +1734,19 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **DGS-29** (testo incollato dal titolare): verifica della consegna 24 riprodotta dal DGS con il suo script (48 impronte, 674 + 2 equivalenti, 19 + 439 prove, 26 sonde) e misura integrata confermata sul JSON (R+ 0 su 754, S 25, 0 contraddittori). Il punto sospeso al §2 di DGS-28 è chiuso. JSON archiviato nella ricevuta della misura.
 - **D-66 (titolare):** automazione completa fino alla demo, esecuzione compresa, con cinque protezioni (conto demo controllato a ogni ordine, sole credenziali demo, Guardian che blocca sulla demo, interruttore d'emergenza e notifiche, registro degli ordini). Sostituisce D-45 solo per la demo. Il reale resta escluso: decisione separata dopo la demo, con criteri scritti prima.
 - **D-67 (titolare):** le idee H-003 le propone Claude, con fonte, probabilità a priori dichiarata come stima, potenza calcolata, falsi positivi, dati dal solo sviluppo; il titolare sceglie. Ogni idea provata conta nel registro unico; niente ricerca a tentativi sui dati; screening solo dopo la certificazione della macchina.
+
+## 2026-12-04 · v2.33 (lavoro della notte: catalogo D-67 e strumenti di preparazione)
+
+- **Valutazione delle idee** del titolare e di ChatGPT (03/12): `piano/VALUTAZIONE-IDEE-RICERCA-SPAZIO-AUTOMIGLIORAMENTO.md`, con il testo conservato.
+- **Catalogo delle idee v0.1** (D-67): `laboratorio/ipotesi/CATALOGO-IDEE-D67.md`.
+  - Sei idee studiabili con il banco di oggi e quattro «in attesa di banco».
+  - Per ognuna: fonti (cercate e citate con collegamento), famiglia, obiezione provvisoria, fattibilità, probabilità a priori stimate e potenza calcolata. Controllo della formula: μ = 0,25, n = 1.000, σ = 1,25 → 24,35%.
+  - Nessun dato toccato.
+  - Dichiarato che i risultati di H-002 sullo sviluppo sono già noti (I-01).
+- **Proposta di aggiunte al modello H-003:** `laboratorio/ipotesi/MODELLO-SCHEDA-H-003-AGGIUNTE-D67-PROPOSTA.md`. Comprende famiglia di meccanismo, che cosa ha visto chi propone, doppia lettura indipendente, scelte non prese dalla fonte, stato «in attesa di banco» e controllo di fattibilità. Da approvare.
+- **Proposta del banco della preparazione assistita:** `piano/BANCO-PREPARAZIONE-ASSISTITA-PROPOSTA.md`, con 10 fonti inventate, busta chiusa e criteri scritti prima.
+- **Strumento di contorno `studi/doppia_lettura.py`:**
+  - in TDD: test rossi `18fc830`, poi il codice; 10 prove verdi su 3.13 e 3.9;
+  - mutanti DL01–DL10, 9 eseguiti, 9/9 uccisi su entrambe. DL03 («ordine del banco perso») non è scritto: sul banco di oggi la sola differenza dell'esempio è una, quindi sarebbe equivalente;
+  - dimostrazione sull'esempio «supera 100»: l'unica giornata segnalata è «rottura e rientro», lettura A ingresso alle 09:00, lettura B nessun ingresso (`ricevute/2026-12-04-doppia-lettura/`).
+- Il codice del candidato congelato `f72acf6` non è stato toccato.
