@@ -215,5 +215,29 @@ class TestSoloInformazioniDisponibili(unittest.TestCase):
             M.simula(m, P)
 
 
+
+class TestAggiunteDopoIlCodice(unittest.TestCase):
+    """Scritte DOPO il codice (dichiarato), per mutanti che le prove precedenti non distinguevano."""
+
+    def test_si_usa_l_apertura_non_la_chiusura(self):
+        prezzi = {(G2, 17, 59): q(101.0),
+                  (G2, 18, 0): (101.2, 101.6, 101.0, 101.5),          # apertura ASK 101,4; chiusura ASK 101,7
+                  (G2, 18, 30): (102.0, 102.4, 101.8, 102.3)}         # apertura BID 102,0; chiusura BID 102,3
+        t = un_trade(mercato([G1, G2], prezzi))
+        self.assertAlmostEqual(t.prezzo_ingresso, 101.4, places=9)
+        self.assertAlmostEqual(t.prezzo_uscita, 102.0, places=9)
+
+    def test_minuto_ripetuto_rifiutato(self):
+        m = mercato([G1, G2])
+        m.insert(4, m[3])
+        with self.assertRaises(ValueError):
+            M.simula(m, P)
+
+    def test_le_sedute_sono_date_locali_del_fuso(self):
+        # 00:30 UTC dell'8/1 sono le 19:30 di New York del 7/1: nessuna seduta dell'8/1.
+        m = mercato([G1, G2]) + [(datetime(2026, 1, 8, 0, 30, tzinfo=UTC), q(100.0), q(100.2))]
+        self.assertEqual([x.data for x in M.simula(m, P)], [G1, G2])
+
+
 if __name__ == "__main__":
     unittest.main()
