@@ -1,0 +1,22 @@
+[
+{
+"id": "I-07",
+"idea": "Compressione della volatilità (NR4/NR7)",
+"manca": "troppi pochi trade: ~140–250 in 1.000 sedute, minimo 300 (D-37)"
+},
+{
+"id": "I-08",
+"idea": "Momento di serie storica su mesi",
+"manca": "troppi pochi trade; strategia da portafoglio multi-mercato"
+},
+{
+"id": "I-09",
+"idea": "Notizie macro USA (CPI, FOMC, occupazione)",
+"manca": "calendario storico delle notizie (P-08), regole FTMO"
+},
+{
+"id": "I-10",
+"idea": "Relazioni con altri mercati",
+"manca": "dati di altri mercati (D-46)"
+}
+]

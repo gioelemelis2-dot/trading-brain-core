@@ -1,0 +1,56 @@
+[
+{
+"corridore": "esecuzione",
+"mutanti": 302,
+"uccisi_313": 302,
+"uccisi_39": 302,
+"equivalenti": 0,
+"sopravvissuti": 0,
+"nota": ""
+},
+{
+"corridore": "percorso",
+"mutanti": 158,
+"uccisi_313": 157,
+"uccisi_39": 157,
+"equivalenti": 1,
+"sopravvissuti": 0,
+"nota": "MF09 equivalente"
+},
+{
+"corridore": "verdetto",
+"mutanti": 136,
+"uccisi_313": 135,
+"uccisi_39": 135,
+"equivalenti": 1,
+"sopravvissuti": 0,
+"nota": "VD13 equivalente"
+},
+{
+"corridore": "simulatore",
+"mutanti": 44,
+"uccisi_313": 44,
+"uccisi_39": 44,
+"equivalenti": 0,
+"sopravvissuti": 0,
+"nota": "rifatto su f72acf6 dopo O44"
+},
+{
+"corridore": "misura (contorno)",
+"mutanti": 19,
+"uccisi_313": 19,
+"uccisi_39": 19,
+"equivalenti": 0,
+"sopravvissuti": 0,
+"nota": ""
+},
+{
+"corridore": "diagnosi (contorno)",
+"mutanti": 17,
+"uccisi_313": 17,
+"uccisi_39": 17,
+"equivalenti": 0,
+"sopravvissuti": 0,
+"nota": ""
+}
+]

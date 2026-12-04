@@ -1,0 +1,30 @@
+# Riepilogo del mattino · 04/12/2026 · Claude
+
+Lavoro della notte (piano: `piano/LAVORO-NOTTE-20261203.md`). Nessuna decisione presa al posto del titolare; il codice del candidato congelato `f72acf6` non è stato toccato.
+
+## Fatto
+
+| # | Che cosa | Dove | Prova |
+|---|---|---|---|
+| 1 | Catalogo delle idee v0.1 (D-67): 6 idee studiabili, 4 in attesa di banco | `laboratorio/ipotesi/CATALOGO-IDEE-D67.md` | [CALCOLATO] le colonne di potenza, promozione e «vera se promossa» ricalcolate da zero nella notte del 04/12 con la formula del progetto: coincidono con la tabella; controllo 24,35% a μ = 0,25, n = 1.000, σ = 1,25 |
+| 2 | Aggiunte A–F al modello di scheda H-003 | `laboratorio/ipotesi/MODELLO-SCHEDA-H-003-AGGIUNTE-D67-PROPOSTA.md` | proposta, da approvare |
+| 3 | Banco di prova della preparazione assistita (criteri scritti prima) | `piano/BANCO-PREPARAZIONE-ASSISTITA-PROPOSTA.md` | proposta, da approvare |
+| 4 | Doppia lettura indipendente: primo strumento del §C | `laboratorio/studi/doppia_lettura.py` | test rossi prima (`18fc830`), poi 10 prove verdi e mutanti 9/9 su 3.13 e 3.9 (`1d2e6b3`); sull'esempio «supera 100» trova esattamente la giornata `rottura_e_rientro` |
+| 5 | Cruscotto «Trading Brain oggi», in sola lettura | link nel messaggio di Claude | istantanea dei registri del 04/12, verso le 00:10 UTC; nessun dato di mercato, della riserva o personale; i totali 676 e 674 ricalcolati dai sei corridori |
+
+## Non arrivato
+
+- **Rapporto di Gemini** (giro contato 1): il ramo `rev/gemini-giro1` non esiste ancora (controllato il 04/12 alle 00:04 e alle 00:09 UTC). Appena arriva lo verifico punto per punto.
+- **Risposta del DGS** al messaggio 25 (piano, taratura, D-66): nessuna traccia nel repository.
+
+## Da decidere (titolare)
+
+1. **Quali idee del catalogo meritano tempo.** Proposta di Claude: I-03 (la sola con fonte accademica solida), poi I-04 e I-02 (costano poco una volta fatto il simulatore parametrico). I-01 resta il riferimento, ma lo sviluppo non è più una prova pulita per quella famiglia.
+2. **Aggiunte A–F al modello H-003.**
+3. **Banco della preparazione assistita:** i criteri di successo vanno fissati prima della prova.
+4. **Chi scrive le obiezioni vere** alle idee e rivede le probabilità a priori (proposta: il DGS).
+
+## Limiti dichiarati
+
+- Le probabilità a priori del catalogo sono **[STIMA]** di Claude, non misure.
+- Il cruscotto è un'istantanea: non si aggiorna da solo. Si rifà a richiesta.

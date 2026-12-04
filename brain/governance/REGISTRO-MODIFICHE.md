@@ -1750,3 +1750,10 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - mutanti DL01–DL10, 9 eseguiti, 9/9 uccisi su entrambe. DL03 («ordine del banco perso») non è scritto: sul banco di oggi la sola differenza dell'esempio è una, quindi sarebbe equivalente;
   - dimostrazione sull'esempio «supera 100»: l'unica giornata segnalata è «rottura e rientro», lettura A ingresso alle 09:00, lettura B nessun ingresso (`ricevute/2026-12-04-doppia-lettura/`).
 - Il codice del candidato congelato `f72acf6` non è stato toccato.
+
+## 2026-12-04 · v2.34 (riepilogo del mattino e cruscotto in sola lettura)
+
+- **Riepilogo del mattino** per il titolare: `piano/RIEPILOGO-MATTINO-20261204.md` (fatto, non arrivato, da decidere, limiti).
+- **Cruscotto «Trading Brain oggi»** (spazio di lavoro v0, sola lettura): istantanea dei registri, nessun comando né credenziale. Copia dei dati e della pagina con impronte in `laboratorio/ricevute/2026-12-04-cruscotto/`.
+- Rapporto di Gemini del giro contato 1: il ramo `rev/gemini-giro1` non c'è ancora (controllato alle 00:04 e alle 00:09 UTC).
+- Il codice del candidato congelato `f72acf6` non è stato toccato.

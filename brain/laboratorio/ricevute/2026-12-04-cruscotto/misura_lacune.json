@@ -1,0 +1,20 @@
+[
+{
+"regola": "R (record mancante)",
+"non_valutabili": 0,
+"sedute": 754,
+"pct": 0.0
+},
+{
+"regola": "S (minuto senza scambi)",
+"non_valutabili": 25,
+"sedute": 754,
+"pct": 3.3
+},
+{
+"regola": "R+ (D-63, scelta)",
+"non_valutabili": 0,
+"sedute": 754,
+"pct": 0.0
+}
+]

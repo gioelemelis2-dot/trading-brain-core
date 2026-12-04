@@ -1,0 +1,74 @@
+[
+{
+"id": "I-01",
+"idea": "ORB Londra (H-002)",
+"famiglia": "F1 rottura d'intervallo",
+"trade_1000_sedute": 605,
+"sigma": 1.25,
+"a_priori_pct": 10.0,
+"potenza_025_pct": 16.5,
+"potenza_030_pct": 50.3,
+"promozione_pct": 3.9,
+"vera_se_promossa_min_pct": 42.0
+},
+{
+"id": "I-02",
+"idea": "Range asiatico all'apertura di Londra",
+"famiglia": "F1 rottura d'intervallo",
+"trade_1000_sedute": 700,
+"sigma": 1.25,
+"a_priori_pct": 8.0,
+"potenza_025_pct": 18.4,
+"potenza_030_pct": 56.2,
+"promozione_pct": 3.8,
+"vera_se_promossa_min_pct": 39.0
+},
+{
+"id": "I-03",
+"idea": "Momento intraday (primo tratto → ultimo)",
+"famiglia": "F2 momento",
+"trade_1000_sedute": 900,
+"sigma": 1.0,
+"a_priori_pct": 8.0,
+"potenza_025_pct": 32.3,
+"potenza_030_pct": 85.1,
+"promozione_pct": 4.9,
+"vera_se_promossa_min_pct": 53.0
+},
+{
+"id": "I-04",
+"idea": "Stagionalità oraria «l'Asia compra»",
+"famiglia": "F4 stagionalità",
+"trade_1000_sedute": 1000,
+"sigma": 1.0,
+"a_priori_pct": 5.0,
+"potenza_025_pct": 35.2,
+"potenza_030_pct": 88.5,
+"promozione_pct": 4.1,
+"vera_se_promossa_min_pct": 43.0
+},
+{
+"id": "I-05",
+"idea": "Movimento attorno all'asta LBMA",
+"famiglia": "F5 microstruttura",
+"trade_1000_sedute": 1500,
+"sigma": 1.0,
+"a_priori_pct": 3.0,
+"potenza_025_pct": 49.1,
+"potenza_030_pct": 97.2,
+"promozione_pct": 3.9,
+"vera_se_promossa_min_pct": 38.0
+},
+{
+"id": "I-06",
+"idea": "Ritorno dopo un eccesso della prima ora",
+"famiglia": "F3 ritorno alla media",
+"trade_1000_sedute": 350,
+"sigma": 1.0,
+"a_priori_pct": 5.0,
+"potenza_025_pct": 15.3,
+"potenza_030_pct": 46.4,
+"promozione_pct": 3.1,
+"vera_se_promossa_min_pct": 24.0
+}
+]
