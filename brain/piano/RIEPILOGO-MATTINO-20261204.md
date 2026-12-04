@@ -29,3 +29,12 @@ Lavoro della notte (piano: `piano/LAVORO-NOTTE-20261203.md`). Nessuna decisione 
 - Le probabilità a priori del catalogo sono **[STIMA]** di Claude, non misure.
 - Il cruscotto è un'istantanea: non si aggiorna da solo. Si rifà a richiesta.
 - Cruscotto: al primo controllo della pagina (00:10 UTC) le etichette del grafico del catalogo si sovrapponevano in vista stretta; corretto alle 00:13 (`de0d15c`). Il controllo della versione corretta non è ancora avvenuto: alle 00:14 la scheda era nascosta («not_shown») e alle 03:11 e alle 06:13 l'esito era invariato.
+
+## Aggiornamento delle 10:15 UTC (dopo «ok procedi»)
+
+- Le quattro scelte sono registrate come **D-68**; aggiunte A–F applicate al modello H-003.
+- I-03: bozza della scheda e simulatore in TDD (23 prove, mutanti 22/22 su 3.13 e 3.9). Ricevuta in `laboratorio/ricevute/2026-12-04-simulatore-i03/`.
+- **#157:** i test automatici di GitHub erano rossi dal 01/12 alle 23:23 senza che me ne accorgessi. Il codice del candidato congelato `f72acf6` non era coinvolto: su `f72acf6` tutte le 29 suite di prova passavano e fallivano solo l'elenco delle suite e `test_ci`. Elenco corretto. Esito letto dai lavori di GitHub, non dichiarato:
+  - `3abd8ac`: verde su 3.13 e 3.9, 34 suite e 898 prove per versione;
+  - `f292865`: verde su 3.13 e 3.9, 34 suite e 898 prove per versione, `test_momento_intraday` 23 prove (lavori 144966934231 e 144966934611, letti alle 10:15).
+- Ramo di Gemini `rev/gemini-giro1`: **ancora assente** alle 10:15.
