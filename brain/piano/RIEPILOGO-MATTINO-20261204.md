@@ -14,7 +14,7 @@ Lavoro della notte (piano: `piano/LAVORO-NOTTE-20261203.md`). Nessuna decisione 
 
 ## Non arrivato
 
-- **Rapporto di Gemini** (giro contato 1): il ramo `rev/gemini-giro1` non esiste ancora (controllato il 04/12 alle 00:04 e alle 00:09 UTC). Appena arriva lo verifico punto per punto.
+- **Rapporto di Gemini** (giro contato 1): il ramo `rev/gemini-giro1` non esiste ancora (controllato il 04/12 alle 00:04, 00:09 e 03:11 UTC). Appena arriva lo verifico punto per punto.
 - **Risposta del DGS** al messaggio 25 (piano, taratura, D-66): nessuna traccia nel repository.
 
 ## Da decidere (titolare)
@@ -28,3 +28,4 @@ Lavoro della notte (piano: `piano/LAVORO-NOTTE-20261203.md`). Nessuna decisione 
 
 - Le probabilità a priori del catalogo sono **[STIMA]** di Claude, non misure.
 - Il cruscotto è un'istantanea: non si aggiorna da solo. Si rifà a richiesta.
+- Cruscotto: al primo controllo della pagina (00:10 UTC) le etichette del grafico del catalogo si sovrapponevano in vista stretta; corretto alle 00:13 (`de0d15c`). Il controllo della versione corretta non è ancora avvenuto: alle 00:14 la scheda era nascosta («not_shown») e alle 03:11 l'esito era invariato.
