@@ -1,0 +1,24 @@
+M00 copia non mutata: suite verde
+UCCISO MI01 predittore sul solo BID
+UCCISO MI02 prezzo del minuto che inizia nell'istante (futuro)
+UCCISO MI03 riferimento di due sedute prima
+UCCISO MI04 trade anche a predittore zero
+UCCISO MI05 direzione invertita
+UCCISO MI06 ingresso sul lato sbagliato
+UCCISO MI07 uscita sul lato sbagliato
+UCCISO MI08 attesa di un minuto in più
+UCCISO MI09 uscita cercata all'indietro
+UCCISO MI10 uscita su minuto non eseguibile
+UCCISO MI11 ingresso su minuto non eseguibile
+UCCISO MI12 risultato senza il segno della direzione
+UCCISO MI13 ingresso un minuto prima
+UCCISO MI14 orario di riferimento in UTC
+UCCISO MI15 minuti ripetuti accettati
+UCCISO MI16 sedute per data UTC
+UCCISO MI17 prima seduta con riferimento
+UCCISO MI18 riferimento mancante non controllato
+UCCISO MI19 ingresso alla chiusura del minuto
+UCCISO MI20 uscita alla chiusura del minuto
+UCCISO MI21 prezzo a E mancante non controllato
+UCCISO MI22 senza uscita con un'uscita inventata a prezzo d'ingresso
+uccisi 22/22 (3.13.18)

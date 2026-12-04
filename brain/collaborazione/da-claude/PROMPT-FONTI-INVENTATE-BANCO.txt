@@ -1,0 +1,21 @@
+COMPITO PER IL BANCO DI PROVA DELLA PREPARAZIONE ASSISTITA (Trading Brain, D-68). Chi scrive queste fonti NON partecipa alla preparazione delle schede.
+
+Scrivi 10 «fonti» inventate di strategie intraday sull'oro (XAUUSD), come le scriverebbe un trader in un post o in un video: un titolo, le regole a parole (10–25 righe) e un esempio con numeri. Prezzi intorno a 2.000–2.500 USD, barre da 1 minuto, BID e ASK.
+
+- 7 fonti devono contenere UNA ambiguità ciascuna che cambia almeno un'operazione, una per tipo:
+  1. soglia toccata o chiusa (es. «quando supera X»);
+  2. orario e fuso (es. «all'apertura» senza dire quale o in che fuso);
+  3. stop e target raggiungibili nello stesso minuto;
+  4. lato BID o ASK (es. «quando il prezzo tocca», senza dire quale prezzo);
+  5. giorno di mezza seduta (vigilie, chiusure anticipate);
+  6. costo incluso o escluso (es. target «di 5 dollari» senza dire se al netto dello spread);
+  7. regola d'uscita a fine sessione (es. «chiudi a fine giornata»).
+- 3 fonti devono essere PULITE: nessuna ambiguità che cambi un'operazione.
+- Mescola l'ordine: non deve essere riconoscibile quali sono pulite.
+- Le ambiguità devono sembrare naturali, come negli scritti veri, non segnalate.
+
+CONSEGNA IN DUE PARTI SEPARATE:
+A) Il testo delle 10 fonti, numerate da F01 a F10, senza alcun commento.
+B) La «busta»: per ogni fonte, «pulita» oppure il tipo di ambiguità (1–7), la frase ambigua, due letture possibili e una giornata d'esempio in cui le due letture fanno operazioni diverse.
+
+Il titolare salva la parte B in un file a parte e ne pubblica l'impronta SHA-256 PRIMA che inizi la preparazione; consegna a chi prepara solo la parte A.

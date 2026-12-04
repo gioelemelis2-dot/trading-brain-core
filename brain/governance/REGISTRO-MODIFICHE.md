@@ -1765,3 +1765,10 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Bozza della scheda I-03** (`laboratorio/ipotesi/H-003-I03-MOMENTO-INTRADAY-BOZZA.md`): nessun dato toccato. Dichiarata la contaminazione da E-001 (stessa famiglia, ultimo anno dello sviluppo). Scelte aperte: chiusura di riferimento, tratto predittore, unità R senza stop, giorni piatti. Serve un simulatore nuovo.
 - **Messaggio 26 al DGS** (`collaborazione/da-claude/MESSAGGIO-26-DA-INCOLLARE.txt`): obiezioni e probabilità a priori per I-01…I-06, lettura dell'articolo di I-03 (il testo non è raggiungibile da questo ambiente il 04/12: tentati due indirizzi, entrambi rifiutati dalla rete), E-001 come contaminazione.
 - Catalogo e banco della preparazione assistita aggiornati con la scelta del titolare.
+
+## 2026-12-04 · v2.36 (simulatore di I-03; #157 test automatici rossi su GitHub; testi per gli altri modelli)
+
+- **Simulatore di I-03** (`laboratorio/simulatori/momento_intraday.py`), variante base, in TDD: test rossi `3d98358`, codice `8f17386`, 3 prove aggiunte dopo il codice (dichiarate); mutanti MI01–MI22 22/22 su 3.13 e 3.9 da copia fissa di `ab079f2`. Ricevuta in `laboratorio/ricevute/2026-12-04-simulatore-i03/`.
+- **Errori di Claude:** MI22 era equivalente per costruzione nella prima versione (riscritto); il codice `8f17386` è stato salvato prima della suite completa.
+- **#157:** la suite completa locale ha mostrato `test_ci` rosso; dalle API di GitHub i test automatici del ramo sono rossi dal 01/12 23:23 (ultimo verde `c95a08e`), anche sul candidato congelato `f72acf6`. Sul candidato tutte le 29 suite eseguite sono verdi: fallisce solo l'elenco delle suite attese. Elenco corretto in `.github/scripts/suite_attese.txt`. Contromisura: esito delle suite su GitHub letto dopo ogni push e scritto nella ricevuta.
+- **Testi da incollare:** `collaborazione/da-claude/PROMPT-FAMIGLIA-I03-SECONDO-MODELLO.txt` (seconda assegnazione della famiglia) e `PROMPT-FONTI-INVENTATE-BANCO.txt` (10 fonti inventate con busta chiusa per il banco della preparazione assistita).

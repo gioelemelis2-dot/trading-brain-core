@@ -1,0 +1,14 @@
+COMPITO BREVE E INDIPENDENTE (modello diverso da Claude; non guardare assegnazioni di altri).
+
+Assegna UNA famiglia di meccanismo all'idea di trading qui sotto, scegliendo dall'elenco chiuso. Rispondi con il codice, una riga di motivazione, e se esitavi fra due famiglie dillo e spiega perché.
+
+Elenco chiuso:
+F1 rottura di un intervallo (d'apertura, di sessione, notturno)
+F2 momento (intraday o di serie storica)
+F3 ritorno alla media
+F4 stagionalità oraria o di calendario
+F5 microstruttura e aste
+F6 notizie e annunci
+F7 relazioni fra mercati
+
+Idea (oro, XAUUSD, barre da 1 minuto): ogni giorno, 30 minuti prima di un orario di chiusura di riferimento (per esempio le 13:30 di New York), si misura il rendimento dal riferimento del giorno prima fino a quel momento. Se è positivo si compra, se è negativo si vende; si esce all'orario di riferimento. Meccanismo proposto dalla fonte: chi ha venduto opzioni e copre il gamma negativo compra quando il prezzo sale e vende quando scende, soprattutto verso la chiusura.
