@@ -1816,3 +1816,11 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   | DGS-29 bis | 04/12 | Riscontro al Messaggio 25 | `DGS-20261204-29bis-Riscontro-al-Messaggio-25.md` |
 
 - **Aperti:** firma dei criteri della demo (titolare); congelamento del protocollo di taratura; riconciliazione di E-001 con il registro delle prove; relazione finale di Gemini.
+
+## 2026-12-08 · v2.42 (messaggio 28 al DGS: obiettivo +0,25 R e prova sul futuro)
+
+- **Messaggio 28** (`collaborazione/da-claude/MESSAGGIO-28-DA-INCOLLARE.txt`): richiesta di parere al DGS, voluta dal titolare. Nessuna decisione.
+- Contenuto: trade e anni necessari all'80% di potenza per effetti da +0,25 a +1,00 R (σ 1,00 e 1,25 del catalogo); effetto minimo confermabile con 100, 250 e 900 trade; limiti; domande su D-42, unità di misura, coerenza della demo, soglia per le prove in avanti in parallelo (D-46), selezione delle idee.
+- Calcoli rifatti da Claude con `statistics.NormalDist`: con 3.140 trade a +0,25 R e σ 1,00 la potenza è 80,00%. Il caso σ 1,25 al 50% vale 49² = 2.401: l'arrotondamento per eccesso in virgola mobile dava 2.402, scartato.
+- Rettifica rispetto a una tabella data in chat al titolare: usava σ 1,48 (27 anni per +0,25 R); qui si usano le dispersioni del catalogo (12,6–19,6 anni).
+- La domanda d) tiene conto che D-46 conta già in N le prove in avanti: chiede solo come si alza la soglia.
