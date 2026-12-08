@@ -1,0 +1,27 @@
+RIPRESA DEL GIRO 1 DOPO LO SPEGNIMENTO DEL COMPUTER (08/12/2026)
+
+Il computer è rimasto spento per alcuni giorni mentre il Giro 1 su f72acf6 era in corso (mutanti: 293/676 fatti, blocco IX,TA,V,P0,P1 di mutazioni_esecuzione.py in esecuzione). Il promemoria che avevi impostato non è partito. Prima di riprendere, fai questi controlli e scrivi l'esito di ognuno, con il comando e l'output.
+
+1. Copia di revisione:
+   - `git rev-parse HEAD` deve dare f72acf6ad2bd0daa32b2536780aba8c4b98b4e85;
+   - `git status --porcelain` deve essere vuoto (i tuoi file di lavoro stanno fuori dalla copia);
+   - `python3 --version` deve dare 3.9.6 (lo stesso Python di prima).
+   Se uno dei tre non torna, fermati e scrivilo: non riprendere.
+
+2. Che cosa è sopravvissuto. macOS può svuotare /tmp (/private/tmp) al riavvio e con la pulizia periodica: non dare per scontato che ciò che stava lì ci sia ancora, e se c'è, che sia completo.
+   - Elenca i log dei blocchi di mutanti già completati (misura_lacune, diagnosi_manifesto, orb, verdetto, esecuzione Q,PR,PI,CO), con percorso e SHA-256.
+   - Un blocco conta come fatto SOLO se il suo log esiste in una cartella che non si svuota e contiene la riga finale con il conteggio. Altrimenti si rifà da capo.
+   - Lo stesso per i risultati delle 26 sonde r20, delle 13 sonde indipendenti (giro1_sonde_indipendenti_py39.jsonl) e delle suite complete.
+
+3. Il blocco interrotto (mutazioni_esecuzione.py IX,TA,V,P0,P1) si rifà DA CAPO, in una cartella di lavoro nuova; non si riprende a metà. Poi i blocchi residui di esecuzione e percorso, come previsto. Sempre `python3 -s -B`, rete bloccata (HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9).
+
+4. Nella relazione G-20261204-GIRO1.md aggiungi una sezione «Interruzione»: quando si è fermato il lavoro (orario dell'ultimo log scritto), quando è ripreso, che cosa è stato tenuto e perché, che cosa è stato rifatto.
+
+5. Vincoli, invariati:
+   - non toccare ~/Downloads/tb-riconta, brain/dati/reali/, ~/Desktop/consuntivo_ask, ~/Downloads/p001_sottotitoli, la copia di riserva dei dati, né le impostazioni di GitHub;
+   - la riserva resta sigillata: si copia, non si apre e non si guarda;
+   - nessun ordine e nessun accesso a conti di trading;
+   - nessuna credenziale in chat;
+   - si cancella solo dentro le tue cartelle di lavoro del Giro 1.
+
+Alla fine: commit e push su rev/gemini-giro1, come previsto.
