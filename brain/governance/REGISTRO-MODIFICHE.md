@@ -1907,3 +1907,15 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **`laboratorio/PROPOSTA-TARATURA-COMPLETA.md` v0.2:** le integrazioni di DGS-29 bis sono ora nel testo del protocollo (unità della replica, pilota separato, scenario B al confine +0,20 R, F e P nello scenario A, L e C appaiati per seme, criteri esatti), con una tabella di provenienza. **Non congelato:** le soglie segnate [DA FISSARE] sono del titolare, sentito il DGS.
 - **Calcolo [CALCOLATO]** `laboratorio/taratura/taratura_binomiale.py` (SHA-256 `5e273648…0938b3ed5`), aritmetica razionale, uscita identica su Python 3.13 e 3.9. Tornano le cifre di DGS-29 bis (4,7604%, 6,8933%, 3,6014%).
 - **Nuovo:** potenza del controllo di eccesso con 1.000 repliche: 25,28% / 59,21% / 85,37% / 99,41% per un tasso vero al confine del 3 / 3,5 / 4 / 5%. Con 1.000 repliche un eccesso al 3% passa inosservato tre volte su quattro: se è rilevante servono più repliche nello scenario B.
+
+## 2026-12-09 · v2.52 (notte: proposta di riconciliazione di E-001)
+
+- **Proposta** `laboratorio/studi/RICONCILIAZIONE-E001-PROPOSTA-20261209.md` (DGS-30 §4, DGS-31 §5). Nessun registro modificato, nessun dato letto.
+- **Fatti verificati nel codice:**
+  - il solo registro delle prove valido, `laboratorio/registro_prove.json`, non esiste e non è mai esistito nella storia del repository;
+  - il suo schema conta in N solo le prove selezionabili dichiarate al sigillo e non ha un posto per le esplorazioni;
+  - `trial_registry.json` è ereditato, non vale (D-34) ed è vuoto;
+  - le esplorazioni entrano in N per ipotesi, attraverso la scheda (modello H-003 §0 e §7).
+- **Inventario dei tagli di E-001** dal codice: 6 tagli; solo 2 di famiglia F2 (stessa direzione Londra dopo Tokyo e New York dopo Londra).
+- **Proposta:** per I-03 contare in N i due tagli F2, non E-001 come blocco; un taglio non va mai sia nel registro sia nella scheda. **Decide il titolare, sentito il DGS.**
+- **Punto aperto:** di quanto una famiglia già provata renda il metro più severo non è scritto.
