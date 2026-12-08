@@ -1,0 +1,115 @@
+=== Frequenza del catalogo: 18,9 trade al mese ===
+sigma 1.0 R · senza lettura intermedia · trade 113 a 6 mesi, 227 a 12 mesi
+  mu +0.00: futilità   0.00%  promossa   0.00%  bocciata  32.52%  inconclusiva  67.48%  durata attesa 12.00 mesi
+  mu +0.10: futilità   0.00%  promossa   0.03%  bocciata   2.50%  inconclusiva  97.47%  durata attesa 12.00 mesi
+  mu +0.20: futilità   0.00%  promossa   2.50%  bocciata   0.03%  inconclusiva  97.47%  durata attesa 12.00 mesi
+  mu +0.25: futilità   0.00%  promossa  11.38%  bocciata   0.00%  inconclusiva  88.62%  durata attesa 12.00 mesi
+  mu +0.30: futilità   0.00%  promossa  32.52%  bocciata   0.00%  inconclusiva  67.48%  durata attesa 12.00 mesi
+  mu +0.35: futilità   0.00%  promossa  61.79%  bocciata   0.00%  inconclusiva  38.21%  durata attesa 12.00 mesi
+  mu +0.40: futilità   0.00%  promossa  85.39%  bocciata   0.00%  inconclusiva  14.61%  durata attesa 12.00 mesi
+
+sigma 1.0 R · futilità se potenza condizionale < 5% · trade 113 a 6 mesi, 227 a 12 mesi
+  mu +0.00: futilità  99.67%  promossa   0.00%  bocciata   0.00%  inconclusiva   0.33%  durata attesa  6.02 mesi
+  mu +0.10: futilità  95.08%  promossa   0.02%  bocciata   0.00%  inconclusiva   4.90%  durata attesa  6.30 mesi
+  mu +0.20: futilità  72.23%  promossa   2.31%  bocciata   0.00%  inconclusiva  25.47%  durata attesa  7.67 mesi
+  mu +0.25: futilità  52.32%  promossa  10.61%  bocciata   0.00%  inconclusiva  37.07%  durata attesa  8.86 mesi
+  mu +0.30: futilità  31.80%  promossa  30.73%  bocciata   0.00%  inconclusiva  37.47%  durata attesa 10.09 mesi
+  mu +0.35: futilità  15.75%  promossa  59.33%  bocciata   0.00%  inconclusiva  24.93%  durata attesa 11.06 mesi
+  mu +0.40: futilità   6.22%  promossa  83.33%  bocciata   0.00%  inconclusiva  10.45%  durata attesa 11.63 mesi
+
+sigma 1.0 R · futilità se potenza condizionale < 10% · trade 113 a 6 mesi, 227 a 12 mesi
+  mu +0.00: futilità  99.90%  promossa   0.00%  bocciata   0.00%  inconclusiva   0.10%  durata attesa  6.01 mesi
+  mu +0.10: futilità  97.82%  promossa   0.02%  bocciata   0.00%  inconclusiva   2.16%  durata attesa  6.13 mesi
+  mu +0.20: futilità  83.01%  promossa   2.06%  bocciata   0.00%  inconclusiva  14.93%  durata attesa  7.02 mesi
+  mu +0.25: futilità  66.39%  promossa   9.59%  bocciata   0.00%  inconclusiva  24.02%  durata attesa  8.02 mesi
+  mu +0.30: futilità  45.68%  promossa  28.26%  bocciata   0.00%  inconclusiva  26.06%  durata attesa  9.26 mesi
+  mu +0.35: futilità  26.11%  promossa  55.70%  bocciata   0.00%  inconclusiva  18.20%  durata attesa 10.43 mesi
+  mu +0.40: futilità  12.07%  promossa  80.05%  bocciata   0.00%  inconclusiva   7.88%  durata attesa 11.28 mesi
+
+sigma 1.0 R · futilità se potenza condizionale < 20% · trade 113 a 6 mesi, 227 a 12 mesi
+  mu +0.00: futilità  99.98%  promossa   0.00%  bocciata   0.00%  inconclusiva   0.02%  durata attesa  6.00 mesi
+  mu +0.10: futilità  99.30%  promossa   0.02%  bocciata   0.00%  inconclusiva   0.68%  durata attesa  6.04 mesi
+  mu +0.20: futilità  91.87%  promossa   1.58%  bocciata   0.00%  inconclusiva   6.55%  durata attesa  6.49 mesi
+  mu +0.25: futilità  80.64%  promossa   7.54%  bocciata   0.00%  inconclusiva  11.81%  durata attesa  7.16 mesi
+  mu +0.30: futilità  63.06%  promossa  23.05%  bocciata   0.00%  inconclusiva  13.89%  durata attesa  8.22 mesi
+  mu +0.35: futilità  42.15%  promossa  47.59%  bocciata   0.00%  inconclusiva  10.26%  durata attesa  9.47 mesi
+  mu +0.40: futilità  23.28%  promossa  72.10%  bocciata   0.00%  inconclusiva   4.62%  durata attesa 10.60 mesi
+
+sigma 1.25 R · senza lettura intermedia · trade 113 a 6 mesi, 227 a 12 mesi
+  mu +0.00: futilità   0.00%  promossa   0.00%  bocciata  22.52%  inconclusiva  77.48%  durata attesa 12.00 mesi
+  mu +0.10: futilità   0.00%  promossa   0.08%  bocciata   2.50%  inconclusiva  97.42%  durata attesa 12.00 mesi
+  mu +0.20: futilità   0.00%  promossa   2.50%  bocciata   0.08%  inconclusiva  97.42%  durata attesa 12.00 mesi
+  mu +0.25: futilità   0.00%  promossa   8.73%  bocciata   0.01%  inconclusiva  91.26%  durata attesa 12.00 mesi
+  mu +0.30: futilità   0.00%  promossa  22.52%  bocciata   0.00%  inconclusiva  77.48%  durata attesa 12.00 mesi
+  mu +0.35: futilità   0.00%  promossa  43.96%  bocciata   0.00%  inconclusiva  56.04%  durata attesa 12.00 mesi
+  mu +0.40: futilità   0.00%  promossa  67.39%  bocciata   0.00%  inconclusiva  32.61%  durata attesa 12.00 mesi
+
+sigma 1.25 R · futilità se potenza condizionale < 5% · trade 113 a 6 mesi, 227 a 12 mesi
+  mu +0.00: futilità  99.18%  promossa   0.00%  bocciata   0.00%  inconclusiva   0.82%  durata attesa  6.05 mesi
+  mu +0.10: futilità  93.91%  promossa   0.07%  bocciata   0.00%  inconclusiva   6.02%  durata attesa  6.37 mesi
+  mu +0.20: futilità  75.71%  promossa   2.25%  bocciata   0.00%  inconclusiva  22.05%  durata attesa  7.46 mesi
+  mu +0.25: futilità  60.71%  promossa   7.94%  bocciata   0.00%  inconclusiva  31.35%  durata attesa  8.36 mesi
+  mu +0.30: futilità  43.90%  promossa  20.74%  bocciata   0.00%  inconclusiva  35.36%  durata attesa  9.37 mesi
+  mu +0.35: futilità  28.14%  promossa  41.10%  bocciata   0.00%  inconclusiva  30.76%  durata attesa 10.31 mesi
+  mu +0.40: futilità  15.77%  promossa  64.09%  bocciata   0.00%  inconclusiva  20.15%  durata attesa 11.05 mesi
+
+sigma 1.25 R · futilità se potenza condizionale < 10% · trade 113 a 6 mesi, 227 a 12 mesi
+  mu +0.00: futilità  99.71%  promossa   0.00%  bocciata   0.00%  inconclusiva   0.29%  durata attesa  6.02 mesi
+  mu +0.10: futilità  97.21%  promossa   0.06%  bocciata   0.00%  inconclusiva   2.73%  durata attesa  6.17 mesi
+  mu +0.20: futilità  85.58%  promossa   1.96%  bocciata   0.00%  inconclusiva  12.46%  durata attesa  6.87 mesi
+  mu +0.25: futilità  73.78%  promossa   7.00%  bocciata   0.00%  inconclusiva  19.22%  durata attesa  7.57 mesi
+  mu +0.30: futilità  58.37%  promossa  18.55%  bocciata   0.00%  inconclusiva  23.08%  durata attesa  8.50 mesi
+  mu +0.35: futilità  41.53%  promossa  37.43%  bocciata   0.00%  inconclusiva  21.03%  durata attesa  9.51 mesi
+  mu +0.40: futilità  26.14%  promossa  59.61%  bocciata   0.00%  inconclusiva  14.25%  durata attesa 10.43 mesi
+
+sigma 1.25 R · futilità se potenza condizionale < 20% · trade 113 a 6 mesi, 227 a 12 mesi
+  mu +0.00: futilità  99.93%  promossa   0.00%  bocciata   0.00%  inconclusiva   0.07%  durata attesa  6.00 mesi
+  mu +0.10: futilità  99.07%  promossa   0.04%  bocciata   0.00%  inconclusiva   0.89%  durata attesa  6.06 mesi
+  mu +0.20: futilità  93.37%  promossa   1.44%  bocciata   0.00%  inconclusiva   5.20%  durata attesa  6.40 mesi
+  mu +0.25: futilità  85.96%  promossa   5.26%  bocciata   0.00%  inconclusiva   8.79%  durata attesa  6.84 mesi
+  mu +0.30: futilità  74.32%  promossa  14.37%  bocciata   0.00%  inconclusiva  11.31%  durata attesa  7.54 mesi
+  mu +0.35: futilità  59.02%  promossa  30.12%  bocciata   0.00%  inconclusiva  10.86%  durata attesa  8.46 mesi
+  mu +0.40: futilità  42.18%  promossa  50.16%  bocciata   0.00%  inconclusiva   7.66%  durata attesa  9.47 mesi
+
+=== Disegno ammissibile: 1.537 trade in 12 mesi ===
+sigma 1.0 R · senza lettura intermedia · trade 768 a 6 mesi, 1537 a 12 mesi
+  mu +0.00: futilità   0.00%  promossa   0.00%  bocciata  97.50%  inconclusiva   2.50%  durata attesa 12.00 mesi
+  mu +0.10: futilità   0.00%  promossa   0.00%  bocciata   2.50%  inconclusiva  97.50%  durata attesa 12.00 mesi
+  mu +0.20: futilità   0.00%  promossa   2.50%  bocciata   0.00%  inconclusiva  97.50%  durata attesa 12.00 mesi
+  mu +0.25: futilità   0.00%  promossa  50.01%  bocciata   0.00%  inconclusiva  49.99%  durata attesa 12.00 mesi
+  mu +0.30: futilità   0.00%  promossa  97.50%  bocciata   0.00%  inconclusiva   2.50%  durata attesa 12.00 mesi
+  mu +0.35: futilità   0.00%  promossa 100.00%  bocciata   0.00%  inconclusiva   0.00%  durata attesa 12.00 mesi
+  mu +0.40: futilità   0.00%  promossa 100.00%  bocciata   0.00%  inconclusiva   0.00%  durata attesa 12.00 mesi
+
+sigma 1.0 R · futilità se potenza condizionale < 5% · trade 768 a 6 mesi, 1537 a 12 mesi
+  mu +0.00: futilità 100.00%  promossa   0.00%  bocciata   0.00%  inconclusiva   0.00%  durata attesa  6.00 mesi
+  mu +0.10: futilità  99.40%  promossa   0.00%  bocciata   0.00%  inconclusiva   0.60%  durata attesa  6.04 mesi
+  mu +0.20: futilità  39.72%  promossa   2.49%  bocciata   0.00%  inconclusiva  57.79%  durata attesa  9.62 mesi
+  mu +0.25: futilità   4.99%  promossa  49.89%  bocciata   0.00%  inconclusiva  45.13%  durata attesa 11.70 mesi
+  mu +0.30: futilità   0.12%  promossa  97.47%  bocciata   0.00%  inconclusiva   2.41%  durata attesa 11.99 mesi
+  mu +0.35: futilità   0.00%  promossa 100.00%  bocciata   0.00%  inconclusiva   0.00%  durata attesa 12.00 mesi
+  mu +0.40: futilità   0.00%  promossa 100.00%  bocciata   0.00%  inconclusiva   0.00%  durata attesa 12.00 mesi
+
+sigma 1.0 R · futilità se potenza condizionale < 10% · trade 768 a 6 mesi, 1537 a 12 mesi
+  mu +0.00: futilità 100.00%  promossa   0.00%  bocciata   0.00%  inconclusiva   0.00%  durata attesa  6.00 mesi
+  mu +0.10: futilità  99.80%  promossa   0.00%  bocciata   0.00%  inconclusiva   0.20%  durata attesa  6.01 mesi
+  mu +0.20: futilità  54.10%  promossa   2.46%  bocciata   0.00%  inconclusiva  43.45%  durata attesa  8.75 mesi
+  mu +0.25: futilità   9.98%  promossa  49.51%  bocciata   0.00%  inconclusiva  40.51%  durata attesa 11.40 mesi
+  mu +0.30: futilità   0.38%  promossa  97.34%  bocciata   0.00%  inconclusiva   2.28%  durata attesa 11.98 mesi
+  mu +0.35: futilità   0.00%  promossa  99.99%  bocciata   0.00%  inconclusiva   0.00%  durata attesa 12.00 mesi
+  mu +0.40: futilità   0.00%  promossa 100.00%  bocciata   0.00%  inconclusiva   0.00%  durata attesa 12.00 mesi
+
+sigma 1.0 R · futilità se potenza condizionale < 20% · trade 768 a 6 mesi, 1537 a 12 mesi
+  mu +0.00: futilità 100.00%  promossa   0.00%  bocciata   0.00%  inconclusiva   0.00%  durata attesa  6.00 mesi
+  mu +0.10: futilità  99.95%  promossa   0.00%  bocciata   0.00%  inconclusiva   0.05%  durata attesa  6.00 mesi
+  mu +0.20: futilità  70.65%  promossa   2.33%  bocciata   0.00%  inconclusiva  27.02%  durata attesa  7.76 mesi
+  mu +0.25: futilità  19.97%  promossa  48.01%  bocciata   0.00%  inconclusiva  32.01%  durata attesa 10.80 mesi
+  mu +0.30: futilità   1.29%  promossa  96.76%  bocciata   0.00%  inconclusiva   1.95%  durata attesa 11.92 mesi
+  mu +0.35: futilità   0.02%  promossa  99.98%  bocciata   0.00%  inconclusiva   0.00%  durata attesa 12.00 mesi
+  mu +0.40: futilità   0.00%  promossa 100.00%  bocciata   0.00%  inconclusiva   0.00%  durata attesa 12.00 mesi
+
+=== Quote d'errore per candidata (disegno ammissibile, sigma 1 R, senza lettura intermedia) ===
+  quota 2,5% (prima candidata, D-38 j=1): promossa a +0,25 R 50.01% · trade per il 50%:  1537 (1536.58) · trade per l'80%:  3140 (3139.55)
+  quota 0,833% (D-38 j=2: 5%/6): promossa a +0,25 R 33.22% · trade per il 50%:  2293 (2292.46) · trade per l'80%:  4188 (4187.65)
+  quota 0,417% (D-38 j=3: 5%/12): promossa a +0,25 R 24.89% · trade per il 50%:  2785 (2784.16) · trade per l'80%:  4844 (4843.82)
+  quota 0,25% (2,5% diviso fra 10 candidate): promossa a +0,25 R 19.86% · trade per il 50%:  3152 (3151.78) · trade per l'80%:  5326 (5325.07)

@@ -13,6 +13,7 @@ brain.laboratorio.tests.test_backtester
 brain.laboratorio.tests.test_ci
 brain.laboratorio.tests.test_collaudo_ia02
 brain.laboratorio.tests.test_diagnosi_manifesto
+brain.laboratorio.tests.test_disegno_prova_futuro
 brain.laboratorio.tests.test_doppia_lettura
 brain.laboratorio.tests.test_dsr_scala
 brain.laboratorio.tests.test_esecuzione

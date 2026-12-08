@@ -1919,3 +1919,19 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Inventario dei tagli di E-001** dal codice: 6 tagli; solo 2 di famiglia F2 (stessa direzione Londra dopo Tokyo e New York dopo Londra).
 - **Proposta:** per I-03 contare in N i due tagli F2, non E-001 come blocco; un taglio non va mai sia nel registro sia nella scheda. **Decide il titolare, sentito il DGS.**
 - **Punto aperto:** di quanto una famiglia già provata renda il metro più severo non è scritto.
+
+## 2026-12-09 · v2.53 (notte: bozza delle regole della prova sul futuro, D-69 punto 2)
+
+- **Bozza** `piano/REGOLE-PROVA-FUTURO-BOZZA-20261209.md`: scadenza 12 mesi, lettura intermedia a 6 mesi di sola futilità, lettura finale con il metro D-31, etichette, budget d'errore, inconclusivi, ammissione. Base: proposta DGS-33, **non ancora decisa**. Le scelte [DA FISSARE] sono del titolare, dopo il parere del DGS.
+- **Strumento di contorno in TDD** `laboratorio/prova_futuro/disegno.py` (SHA-256 `62fe4d61…793634ae53`): probabilità di futilità, promozione, bocciatura e inconclusivo, durata attesa. Non legge dati e non fa parte del candidato congelato.
+  - 18 test in `laboratorio/tests/test_disegno_prova_futuro.py`, scritti prima del codice, con riferimento indipendente trade per trade. Prova ripetibile del rosso: su una copia pulita di `HEAD` con il solo test e il pacchetto vuoto, la suite fallisce (`ImportError` su `disegno`, `FAILED (errors=1)`). Suite aggiunta a `.github/scripts/suite_attese.txt`.
+  - Mutanti `laboratorio/tests/mutazioni_disegno_prova_futuro.py`: **24/24 uccisi su Python 3.13 e 3.9**.
+  - Tabelle in `laboratorio/prova_futuro/tabella_disegno_output.txt` (script `tabella_disegno.py`, SHA-256 `a6681ff8…a7a9d141f6eb`), uscita identica su 3.13 e 3.9. Tornano le cifre di DGS-33 senza lettura intermedia (11,38% a +0,25 R con σ 1; 22,52% di bocciature a 0 con σ 1,25).
+- **Risultati [CALCOLATO]:**
+  - disegno ammissibile (1.537 trade, 50% a +0,25 R): la futilità al 10% ferma a 6 mesi il 100% delle candidate a media 0 e porta la promozione a +0,25 R da 50,01% a 49,51%;
+  - frequenza del catalogo (227 trade, 11,38%): la stessa regola ferma a 6 mesi il 66,39% delle candidate vere a +0,25 R;
+  - con la futilità le candidate nulle risultano «fermate per futilità», quasi mai «bocciate»: serve una regola esplicita se il titolare vuole la bocciatura.
+- **Errori di Claude, corretti prima del commit:**
+  - un test si aspettava una potenza condizionale > 0,999 con media intermedia 0,6; il valore vero è 0,977. Corretta l'attesa del test, non il codice; il conto è scritto nel test;
+  - il mutante PF16 (pesi di Simpson scambiati) sopravviveva, perché sulle code gaussiane anche pesi sbagliati danno il risultato giusto. Aggiunto un test dell'integratore su un polinomio di terzo grado; ora è ucciso.
+  - lo script delle tabelle arrotondava al più vicino i «trade per il 50% / 80%» invece che per eccesso: per le quote 0,833% e 0,417% dava 2.292 e 2.784 invece di 2.293 e 2.785 (valori esatti 2.292,46 e 2.784,16). Corretto con `ceil` e controllato con un calcolo indipendente (`statistics.NormalDist`); l'uscita ora riporta anche il valore esatto.
