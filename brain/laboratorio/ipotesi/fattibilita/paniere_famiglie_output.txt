@@ -1,0 +1,14 @@
+Solo materie prime: 11 mercati in 4 famiglie
+  rho dentro 0.3 / fra 0.0: mercati effettivi 6.24, trade equivalenti 1415, promozione a 12 mesi 46.8% (sigma 1,00) / 32.4% (sigma 1,25)
+  rho dentro 0.5 / fra 0.1: mercati effettivi 3.64, trade equivalenti 827, promozione a 12 mesi 30.1% (sigma 1,00) / 20.9% (sigma 1,25)
+  rho dentro 0.7 / fra 0.1: mercati effettivi 3.12, trade equivalenti 707, promozione a 12 mesi 26.4% (sigma 1,00) / 18.5% (sigma 1,25)
+  rho dentro 0.7 / fra 0.2: mercati effettivi 2.57, trade equivalenti 584, promozione a 12 mesi 22.6% (sigma 1,00) / 16.0% (sigma 1,25)
+  tetto con rho fra 0,1: al massimo 1/0,1 = 10 mercati effettivi, comunque si aggiungano mercati
+Materie prime + indici: 24 mercati in 7 famiglie
+  rho dentro 0.3 / fra 0.0: mercati effettivi 12.47, trade equivalenti 2828, promozione a 12 mesi 75.8% (sigma 1,00) / 56.6% (sigma 1,25)
+  rho dentro 0.5 / fra 0.1: mercati effettivi 5.29, trade equivalenti 1201, promozione a 12 mesi 41.0% (sigma 1,00) / 28.3% (sigma 1,25)
+  rho dentro 0.7 / fra 0.1: mercati effettivi 4.66, trade equivalenti 1057, promozione a 12 mesi 36.9% (sigma 1,00) / 25.5% (sigma 1,25)
+  rho dentro 0.7 / fra 0.2: mercati effettivi 3.36, trade equivalenti 762, promozione a 12 mesi 28.1% (sigma 1,00) / 19.6% (sigma 1,25)
+  tetto con rho fra 0,1: al massimo 1/0,1 = 10 mercati effettivi, comunque si aggiungano mercati
+
+Controlli: 4 famiglie indipendenti di materie prime = 32.5% | 10 mercati effettivi = 66.3%
