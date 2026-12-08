@@ -24,6 +24,7 @@ Lavoro della notte (piano: `piano/LAVORO-NOTTE-20261208.md`). Nessuna decisione 
 - Un test della bozza aspettava un valore sbagliato (0,999 invece di 0,977): corretta l'attesa, non il codice. Un mutante sopravviveva: aggiunto un test dell'integratore (v2.53).
 - Lo script delle tabelle arrotondava al più vicino invece che per eccesso: 2.292 e 2.784 trade invece di 2.293 e 2.785. Corretto e ricontrollato con un calcolo indipendente (v2.53).
 - Due impronte SHA-256 scritte male nel registro delle modifiche, corrette prima del commit.
+- **Ordine cambiato rispetto a quanto detto in chat:** avevo scritto che il commit `840425a` sarebbe partito solo con la corsa completa dei test in locale verde. È partito prima, perché l'ambiente chiede di salvare il lavoro a fine turno. Esito della corsa locale e di GitHub nella tabella qui sotto.
 
 ## Non arrivato
 
@@ -31,7 +32,16 @@ Lavoro della notte (piano: `piano/LAVORO-NOTTE-20261208.md`). Nessuna decisione 
 
 ## Test automatici su GitHub
 
-(si completa alla fine della notte)
+Esito letto dai registri dei lavori di GitHub, non dichiarato. Il lavoro «mutanti» risulta saltato su ogni commit: in `.github/workflows/test.yml` (riga 41) parte solo con l'avvio a mano («Run workflow»).
+
+| Commit | Che cosa | 3.13.18 | 3.9.25 |
+|---|---|---|---|
+| `8f5c2e1` | messaggio 31 e calcolo delle coppie | verde, 34 suite, 898 prove (lavoro 147902620759) | verde, 34 suite, 898 prove (lavoro 147902620091) |
+| `b294f4b` | fonte di I-03 | verde, 34 suite, 898 prove (lavoro 147905583007) | verde, 34 suite, 898 prove (lavoro 147905583352) |
+| `9e54a66` | taratura v0.2 | verde, 34 suite, 898 prove (lavoro 147906352781) | verde, 34 suite, 898 prove (lavoro 147906352187) |
+| `840425a` | regole della prova sul futuro (suite nuova) | in corso | in corso |
+
+`762d51f`, `6479d97` e `2157d44` contengono solo file `.md`: il flusso di GitHub non parte per loro, per scelta della configurazione.
 
 ## Da decidere (titolare)
 
