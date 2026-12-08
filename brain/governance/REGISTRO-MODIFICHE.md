@@ -1882,3 +1882,14 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - i calcoli su correlazioni ipotetiche sono pianificazione, non moltiplicano N.
 - **Prossimo passo documentale proposto dal DGS:** mappa dei contratti attivi, delle chiusure di riferimento e dei costi per fascia oraria.
 - **Decisioni del titolare ancora aperte:** proposta di DGS-33 (12 mesi, futilità a 6 mesi, ammissione al 50%, I-03 oro in osservazione); nuovi laboratori; seconda piattaforma; data della prova.
+
+## 2026-12-08 · v2.49 (messaggio 31: ricevuta di DGS-34 e ricerca su altri usi delle correlazioni)
+
+- **Messaggio 31** preparato (`collaborazione/da-claude/MESSAGGIO-31-DA-INCOLLARE.txt`), salvato prima dell'invio. L'invio è a cura del titolare. Contiene la ricevuta di DGS-34 e la richiesta del titolare: cercare altri modi, come le coppie di mercati correlati, di usare le correlazioni per arrivare prima a una decisione.
+- **Calcolo [CALCOLATO]** `laboratorio/ipotesi/fattibilita/coppie_correlate.py` (SHA-256 `c3aedd3b…2175548c6d`), con l'uscita in `coppie_correlate_output.txt`, identica su Python 3.13 e 3.9. Solo aritmetica, nessun dato di mercato; le correlazioni sono ipotesi.
+  - Rumore residuo σ√(1−ρ²): servono 1.601 / 1.130 / 597 trade per l'80% con ρ 0,7 / 0,8 / 0,9, contro 3.140 con una gamba sola.
+  - Per più coppie correlate fra loro: con 4 coppie a σ 0,6 la potenza a 12 mesi è 70,9% / 59,5% / 51,0% per ρ fra coppie 0 / 0,1 / 0,2; con 8 coppie è 94,4% / 77,7% / 63,0%.
+  - Unità R della coppia: se R si riscala sul rumore della coppia e il confine resta +0,20 R, i trade scendono da 1.130 a 167, ma solo perché il confine in denaro scende al 60%. Con il confine convertito in denaro tornano 1.130.
+- **Rettifica di una cifra detta in chat:** il «71% con 4 coppie» valeva solo per coppie indipendenti fra loro; ora la dipendenza fra coppie è dichiarata.
+- I calcoli su correlazioni ipotetiche sono pianificazione (DGS-34), non prove in N.
+- **Nessun cambiamento al codice di esecuzione o alle decisioni.**
