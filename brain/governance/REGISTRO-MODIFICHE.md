@@ -1777,3 +1777,8 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 
 - **Errore di Claude:** in #157, nel messaggio 26, nel riepilogo del mattino e in v2.36 avevo scritto «29 suite verdi» sul candidato `f72acf6`. I log di GitHub (lavori 144106658770 e 144106659311) danno 32 suite: 31 verdi (858 prove) e `test_ci` rossa, su 3.13.18 e 3.9.25. Probabile causa: avevo contato i file `tests/test_*.py` (29) invece di leggere le righe dei log. Trovato perché il resoconto intermedio di Gemini sul giro 1 (Python 3.9.6) dice 31/32: coincide con i log. La conclusione non cambia: sul candidato fallisce solo l'elenco delle suite attese.
 - Rettificati i quattro testi; il messaggio 26 scaricato prima dell'08/12 riporta ancora «29».
+
+## 2026-12-08 · v2.38 (progetto dei collegamenti; messaggio di ripresa per Gemini)
+
+- **Progetto dei collegamenti** (`piano/PROGETTO-COLLEGAMENTI-20261208.md`), PROPOSTA su richiesta del titolare (risposte dell'08/12: notifiche sul telefono, grafici e dati di mercato, connettori di Claude; «progetto scritto»). Nessun codice: rispetta D-66 (nessun codice d'esecuzione prima di D-56 e della prima strategia) e D-29 (nessuno guarda il periodo di verifica, TradingView compreso). Sette decisioni raccolte per il titolare al §7.
+- **Messaggio per Gemini** (`collaborazione/da-claude/MESSAGGIO-GEMINI-RIPRESA-GIRO1.txt`): controlli prima di riprendere il giro 1 dopo lo spegnimento del Mac; il blocco di mutanti interrotto si rifà da capo; sezione «Interruzione» nella relazione.
