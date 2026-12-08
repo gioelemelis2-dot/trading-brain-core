@@ -1791,3 +1791,12 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Catalogo D-67:** la «probabilità di promozione» è ora uno «scenario illustrativo» (DGS-30 §2).
 - **Bozza della scheda I-03:** sezione sul riscontro del DGS (orari GC, segno zero, «fissaggio», a priori 4%, E-001).
 - **Messaggio 27** al DGS (`collaborazione/da-claude/MESSAGGIO-27-DA-INCOLLARE.txt`).
+
+## 2026-12-08 · v2.40 (DGS-29 bis: riscontro al messaggio 25, ricevuto in ritardo)
+
+- **DGS-29 bis** (`collaborazione/da-chatgpt/DGS-20261204-29bis-Riscontro-al-Messaggio-25.md`): risposta del DGS al messaggio 25 del 03/12, consegnata dal titolare a Claude solo l'08/12. Il numero 29 era già usato per la verifica della consegna 24 (03/12): archiviato come «29 bis», senza toccare l'altro file. Nessun passaggio saltato verso il DGS: i messaggi 24, 25, 26 e 27 hanno numeri distinti; DGS-30 cita già questa risposta come «DGS-29».
+- Calcoli rifatti da Claude: tornano tutti. Contenuto recepito:
+  - criteri della demo nel progetto dei collegamenti (§5);
+  - integrazioni della taratura in `laboratorio/PROPOSTA-TARATURA-COMPLETA.md`, da applicare;
+  - punto 7 del messaggio 27.
+- **Effetto del ritardo [DEDOTTO]:** nessun lavoro fatto dal 04/12 contraddice DGS-29 bis. Il progetto dei collegamenti diceva «il DGS scriverà le soglie»: in realtà le aveva già proposte. Corretto.

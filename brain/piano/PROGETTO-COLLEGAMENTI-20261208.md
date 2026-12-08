@@ -113,7 +113,15 @@ Non li fisso io. La base sta nel piano dopo D-56 (`piano/PIANO-DOPO-D56.md`):
 - aderenza di costi ed esecuzione al backtest;
 - arresto di Wald.
 
-Proposta di metodo: il DGS scrive le soglie, il titolare approva, si congelano con un commit **prima** del primo ordine automatico. [DECIDE IL TITOLARE]
+**Il DGS li ha già proposti** in DGS-29 bis del 04/12 (`collaborazione/da-chatgpt/DGS-20261204-29bis-Riscontro-al-Messaggio-25.md`, §D-66), ricevuto da Claude solo l'08/12. Sono sei condizioni da superare **tutte insieme**:
+- durata e denominatore;
+- sicurezza operativa, con zero ordini su conti non autorizzati;
+- operazioni saltate riconciliate;
+- costi ed esecuzione con tolleranza in R fissata prima;
+- rendimento e rischio con soglia netta scritta prima;
+- arresto di Wald dichiarato.
+
+Le soglie economiche dipendono dalla prima strategia. Il titolare può approvare ora i criteri e mettere i valori nella scheda prima della demo. [DECIDE IL TITOLARE]
 
 ## 6. Ordine dei lavori [PROPOSTA]
 

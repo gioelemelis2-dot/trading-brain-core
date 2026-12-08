@@ -35,3 +35,16 @@ Rete bloccata, nessun dato vero.
 ## Decisioni chieste
 1. **Al titolare:** fare la taratura prima di dichiarare la macchina «funzionante».
 2. **Al DGS:** gli scenari, il numero di repliche e i criteri, prima di correrla.
+
+## Integrazioni chieste da DGS-29 bis (04/12, ricevuto l'08/12) · DA APPLICARE prima di congelare il protocollo
+
+Fonte: `collaborazione/da-chatgpt/DGS-20261204-29bis-Riscontro-al-Messaggio-25.md`. Calcoli del DGS rifatti da Claude l'08/12: tornano tutti.
+
+1. **Una replica = una corsa ordinaria completa** di `esegui_verifica.esegui` su un mercato sintetico indipendente, con repository, registri e riserva fittizi isolati. Media netta in R per trade del generatore tarata con un riferimento indipendente dal codice sotto prova.
+2. **Scenario nuovo, confine della promozione:** media vera **+0,20 R**, con la stessa quota e lo stesso disegno. Lo scenario a 0 R da solo non basta.
+3. **Scenario A (+0,25 R):** registrare per replica F (segnale favorevole del metro) e P (promozione finale). Ogni P deve avere la sua F. Invalidi e inconclusivi restano nel denominatore. La potenza finale minima va fissata prima.
+4. **Scenari L e C:** confronti appaiati per seme, con un riferimento indipendente. Per C, anche il caso in cui il minuto contraddittorio farebbe toccare il target.
+5. **Regola sul tasso di promozione:**
+   - un tetto del 2,5% si attesta solo con il limite superiore esatto unilaterale di Clopper–Pearson al 95% ≤ 2,5%: su 1.000 repliche al massimo 16 promozioni (2,4200%), mentre 17 dà 2,5391%;
+   - al confine, il controllo di eccesso segnala da 34 promozioni su 1.000 (coda 4,76%);
+   - numero di corse fissato prima.
