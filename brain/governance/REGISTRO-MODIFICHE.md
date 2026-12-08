@@ -1824,3 +1824,18 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - Calcoli rifatti da Claude con `statistics.NormalDist`: con 3.140 trade a +0,25 R e σ 1,00 la potenza è 80,00%. Il caso σ 1,25 al 50% vale 49² = 2.401: l'arrotondamento per eccesso in virgola mobile dava 2.402, scartato.
 - Rettifica rispetto a una tabella data in chat al titolare: usava σ 1,48 (27 anni per +0,25 R); qui si usano le dispersioni del catalogo (12,6–19,6 anni).
 - La domanda d) tiene conto che D-46 conta già in N le prove in avanti: chiede solo come si alza la soglia.
+
+## 2026-12-08 · v2.43 (DGS-32: riscontro al messaggio 28)
+
+- **DGS-32** archiviato (`collaborazione/da-chatgpt/DGS-20261208-32-Riscontro-al-Messaggio-28.md`, SHA-256 `eac32805…086e719e`). L'impronta di DGS-31 calcolata dal DGS coincide con la copia nel repository (`065dc878…5107b6ee9`).
+- **Calcoli rifatti da Claude** (`statistics.NormalDist`, Python 3): tornano tutti.
+  - Le 36 celle della tabella dei trade e degli anni, con due decimali.
+  - Potenza a 3.140 trade: 80,0046%.
+  - Media vera all'80%: 0,4802 / 0,5502 (100 trade), 0,3772 / 0,4215 (250), 0,2934 / 0,3167 (900).
+  - Con 100 trade a +0,25 R: superamento del metro 7,2145% e 5,9380%; media campionaria necessaria 0,396 e 0,445; bocciatura (U < +0,10 R, D-31) 0,0270% e 0,0789%; inconclusivo 92,76% e 93,98%.
+  - Bonferroni su 10 strategie al 2,5% unilaterale: quantile 2,8070, 5.326 trade all'80%.
+- **Non verificati da Claude:** i due riferimenti esterni (Lo 2002 sullo Sharpe; Tian e Ramdas sul controllo online dell'errore), non aperti.
+- **Errore di Claude (messaggio 28 e chat):** «con 100 trade la demo attesta solo un vantaggio vicino a +0,5 R» era sbagliato. +0,48 / +0,55 R è la media **vera** che dà l'80% di potenza; il confine che la demo può attestare resta +0,20 R. Il messaggio 28 resta com'è stato inviato.
+- **Parere del DGS:** mantenere D-42 e la prova confermativa sul futuro di D-46; misurare la fattibilità di ogni candidata alla scadenza; due misure affiancate (R netto per trade e rendimento netto per seduta a rischio comparabile); budget d'errore e regole di lettura per le prove in avanti fissati prima del via.
+- **Progetto dei collegamenti §5:** aggiunta l'integrazione DGS-32 sul verbale della demo (esecuzione e vantaggio separati), come proposta da decidere.
+- **Decisione proposta al titolare** (DGS-32): mantenere D-42; fissare prima della prima prova in avanti orizzonte, budget d'errore, regole di lettura e inconclusivi; verbalizzare separatamente esecuzione e vantaggio economico nella demo. Non ancora decisa.
