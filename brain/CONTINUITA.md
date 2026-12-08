@@ -468,3 +468,8 @@ Prompt pronto in [`PROMPT-RIPRESA.md`](PROMPT-RIPRESA.md). Regola: prima di un l
 - Lingua: italiano. Mai segnare una fonte come V senza averla letta; mai una padronanza senza cancello superato dichiarato dall'utente; mai dati simulati presentati come reali.
 - Repository: `<account-titolare>/trading-brain-core` (D-19), ramo `main` più rami di lavoro dedicati (per esempio `feat/fix-g0-journal`); il vecchio ramo di `l-Altro` è solo storico.
 - Gemini scrive solo in `collaborazione/da-gemini/`; Claude non modifica mai i materiali di Gemini.
+- **Risposte pronte (richiesta del titolare, 08/12/2026).** In fondo a ogni messaggio Claude prepara 1–3 risposte da copiare e incollare, ciascuna in un blocco a sé, per continuare il lavoro senza doverla scrivere. Regole:
+  - le risposte di sola prosecuzione («procedi con…», «mostrami…») non contengono decisioni;
+  - una risposta che contiene una decisione o un'approvazione del titolare è segnata **[DECISIONE]** e dice in chiaro che cosa si approva; non è mai la prima né l'unica;
+  - mai risposte che autorizzino conti reali, l'apertura della riserva, credenziali in chat o azioni vietate dai vincoli;
+  - il titolare può incollarle così come sono, modificarle o aggiungere le sue domande e approvazioni.
