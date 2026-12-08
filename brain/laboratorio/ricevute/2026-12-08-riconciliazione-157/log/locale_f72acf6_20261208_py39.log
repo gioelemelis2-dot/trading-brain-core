@@ -1,0 +1,57 @@
+KO  suite nuova non elencata in suite_attese.txt: brain.laboratorio.tests.test_misura_lacune
+OK     4.7s  brain.dati.tests.test_controlla_cache  ·  15 test
+OK     0.1s  brain.dati.tests.test_costi_tick  ·  9 test
+OK    13.4s  brain.dati.tests.test_dukascopy  ·  25 test
+OK     0.1s  brain.dati.tests.test_partizione_date  ·  13 test
+OK     0.1s  brain.dati.tests.test_pipeline  ·  13 test
+OK     0.5s  brain.dati.tests.test_scarica_cache  ·  28 test
+OK     0.1s  brain.governance.censimento.test_riconta  ·  27 test
+OK     3.6s  brain.governance.test_esporta_redatto  ·  13 test
+OK     0.1s  brain.laboratorio.tests.test_anti_frode_statico  ·  3 test
+OK     0.5s  brain.laboratorio.tests.test_backtester  ·  16 test
+KO     0.1s  brain.laboratorio.tests.test_ci  ·  codice d'uscita 1
+F......
+======================================================================
+FAIL: test_elenco_del_progetto_coincide_con_le_suite_trovate (brain.laboratorio.tests.test_ci.TestElencoAtteso)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/scratchpad/wt-f72acf6/brain/laboratorio/tests/test_ci.py", line 62, in test_elenco_del_progetto_coincide_con_le_suite_trovate
+    self.assertEqual(ET.confronta_elenco(trovate, ET.leggi_elenco(ET.ELENCO)), ([], []))
+AssertionError: Tuples differ: ([], ['brain.laboratorio.tests.test_misura_lacune']) != ([], [])
+
+First differing element 1:
+['brain.laboratorio.tests.test_misura_lacune']
+[]
+
+- ([], ['brain.laboratorio.tests.test_misura_lacune'])
++ ([], [])
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+FAILED (failures=1)
+
+OK     1.6s  brain.laboratorio.tests.test_collaudo_ia02  ·  13 test
+OK     1.4s  brain.laboratorio.tests.test_diagnosi_manifesto  ·  11 test
+OK     0.1s  brain.laboratorio.tests.test_dsr_scala  ·  11 test
+OK     2.9s  brain.laboratorio.tests.test_esecuzione  ·  72 test
+OK    97.7s  brain.laboratorio.tests.test_esegui_h002  ·  83 test
+OK  1170.9s  brain.laboratorio.tests.test_esegui_verifica  ·  98 test
+OK     0.9s  brain.laboratorio.tests.test_intersezione_bid_ask  ·  13 test
+OK     0.6s  brain.laboratorio.tests.test_manifesto  ·  19 test
+OK    18.9s  brain.laboratorio.tests.test_misura_lacune  ·  17 test
+OK     2.5s  brain.laboratorio.tests.test_mutanti_applicabili  ·  1 test
+OK     5.3s  brain.laboratorio.tests.test_orb_londra  ·  57 test
+OK     3.3s  brain.laboratorio.tests.test_pilota_ia02  ·  24 test
+OK     0.4s  brain.laboratorio.tests.test_potenza_soglia  ·  9 test
+OK    76.6s  brain.laboratorio.tests.test_protocollo_ia02  ·  26 test
+OK     1.6s  brain.laboratorio.tests.test_prova_generale_dgs12  ·  17 test
+OK     1.2s  brain.laboratorio.tests.test_riserva  ·  45 test
+OK     3.0s  brain.laboratorio.tests.test_studio_range  ·  7 test
+OK     0.4s  brain.laboratorio.tests.test_studio_sessioni  ·  7 test
+OK     0.8s  brain.laboratorio.tests.test_taratura_completezza  ·  6 test
+OK    12.9s  brain.laboratorio.tests.test_verdetto_d31  ·  83 test
+OK     5.9s  brain/guardian (discover)  ·  77 test
+
+FALLITI: brain.laboratorio.tests.test_misura_lacune, brain.laboratorio.tests.test_ci (Python 3.9.25)
+uscita=1

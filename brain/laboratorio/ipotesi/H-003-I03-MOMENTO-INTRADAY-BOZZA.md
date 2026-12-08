@@ -89,3 +89,27 @@ Casi minimi da calcolare a mano: predittore positivo e negativo; predittore esat
 3. Seconda assegnazione della famiglia da un altro modello.
 4. Scelte del §3 e §5 dal titolare.
 5. Simulatore nuovo in TDD, solo su dati inventati, con i casi d'oro e la doppia lettura.
+
+## Aggiornamento dell'08/12/2026 · riscontro del DGS (DGS-30)
+
+**Lettura del testo.** Il DGS ha letto l'articolo completo e riporta definizioni e cifre con le pagine (DGS-30 §3). **Claude non le ha ancora verificate:** il tentativo dell'08/12 non è andato a buon fine (prima la rete dell'ambiente, poi il controllo dei permessi della sessione). Restano [DEDOTTO dal DGS, NON VERIFICATO da Claude] finché il titolare non carica il PDF o la lettura non viene autorizzata. I calcoli del DGS sono invece rifatti da Claude e tornano tutti: potenze, 22,36% a +0,24 R, pendenza 0,0109, 1,72 punti base al giorno.
+
+**Che cosa cambia per il §3, se le citazioni sono confermate:**
+- **Orari dell'oro (GC):** seduta 08:20–13:30 di New York a fine campione (tabella A3). Il segnale va dalle **13:30 del giorno prima alle 13:00 di oggi**, quindi **comprende la notte**. Il bersaglio va **dalle 13:00 alle 13:30**. Coincide con la proposta (a) e con il tratto predittore che parte dal giorno prima.
+- **Segno zero:** nella fonte la posizione è «lunga se positivo, corta altrimenti». Il simulatore di oggi con segno zero **non opera**. È una scelta da dichiarare: seguire la fonte, o astenersi e consuntivare a parte (DGS-30 §5, «giorni piatti»).
+- **Chiusure anticipate:** escluse nella fonte. Servono il calendario e un caso d'oro.
+- **«Fissaggio» è ambiguo:** per il contratto GC attivo il settlement CME usa la finestra 13:29–13:30 ET (documento CME citato dal DGS, non verificato da Claude). Il prezzo del broker in quell'istante è una terza osservazione. Va scritto «prezzo eseguibile del broker al confine delle 13:30 di New York», con serie, lato, fuso con ora legale e chiusure anticipate. Usare un settlement noto dopo il confine come prezzo d'uscita sarebbe un'esecuzione fittizia.
+
+**Che cosa dice la fonte sui risultati** (DGS-30, non verificato da Claude):
+- per l'oro solo la regressione: pendenza 1,09 ×10⁻², t = 2,95, R² aggiustato 0,25%, R² fuori campione 0,08%;
+- nessun rendimento per trade né Sharpe del solo oro;
+- per il portafoglio equiponderato di materie prime 4,34% annuo lordo, Sharpe 1,42;
+- campione dell'oro fino al 1° maggio 2020.
+
+Nessun numero netto in R su XAUUSD: **+0,25 R per trade resta un'ipotesi del progetto, non un dato della fonte**.
+
+**Obiezione e stima del DGS:** probabilità a priori **4%** (Claude aveva stimato 8%). Obiezione principale: la pendenza è piccola e il passaggio a XAUUSD aggiunge spread e differenze di prezzo alla chiusura; «più plausibile una persistenza debole che il superamento della soglia netta». Famiglia secondo il DGS: F2. È una lettura informata, perché il DGS aveva visto l'assegnazione di Claude: non sostituisce la seconda assegnazione cieca.
+
+**E-001:** il DGS concorda sulla parentela con F2. Propone di dichiarare l'intervallo 13/11/2025–12/11/2026 come sviluppo già osservato per questa famiglia, e di riconciliare l'identificativo di E-001 con il registro delle prove senza contarlo due volte [DA FARE].
+
+**Stato proposto dal DGS:** «in attesa di banco», cioè la scheda aspetta l'esito della prova della preparazione assistita. [DECIDE IL TITOLARE]

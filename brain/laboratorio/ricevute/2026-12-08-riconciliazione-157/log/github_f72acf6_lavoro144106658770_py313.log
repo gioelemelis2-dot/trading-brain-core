@@ -1,0 +1,253 @@
+﻿2026-12-03T08:10:20.0840546Z Current runner version: '2.338.2'
+2026-12-03T08:10:20.0875834Z ##[group]Runner Image Provisioner
+2026-12-03T08:10:20.0877147Z Hosted Compute Agent
+2026-12-03T08:10:20.0878206Z Version: 20261111.635
+2026-12-03T08:10:20.0879383Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T08:10:20.0880734Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T08:10:20.0882473Z Worker ID: {27729c5e-aa6f-4c3d-a2ed-9569affe4034}
+2026-12-03T08:10:20.0883746Z Region: eastus
+2026-12-03T08:10:20.0884797Z Cloud: Azure
+2026-12-03T08:10:20.0885738Z ##[endgroup]
+2026-12-03T08:10:20.0888506Z ##[group]Operating System
+2026-12-03T08:10:20.0889627Z Ubuntu
+2026-12-03T08:10:20.0890485Z 26.04.1
+2026-12-03T08:10:20.0891770Z LTS
+2026-12-03T08:10:20.0892684Z ##[endgroup]
+2026-12-03T08:10:20.0894397Z ##[group]Runner Image
+2026-12-03T08:10:20.0895439Z Image: ubuntu-26.04
+2026-12-03T08:10:20.0896486Z Version: 20261129.15.1
+2026-12-03T08:10:20.0898641Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T08:10:20.0901747Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-03T08:10:20.0903550Z ##[endgroup]
+2026-12-03T08:10:20.0905504Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T08:10:20.0908700Z Contents: read
+2026-12-03T08:10:20.0909739Z Metadata: read
+2026-12-03T08:10:20.0910654Z ##[endgroup]
+2026-12-03T08:10:20.0913996Z Secret source: Actions
+2026-12-03T08:10:20.0915637Z Cache mode: write
+2026-12-03T08:10:20.0917153Z Prepare workflow directory
+2026-12-03T08:10:20.1415996Z Prepare all required actions
+2026-12-03T08:10:20.1489534Z Getting action download info
+2026-12-03T08:10:20.3994633Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T08:10:20.4899039Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-03T08:10:20.6532159Z Complete job name: suite (3.13, ubuntu-latest)
+2026-12-03T08:10:20.7412651Z ##[group]Run actions/checkout@v4
+2026-12-03T08:10:20.7413563Z with:
+2026-12-03T08:10:20.7413998Z   fetch-depth: 0
+2026-12-03T08:10:20.7414538Z   repository: <proprietario>/trading-brain-core
+2026-12-03T08:10:20.7418879Z   token: ***
+2026-12-03T08:10:20.7419441Z   ssh-strict: true
+2026-12-03T08:10:20.7419892Z   ssh-user: git
+2026-12-03T08:10:20.7420341Z   persist-credentials: true
+2026-12-03T08:10:20.7420831Z   clean: true
+2026-12-03T08:10:20.7421418Z   sparse-checkout-cone-mode: true
+2026-12-03T08:10:20.7421944Z   fetch-tags: false
+2026-12-03T08:10:20.7422394Z   show-progress: true
+2026-12-03T08:10:20.7422849Z   lfs: false
+2026-12-03T08:10:20.7423260Z   submodules: false
+2026-12-03T08:10:20.7423707Z   set-safe-directory: true
+2026-12-03T08:10:20.7424209Z   allow-unsafe-pr-checkout: false
+2026-12-03T08:10:20.7425018Z ##[endgroup]
+2026-12-03T08:10:20.9913958Z Syncing repository: <proprietario>/trading-brain-core
+2026-12-03T08:10:20.9916539Z ##[group]Getting Git version info
+2026-12-03T08:10:20.9918315Z Working directory is '/home/runner/work/trading-brain-core/trading-brain-core'
+2026-12-03T08:10:20.9919920Z [command]/usr/bin/git version
+2026-12-03T08:10:20.9924014Z git version 2.56.1
+2026-12-03T08:10:20.9955688Z ##[endgroup]
+2026-12-03T08:10:20.9969033Z Temporarily overriding HOME='/home/runner/work/_temp/cc5de809-c6f6-41f9-83be-5bc2495ca6ea' before making global git config changes
+2026-12-03T08:10:20.9972008Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T08:10:20.9975345Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/trading-brain-core/trading-brain-core
+2026-12-03T08:10:21.0045170Z Deleting the contents of '/home/runner/work/trading-brain-core/trading-brain-core'
+2026-12-03T08:10:21.0048180Z ##[group]Initializing the repository
+2026-12-03T08:10:21.0053086Z [command]/usr/bin/git init /home/runner/work/trading-brain-core/trading-brain-core
+2026-12-03T08:10:21.0153355Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T08:10:21.0155515Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T08:10:21.0157065Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T08:10:21.0158519Z hint: call:
+2026-12-03T08:10:21.0159441Z hint:
+2026-12-03T08:10:21.0160504Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T08:10:21.0161974Z hint:
+2026-12-03T08:10:21.0163161Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T08:10:21.0165394Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T08:10:21.0166991Z hint:
+2026-12-03T08:10:21.0168517Z hint: 	git branch -m <name>
+2026-12-03T08:10:21.0170204Z hint:
+2026-12-03T08:10:21.0172455Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T08:10:21.0175568Z Initialized empty Git repository in /home/runner/work/trading-brain-core/trading-brain-core/.git/
+2026-12-03T08:10:21.0181475Z [command]/usr/bin/git remote add origin https://github.com/<proprietario>/trading-brain-core
+2026-12-03T08:10:21.0233213Z ##[endgroup]
+2026-12-03T08:10:21.0234778Z ##[group]Disabling automatic garbage collection
+2026-12-03T08:10:21.0236158Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T08:10:21.0280485Z ##[endgroup]
+2026-12-03T08:10:21.0282098Z ##[group]Setting up auth
+2026-12-03T08:10:21.0285851Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T08:10:21.0328691Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T08:10:21.0933420Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T08:10:21.0984171Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T08:10:21.1285579Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T08:10:21.1324872Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T08:10:21.1621141Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T08:10:21.1664225Z ##[endgroup]
+2026-12-03T08:10:21.1666754Z ##[group]Fetching the repository
+2026-12-03T08:10:21.1675807Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-03T08:10:21.7408594Z From https://github.com/<proprietario>/trading-brain-core
+2026-12-03T08:10:21.7410331Z  * [new branch]      feat/esecutore-h002     -> origin/feat/esecutore-h002
+2026-12-03T08:10:21.7412413Z  * [new branch]      feat/fix-g0-journal     -> origin/feat/fix-g0-journal
+2026-12-03T08:10:21.7414692Z  * [new branch]      fix/dsr-e-partizione-date -> origin/fix/dsr-e-partizione-date
+2026-12-03T08:10:21.7416342Z  * [new branch]      fix/lock-orfano-toctou  -> origin/fix/lock-orfano-toctou
+2026-12-03T08:10:21.7418011Z  * [new branch]      fix/orb-replica-gemini  -> origin/fix/orb-replica-gemini
+2026-12-03T08:10:21.7419868Z  * [new branch]      fix/red-team-guardian   -> origin/fix/red-team-guardian
+2026-12-03T08:10:21.7421977Z  * [new branch]      main                    -> origin/main
+2026-12-03T08:10:21.7425244Z  * [new branch]      rev/dati-diversificazione-gemini -> origin/rev/dati-diversificazione-gemini
+2026-12-03T08:10:21.7427521Z  * [new branch]      rev/gemini-20261114     -> origin/rev/gemini-20261114
+2026-12-03T08:10:21.7429500Z  * [new branch]      rev/gemini-analisi-h002 -> origin/rev/gemini-analisi-h002
+2026-12-03T08:10:21.7431507Z  * [new branch]      rev/gemini-banco01      -> origin/rev/gemini-banco01
+2026-12-03T08:10:21.7433250Z  * [new branch]      rev/gemini-banco02      -> origin/rev/gemini-banco02
+2026-12-03T08:10:21.7435348Z  * [new branch]      rev/gemini-dgs03        -> origin/rev/gemini-dgs03
+2026-12-03T08:10:21.7437470Z  * [new branch]      rev/gemini-esecutore-h002 -> origin/rev/gemini-esecutore-h002
+2026-12-03T08:10:21.7439696Z  * [new branch]      rev/gemini-h002         -> origin/rev/gemini-h002
+2026-12-03T08:10:21.7441824Z  * [new branch]      rev/gemini-h002-v2      -> origin/rev/gemini-h002-v2
+2026-12-03T08:10:21.7443840Z  * [new branch]      rev/gemini-notte22      -> origin/rev/gemini-notte22
+2026-12-03T08:10:21.7445814Z  * [new branch]      rev/gemini-p001         -> origin/rev/gemini-p001
+2026-12-03T08:10:21.7448388Z  * [new branch]      rev/gemini-proposte-tester-dgs03 -> origin/rev/gemini-proposte-tester-dgs03
+2026-12-03T08:10:21.7451039Z  * [new branch]      rev/gemini-r11          -> origin/rev/gemini-r11
+2026-12-03T08:10:21.7454092Z  * [new branch]      rev/gemini-r12bis       -> origin/rev/gemini-r12bis
+2026-12-03T08:10:21.7456904Z  * [new branch]      rev/gemini-r13          -> origin/rev/gemini-r13
+2026-12-03T08:10:21.7459530Z  * [new branch]      rev/gemini-r14          -> origin/rev/gemini-r14
+2026-12-03T08:10:21.7462782Z  * [new branch]      rev/gemini-r15          -> origin/rev/gemini-r15
+2026-12-03T08:10:21.7465528Z  * [new branch]      rev/gemini-r16          -> origin/rev/gemini-r16
+2026-12-03T08:10:21.7468033Z  * [new branch]      rev/gemini-r17          -> origin/rev/gemini-r17
+2026-12-03T08:10:21.7470506Z  * [new branch]      rev/gemini-r18          -> origin/rev/gemini-r18
+2026-12-03T08:10:21.7473797Z  * [new branch]      rev/gemini-r19          -> origin/rev/gemini-r19
+2026-12-03T08:10:21.7476521Z  * [new branch]      rev/gemini-replica-h002 -> origin/rev/gemini-replica-h002
+2026-12-03T08:10:21.7479674Z  * [new branch]      rev/gemini-sonde-chiusura -> origin/rev/gemini-sonde-chiusura
+2026-12-03T08:10:21.7483114Z  * [new branch]      rev/gemini-verifica124  -> origin/rev/gemini-verifica124
+2026-12-03T08:10:21.7485861Z  * [new branch]      rev/vettori-dsr-gemini  -> origin/rev/vettori-dsr-gemini
+2026-12-03T08:10:21.7490981Z [command]/usr/bin/git branch --list --remote origin/feat/esecutore-h002
+2026-12-03T08:10:21.7493622Z   origin/feat/esecutore-h002
+2026-12-03T08:10:21.7497872Z [command]/usr/bin/git rev-parse refs/remotes/origin/feat/esecutore-h002
+2026-12-03T08:10:21.7500607Z f72acf6ad2bd0daa32b2536780aba8c4b98b4e85
+2026-12-03T08:10:21.7505640Z ##[endgroup]
+2026-12-03T08:10:21.7508226Z ##[group]Determining the checkout info
+2026-12-03T08:10:21.7511513Z ##[endgroup]
+2026-12-03T08:10:21.7513210Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T08:10:21.7563879Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T08:10:21.7596238Z ##[group]Checking out the ref
+2026-12-03T08:10:21.7599939Z [command]/usr/bin/git checkout --progress --force -B feat/esecutore-h002 refs/remotes/origin/feat/esecutore-h002
+2026-12-03T08:10:21.8539087Z Switched to a new branch 'feat/esecutore-h002'
+2026-12-03T08:10:21.8544125Z branch 'feat/esecutore-h002' set up to track 'origin/feat/esecutore-h002'.
+2026-12-03T08:10:21.8559412Z ##[endgroup]
+2026-12-03T08:10:21.8610363Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T08:10:21.8637527Z f72acf6ad2bd0daa32b2536780aba8c4b98b4e85
+2026-12-03T08:10:21.9022214Z ##[group]Run actions/setup-python@v5
+2026-12-03T08:10:21.9023433Z with:
+2026-12-03T08:10:21.9024306Z   python-version: 3.13
+2026-12-03T08:10:21.9025300Z   check-latest: false
+2026-12-03T08:10:21.9036305Z   token: ***
+2026-12-03T08:10:21.9037262Z   update-environment: true
+2026-12-03T08:10:21.9038359Z   allow-prereleases: false
+2026-12-03T08:10:21.9039430Z   freethreaded: false
+2026-12-03T08:10:21.9040393Z ##[endgroup]
+2026-12-03T08:10:22.0437035Z ##[group]Installed versions
+2026-12-03T08:10:22.0544637Z (node:2547) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T08:10:22.0548550Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T08:10:22.0552115Z Successfully set up CPython (3.13.18)
+2026-12-03T08:10:22.0555133Z ##[endgroup]
+2026-12-03T08:10:22.0864662Z ##[group]Run git config --global user.name "ci-brain"
+2026-12-03T08:10:22.0867312Z [36;1mgit config --global user.name "ci-brain"[0m
+2026-12-03T08:10:22.0869850Z [36;1mgit config --global user.email "ci-brain@invalid"[0m
+2026-12-03T08:10:22.0943424Z shell: /usr/bin/bash -e {0}
+2026-12-03T08:10:22.0945037Z env:
+2026-12-03T08:10:22.0946694Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T08:10:22.0949804Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T08:10:22.0953538Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T08:10:22.0956241Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T08:10:22.0958973Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T08:10:22.0961968Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T08:10:22.0964368Z ##[endgroup]
+2026-12-03T08:10:22.1200333Z ##[group]Run python -s -B .github/scripts/esegui_test.py
+2026-12-03T08:10:22.1202407Z [36;1mpython -s -B .github/scripts/esegui_test.py[0m
+2026-12-03T08:10:22.1238636Z shell: /usr/bin/bash -e {0}
+2026-12-03T08:10:22.1239643Z env:
+2026-12-03T08:10:22.1240690Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T08:10:22.1242895Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-03T08:10:22.1244757Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T08:10:22.1246430Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T08:10:22.1248134Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-03T08:10:22.1249860Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-03T08:10:22.1251578Z ##[endgroup]
+2026-12-03T08:10:22.1963332Z KO  suite nuova non elencata in suite_attese.txt: brain.laboratorio.tests.test_misura_lacune
+2026-12-03T08:10:26.4009997Z OK     4.2s  brain.dati.tests.test_controlla_cache  ·  15 test
+2026-12-03T08:10:26.6181486Z OK     0.2s  brain.dati.tests.test_costi_tick  ·  9 test
+2026-12-03T08:10:30.0613946Z OK     3.4s  brain.dati.tests.test_dukascopy  ·  25 test
+2026-12-03T08:10:30.2004580Z OK     0.1s  brain.dati.tests.test_partizione_date  ·  13 test
+2026-12-03T08:10:30.3370469Z OK     0.1s  brain.dati.tests.test_pipeline  ·  13 test
+2026-12-03T08:10:30.7641424Z OK     0.4s  brain.dati.tests.test_scarica_cache  ·  28 test
+2026-12-03T08:10:30.8871075Z OK     0.1s  brain.governance.censimento.test_riconta  ·  27 test
+2026-12-03T08:10:31.5892527Z OK     0.7s  brain.governance.test_esporta_redatto  ·  13 test
+2026-12-03T08:10:31.7000456Z OK     0.1s  brain.laboratorio.tests.test_anti_frode_statico  ·  3 test
+2026-12-03T08:10:32.5530721Z OK     0.9s  brain.laboratorio.tests.test_backtester  ·  16 test
+2026-12-03T08:10:32.6587416Z KO     0.1s  brain.laboratorio.tests.test_ci  ·  codice d'uscita 1
+2026-12-03T08:10:32.6588096Z F......
+2026-12-03T08:10:32.6588662Z ======================================================================
+2026-12-03T08:10:32.6589970Z FAIL: test_elenco_del_progetto_coincide_con_le_suite_trovate (brain.laboratorio.tests.test_ci.TestElencoAtteso.test_elenco_del_progetto_coincide_con_le_suite_trovate)
+2026-12-03T08:10:32.6591047Z ----------------------------------------------------------------------
+2026-12-03T08:10:32.6591776Z Traceback (most recent call last):
+2026-12-03T08:10:32.6601065Z   File "/home/runner/work/trading-brain-core/trading-brain-core/brain/laboratorio/tests/test_ci.py", line 62, in test_elenco_del_progetto_coincide_con_le_suite_trovate
+2026-12-03T08:10:32.6602918Z     self.assertEqual(ET.confronta_elenco(trovate, ET.leggi_elenco(ET.ELENCO)), ([], []))
+2026-12-03T08:10:32.6603764Z     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-03T08:10:32.6604649Z AssertionError: Tuples differ: ([], ['brain.laboratorio.tests.test_misura_lacune']) != ([], [])
+2026-12-03T08:10:32.6605709Z 
+2026-12-03T08:10:32.6605906Z First differing element 1:
+2026-12-03T08:10:32.6606393Z ['brain.laboratorio.tests.test_misura_lacune']
+2026-12-03T08:10:32.6606906Z []
+2026-12-03T08:10:32.6607079Z 
+2026-12-03T08:10:32.6607317Z - ([], ['brain.laboratorio.tests.test_misura_lacune'])
+2026-12-03T08:10:32.6607843Z + ([], [])
+2026-12-03T08:10:32.6608036Z 
+2026-12-03T08:10:32.6608338Z ----------------------------------------------------------------------
+2026-12-03T08:10:32.6608984Z Ran 7 tests in 0.008s
+2026-12-03T08:10:32.6609217Z 
+2026-12-03T08:10:32.6609362Z FAILED (failures=1)
+2026-12-03T08:10:32.6609574Z 
+2026-12-03T08:10:34.3480951Z OK     1.7s  brain.laboratorio.tests.test_collaudo_ia02  ·  13 test
+2026-12-03T08:10:35.1536057Z OK     0.8s  brain.laboratorio.tests.test_diagnosi_manifesto  ·  11 test
+2026-12-03T08:10:35.2998872Z OK     0.1s  brain.laboratorio.tests.test_dsr_scala  ·  11 test
+2026-12-03T08:10:36.9554852Z OK     1.7s  brain.laboratorio.tests.test_esecuzione  ·  72 test
+2026-12-03T08:11:58.0436856Z OK    81.1s  brain.laboratorio.tests.test_esegui_h002  ·  83 test
+2026-12-03T08:30:57.8263422Z OK  1139.8s  brain.laboratorio.tests.test_esegui_verifica  ·  98 test
+2026-12-03T08:30:58.4019618Z OK     0.6s  brain.laboratorio.tests.test_intersezione_bid_ask  ·  13 test
+2026-12-03T08:30:58.9577876Z OK     0.6s  brain.laboratorio.tests.test_manifesto  ·  19 test
+2026-12-03T08:31:07.7649958Z OK     8.8s  brain.laboratorio.tests.test_misura_lacune  ·  17 test
+2026-12-03T08:31:10.2539002Z OK     2.5s  brain.laboratorio.tests.test_mutanti_applicabili  ·  1 test
+2026-12-03T08:31:16.0167858Z OK     5.8s  brain.laboratorio.tests.test_orb_londra  ·  57 test
+2026-12-03T08:31:18.8179520Z OK     2.8s  brain.laboratorio.tests.test_pilota_ia02  ·  24 test
+2026-12-03T08:31:19.3957900Z OK     0.6s  brain.laboratorio.tests.test_potenza_soglia  ·  9 test
+2026-12-03T08:32:33.7908946Z OK    74.4s  brain.laboratorio.tests.test_protocollo_ia02  ·  26 test
+2026-12-03T08:32:34.9982319Z OK     1.2s  brain.laboratorio.tests.test_prova_generale_dgs12  ·  17 test
+2026-12-03T08:32:35.4998949Z OK     0.5s  brain.laboratorio.tests.test_riserva  ·  45 test
+2026-12-03T08:32:38.0330068Z OK     2.5s  brain.laboratorio.tests.test_studio_range  ·  7 test
+2026-12-03T08:32:38.3352649Z OK     0.3s  brain.laboratorio.tests.test_studio_sessioni  ·  7 test
+2026-12-03T08:32:38.8325116Z OK     0.5s  brain.laboratorio.tests.test_taratura_completezza  ·  6 test
+2026-12-03T08:32:48.8284627Z OK    10.0s  brain.laboratorio.tests.test_verdetto_d31  ·  83 test
+2026-12-03T08:32:54.7176713Z OK     5.9s  brain/guardian (discover)  ·  77 test
+2026-12-03T08:32:54.7177002Z 
+2026-12-03T08:32:54.7177325Z FALLITI: brain.laboratorio.tests.test_misura_lacune, brain.laboratorio.tests.test_ci (Python 3.13.18)
+2026-12-03T08:32:54.7243273Z ##[error]Process completed with exit code 1.
+2026-12-03T08:32:54.7418049Z Post job cleanup.
+2026-12-03T08:32:54.8356751Z [command]/usr/bin/git version
+2026-12-03T08:32:54.8431917Z git version 2.56.1
+2026-12-03T08:32:54.8463395Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/630d41c4-32fa-481e-93c2-516c5fd93d75/.gitconfig'
+2026-12-03T08:32:54.8482375Z Temporarily overriding HOME='/home/runner/work/_temp/630d41c4-32fa-481e-93c2-516c5fd93d75' before making global git config changes
+2026-12-03T08:32:54.8483906Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T08:32:54.8485204Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/trading-brain-core/trading-brain-core
+2026-12-03T08:32:54.8545128Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T08:32:54.8593960Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T08:32:54.9072245Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T08:32:54.9084729Z http.https://github.com/.extraheader
+2026-12-03T08:32:54.9097307Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T08:32:54.9140664Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T08:32:54.9549345Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T08:32:54.9586640Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T08:32:55.0023770Z Cleaning up orphan processes
+2026-12-03T08:32:55.0409422Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

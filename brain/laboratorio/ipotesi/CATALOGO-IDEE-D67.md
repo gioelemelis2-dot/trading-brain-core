@@ -6,7 +6,7 @@
 
 - **Probabilità a priori** [STIMA, di Claude]: probabilità che l'idea, così com'è scritta, abbia dopo i costi un vantaggio vero di **almeno +0,25 R per trade**, la soglia utile al metro. È soggettiva. Dipende da quanto è solida la fonte, da quante conferme indipendenti ha e da quanto l'idea è nota e sfruttata. **Va rivista dal DGS.**
 - **Potenza** [CALCOLATO]: probabilità che la macchina promuova l'idea **se** il vantaggio è vero. Formula del progetto Φ((μ − 0,20)·√n/σ − 1,96), dove n sono i trade in 1.000 sedute e σ la deviazione per trade. Controllo: μ = 0,25, n = 1.000, σ = 1,25 dà 24,35%, il valore di riferimento del progetto.
-- **Probabilità di promozione** [CALCOLATO dalle due precedenti] = a priori × potenza + (1 − a priori) × 2,5%. Il 2,5% è il **massimo** di falsi positivi del metro; per un'idea senza alcun vantaggio è molto meno (0 su 2.000 nella misura del 22/11).
+- **Probabilità di promozione** — **scenario illustrativo** (DGS-30 §2, 08/12: la formula concentra lo scenario favorevole a +0,25 R e quello sfavorevole alla frontiera +0,20 R; un vantaggio vero di +0,24 R appartiene al complemento e passerebbe con il 22,36% per I-03. Non è una probabilità predittiva) [CALCOLATO dalle due precedenti] = a priori × potenza + (1 − a priori) × 2,5%. Il 2,5% è il **massimo** di falsi positivi del metro; per un'idea senza alcun vantaggio è molto meno (0 su 2.000 nella misura del 22/11).
 - **Se promossa, probabilità che sia vera** = a priori × potenza / probabilità di promozione. Con il 2,5% pieno è un **minimo**.
 - **n e σ** sono stime per il numero di trade e per la dispersione, da sostituire con le misure dello screening.
 

@@ -1782,3 +1782,12 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 
 - **Progetto dei collegamenti** (`piano/PROGETTO-COLLEGAMENTI-20261208.md`), PROPOSTA su richiesta del titolare (risposte dell'08/12: notifiche sul telefono, grafici e dati di mercato, connettori di Claude; «progetto scritto»). Nessun codice: rispetta D-66 (nessun codice d'esecuzione prima di D-56 e della prima strategia) e D-29 (nessuno guarda il periodo di verifica, TradingView compreso). Sette decisioni raccolte per il titolare al §7.
 - **Messaggio per Gemini** (`collaborazione/da-claude/MESSAGGIO-GEMINI-RIPRESA-GIRO1.txt`): controlli prima di riprendere il giro 1 dopo lo spegnimento del Mac; il blocco di mutanti interrotto si rifà da capo; sezione «Interruzione» nella relazione.
+
+## 2026-12-08 · v2.39 (DGS-30: archiviato e verificato; riconciliazione di #157; messaggio 27)
+
+- **DGS-30** archiviato (`collaborazione/da-chatgpt/DGS-20261208-30-Riscontro-al-Messaggio-26.md`). Calcoli rifatti da Claude: tornano tutti. Citazioni dell'articolo e del documento CME **non verificate**: rete consentita dal titolare per academicweb.nd.edu e www.cmegroup.com, download bloccato dal controllo dei permessi della sessione.
+- **Riconciliazione di #157** (`laboratorio/ricevute/2026-12-08-riconciliazione-157/`): sul candidato `test_misura_lacune` è partita e ha concluso verde su 3.13 e 3.9; attese 31, trovate 32, avviate e concluse 32, OK 31 (858 prove). Riesecuzione locale dell'08/12 identica a GitHub del 03/12, suite per suite.
+- **Errore di Claude** (#157): «gli altri fallimenti sono test rossi voluti» era falso per `ed4d0f8` e `22d3c5b`, con una regressione vera corretta in `928f155`. Testo rettificato.
+- **Catalogo D-67:** la «probabilità di promozione» è ora uno «scenario illustrativo» (DGS-30 §2).
+- **Bozza della scheda I-03:** sezione sul riscontro del DGS (orari GC, segno zero, «fissaggio», a priori 4%, E-001).
+- **Messaggio 27** al DGS (`collaborazione/da-claude/MESSAGGIO-27-DA-INCOLLARE.txt`).

@@ -1,0 +1,60 @@
+# Esito delle suite su GitHub (lavoro 3.13) per ogni commit da 7f74954 a f72acf6; vuoto = nessun lavoro registrato. Letto con gh api il 08/12/2026 20:57 UTC
+7f74954 01/12 23:23 | lavoro 143078170681 | FALLITI: test_mutanti_applicabili (Python 3.13.18) | #154: il secondo lavoratore sulla stessa prenotazione non riceve l'autorizzazione del prim
+c39f8d8 01/12 23:25 | lavoro 143079692627 | FALLITI: test_mutanti_applicabili (Python 3.13.18) | Ricevute dal processo vero per i codici 3 di I e Q
+8c5f5a2 01/12 23:27 | lavoro — | — | Test rosso: la diagnosi del manifesto non conta le sedute attese senza dati (#144)
+81f1f3d 01/12 23:29 | lavoro 143081452485 | FALLITI: test_mutanti_applicabili (Python 3.13.18) | Diagnosi del manifesto: conta le sedute attese senza dati (#144)
+745058e 01/12 23:29 | lavoro — | — | Bozza del messaggio 22 al DGS (#144, tabella chiusa, #154): esiti dei mutanti da inserire
+2c9c574 01/12 23:58 | lavoro 143097387659 | FALLITI: test_mutanti_applicabili (Python 3.13.18) | Ricevute su 7f74954: mutanti di #144 e #154 13/13 e 2/2 su 3.13, suite 3.9 verde (246), re
+7076374 02/12 00:16 | lavoro 143106575268 | FALLITI: test_mutanti_applicabili (Python 3.13.18) | #144 e #154 corretti nei registri; #109 riaperto (lacuna nel solo intervallo d'apertura)
+9d54563 02/12 00:19 | lavoro — | — | Revisione interna del codice cambiato da 7f35740: nessun difetto nuovo oltre #109
+0a924fe 02/12 00:24 | lavoro 143110525953 | FALLITI: test_mutanti_applicabili (Python 3.13.18) | Sonde r20 di Gemini su 7076374: 26/26 senza difetto su 3.13 e 3.9, stato osservato identic
+4127bec 02/12 00:24 | lavoro — | — | Correzione: i log delle sonde contengono 3 impronte dell'impegno di esecuzioni sintetiche,
+2b0cad8 02/12 00:24 | lavoro — | — | Registro delle modifiche: sonde r20 e revisione interna del 02/12, campagna dei mutanti ri
+434fe90 02/12 10:40 | lavoro 143398918845 | FALLITI: test_mutanti_applicabili (Python 3.13.18) | #109: un solo minuto mancante dopo l'ingresso cambia l'esito (+1,42 R → −1,08 R); prov
+9e8f337 02/12 10:43 | lavoro 143400552535 | FALLITI: test_mutanti_applicabili (Python 3.13.18) | DGS-26 archiviato; oracolo del fuso distingue le due 01:30 del 25/10
+2d15fd2 02/12 10:48 | lavoro — | — | D-62: regola delle lacune (#109), misura sullo sviluppo, perimetro di #154, propagazione
+39961bf 02/12 10:50 | lavoro — | — | Test rossi: misura delle lacune sullo sviluppo (D-62, DGS-26 Q1)
+3cacebd 02/12 10:56 | lavoro 143408225321 | FALLITI: test_misura_lacune, test_ci, test_mutanti_applicabili (Python 3.13.18) | Misura delle lacune sullo sviluppo (D-62): strumento, mutanti 13/13, procedura per il Mac
+e6d31d1 02/12 11:00 | lavoro — | — | Test rossi: esclusiva di lettura della riserva (#154 residuo, DGS-26 Q2, D-62); ripresa do
+fd9186f 02/12 11:05 | lavoro 143413639443 | FALLITI: test_misura_lacune, test_ci, test_mutanti_applicabili (Python 3.13.18) | #154 residuo: esclusiva di lettura della riserva (blocco del sistema operativo)
+3da61cc 02/12 11:10 | lavoro — | — | Misura delle lacune sullo sviluppo (0 record mancanti; R 0, S 25/754) e D-63: regola R+ pe
+e3b396f 02/12 11:12 | lavoro — | — | Test rossi: regola R+ di #109 (D-63) nel percorso ordinario e nel contratto H-003
+ed4d0f8 02/12 11:22 | lavoro 143423115563 | FALLITI: test_misura_lacune, test_ci, test_esegui_verifica, test_mutanti_applicabili (Python 3.13.18) | #109: regola R+ (D-63) nel percorso ordinario, dichiarata nel contratto H-003
+901a641 02/12 11:22 | lavoro 143423492669 | FALLITI: test_misura_lacune, test_ci, test_esegui_verifica, test_mutanti_applicabili (Python 3.13.18) | Modello di scheda H-003: dati indispensabili e regola R+ (D-62, D-63); log delle suite su 
+22d3c5b 02/12 11:23 | lavoro 143424202886 | FALLITI: test_misura_lacune, test_ci, test_esegui_verifica (Python 3.13.18) | Mutanti riallineati: EV73-EV75, CB04 (riscrittura di #109) ed EV09 (rotto da #154 senza es
+2885a03 02/12 11:26 | lavoro — | — | Bozza del messaggio 23 al DGS (risposta a DGS-26) e piano del lavoro serale
+928f155 02/12 12:07 | lavoro 143449341790 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | #109: tolto il confronto sul nome del fuso (fermava le prove del fuso alterato prima di co
+19eec80 02/12 12:13 | lavoro 143452546877 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Prova della dipendenza dello storico (DGS-26 Q4, D-62): una lacuna dalle 08:45 lascia iden
+ca4f085 02/12 12:15 | lavoro 143453941301 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Ordine degli argomenti confrontato con l'invocazione canonica sullo stesso stato iniziale 
+7a40071 02/12 12:16 | lavoro — | — | Bozza della scheda D-56 per difetto e requisito aperto (proposta, da decidere col titolare
+3a718c4 02/12 12:17 | lavoro 143454797191 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Bozza del mandato a Gemini per il giro contato 1 (da NON mandare prima del congelamento)
+7c07b24 02/12 13:29 | lavoro 143498183560 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | #109 e #154 corretti (20/20 mutanti mirati uccisi su 3.13 e 3.9 dalla copia fissa di 928f1
+959156a 02/12 13:35 | lavoro 143502457035 | FALLITI: test_misura_lacune, test_ci, test_esegui_verifica (Python 3.13.18) | Test rossi: #155, file della finestra con i byte del manifesto ma non decodificabile (minu
+0989386 02/12 14:02 | lavoro 143520048069 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | #155 corretto: file non decodificabile e ASK identico al BID dopo l'autorizzazione → arr
+9055669 02/12 14:03 | lavoro — | — | Registro delle modifiche v2.29: #155 trovato e corretto, candidato 0989386
+4c4f66e 02/12 14:04 | lavoro 143520833167 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Piano della sera aggiornato (candidato 0989386, #155); messaggio 23 con i commit; #155 nel
+8f034e3 02/12 14:25 | lavoro 143535513218 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Corridore del percorso: tempo massimo per mutante da 900 a 3600 s (la copia non mutata sup
+99e7860 02/12 14:26 | lavoro — | — | Campagna rilanciata sul candidato 8f034e3 (solo il tempo massimo del corridore del percors
+ba73911 02/12 14:43 | lavoro 143548134725 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Ricevute sul candidato 0989386 (codice di 8f034e3): processo vero 19/19, sonde r20 26/26, 
+d11cc67 02/12 15:08 | lavoro — | — | #155: 9/9 mutanti mirati uccisi su 3.13 e 3.9 (copia fissa di 8f034e3); messaggio 23 pront
+0d6c35e 02/12 15:08 | lavoro 143565651369 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Consegna 23 al DGS: consegna-dgs23.zip (46 prove, INDICE con i commit, SHA256SUMS, control
+8affd23 02/12 15:08 | lavoro — | — | Piano della sera: ricevute, mutanti di #155 e consegna 23 fatti; campagna in corsa
+4d1a1ac 02/12 17:10 | lavoro 143643852728 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Campagna su 8f034e3: esiti completi salvati (misura, diagnosi su 3.13 e 3.9; simulatore 40
+55bc606 02/12 17:20 | lavoro 143646614825 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Campagna su 8f034e3: log dei corridori finiti
+def3d54 02/12 19:17 | lavoro 143708511032 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Campagna su 8f034e3: log dei corridori finiti
+5f69870 02/12 19:46 | lavoro 143729669587 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Campagna su 8f034e3: log dei corridori finiti
+79eb8b2 02/12 22:43 | lavoro 143846082128 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | DGS-27 archiviato (riscontro al messaggio 23) con lo script di verifica documentale del DG
+10e6997 03/12 06:57 | lavoro 144073023178 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | DGS-27: sonde del confine dello spread (#109: una lacuna dalle 08:45 cambia 20 mediane del
+5756826 03/12 07:00 | lavoro — | — | D-64 (scelte del titolare dopo DGS-27): confine dello storico per #109 (nuovo #156), minut
+f5cdd0e 03/12 07:01 | lavoro 144074738768 | FALLITI: test_misura_lacune, test_ci, test_esegui_verifica, test_orb_londra (Python 3.13.18) | Test rossi: #108 (estremi ASK sotto BID → minuto non eseguibile, D-64 punto 2) e #156 (l
+a422a01 03/12 07:09 | lavoro 144078409537 | FALLITI: test_misura_lacune, test_ci, test_esegui_verifica, test_orb_londra (Python 3.13.18) | Test rossi: #155, causa a categoria fissa con lato e data, senza il testo libero dell'ecce
+3662197 03/12 07:13 | lavoro 144080044005 | FALLITI: test_misura_lacune, test_ci, test_esegui_verifica, test_misura_lacune, test_orb_londra (Python 3.13.18) | Test rossi: integrazione della misura sullo sviluppo (D-64 punto 3): R+ minuto per minuto,
+1116a10 03/12 07:23 | lavoro 144084720266 | FALLITI: test_misura_lacune, test_ci, test_esegui_verifica, test_orb_londra (Python 3.13.18) | Misura sullo sviluppo, integrazione D-64 (3): R+ minuto per minuto, propagazione fino al m
+9ca1d90 03/12 07:29 | lavoro 144087348290 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | #108, #156 e #155 corretti (D-64, DGS-27): estremi ASK sotto BID non eseguibili; lacuna fi
+94704ee 03/12 07:30 | lavoro — | — | Registro v2.30 (DGS-27, D-64); correzione dell'affermazione su R+ nella ricevuta della mis
+1de6475 03/12 07:30 | lavoro — | — | Registro v2.30: corretta una frase inesatta sulle sonde non salvate al riavvio
+5d5c34b 03/12 07:59 | lavoro 144101320741 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Campagna su 9ca1d90: log dei corridori finiti
+150d0e6 03/12 08:08 | lavoro 144105841852 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Campagna su 9ca1d90: log dei corridori finiti
+8230e69 03/12 08:09 | lavoro 144106259451 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Ricevute sul candidato 9ca1d90: 19/19 prove del gruppo, r20 26/26, sonde prima e dopo di #
+3354de9 03/12 08:09 | lavoro 144106270784 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Campagna su 9ca1d90: log dei corridori finiti
+f72acf6 03/12 08:10 | lavoro 144106658770 | FALLITI: test_misura_lacune, test_ci (Python 3.13.18) | Prova dello spread dello storico dal minuto delle 08:30 compreso (§3, #156): uccide O44, 

@@ -1,0 +1,40 @@
+commit f72acf6ad2bd0daa32b2536780aba8c4b98b4e85
+attese 31 · trovate 32
+trovate ma non attese: ['brain.laboratorio.tests.test_misura_lacune']
+attese ma non trovate: []
+
+== github_f72acf6_lavoro144106658770_py313.log
+avviate e concluse 32 · OK 31 · KO 1 · prove nelle OK 858
+trovate ma non avviate: []
+avviate ma non trovate: []
+segnalata dal controllo dell'elenco (non elencata): brain.laboratorio.tests.test_misura_lacune
+  KO brain.laboratorio.tests.test_ci · codice d'uscita 1
+  OK brain.laboratorio.tests.test_misura_lacune · 17 test
+riga finale: FALLITI: brain.laboratorio.tests.test_misura_lacune, brain.laboratorio.tests.test_ci (Python 3.13.18)
+
+== github_f72acf6_lavoro144106659311_py39.log
+avviate e concluse 32 · OK 31 · KO 1 · prove nelle OK 858
+trovate ma non avviate: []
+avviate ma non trovate: []
+segnalata dal controllo dell'elenco (non elencata): brain.laboratorio.tests.test_misura_lacune
+  KO brain.laboratorio.tests.test_ci · codice d'uscita 1
+  OK brain.laboratorio.tests.test_misura_lacune · 17 test
+riga finale: FALLITI: brain.laboratorio.tests.test_misura_lacune, brain.laboratorio.tests.test_ci (Python 3.9.25)
+
+== locale_f72acf6_20261208_py313.log
+avviate e concluse 32 · OK 31 · KO 1 · prove nelle OK 858
+trovate ma non avviate: []
+avviate ma non trovate: []
+segnalata dal controllo dell'elenco (non elencata): brain.laboratorio.tests.test_misura_lacune
+  KO brain.laboratorio.tests.test_ci · codice d'uscita 1
+  OK brain.laboratorio.tests.test_misura_lacune · 17 test
+riga finale: FALLITI: brain.laboratorio.tests.test_misura_lacune, brain.laboratorio.tests.test_ci (Python 3.13.18)
+
+== locale_f72acf6_20261208_py39.log
+avviate e concluse 32 · OK 31 · KO 1 · prove nelle OK 858
+trovate ma non avviate: []
+avviate ma non trovate: []
+segnalata dal controllo dell'elenco (non elencata): brain.laboratorio.tests.test_misura_lacune
+  KO brain.laboratorio.tests.test_ci · codice d'uscita 1
+  OK brain.laboratorio.tests.test_misura_lacune · 17 test
+riga finale: FALLITI: brain.laboratorio.tests.test_misura_lacune, brain.laboratorio.tests.test_ci (Python 3.9.25)
