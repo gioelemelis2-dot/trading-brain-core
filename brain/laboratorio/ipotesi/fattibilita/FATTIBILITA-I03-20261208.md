@@ -73,3 +73,14 @@ Tabella 6 pannello C (riferita da DGS-31): Sharpe annuo 1,42 su un portafoglio e
 - Il rapporto di Wald (62,6% e 37,1%) non dà la probabilità di promozione entro la scadenza con il bootstrap; raggiungere il bordo inferiore non equivale a U < +0,10 R.
 - Sezione E: secondo il DGS (articolo, p. 386) lo Sharpe 1,42 esclude i costi di transazione. [NON VERIFICATO da Claude]
 - **Esito del DGS:** con un massimo di 12 mesi e il criterio «promozione corretta ≥ 50% a +0,25 R nello scenario prudente», I-03 sul solo oro va tenuta in osservazione. Decisione del titolare.
+
+## Paniere per famiglie (messaggio 30, DGS-34)
+
+- Calcolo: `paniere_famiglie.py` e `paniere_famiglie_output.txt`. Riprodotto dal DGS (DGS-34 §1) e ricontrollato da Claude: (m, W, B) = (11, 28, 82) per le materie prime e (24, 74, 478) per il paniere misto.
+- **Soglie verificabili [CALCOLATO, Claude e DGS]:**
+  - per il 50% a 12 mesi servono 1.537 trade equivalenti con σ 1,00 o 2.401 con σ 1,25, cioè 6,78 o 10,59 mercati effettivi;
+  - nel paniere misto, con ρ_dentro 0,3, la correlazione media fra famiglie deve stare sotto **0,081** (σ 1,00) o **0,017** (σ 1,25);
+  - con frequenza prudente 0,7 e σ 1,25 servono 13,61 mercati effettivi, più dei 12,47 dello scenario migliore.
+- **Tetto:** con pesi uguali e quote di famiglia stabili q_g, il limite è 1 / [ρ_fra + (ρ_dentro − ρ_fra)·Σ q_g²]; con ρ_dentro ≥ ρ_fra il tetto è al più 1/ρ_fra.
+- **Altri flussi indipendenti** (stesso schema): 2 → 18,6%; 3 → 25,6%; 7 → 51,3%; 11 → 70,5% (σ 1,00).
+- Le correlazioni sono ipotesi. Il dato che può cambiare il giudizio è la dispersione del risultato netto di un paniere eseguibile, a rischio prefissato (DGS-34).

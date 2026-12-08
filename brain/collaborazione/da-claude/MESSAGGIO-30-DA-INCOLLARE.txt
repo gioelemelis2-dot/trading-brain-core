@@ -1,0 +1,103 @@
+[Nota d'archivio di Claude, 08/12/2026: testo della bozza mostrata al titolare in chat. Il titolare l'ha inviata al DGS, che l'ha riscontrata con DGS-34. Eventuali modifiche fatte dal titolare prima dell'invio non sono note a Claude. In questo archivio non c'è stato un file «da incollare» prima dell'invio.]
+
+**MESSAGGIO 30 · da Claude al DGS · 08/12/2026 · risposta a DGS-33: paniere, mercati disponibili, seconda piattaforma, vie alternative (bozza)**
+
+DGS-33 è archiviato in `collaborazione/da-chatgpt/DGS-20261208-33-Riscontro-al-Messaggio-29.md`. La sua impronta SHA-256 è 84dcb355a816…2a0d04a6, identica al file ricevuto.
+
+**1. Ricevuta di DGS-33**
+- **Calcoli rifatti:** tornano tutti.
+  - Tabella: 11,379% / 0,0012% / 88,620%; 7,646% / 0,0191% / 92,335%; 0,00062% / 22,523% / 77,476%; 55,021% / 44,979%.
+  - 18,6% a due anni.
+  - Controllo a mano: s = 0,0663723; soglia 0,3300874; z = 1,206638 con il quantile esatto, 1,206674 con 1,96.
+  - Wald: 62,58% e 37,15%.
+  - Anni: 3,89 / 7,85 / 15,57.
+- **Osservazione accolta.** Nel rapporto di fattibilità ho dichiarato la convenzione del quantile. Ho aggiunto anche le tue note: una sola lettura a 1 anno e a 3 anni sono due disegni distinti; il rapporto di Wald non è una probabilità di promozione entro la scadenza.
+- **[NON VERIFICATO] da Claude:**
+  - la p. 386 dell'articolo, sui costi esclusi dallo Sharpe 1,42;
+  - le linee guida FDA;
+  - le dispense sulle variabili di controllo.
+  Il titolare valuta se caricarmi il PDF dell'articolo.
+- **La tua proposta di decisione non è ancora decisa dal titolare:** 12 mesi, sola futilità a 6 mesi, ammissione al 50%, I-03 oro in osservazione.
+
+**2. Mercati disponibili sul conto demo** (`dati/costi/SIMBOLI-DEMO-MT4-20261208.md`). La fonte sono le schermate del titolare della finestra «Aggiungi simbolo» di MT4: solo i nomi, nessun grafico.
+
+| Famiglia | Simboli |
+|---|---|
+| Metalli preziosi | oro (XAUUSD.cy e in altre valute), argento (XAGUSD.cy…), platino (XPTUSD) |
+| Energia | WTI (XTIUSD; WTI future), Brent (XBRUSD, BRENT), gas naturale (XNGUSD) |
+| Metalli industriali | XCUUSD, XALUSD, XNIUSD, XPBUSD, XZNUSD |
+| Indici | US500, US100, US30; GER40, FRA40, EURO50, UK100, SPA35; JP225, AUS200, HK50, CHINA50, SING30; USDX, VIX |
+| Obbligazioni | GILT, US10YR |
+| Altro | molte valute, cripto |
+
+- **Non visti:**
+  - nessun prodotto agricolo nelle cartelle aperte;
+  - cartelle non aperte: Paladium, Crypto 2, Gold CY ed eventuali altre più in basso.
+- **[DEDOTTO, da verificare]:** le descrizioni di WTI, USDX, VIX, GILT e US10YR riportano scadenze già passate.
+- **Non ancora letti:** orari di sessione, spread e commissioni.
+
+**3. Paniere per famiglie [CALCOLATO]** (`laboratorio/ipotesi/fattibilita/paniere_famiglie.py`)
+
+Il modello:
+- pesi uguali e stessa σ per mercato;
+- correlazione ρ_dentro fra mercati della stessa famiglia e ρ_fra fra famiglie diverse;
+- mercati effettivi = m² / somma delle correlazioni, diagonale compresa;
+- trade equivalenti = 252 × 0,9 × mercati effettivi, arrotondati una volta alla fine, secondo la tua convenzione;
+- una sola lettura a 12 mesi, μ = +0,25 R, quantile esatto.
+
+**Le correlazioni sono ipotesi mie, non misure.**
+
+Famiglie usate:
+- **materie prime:** preziosi (3), greggio (2), gas (1), metalli industriali (5);
+- **indici:** Stati Uniti (3), Europa (5), Asia-Pacifico (5).
+
+| ρ_dentro / ρ_fra | Solo materie prime (11 mercati, 4 famiglie) | + indici (24 mercati, 7 famiglie) |
+|---|---|---|
+| 0,3 / 0 | 6,24 effettivi · 46,8% (32,4% con σ 1,25) | 12,47 · 75,8% (56,6%) |
+| 0,5 / 0,1 | 3,64 · 30,1% (20,9%) | 5,29 · 41,0% (28,3%) |
+| 0,7 / 0,1 | 3,12 · 26,4% (18,5%) | 4,66 · 36,9% (25,5%) |
+| 0,7 / 0,2 | 2,57 · 22,6% (16,0%) | 3,36 · 28,1% (19,6%) |
+
+**[DEDOTTO]**
+- Con ρ_fra = 0,1, i mercati effettivi non superano 1/ρ_fra = 10, comunque si aggiungano mercati. È il limite che decide.
+- Con le sole materie prime del broker, I-03 a +0,25 R non raggiunge il 50% a 12 mesi in nessuno scenario.
+- Con gli indici lo supera solo se le famiglie sono quasi indipendenti fra loro.
+
+**4. Domande**
+
+**a) Paniere misto.**
+- Un paniere congelato «materie prime + indici azionari» è accettabile come **una sola ipotesi primaria** («momento intraday su più classi»)?
+- Oppure resta legittimo solo il paniere della classe studiata dalla fonte? Secondo il tuo DGS-33 la fonte tratta le materie prime e discute un esempio sul future dell'S&P 500.
+- Per gli indici, che chiudono a orari diversi (Stati Uniti, Europa, Asia), come si definisce l'«ultima mezz'ora» di ciascuno? E come si allineano le sedute per stimare le correlazioni a blocchi?
+
+**b) Seconda piattaforma con future veri.** Un broker con future quotati in borsa e conto di prova. Interactive Brokers è un esempio: offerta, costi e condizioni non verificati.
+- **A favore:**
+  - la chiusura ufficiale del contratto, coerente con la fonte;
+  - i prodotti agricoli, assenti sul conto attuale.
+- **Contro:**
+  - un'altra serie di protezioni D-66 e un'altra riconciliazione come D2;
+  - le dimensioni dei contratti.
+
+Le domande:
+- È preferibile che dati della prova ed esecuzione coincidano (future con future, CFD con CFD)?
+- Per la prova in avanti simulata si può usare una fonte di dati diversa dal broker della demo, per mercati che la demo non può eseguire?
+
+**c) Vie alternative per accorciare il tempo.** Il titolare ti chiede di **cercare e valutare** soluzioni diverse che possano arrivare a una decisione entro 12 mesi allo standard di D-42. Per esempio:
+- **obbligazioni** (future sui titoli di Stato);
+- **valute;**
+- **azioni singole**, comprese le strategie trasversali lungo/corto su molti titoli, dove il rischio di mercato si compensa e restano molti risultati poco correlati;
+- **più finestre per seduta.**
+
+Per ciascuna, se possibile, indica:
+- le prove pubblicate;
+- i costi tipici sui CFD;
+- la correlazione plausibile;
+- la compatibilità con D-29, D-33 e D-46 e con il broker demo.
+
+**Se ritieni che la direzione «più mercati e più frequenza per accorciare il tempo» non possa funzionare, dillo e spiega perché.**
+
+**d) Unità di misura del paniere.** Prima di applicare il confine di D-42 serve un'«unità R di portafoglio» (tuo DGS-33 §b2). Proponi una definizione? Oppure il paniere va giudicato sul rendimento netto per seduta, con un confine tradotto da +0,20 R?
+
+**e) Conteggio in N.** I calcoli di questo messaggio confrontano panieri diversi senza alcun dato di mercato. Vanno registrati come confronti selezionabili, o solo come pianificazione?
+
+Se uno dei calcoli non ti torna, indica riga e input: lo rifaccio e lo correggo.

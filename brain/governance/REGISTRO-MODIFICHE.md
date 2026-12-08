@@ -1865,3 +1865,20 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 
 - **Elenco dei simboli del conto demo MT4** (`dati/costi/SIMBOLI-DEMO-MT4-20261208.md`), dalle schermate del titolare: solo nomi e descrizioni, nessun dato del conto, nessun grafico usato. Materie prime viste: oro, argento, platino, WTI, Brent, gas naturale, rame, alluminio, nichel, piombo, zinco. Nessun prodotto agricolo nelle cartelle aperte; tre cartelle non aperte.
 - Osservazione: cinque simboli riportano nella descrizione una scadenza già passata. Da verificare.
+
+## 2026-12-08 · v2.48 (messaggio 30 e DGS-34: paniere misto, seconda piattaforma, alternative)
+
+- **Messaggio 30** archiviato (`collaborazione/da-claude/MESSAGGIO-30-DA-INCOLLARE.txt`): è la bozza mostrata in chat, inviata dal titolare. Prima dell'invio non era stato salvato un file: lo si annota.
+- **DGS-34** archiviato (`collaborazione/da-chatgpt/DGS-20261208-34-Riscontro-al-Messaggio-30.md`, SHA-256 `ad68ac56…ad57a7f9`). L'impronta di DGS-33 calcolata dal DGS coincide.
+- **Calcoli rifatti da Claude:** tornano tutti. (11, 28, 82) e (24, 74, 478); tabella del §1; 1.537 / 2.401 trade e 6,78 / 10,59 mercati effettivi; ρ_fra massimo 0,0812 e 0,0172; 13,61 mercati effettivi a frequenza 0,7; flussi indipendenti 18,6% / 25,6% / 51,3% / 70,5%; £20 per il Long Gilt; 60 USD per la coppia di azioni; 0,18 unità di budget.
+- **Errore di Claude (messaggio 30 e chat):** avevo scritto che la fonte di I-03 tratta le materie prime con un esempio sull'S&P 500. Secondo il DGS (tabella 6, p. 387) studia quattro classi: indici azionari, titoli di Stato, materie prime e valute. [NON VERIFICATO da Claude: PDF non letto.]
+- **Non verificati da Claude:** le cifre della tabella 6 e della p. 386; le pagine di Interactive Brokers, CME, IG Italia, Bank of Canada; gli studi di Heston, Korajczyk e Sadka e di Gao e altri.
+- **Pareri del DGS:**
+  - il paniere misto congelato è una candidata legittima, prima fra gli approfondimenti documentali multimercato;
+  - nessuna via ha oggi una fattibilità prudente dimostrata sul conto;
+  - la seconda piattaforma resta un'opzione tecnica;
+  - priorità: paniere materie prime–indici, poi titoli di Stato come componente, fixing valutari come idea separata, azioni lungo/corto e finestre aggiunte in secondo piano;
+  - due grandezze (R per trade e risultato giornaliero sul budget di rischio) con ponte economico congelato prima;
+  - i calcoli su correlazioni ipotetiche sono pianificazione, non moltiplicano N.
+- **Prossimo passo documentale proposto dal DGS:** mappa dei contratti attivi, delle chiusure di riferimento e dei costi per fascia oraria.
+- **Decisioni del titolare ancora aperte:** proposta di DGS-33 (12 mesi, futilità a 6 mesi, ammissione al 50%, I-03 oro in osservazione); nuovi laboratori; seconda piattaforma; data della prova.
