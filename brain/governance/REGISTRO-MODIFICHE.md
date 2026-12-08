@@ -1845,3 +1845,9 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **D-69** registrata in `governance/DECISIONI.md`: il titolare approva la proposta di DGS-32. Si mantiene D-42; prima della prima prova in avanti confermativa si fissano scadenza, budget d'errore, regole di lettura e trattamento degli inconclusivi; il verbale della demo separa esecuzione e vantaggio.
 - **Progetto dei collegamenti §5:** l'integrazione DGS-32 passa da «proposta» ad «approvata (D-69)».
 - **Da fare:** bozza delle regole della prova in avanti (punto 2 di D-69) e calcolo di fattibilità di I-03 alla scadenza.
+
+## 2026-12-08 · v2.45 (fattibilità di I-03 e messaggio 29 al DGS)
+
+- **Fattibilità di I-03** (`laboratorio/ipotesi/fattibilita/`: rapporto, script `fattibilita_i03.py`, uscita): richiesta da DGS-32 §a e D-69. Solo aritmetica sulle ipotesi del catalogo, nessun dato di mercato. Esito: sul solo oro, a +0,25 R, promozione 11–39% fra 1 e 5 anni; a +0,30 R 57% in 2 anni; con 8 mercati indipendenti 85% in 2 anni, 49% con correlazione 0,2. Un'idea senza vantaggio si boccia entro un anno in circa un caso su tre.
+- **Messaggio 29** al DGS (`collaborazione/da-claude/MESSAGGIO-29-DA-INCOLLARE.txt`): ricevuta di DGS-32, D-69, fattibilità, domande su lettura progressiva, forma a portafoglio, riduzione del rumore, orizzonte e ordine delle idee.
+- Errore di Claude corretto prima del commit: nel rapporto l'impronta abbreviata dello script finiva con cifre sbagliate.
