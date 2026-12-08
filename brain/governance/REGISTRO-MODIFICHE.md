@@ -1901,3 +1901,9 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Tutte le citazioni del DGS controllate tornano:** tabella 6 (p. 387) per le quattro classi; costi esclusi (p. 386); predittore e filtri (p. 381); orari di GC (p. 383 e p. 396); regressione di GC (p. 399); scala ×100 (p. 383); regressione aggregata delle materie prime (p. 383 e p. 398).
 - **Aggiornati:** la scheda I-03 (nuova sezione del 09/12), la riga della sezione E in `FATTIBILITA-I03-20261208.md`, il §1 del messaggio 31 (non ancora inviato).
 - **Restano non verificati da Claude:** il documento CME 25-467; le pagine di Interactive Brokers, CME e IG Italia; gli studi di Heston, Korajczyk e Sadka e di Gao e altri.
+
+## 2026-12-09 · v2.51 (notte: proposta di taratura v0.2 con le integrazioni di DGS-29 bis)
+
+- **`laboratorio/PROPOSTA-TARATURA-COMPLETA.md` v0.2:** le integrazioni di DGS-29 bis sono ora nel testo del protocollo (unità della replica, pilota separato, scenario B al confine +0,20 R, F e P nello scenario A, L e C appaiati per seme, criteri esatti), con una tabella di provenienza. **Non congelato:** le soglie segnate [DA FISSARE] sono del titolare, sentito il DGS.
+- **Calcolo [CALCOLATO]** `laboratorio/taratura/taratura_binomiale.py` (SHA-256 `5e273648…0938b3ed5`), aritmetica razionale, uscita identica su Python 3.13 e 3.9. Tornano le cifre di DGS-29 bis (4,7604%, 6,8933%, 3,6014%).
+- **Nuovo:** potenza del controllo di eccesso con 1.000 repliche: 25,28% / 59,21% / 85,37% / 99,41% per un tasso vero al confine del 3 / 3,5 / 4 / 5%. Con 1.000 repliche un eccesso al 3% passa inosservato tre volte su quattro: se è rilevante servono più repliche nello scenario B.

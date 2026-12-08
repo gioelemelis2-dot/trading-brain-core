@@ -1,0 +1,13 @@
+controllo 1: coda al confine 2,5%: P(X>=34) = 4.7604%  P(X>=33) = 6.8933%
+controllo 2: P(X<=16 | 2,5%) = 3.6014%
+Potenza del controllo di eccesso (segnala da 34 su 1.000) se il tasso vero e':
+  3.0%: P(X>=34) = 25.28%
+  3.5%: P(X>=34) = 59.21%
+  4.0%: P(X>=34) = 85.37%
+  5.0%: P(X>=34) = 99.41%
+Probabilita' di attestare il tetto (<=16 su 1.000) se il tasso vero e':
+  0.0%: P(X<=16) = 100.00%
+  0.5%: P(X<=16) = 100.00%
+  1.0%: P(X<=16) = 97.36%
+  1.5%: P(X<=16) = 66.49%
+  2.0%: P(X<=16) = 21.85%
