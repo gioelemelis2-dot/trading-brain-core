@@ -1893,3 +1893,11 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Rettifica di una cifra detta in chat:** il «71% con 4 coppie» valeva solo per coppie indipendenti fra loro; ora la dipendenza fra coppie è dichiarata.
 - I calcoli su correlazioni ipotetiche sono pianificazione (DGS-34), non prove in N.
 - **Nessun cambiamento al codice di esecuzione o alle decisioni.**
+
+## 2026-12-09 · v2.50 (notte: fonte di I-03 verificata sul testo originale)
+
+- **Piano della notte** in `piano/LAVORO-NOTTE-20261208.md`.
+- **Fonte di I-03 verificata da Claude** (`laboratorio/ipotesi/fonti/VERIFICA-FONTE-I03-20261209.md`): PDF pubblico dell'articolo di Baltussen, Da, Lammers e Martens (JFE 142, 2021, 377–403), SHA-256 `623ba824…7a0acec57`. Il PDF non entra nel repository.
+- **Tutte le citazioni del DGS controllate tornano:** tabella 6 (p. 387) per le quattro classi; costi esclusi (p. 386); predittore e filtri (p. 381); orari di GC (p. 383 e p. 396); regressione di GC (p. 399); scala ×100 (p. 383); regressione aggregata delle materie prime (p. 383 e p. 398).
+- **Aggiornati:** la scheda I-03 (nuova sezione del 09/12), la riga della sezione E in `FATTIBILITA-I03-20261208.md`, il §1 del messaggio 31 (non ancora inviato).
+- **Restano non verificati da Claude:** il documento CME 25-467; le pagine di Interactive Brokers, CME e IG Italia; gli studi di Heston, Korajczyk e Sadka e di Gao e altri.

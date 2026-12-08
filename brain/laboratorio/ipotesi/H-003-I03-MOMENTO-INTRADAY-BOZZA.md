@@ -124,3 +124,16 @@ Il DGS ha **riletto le pagine originali** e conferma, con riferimenti puntuali [
 - **CME 25-467, allegato A, p. 4:** settlement del mese attivo GC fra **13:29:00 e 13:30:00 ET**.
 
 Il riferimento di chiusura nella scheda va quindi scritto come «quotazione eseguibile del broker al confine delle 13:30 di New York». Il settlement CME è solo il modo in cui CME fissa il proprio prezzo, non un prezzo a cui noi avremmo potuto eseguire. Il DGS non firma il giudizio indipendente sulla scheda, perché ha scritto obiezione e stima.
+
+### Aggiornamento del 09/12/2026, notte · verifica di Claude sul testo originale
+
+Claude ha letto il PDF pubblico dell'articolo (`laboratorio/ipotesi/fonti/VERIFICA-FONTE-I03-20261209.md`, con impronta del file e pagine). **Tutte le citazioni del DGS riportate sopra tornano** e passano a [VERIFICATO da Claude sul testo]:
+- A3, p. 396: GC, 9.044 osservazioni dal 05/01/1984 al 01/05/2020, fascia 08:20–13:30;
+- B3 pannello B, p. 399: β_ROD 1,09 (t 2,95), R² aggiustato 0,25, R² fuori campione 0,08, tutti ×100;
+- scala ×100 nella didascalia della tabella 2 (p. 383); regressione aggregata delle materie prime 1,21 (t 3,63) uguale in tabella 2 e in B3;
+- tabella 6 pannello C, p. 387: 4,34% annuo, deviazione 3,05%, Sharpe 1,42, quota di successi 0,56, per il **portafoglio 1/N** delle materie prime;
+- p. 381: predittore dalla chiusura del giorno prima a 30 minuti dalla chiusura di oggi; esclusi i giorni di chiusura anticipata;
+- p. 386: costi di transazione non considerati.
+
+Nessuna scelta della scheda cambia. **Resta non verificato da Claude** il documento CME 25-467 sulla finestra del settlement di GC.
+

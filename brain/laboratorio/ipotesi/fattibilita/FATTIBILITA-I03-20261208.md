@@ -71,7 +71,7 @@ Tabella 6 pannello C (riferita da DGS-31): Sharpe annuo 1,42 su un portafoglio e
 - Con una sola lettura, «a 1 anno» e «a 3 anni» sono **due disegni terminali distinti**: la tabella non dice quante candidate si fermerebbero prima durante un giro di più anni.
 - Nella sezione C il numero di trade equivalenti è arrotondato una sola volta alla fine; è una convenzione sull'informazione, non il numero di trade osservabili.
 - Il rapporto di Wald (62,6% e 37,1%) non dà la probabilità di promozione entro la scadenza con il bootstrap; raggiungere il bordo inferiore non equivale a U < +0,10 R.
-- Sezione E: secondo il DGS (articolo, p. 386) lo Sharpe 1,42 esclude i costi di transazione. [NON VERIFICATO da Claude]
+- Sezione E: secondo il DGS (articolo, p. 386) lo Sharpe 1,42 esclude i costi di transazione. [VERIFICATO da Claude sul testo il 09/12: «Note that we do not consider transaction costs», `laboratorio/ipotesi/fonti/VERIFICA-FONTE-I03-20261209.md`]
 - **Esito del DGS:** con un massimo di 12 mesi e il criterio «promozione corretta ≥ 50% a +0,25 R nello scenario prudente», I-03 sul solo oro va tenuta in osservazione. Decisione del titolare.
 
 ## Paniere per famiglie (messaggio 30, DGS-34)
