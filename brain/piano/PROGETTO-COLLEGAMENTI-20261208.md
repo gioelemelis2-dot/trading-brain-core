@@ -132,7 +132,7 @@ Non li fisso io. La base sta nel piano dopo D-56 (`piano/PIANO-DOPO-D56.md`):
 
 Le soglie economiche dipendono dalla prima strategia. Il titolare può approvare ora i criteri e mettere i valori nella scheda prima della demo. [DECIDE IL TITOLARE]
 
-**Integrazione da DGS-32 §c (08/12) [PROPOSTA DEL DGS, DECIDE IL TITOLARE].**
+**Integrazione da DGS-32 §c (08/12) [APPROVATA DAL TITOLARE, D-69].**
 - Il verbale della demo separa due giudizi: «Esecuzione demo conforme ai criteri operativi» e «Evidenza sul vantaggio: favorevole / inconclusiva / sfavorevole alla data prevista». Con evidenza inconclusiva non si dichiara «demo favorevole» ai fini economici.
 - I minimi di 100 trade e 3 mesi sono il **primo momento di valutazione**, non una prova sufficiente per +0,25 R. [CALCOLATO da Claude, schema normale con trade indipendenti] Con 100 trade e media vera +0,25 R, la probabilità di superare il metro è 7,21% (σ 1,00) e 5,94% (σ 1,25); l'inconclusivo è circa 92,76% e 93,98%.
 - La soglia economica non si abbassa alla scadenza. Prima della prima prova in avanti confermativa vanno fissati: orizzonte e data terminale, budget d'errore e sua ripartizione fra le candidate, regole di lettura (una sola lettura finale o frontiere sequenziali validate) e trattamento degli inconclusivi.

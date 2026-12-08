@@ -1839,3 +1839,9 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Parere del DGS:** mantenere D-42 e la prova confermativa sul futuro di D-46; misurare la fattibilità di ogni candidata alla scadenza; due misure affiancate (R netto per trade e rendimento netto per seduta a rischio comparabile); budget d'errore e regole di lettura per le prove in avanti fissati prima del via.
 - **Progetto dei collegamenti §5:** aggiunta l'integrazione DGS-32 sul verbale della demo (esecuzione e vantaggio separati), come proposta da decidere.
 - **Decisione proposta al titolare** (DGS-32): mantenere D-42; fissare prima della prima prova in avanti orizzonte, budget d'errore, regole di lettura e inconclusivi; verbalizzare separatamente esecuzione e vantaggio economico nella demo. Non ancora decisa.
+
+## 2026-12-08 · v2.44 (D-69: obiettivo economico e prova sul futuro)
+
+- **D-69** registrata in `governance/DECISIONI.md`: il titolare approva la proposta di DGS-32. Si mantiene D-42; prima della prima prova in avanti confermativa si fissano scadenza, budget d'errore, regole di lettura e trattamento degli inconclusivi; il verbale della demo separa esecuzione e vantaggio.
+- **Progetto dei collegamenti §5:** l'integrazione DGS-32 passa da «proposta» ad «approvata (D-69)».
+- **Da fare:** bozza delle regole della prova in avanti (punto 2 di D-69) e calcolo di fattibilità di I-03 alla scadenza.
