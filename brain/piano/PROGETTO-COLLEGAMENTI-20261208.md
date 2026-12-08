@@ -20,6 +20,10 @@
 | Se si rompono | Si perde tempo | Si perde il controllo di un ordine |
 | Regola [PROPOSTA] | Possono dipendere da una chat | **Non devono dipendere da nessuna chat di IA**: se Claude, Gemini o ChatGPT non rispondono, avvisi e blocchi funzionano lo stesso |
 
+**Parere del DGS (DGS-31 §6, 08/12): favorevole al §1 e al §3.a**, sui principi riassunti da Claude; il testo integrale non l'ha esaminato.
+- **Prova di accettazione proposta per il §1:** rendere indisponibile la chat durante un segnale sulla demo, poi verificare l'esito previsto, il registro, la notifica e la riconciliazione con il broker.
+- **Dipendenze:** se manca una dipendenza essenziale, il sistema registra il blocco e lo rende visibile al titolare.
+
 ## 2. Notifiche sul telefono
 
 ### 2.a Notifiche di lavoro (si possono fare subito)
@@ -65,6 +69,11 @@ TradingView e ogni fonte di prezzi permettono di scorrere indietro fino al perio
 1. **Ogni lettura automatica di dati storici** passa da un controllo di data nel codice. Qualunque richiesta che tocca date prima del 15/11/2023 viene **rifiutata**, con un test che lo prova. `dati/pipeline/partizione_date.py` non basta: divide in blocchi e sigilla dati **già scaricati**, non impedisce a una fonte nuova di chiedere date vecchie (letto l'08/12). Serve quindi un controllo nuovo, in TDD, davanti a ogni fonte.
 2. **I grafici per l'occhio del titolare** (TradingView) restano solo visivi (progetto generale del 15/11: «TradingView resta lo strumento per vedere») e solo dal 15/11/2023, come oggi.
 3. **Nessun connettore di IA riceve prezzi storici** senza passare dal punto 1.
+4. **Integrazioni del DGS (DGS-31 §6):**
+   - il limite di data vale **prima** della richiesta alla fonte, anche per lo storico automatico, la paginazione e i recuperi dopo un'interruzione;
+   - l'intervallo **effettivamente restituito** si controlla di nuovo prima dell'uso;
+   - se un connettore non si può limitare a monte, serve una sorgente già partizionata;
+   - per notizie, calendari e serie riviste conta il **momento in cui quella versione era conoscibile**, non la data dell'evento: una revisione successiva non può alimentare un segnale simulato prima. Il primo filtro protegge il perimetro dei dati, il secondo la causalità.
 
 ### 3.b Quale fonte per quale uso
 

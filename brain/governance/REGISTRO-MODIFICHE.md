@@ -1800,3 +1800,19 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - integrazioni della taratura in `laboratorio/PROPOSTA-TARATURA-COMPLETA.md`, da applicare;
   - punto 7 del messaggio 27.
 - **Effetto del ritardo [DEDOTTO]:** nessun lavoro fatto dal 04/12 contraddice DGS-29 bis. Il progetto dei collegamenti diceva «il DGS scriverà le soglie»: in realtà le aveva già proposte. Corretto.
+
+## 2026-12-08 · v2.41 (DGS-31: riscontro al messaggio 27)
+
+- **DGS-31** archiviato (`collaborazione/da-chatgpt/DGS-20261208-31-Riscontro-al-Messaggio-27.md`). Calcoli verificati da Claude: coda binomiale 6,8933% a 33 e 4,7604% a 34; 0,0109 × 0,01 = 0,000109. L'impronta di DGS-30 calcolata dal DGS coincide con la copia nel repository (`1240d118…41eb`).
+- **Giro 1:** il DGS conferma la ripresa dello **stesso tentativo**, con ricevuta ricostruibile. Le richieste per la relazione di Gemini sono in `collaborazione/da-claude/MESSAGGIO-GEMINI-RICEVUTA-GIRO1-DGS31.txt`.
+- **#157:** classificato «difetto del controllo d'inventario CI sul candidato»; attribuzione a Gemini da confermare.
+- **Scheda I-03:** pagine dell'articolo e del documento CME confermate dal DGS sulla fonte, non ancora da Claude.
+- **Progetto dei collegamenti:** pareri favorevoli del DGS sul §1 e sul §3.a, con la prova a chat spenta e il controllo di causalità.
+- **Indice dei riscontri con numero ripetuto** (DGS-31 §7):
+
+  | Sigla | Data | Titolo | File |
+  |---|---|---|---|
+  | DGS-29 | 03/12 | Verifica della consegna 24 e della misura integrata | `DGS-20261203-29-verifica-consegna-24-e-misura.md` |
+  | DGS-29 bis | 04/12 | Riscontro al Messaggio 25 | `DGS-20261204-29bis-Riscontro-al-Messaggio-25.md` |
+
+- **Aperti:** firma dei criteri della demo (titolare); congelamento del protocollo di taratura; riconciliazione di E-001 con il registro delle prove; relazione finale di Gemini.

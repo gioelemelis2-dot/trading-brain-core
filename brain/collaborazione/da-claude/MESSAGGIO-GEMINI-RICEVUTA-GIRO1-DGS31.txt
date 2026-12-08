@@ -1,0 +1,27 @@
+GIRO 1 · COSA DEVE CONTENERE LA RICEVUTA (aggiunta dell'08/12/2026, dal riscontro del DGS, DGS-31 §3–§4)
+
+Il DGS conferma: il giro riprende come LO STESSO tentativo, se la relazione permette di ricostruire la copertura. Il risultato del giro non cambia per questo messaggio: la qualifica «pulito» si decide a relazione completa, con le regole D-56.
+
+Nella relazione G-20261204-GIRO1.md, oltre a quanto già previsto:
+
+1. Ogni blocco di mutanti collegato allo SHA completo f72acf6ad2bd0daa32b2536780aba8c4b98b4e85 e all'ambiente (Apple Python 3.9.6, macOS).
+
+2. Blocchi finiti PRIMA dello spegnimento: log integro (riga finale con il conteggio), identificatori ed esiti. Scrivi che l'impronta SHA-256 calcolata dopo la ripresa identifica la copia recuperata, non dimostra quando il log è stato scritto. Riporta anche l'orario di modifica dei file e quello del riavvio (`last reboot`). Un log incompleto = copertura aperta per quel blocco: va rifatto.
+
+3. Blocco interrotto: rieseguilo per intero da una copia di prova pulita; quella corsa è la ricevuta del blocco. Il frammento precedente NON si cancella: si conserva come traccia dell'interruzione. Rifai anche ogni blocco precedente la cui conclusione non sia dimostrabile.
+
+4. Consuntivo dei mutanti, per corridore e per identificativo:
+   - insieme atteso contro insieme effettivamente concluso;
+   - l'esito di ogni mutante conta una volta;
+   - segnala ogni divergenza fra il frammento e la ripetizione (stesso mutante, esito diverso).
+
+5. File nella cartella dei risultati e prove che li leggono, da scrivere nella relazione:
+   - `.github/scripts/esegui_test.py` esclude tutta `brain/collaborazione/`;
+   - `test_anti_frode_statico` legge i file `.md` e `.sha256` di `brain/collaborazione/da-gemini/`, compresa la tua relazione, e fallisce se vi trova un'impronta di 64 caratteri che inizia con `6fb9d76e` diversa da quella canonica V3.3;
+   - indica quali dei tuoi file sono `.md` o `.sha256`, e se hai eseguito le suite prima o dopo averli creati.
+
+6. #157 (`test_ci` rossa sul candidato perché `test_misura_lacune` manca da `suite_attese.txt`): riporta il comando e l'esito originario di `test_ci` sulla tua corsa. Scrivi anche quando l'hai osservato la prima volta e se, prima di allora, avevi ricevuto qualche comunicazione su questo difetto (dal titolare, da Claude, dal DGS o da un file del repository successivo al candidato). Serve ad attribuire correttamente la scoperta.
+
+7. Sezione «Interruzione»: quando si è fermato il lavoro, le evidenze recuperate, il blocco ripetuto, le lacune residue.
+
+Vincoli invariati: le cartelle vietate restano vietate, la riserva resta sigillata, niente conti di trading né credenziali, cancellazioni solo dentro le tue cartelle di lavoro del Giro 1.

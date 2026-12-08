@@ -113,3 +113,14 @@ Nessun numero netto in R su XAUUSD: **+0,25 R per trade resta un'ipotesi del pro
 **E-001:** il DGS concorda sulla parentela con F2. Propone di dichiarare l'intervallo 13/11/2025–12/11/2026 come sviluppo già osservato per questa famiglia, e di riconciliare l'identificativo di E-001 con il registro delle prove senza contarlo due volte [DA FARE].
 
 **Stato proposto dal DGS:** «in attesa di banco», cioè la scheda aspetta l'esito della prova della preparazione assistita. [DECIDE IL TITOLARE]
+
+### Aggiornamento dell'08/12, sera · DGS-31 §2
+
+Il DGS ha **riletto le pagine originali** e conferma, con riferimenti puntuali [DEDOTTO da fonte, letto dal DGS; non ancora da Claude]:
+- **A3, p. 396 (PDF p. 20):** GC, 9.044 osservazioni dal 05/01/1984 al 01/05/2020, fascia 08:20–13:30.
+- **B3 pannello B, p. 399 (PDF p. 23):** β_ROD 1,09, t 2,95, R² aggiustato 0,25%, R² fuori campione 0,08%. I due R² sono già in percentuale.
+- **Scala ×100:** dichiarata nella didascalia della tabella 2 (p. 383). Il trasferimento a B3 è controllato confrontando la regressione aggregata delle materie prime, uguale nelle due tabelle (1,21; t 3,63; 0,15%).
+- **Tabella 6 pannello C, p. 387:** 4,34% annuo, volatilità 3,05%, Sharpe 1,42, giorni positivi 0,56. Sono cifre del **portafoglio**, non dell'oro.
+- **CME 25-467, allegato A, p. 4:** settlement del mese attivo GC fra **13:29:00 e 13:30:00 ET**.
+
+Il riferimento di chiusura nella scheda va quindi scritto come «quotazione eseguibile del broker al confine delle 13:30 di New York». Il settlement CME è solo il modo in cui CME fissa il proprio prezzo, non un prezzo a cui noi avremmo potuto eseguire. Il DGS non firma il giudizio indipendente sulla scheda, perché ha scritto obiezione e stima.
