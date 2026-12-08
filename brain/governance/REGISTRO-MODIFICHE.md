@@ -1860,3 +1860,8 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Non verificati da Claude:** p. 386 dell'articolo (costi esclusi dallo Sharpe 1,42) e i due riferimenti metodologici (linee guida FDA su letture e futilità; dispense sulle variabili di controllo).
 - **Pareri del DGS:** due letture a 6 e 12 mesi, la prima solo per futilità, promozione solo alla fine; collaudo del disegno prima dell'uso; paniere come ipotesi distinta, per ora solo proposta metodologica; leva della variabile di controllo accantonata per I-03; I-03 resta prima per preparazione e banco, con una graduatoria separata per la coda confermativa.
 - **Decisione proposta al titolare** (testo del DGS-33): ordine D-68 per preparazione e banco; primo ciclo confermativo di al massimo 12 mesi con lettura intermedia di sola futilità e lettura economica terminale; ammissione con fattibilità prudente ≥ 50% a +0,25 R alla quota assegnata; I-03 sul solo oro in osservazione; paniere in una scheda dedicata quando il perimetro multimercato sarà autorizzato. Non ancora decisa.
+
+## 2026-12-08 · v2.47 (simboli del conto demo)
+
+- **Elenco dei simboli del conto demo MT4** (`dati/costi/SIMBOLI-DEMO-MT4-20261208.md`), dalle schermate del titolare: solo nomi e descrizioni, nessun dato del conto, nessun grafico usato. Materie prime viste: oro, argento, platino, WTI, Brent, gas naturale, rame, alluminio, nichel, piombo, zinco. Nessun prodotto agricolo nelle cartelle aperte; tre cartelle non aperte.
+- Osservazione: cinque simboli riportano nella descrizione una scadenza già passata. Da verificare.
