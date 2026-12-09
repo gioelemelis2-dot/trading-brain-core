@@ -1,0 +1,92 @@
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   108Gi    79Gi    10Gi    89%    1.0M  108M    1%   /System/Volumes/Data
+M00 copia non mutata: suite verde
+UCCISO K15a copertura predefinita a 1 (#107)
+UCCISO K15b percentile fuori dominio accettato (#110)
+UCCISO K15c anni vuoti accettati (#110)
+UCCISO K15e anni da un generatore letti una volta sola (#114)
+UCCISO K15d Sharpe non numerici accettati (#110)
+UCCISO S01 doppio sigillo ammesso
+UCCISO S02 impronta della scheda non controllata
+UCCISO S03 verifica ripetibile
+UCCISO S04 esecuzione senza sigillo
+UCCISO S05 N conta anche le esecuzioni
+UCCISO S06 ruolo dell'esecuzione non controllato
+UCCISO S07 varianti duplicate ammesse
+UCCISO S08 sigillo dopo esecuzioni ammesso
+UCCISO S09 schema del registro non controllato
+UCCISO K01 percentile al rango sbagliato
+UCCISO K02 confronto casuale con >=
+UCCISO K03 seme ignorato
+UCCISO K04 benchmark sull'unione dei giorni
+UCCISO K05 basta battere un benchmark
+UCCISO K06 veto: base non positiva ignorata
+UCCISO K07 veto: metà esatta bocciata
+UCCISO K08 veto: prova senza trade non gestita
+UCCISO K09 R medio con >
+UCCISO K10 Sharpe ignorato
+UCCISO K11 trade minimi con >
+UCCISO K12 confronto casuale ignorato
+UCCISO K13 benchmark ignorati
+UCCISO K14 vendite ignorate
+UCCISO K15 drawdown dello screening a 13R
+UCCISO K16 veto ignorato
+UCCISO K17 stress ignorato
+UCCISO K18 anno senza trade positivo
+UCCISO K19 DSR con N = 1
+UCCISO K20 varianza empirica ignorata
+UCCISO K21 ultimi 5 anni diventano 6
+UCCISO K22 quota degli anni con >
+UCCISO K23 R medio della verifica ignorato
+UCCISO K24 curtosi in eccesso
+UCCISO K25 trade non ordinati per data
+UCCISO K26 percentile al 90%
+UCCISO K27 ripetizioni 999
+UCCISO C01 sviluppo nel periodo sigillato
+UCCISO C02 dati senza sigillo, in sviluppo e in verifica (difetto #41)
+UCCISO C03 verifica senza il 31/10 compreso
+UCCISO C09 embargo aperto (P7 di Gemini)
+UCCISO C04 high e low scambiati
+UCCISO C05 giorni mancanti non contati
+UCCISO C06 ASK letti dalla cartella BID
+UCCISO C07 modalità non controllata
+UCCISO C08 periodo rovesciato ammesso
+UCCISO E01 robustezza solo se la base è positiva
+UCCISO E02 memoria di prepara senza range e tetto
+UCCISO E03 stress non applicato
+UCCISO E04 casuale con un solo benchmark
+UCCISO E05 vendo sempre = compro sempre
+UCCISO E06 sigillo non controllato dalla riga di comando
+UCCISO E07 robustezza non registrata
+UCCISO E08 rapporto senza impronta
+UCCISO E09 target nella robustezza di V-S
+UCCISO E10 stress a 0,10
+UCCISO E15 sigillo con varianti diverse ammesso (P3 di Gemini)
+UCCISO E17 casuale contro l'R di tutti i trade (P5 di Gemini)
+UCCISO E18 dati incompleti ammessi (P6 di Gemini)
+UCCISO K28 ultimi 5 anni dall'ultimo trade (P4 di Gemini)
+UCCISO S10 registro senza blocco (P8 di Gemini)
+UCCISO MG03 R medio della verifica con >= (Gemini)
+UCCISO MG04 drawdown della verifica con <= (Gemini)
+UCCISO MG06 varianza nulla 1/T (Gemini)
+UCCISO MG07 ultimi 5 anni con >= (Gemini)
+UCCISO R01 DSR anche con 2 trade (R11-S1 di Gemini)
+UCCISO R02 giorni feriali vuoti ammessi (R11-S2)
+UCCISO R03 feriali vuoti non contati (R11-S2)
+UCCISO R04 chiusure note ignorate (R11-S2)
+UCCISO R05 rapporto non controllato prima di registrare (R11-S4)
+UCCISO R07 copertura del casuale ignorata (R11-S5)
+UCCISO R08 copertura dei benchmark ignorata (R11-S5)
+UCCISO R10 variante fuori dal sigillo (R11-S7)
+UCCISO R11 codice non controllato
+UCCISO R12 ripetizioni e seme non registrati (R11-S3)
+UCCISO R13 impronta dei dati vuota (R11-S6)
+UCCISO MR01 ASK mancanti non controllati (Gemini R11)
+UCCISO MR02 zero minuti ASK ammessi (Gemini R11)
+UCCISO MR06 DSR con > (Gemini R11)
+UCCISO MR07 promossa sempre vera nel registro (Gemini R11)
+
+84/84 mutanti uccisi (3.9.6)
+RC=0
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   108Gi    79Gi    10Gi    89%    1.0M  108M    1%   /System/Volumes/Data
