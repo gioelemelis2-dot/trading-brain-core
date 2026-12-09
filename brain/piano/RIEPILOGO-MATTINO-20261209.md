@@ -41,6 +41,8 @@ Esito letto dai registri dei lavori di GitHub, non dichiarato. Il lavoro «mutan
 | `9e54a66` | taratura v0.2 | verde, 34 suite, 898 prove (lavoro 147906352781) | verde, 34 suite, 898 prove (lavoro 147906352187) |
 | `840425a` | regole della prova sul futuro (suite nuova) | in corso | in corso |
 
+**Corsa completa in locale** sul contenuto di `840425a` (finita alle 00:13 UTC del 09/12): verde su 3.13.18 e 3.9.25, 35 suite e 916 prove per versione (898 di prima più le 18 della suite nuova).
+
 `762d51f`, `6479d97` e `2157d44` contengono solo file `.md`: il flusso di GitHub non parte per loro, per scelta della configurazione.
 
 ## Da decidere (titolare)
