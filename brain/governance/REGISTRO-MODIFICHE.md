@@ -2056,3 +2056,26 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Scritto senza codici interni** (niente numeri di decisione), come chiesto dal titolare per la versione 3 del prompt.
 - **Errore di Claude Code, corretto:** nella risposta al titolare avevo scritto «la nostra regola di scarto ne elimina l'83% entro 3 mesi». In realtà è la regola studiata in `sei_mesi.py` per il disegno a 6 mesi: è una bozza, non una regola in vigore, e perde anche il 17,3% delle idee buone a +0,25 R (`sei_mesi_output.txt`, riga 45). Corretto nel messaggio e in `VERIFICA-RISPOSTA-CLAUDE-CHAT-20261209.md` §1.
 - **Verifiche dei controlli automatici:** `fecd3fc` (v2.62) e `65faa0f` (v2.63) sono verdi su 3.13.18 e su 3.9.25, con 35 suite e 916 prove ciascuno. Job: 148542991952 e 148542991624 per `fecd3fc`; 148549465503 e 148549466426 per `65faa0f`. Conteggi presi dai log dei job.
+
+## 2026-12-09 · v2.64 (giro contato 1 di Gemini verificato: non pulito, 7 difetti confermati)
+
+- **Materiale:** la relazione `G-20261204-GIRO1.md` (SHA-256 `ac3a0d0e…69511d6`) e i 16 file che la accompagnano, sul ramo `rev/gemini-giro1` (`ba384eb`, figlio di `f72acf6`). Archiviati invariati in `collaborazione/da-gemini/`: impronte git identiche per tutti i 17 file. Il candidato congelato non è stato toccato.
+- **Ricevuta:** `laboratorio/ricevute/2026-12-09-verifica-giro1/VERIFICA-GIRO1.md`, con sonde, strumenti e log (percorsi locali tolti).
+- **Verificato [CALCOLATO]:**
+  - 12 impronte su 12;
+  - mutanti: 676 conclusi, 673 uccisi, vivi VD13, MF09 e N63 (#106); 0 mancanti, 0 in più, nessuna divergenza fra i 10 doppioni;
+  - suite sul ramo di Gemini, qui, su 3.13.18 e su 3.9.25: 32 suite, 31 verdi con 858 prove, `test_ci` rossa per #157, `test_anti_frode_statico` verde;
+  - sonde di Gemini rieseguite da utente senza privilegi: 11 su 13 identiche su 3.9.25, 10 su 13 su 3.13.18. Le differenze stanno solo nelle righe interne della libreria Python e nelle ultime cifre di L e U (somma compensata dalla 3.12). Da amministratore S06a, S06b e S06c danno l'esito opposto, perché i permessi non lo fermano.
+  - sonde r20 di Gemini rieseguite qui con `--esigi-zero-difetti`: codice 0 e 26 su 26 senza difetto su 3.13.18 e su 3.9.25, uguali chiave per chiave a quelle consegnate.
+- **Sonde indipendenti di Claude** C-01…C-07 (`sonde_claude_giro1.py`), uscite identiche su 3.13.18 e 3.9.25: tutti e 7 i difetti confermati. In C-01, C-02 e C-05 una **perdita sparisce o diventa vincita** (−1,167 R → (0, 0); −1,21968 R → (0, 0); stop −0,99954 R → target +1,42236 R). Il caso di C-05 nasce dalla correzione di #108: con la regola di prima resta stop.
+- **Registro dei difetti:** aperti da #158 a #164 (G1-01…G1-07); a #157 aggiunta la cronologia dichiarata da Gemini, con l'orario [NON VERIFICATO].
+- **Gravità proposte da Claude:**
+  - critica, bloccante: #158, #159 e #162 punto 3;
+  - importante, bloccante: #160, #163 e #164 a (requisito 17, come #152);
+  - rinviabile: #161 (D-56 punto 2, solo il messaggio) e #164 b (tipo M, minore).
+
+  Dissensi con Gemini su #161, #164 b e sull'etichetta di #162. Una regola manca e va chiesta al DGS (#162 punti 1–2 e lo stop su un minuto non eseguibile). Nessun punto cambia l'esito.
+- **Esito per D-56:** giro 1 non pulito; 1 tentativo su 4 consumato, 0 giri puliti. Le correzioni, il nuovo candidato e il giro 2 li decide il titolare.
+- **Errore di Claude, autore del codice e delle regole:** la campagna sul candidato e le sonde di #156 e #108 non avevano cercato questi casi. Tre nascono anche dalle regole scritte (D-62 punto 4, D-64 punti 1 e 2), che vanno corrette insieme al codice.
+- **Errore operativo di Claude, senza conseguenze:** prima del commit ho lanciato `test_riconta` con il percorso di modulo sbagliato (errore di importazione); rifatto con `brain.governance.censimento.test_riconta`: anti-frode, CI e riconta, 37 prove verdi su 3.13.18 e su 3.9.25.
+- **Controlli automatici:** `6187479` (v2.63) non ha lavori su GitHub, ed è previsto: `test.yml` ignora i commit di soli `.md` (`paths-ignore`).

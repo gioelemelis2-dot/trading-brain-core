@@ -1,0 +1,68 @@
+G1-S01: Gemini difetto=True · qui difetto=True · osservato IDENTICA
+G1-S02: Gemini difetto=True · qui difetto=True · osservato DIVERSA
+    parte_2_corsa_esegui_1000_sedute.verdetto_con_lacuna.L:
+      Gemini: 0.17594601609656052
+      qui:    0.17594601609656246
+    parte_2_corsa_esegui_1000_sedute.verdetto_con_lacuna.U:
+      Gemini: 0.32451354718671144
+      qui:    0.32451354718671344
+    parte_2_corsa_esegui_1000_sedute.verdetto_pulita.L:
+      Gemini: 0.18094079999998064
+      qui:    0.18094079999998275
+    parte_2_corsa_esegui_1000_sedute.verdetto_pulita.U:
+      Gemini: 0.3336496999999765
+      qui:    0.3336496999999786
+G1-S03: Gemini difetto=True · qui difetto=True · osservato IDENTICA
+G1-S04: Gemini difetto=True · qui difetto=True · osservato IDENTICA
+G1-S05a: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+G1-S05b: Gemini difetto=True · qui difetto=True · osservato IDENTICA
+G1-S05c: Gemini difetto=True · qui difetto=True · osservato IDENTICA
+G1-S06a: Gemini difetto=True · qui difetto=False · osservato DIVERSA
+    ripresa_con_N_cresciuto.esito_prenotazione:
+      Gemini: null
+      qui:    "promossa"
+    ripresa_con_N_cresciuto.rc:
+      Gemini: 2
+      qui:    0
+    ripresa_con_N_cresciuto.stderr:
+      Gemini: "RIFIUTATA prima dell'autorizzazione o della lettura: 'P1' già autorizzata con dati, N, m o impegno diversi: non è una ripetizione tecnica"
+      qui:    ""
+    ripresa_con_anomalia_manifesto.esito_prenotazione:
+      Gemini: null
+      qui:    "promossa"
+    ripresa_con_anomalia_manifesto.rc:
+      Gemini: 2
+      qui:    0
+    ripresa_con_anomalia_manifesto.stderr:
+      Gemini: "RIFIUTATA prima dell'autorizzazione o della lettura: manifesto con anomalie: omesso: XAUUSD ASK 2010-02-08"
+      qui:    ""
+    stato_iniziale_ripresa.esito:
+      Gemini: null
+      qui:    "promossa"
+    stato_iniziale_ripresa.record_presente:
+      Gemini: false
+      qui:    true
+G1-S06b: Gemini difetto=True · qui difetto=False · osservato DIVERSA
+    esito_prenotazione:
+      Gemini: null
+      qui:    "promossa"
+    rc:
+      Gemini: 1
+      qui:    0
+    stderr_ultime_righe:
+      Gemini: ["  File \"/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1110, in _opener", "    return self._accessor.open(self, flags, mode)", "PermissionError: [Errno 13] Permission denied: '<tmp>/cache_perm/XAUUSD_ASK/2010-02-22.bi5'"]
+      qui:    []
+    voci_registro_prove:
+      Gemini: ["sviluppo", "verifica"]
+      qui:    ["sviluppo", "verifica", "esito"]
+G1-S06c: Gemini difetto=True · qui difetto=True · osservato DIVERSA
+    rc:
+      Gemini: 1
+      qui:    0
+    stderr_ultime_righe:
+      Gemini: ["  File \"/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1313, in mkdir", "    self._accessor.mkdir(self, mode)", "PermissionError: [Errno 13] Permission denied: '<tmp>/sola_lettura/nuova_sottocartella'"]
+      qui:    []
+G1-S07: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+G1-S08: Gemini difetto=True · qui difetto=True · osservato IDENTICA
+G1-S09: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+sonde identiche: 9/13 (corsa rifatta: 13 righe)

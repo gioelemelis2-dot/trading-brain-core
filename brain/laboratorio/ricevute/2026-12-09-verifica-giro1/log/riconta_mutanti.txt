@@ -1,0 +1,12 @@
+Corridore | attesi | conclusi (distinti) | uccisi | vivi | mancanti | extra | divergenze fra doppioni
+mutazioni_misura_lacune | 19 | 19 | 19 | [] | [] | [] | []
+mutazioni_diagnosi_manifesto | 17 | 17 | 17 | [] | [] | [] | []
+mutazioni_orb | 44 | 44 | 44 | [] | [] | [] | []
+mutazioni_verdetto | 136 | 136 | 135 | ['VD13'] | [] | [] | []
+mutazioni_esecuzione | 302 | 302 | 301 | ['N63'] | [] | [] | []
+   doppioni (10): IX01:blocco3a+blocco3b, IX02:blocco3a+blocco3b, IX03:blocco3a+blocco3b, IX04:blocco3a+blocco3b, IX05:blocco3a+blocco3b, IX06:blocco3a+blocco3b, IX07:blocco3a+blocco3b, IX17:blocco3a+blocco3b, IX18:blocco3a+blocco3b, IX19:blocco3a+blocco3b
+mutazioni_percorso | 158 | 158 | 157 | ['MF09'] | [] | [] | []
+TOTALE {'attesi': 676, 'conclusi': 676, 'uccisi': 673, 'vivi': 3}
+
+blocchi_residui.out: 293 righe di esito, 293 identificativi; esiti assenti dai log: []; ripetuti nella console: {}
+blocchi_4bc.out: 95 righe di esito, 95 identificativi; esiti assenti dai log: []; ripetuti nella console: {}

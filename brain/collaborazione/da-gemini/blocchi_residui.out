@@ -1,0 +1,328 @@
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   108Gi    78Gi    13Gi    87%    1.0M  131M    1%   /System/Volumes/Data
+M00 copia non mutata: suite verde
+UCCISO IX19 intersezione: vigilie nei percentili annuali (M-R16-01 di Gemini)
+UCCISO IX17 intersezione: estremi incrociati non contati (#108)
+UCCISO IX18 intersezione: estremi incrociati non sommati per anno (#108)
+UCCISO IX01 intersezione: ASK sotto BID valido
+UCCISO IX02 intersezione: solo la chiusura confrontata
+UCCISO IX03 intersezione: buco non azzerato
+UCCISO IX04 intersezione: buco dai bordi escluso
+UCCISO IX05 intersezione: solo BID come comune
+UCCISO IX06 intersezione: vigilie piene
+UCCISO IX07 intersezione: chiusure note contate
+UCCISO IX08 intersezione: fine settimana contati
+UCCISO IX09 intersezione: file vuoto come mancante
+UCCISO IX10 intersezione: file rotto fa crollare
+UCCISO IX11 intersezione: soglia per terzo ignorata
+UCCISO IX12 intersezione: buco massimo ignorato
+UCCISO IX13 intersezione: quota della seduta ignorata
+UCCISO IX14 intersezione: prezzi nel rendiconto
+UCCISO IX15 intersezione: ASK mancante non controllato
+UCCISO IX16 intersezione: stati non contati per anno
+UCCISO TA01 taratura: chiusure note contate
+UCCISO TA02 taratura: fine settimana contato
+UCCISO TA03 taratura: minuti fuori sessione contati
+UCCISO TA04 taratura: vigilie mischiate
+UCCISO TA05 taratura: soglia di sessione ignorata
+UCCISO TA07 taratura: record ripetuti contati (#85)
+UCCISO TA06 taratura: percentili non ordinati
+UCCISO P16 potenza: sigma non controllata sotto la soglia (R14-06)
+UCCISO V01 riserva: sovrapposizioni ignorate
+UCCISO V02 riserva: fuori dalla riserva
+UCCISO V03 riserva: intervallo rovesciato
+UCCISO V04 riserva: protetta senza sblocco
+UCCISO V05 riserva: identità riusata
+UCCISO V06 riserva: rilascio dopo l'autorizzazione
+UCCISO V07 riserva: rilascio non libera
+UCCISO V08 riserva: autorizzazione dopo il rilascio
+UCCISO V09 riserva: j non controllato
+UCCISO V10 riserva: quota non controllata
+UCCISO V11 riserva: quota senza m
+UCCISO V12 riserva: quota 1/j
+UCCISO V13 riserva: l'autorizzazione non consuma
+UCCISO V14 riserva: due esiti
+UCCISO V15 riserva: esito sconosciuto
+UCCISO V16 riserva: evento sconosciuto
+UCCISO V17 riserva: ripetizione con byte diversi
+UCCISO V18 riserva: ripetizione con N diverso
+UCCISO V19 riserva: senza blocco
+UCCISO V20 riserva: creazione ripetuta
+UCCISO V21 riserva: α speso diviso per m
+UCCISO V22 riserva: quarantena su prenotate
+UCCISO V23 riserva: esito prima dell'autorizzazione
+UCCISO V24 riserva: m zero accettato
+UCCISO V25 riserva: m booleano nel file
+UCCISO V26 riserva: N globale non controllato
+UCCISO V27 riserva: N globale che scende
+UCCISO V28 riserva: impronta dei dati vuota
+UCCISO V29 riserva: ripetizione dopo l'esito
+UCCISO V30 riserva: quarantena sulla protetta
+UCCISO V31 riserva: testa cambiata accettata
+UCCISO V32 riserva: eventi cambiati accettati
+UCCISO V33 riserva: ancora non controllata
+UCCISO P01 potenza: limite senza 1,96
+UCCISO P02 potenza: stima con 1,96
+UCCISO P03 potenza: radice di n mancante
+UCCISO P04 potenza: sigma degli esiti sbagliata
+UCCISO P05 potenza: simulazione con la varianza vera
+UCCISO P06 potenza: senza ricerca del minimo
+UCCISO P07 potenza: None non restituito
+UCCISO P08 potenza: regola sconosciuta accettata
+UCCISO P14 potenza: regola non controllata con mu sotto soglia (#94)
+UCCISO P15 potenza: dominio di simula non controllato (#94)
+UCCISO P09 potenza: varianza divisa per n (MPS04 di Gemini)
+UCCISO P10 potenza: media fuori dominio
+UCCISO P11 potenza: sigma o n fuori dominio
+UCCISO P12 potenza: potenza fuori dominio
+UCCISO P13 potenza: simulazione con un trade
+
+75/75 mutanti uccisi (3.9.6)
+RC=0
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   108Gi    79Gi    10Gi    89%    1.0M  108M    1%   /System/Volumes/Data
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   108Gi    79Gi    10Gi    89%    1.0M  108M    1%   /System/Volumes/Data
+M00 copia non mutata: suite verde
+UCCISO K15a copertura predefinita a 1 (#107)
+UCCISO K15b percentile fuori dominio accettato (#110)
+UCCISO K15c anni vuoti accettati (#110)
+UCCISO K15e anni da un generatore letti una volta sola (#114)
+UCCISO K15d Sharpe non numerici accettati (#110)
+UCCISO S01 doppio sigillo ammesso
+UCCISO S02 impronta della scheda non controllata
+UCCISO S03 verifica ripetibile
+UCCISO S04 esecuzione senza sigillo
+UCCISO S05 N conta anche le esecuzioni
+UCCISO S06 ruolo dell'esecuzione non controllato
+UCCISO S07 varianti duplicate ammesse
+UCCISO S08 sigillo dopo esecuzioni ammesso
+UCCISO S09 schema del registro non controllato
+UCCISO K01 percentile al rango sbagliato
+UCCISO K02 confronto casuale con >=
+UCCISO K03 seme ignorato
+UCCISO K04 benchmark sull'unione dei giorni
+UCCISO K05 basta battere un benchmark
+UCCISO K06 veto: base non positiva ignorata
+UCCISO K07 veto: metà esatta bocciata
+UCCISO K08 veto: prova senza trade non gestita
+UCCISO K09 R medio con >
+UCCISO K10 Sharpe ignorato
+UCCISO K11 trade minimi con >
+UCCISO K12 confronto casuale ignorato
+UCCISO K13 benchmark ignorati
+UCCISO K14 vendite ignorate
+UCCISO K15 drawdown dello screening a 13R
+UCCISO K16 veto ignorato
+UCCISO K17 stress ignorato
+UCCISO K18 anno senza trade positivo
+UCCISO K19 DSR con N = 1
+UCCISO K20 varianza empirica ignorata
+UCCISO K21 ultimi 5 anni diventano 6
+UCCISO K22 quota degli anni con >
+UCCISO K23 R medio della verifica ignorato
+UCCISO K24 curtosi in eccesso
+UCCISO K25 trade non ordinati per data
+UCCISO K26 percentile al 90%
+UCCISO K27 ripetizioni 999
+UCCISO C01 sviluppo nel periodo sigillato
+UCCISO C02 dati senza sigillo, in sviluppo e in verifica (difetto #41)
+UCCISO C03 verifica senza il 31/10 compreso
+UCCISO C09 embargo aperto (P7 di Gemini)
+UCCISO C04 high e low scambiati
+UCCISO C05 giorni mancanti non contati
+UCCISO C06 ASK letti dalla cartella BID
+UCCISO C07 modalità non controllata
+UCCISO C08 periodo rovesciato ammesso
+UCCISO E01 robustezza solo se la base è positiva
+UCCISO E02 memoria di prepara senza range e tetto
+UCCISO E03 stress non applicato
+UCCISO E04 casuale con un solo benchmark
+UCCISO E05 vendo sempre = compro sempre
+UCCISO E06 sigillo non controllato dalla riga di comando
+UCCISO E07 robustezza non registrata
+UCCISO E08 rapporto senza impronta
+UCCISO E09 target nella robustezza di V-S
+UCCISO E10 stress a 0,10
+UCCISO E15 sigillo con varianti diverse ammesso (P3 di Gemini)
+UCCISO E17 casuale contro l'R di tutti i trade (P5 di Gemini)
+UCCISO E18 dati incompleti ammessi (P6 di Gemini)
+UCCISO K28 ultimi 5 anni dall'ultimo trade (P4 di Gemini)
+UCCISO S10 registro senza blocco (P8 di Gemini)
+UCCISO MG03 R medio della verifica con >= (Gemini)
+UCCISO MG04 drawdown della verifica con <= (Gemini)
+UCCISO MG06 varianza nulla 1/T (Gemini)
+UCCISO MG07 ultimi 5 anni con >= (Gemini)
+UCCISO R01 DSR anche con 2 trade (R11-S1 di Gemini)
+UCCISO R02 giorni feriali vuoti ammessi (R11-S2)
+UCCISO R03 feriali vuoti non contati (R11-S2)
+UCCISO R04 chiusure note ignorate (R11-S2)
+UCCISO R05 rapporto non controllato prima di registrare (R11-S4)
+UCCISO R07 copertura del casuale ignorata (R11-S5)
+UCCISO R08 copertura dei benchmark ignorata (R11-S5)
+UCCISO R10 variante fuori dal sigillo (R11-S7)
+UCCISO R11 codice non controllato
+UCCISO R12 ripetizioni e seme non registrati (R11-S3)
+UCCISO R13 impronta dei dati vuota (R11-S6)
+UCCISO MR01 ASK mancanti non controllati (Gemini R11)
+UCCISO MR02 zero minuti ASK ammessi (Gemini R11)
+UCCISO MR06 DSR con > (Gemini R11)
+UCCISO MR07 promossa sempre vera nel registro (Gemini R11)
+
+84/84 mutanti uccisi (3.9.6)
+RC=0
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   108Gi    79Gi    10Gi    89%    1.0M  108M    1%   /System/Volumes/Data
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   108Gi    79Gi    10Gi    89%    1.0M  108M    1%   /System/Volumes/Data
+M00 copia non mutata: suite verde
+UCCISO N23 terzi della sessione ignorati
+UCCISO N24 HEAD staccata accettata
+UCCISO N25 ramo senza versione remota accettato
+UCCISO N26 storia riscritta accettata
+UCCISO N27 modifiche non committate accettate
+UCCISO N28 collegamento simbolico accettato
+UCCISO N29 ambiente non controllato all'avvio
+UCCISO N30 modalità isolata non richiesta
+UCCISO N31 libreria standard ombrata accettata
+UCCISO N32 modulo brain caricato non confrontato
+UCCISO N33 robustezza del sigillo non controllata
+UCCISO N34 robustezza non dichiarata accettata
+UCCISO N36 completezza per record, non per minuti (#85)
+UCCISO N47 esito senza verifica accettato (#90)
+UCCISO N48 secondo esito accettato (#90)
+UCCISO N49 testa della riserva non ricontrollata (#93)
+UCCISO N50 alfa totale booleano accettato (#93)
+UCCISO N51 contatore j non intero accettato (#94)
+UCCISO N52 verifiche registrate una per volta (#94)
+UCCISO N53 fuso orario non controllato (#94)
+UCCISO N54 ultimo giorno d'estate sbagliato (#94)
+UCCISO N55 avvio diretto accettato (#95)
+UCCISO N56 lanciatore non sigillato (#95)
+UCCISO N58 lanciatore: cartella di lancio non controllata (#95)
+UCCISO N59 lanciatore: impronte non controllate (#95)
+UCCISO N60 lanciatore: senza sigillo prosegue (#95)
+UCCISO N61 lanciatore: modalità non isolata accettata (#95)
+UCCISO N62 lanciatore: cartelle importabili nella radice ammesse (R14-01)
+VIVO   N63 lanciatore: -B non richiesto (R14-09)
+UCCISO N64 storia parziale accettata (R14-03)
+UCCISO N65 reflog non letto (R14-03)
+UCCISO N67 cartella esterna del bytecode fuori dalla lista (R14-02)
+UCCISO N68 lanciatore: archivi nella radice ammessi (M-R14-01 di Gemini)
+UCCISO N69 lanciatore: cartella esterna del bytecode ammessa (M-R14-02 di Gemini)
+UCCISO N70 orario con cifre non ASCII (#151)
+UCCISO N37 registro non canonico accettato (#86)
+UCCISO N38 storia git non controllata (#86, #125)
+UCCISO N41 storia del solo ramo corrente (#86)
+UCCISO N42 ambiente non ricontrollato prima degli esiti dello sviluppo (#91)
+UCCISO N43 bytecode in __pycache__ accettato (#87)
+UCCISO N44 pycache_prefix accettato (#87)
+UCCISO N45 libreria standard troppo larga (#88)
+UCCISO N46 pacchetti installati come standard (#88)
+UCCISO N01 __init__ fuori dalle impronte
+UCCISO N02 import dentro le funzioni ignorati
+UCCISO N03 pacchetti attraversati ignorati
+UCCISO N04 import relativi risolti male
+UCCISO N05 codice non ricalcolato senza impronte date
+UCCISO N06 registro su git non confrontato
+UCCISO N07 registro non versionato accettato
+UCCISO N08 registro fuori dal repository accettato
+UCCISO N09 ancora git ignorata
+UCCISO N10 --ora non controllata
+UCCISO N12 robustezza senza nome della prova
+UCCISO N13 suffissi liberi nello sviluppo
+UCCISO N14 completezza non controllata
+UCCISO N15 minuti contati fuori sessione
+UCCISO N16 vigilie non tollerate
+UCCISO N17 incompleti non bloccano
+UCCISO N18 Natale di domenica senza martedì 27
+UCCISO N19 Lunedì dell'Angelo mancante
+UCCISO N20 Capodanno di sabato senza il 31
+UCCISO N21 solo l'anno stesso
+UCCISO N22 impronta della cache diversa dal caricatore
+UCCISO N71 file non decodificabile convertito anche senza manifesto (#155)
+UCCISO N72 ASK identico al BID convertito anche senza manifesto (#155)
+
+65/66 mutanti uccisi (3.9.6)
+RC=1
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   108Gi    79Gi    10Gi    89%    1.0M  108M    1%   /System/Volumes/Data
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   108Gi    79Gi    10Gi    89%    1.0M  108M    1%   /System/Volumes/Data
+M00 copia non mutata: suite verde
+UCCISO PR01 rifiuto che non libera le date
+UCCISO PR02 rifiuto con j previsto non controllato
+UCCISO PR03 rifiuto con quota calcolata non controllata
+UCCISO PR04 rifiuto senza motivo ammesso
+UCCISO PR05 rifiuto dopo l'autorizzazione
+UCCISO PR06 quota attesa non ricontrollata
+UCCISO PR07 impegno non legato all'impronta
+UCCISO PR08 ripetizione tecnica senza l'impegno
+UCCISO PR09 record incoerente con l'esito
+UCCISO PR10 impronta dell'impegno senza ordine delle chiavi
+UCCISO PR11 vecchio schema accettato
+UCCISO PR12 due autorizzazioni della stessa domanda
+UCCISO PR13 unicità senza l'impronta della domanda
+UCCISO PR14 unicità solo fra le verifiche senza esito
+UCCISO PR19 quota in virgola mobile (#149)
+UCCISO PR15 rilascio senza autore né motivo accettato
+UCCISO PR16 tentativo anche dopo l'autorizzazione
+UCCISO PR17 ritentativo identico duplicato
+UCCISO PR18 tentativo senza snapshot dei registri
+UCCISO MF01 date accessorie ignorate
+UCCISO MF02 voce doppia non vista
+UCCISO MF03 giorno omesso non visto
+UCCISO MF04 riga dell'altro lato accettata
+UCCISO MF05 indirizzo dell'altro lato accettato
+UCCISO MF06 altro mercato accettato
+UCCISO MF07 esiti http accettati come dati
+UCCISO MF08 quarantena ignorata
+VIVO   MF09 insieme atteso senza ordinamento (atteso EQUIVALENTE: lati e giorni sono già generati in ordine)
+UCCISO MF10 indirizzo non confrontato con quello atteso (#147)
+UCCISO MF11 impronta della riga non controllata (#147)
+UCCISO MF12 impronta controllata solo se non vuota (#147)
+UCCISO MF13 impronta senza distinzione di maiuscole (#147)
+UCCISO CB01 byte non confrontati
+UCCISO CB02 giorno fuori dal manifesto letto
+UCCISO CB03 file sparito contato come mancante
+UCCISO CB04 lato scambiato nel controllo
+UCCISO PR20 ipotesi della prenotazione non controllata (#150)
+UCCISO PR21 prenotazione con ipotesi vuota (#150)
+UCCISO PR22 prenotazione con spazi ai bordi (#150)
+UCCISO PR23 prenotazione con caratteri di controllo (#150)
+UCCISO PR24 tipo dell'ipotesi della prenotazione non controllato (#150)
+UCCISO MF14 doppioni discordanti accettati (D-59)
+UCCISO MF15 identità senza impronta (D-59)
+UCCISO MF16 identità senza byte (D-59)
+UCCISO MF17 identità senza classe del contenuto (D-59)
+UCCISO MF18 identità con l'esito esatto invece della classe (D-59)
+UCCISO MF19 ora del tentativo nell'identità (D-59)
+UCCISO MF20 passaggio vuoto → dati senza il suo motivo (D-59)
+UCCISO MF21 doppioni non tracciati (D-59)
+UCCISO MF22 osservazioni dei doppioni non conservate (DGS-25)
+UCCISO CR01 record senza scambi trattati come mancanti (#109, D-63)
+UCCISO CR02 file non decodificabile non convertito in I (#155)
+UCCISO CR03 testo libero dell eccezione nella causa (#155, DGS-27)
+UCCISO CR05 categoria sempre di riserva (#155, DGS-27)
+UCCISO CR04 ASK identico al BID dopo l autorizzazione non convertito in I (#155)
+UCCISO PR25 secondo lavoratore trattato come ripresa (#154)
+UCCISO PR26 anche la ripresa vera rifiutata (#154)
+UCCISO AV01 verifica senza leggere il contratto
+UCCISO AV02 codice sigillato di H-002 per ogni verifica
+UCCISO AV03 doppia --scheda accettata (#143)
+UCCISO AV04 sigillo senza esegui_verifica.py accettato (#143)
+UCCISO AV05 forma --scheda=X ignorata (#143)
+UCCISO AV06 nessuna scheda controllata registrata (#143)
+
+62/63 mutanti uccisi (3.9.6); equivalenti dichiarati vivi: 1
+RC=0
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   108Gi    79Gi    10Gi    89%    1.0M  106M    1%   /System/Volumes/Data
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   108Gi    79Gi    10Gi    89%    1.0M  106M    1%   /System/Volumes/Data
+M00 copia non mutata: suite verde
+UCCISO EV01 contratto senza modello H-003
+UCCISO EV02 metro non controllato
+UCCISO EV03 prenotazione di un'altra scheda
+UCCISO EV04 ripresa senza controllo d'identità
+UCCISO EV05 sigillo non controllato

@@ -1,0 +1,27 @@
+S-143: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-144: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-145: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-146a: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-146b: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-146c: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-146d: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-146e: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-147a: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-147b: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-148: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-149: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+V-143: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+V-144: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+V-145: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+V-146: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+V-147: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+V-148: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+V-149: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-124-D1: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-124-D2: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-124-D3: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-124-D4: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-124-D5: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-124-D6a: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+S-124-D6b: Gemini difetto=False · qui difetto=False · osservato IDENTICA
+sonde identiche: 26/26 (corsa rifatta: 26 righe)

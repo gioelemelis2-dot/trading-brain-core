@@ -1,0 +1,83 @@
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   108Gi    78Gi    13Gi    87%    1.0M  131M    1%   /System/Volumes/Data
+M00 copia non mutata: suite verde
+UCCISO IX19 intersezione: vigilie nei percentili annuali (M-R16-01 di Gemini)
+UCCISO IX17 intersezione: estremi incrociati non contati (#108)
+UCCISO IX18 intersezione: estremi incrociati non sommati per anno (#108)
+UCCISO IX01 intersezione: ASK sotto BID valido
+UCCISO IX02 intersezione: solo la chiusura confrontata
+UCCISO IX03 intersezione: buco non azzerato
+UCCISO IX04 intersezione: buco dai bordi escluso
+UCCISO IX05 intersezione: solo BID come comune
+UCCISO IX06 intersezione: vigilie piene
+UCCISO IX07 intersezione: chiusure note contate
+UCCISO IX08 intersezione: fine settimana contati
+UCCISO IX09 intersezione: file vuoto come mancante
+UCCISO IX10 intersezione: file rotto fa crollare
+UCCISO IX11 intersezione: soglia per terzo ignorata
+UCCISO IX12 intersezione: buco massimo ignorato
+UCCISO IX13 intersezione: quota della seduta ignorata
+UCCISO IX14 intersezione: prezzi nel rendiconto
+UCCISO IX15 intersezione: ASK mancante non controllato
+UCCISO IX16 intersezione: stati non contati per anno
+UCCISO TA01 taratura: chiusure note contate
+UCCISO TA02 taratura: fine settimana contato
+UCCISO TA03 taratura: minuti fuori sessione contati
+UCCISO TA04 taratura: vigilie mischiate
+UCCISO TA05 taratura: soglia di sessione ignorata
+UCCISO TA07 taratura: record ripetuti contati (#85)
+UCCISO TA06 taratura: percentili non ordinati
+UCCISO P16 potenza: sigma non controllata sotto la soglia (R14-06)
+UCCISO V01 riserva: sovrapposizioni ignorate
+UCCISO V02 riserva: fuori dalla riserva
+UCCISO V03 riserva: intervallo rovesciato
+UCCISO V04 riserva: protetta senza sblocco
+UCCISO V05 riserva: identità riusata
+UCCISO V06 riserva: rilascio dopo l'autorizzazione
+UCCISO V07 riserva: rilascio non libera
+UCCISO V08 riserva: autorizzazione dopo il rilascio
+UCCISO V09 riserva: j non controllato
+UCCISO V10 riserva: quota non controllata
+UCCISO V11 riserva: quota senza m
+UCCISO V12 riserva: quota 1/j
+UCCISO V13 riserva: l'autorizzazione non consuma
+UCCISO V14 riserva: due esiti
+UCCISO V15 riserva: esito sconosciuto
+UCCISO V16 riserva: evento sconosciuto
+UCCISO V17 riserva: ripetizione con byte diversi
+UCCISO V18 riserva: ripetizione con N diverso
+UCCISO V19 riserva: senza blocco
+UCCISO V20 riserva: creazione ripetuta
+UCCISO V21 riserva: α speso diviso per m
+UCCISO V22 riserva: quarantena su prenotate
+UCCISO V23 riserva: esito prima dell'autorizzazione
+UCCISO V24 riserva: m zero accettato
+UCCISO V25 riserva: m booleano nel file
+UCCISO V26 riserva: N globale non controllato
+UCCISO V27 riserva: N globale che scende
+UCCISO V28 riserva: impronta dei dati vuota
+UCCISO V29 riserva: ripetizione dopo l'esito
+UCCISO V30 riserva: quarantena sulla protetta
+UCCISO V31 riserva: testa cambiata accettata
+UCCISO V32 riserva: eventi cambiati accettati
+UCCISO V33 riserva: ancora non controllata
+UCCISO P01 potenza: limite senza 1,96
+UCCISO P02 potenza: stima con 1,96
+UCCISO P03 potenza: radice di n mancante
+UCCISO P04 potenza: sigma degli esiti sbagliata
+UCCISO P05 potenza: simulazione con la varianza vera
+UCCISO P06 potenza: senza ricerca del minimo
+UCCISO P07 potenza: None non restituito
+UCCISO P08 potenza: regola sconosciuta accettata
+UCCISO P14 potenza: regola non controllata con mu sotto soglia (#94)
+UCCISO P15 potenza: dominio di simula non controllato (#94)
+UCCISO P09 potenza: varianza divisa per n (MPS04 di Gemini)
+UCCISO P10 potenza: media fuori dominio
+UCCISO P11 potenza: sigma o n fuori dominio
+UCCISO P12 potenza: potenza fuori dominio
+UCCISO P13 potenza: simulazione con un trade
+
+75/75 mutanti uccisi (3.9.6)
+RC=0
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   108Gi    79Gi    10Gi    89%    1.0M  108M    1%   /System/Volumes/Data
