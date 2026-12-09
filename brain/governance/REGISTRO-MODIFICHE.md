@@ -1944,3 +1944,14 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Errori e scostamenti di Claude:**
   - due impronte SHA-256 scritte male nella voce v2.53 (`disegno.py` e `tabella_disegno.py`), corrette prima del commit;
   - in chat avevo detto che `840425a` sarebbe partito solo dopo la corsa locale verde; è partito prima, perché l'ambiente chiede di salvare il lavoro a fine turno. Corsa locale e GitHub sono poi risultati verdi.
+
+## 2026-12-09 · v2.55 (che cosa si può decidere in 6 mesi, richiesta del titolare)
+
+- **Richiesta del titolare:** «in 6 mesi voglio aver già scartato molte strategie e identificato altrettante buone».
+- **Calcolo [CALCOLATO]** `laboratorio/prova_futuro/sei_mesi.py` (SHA-256 `87595af7…74f05309642`), uscita in `sei_mesi_output.txt`, identica su 3.13 e 3.9. Ogni cifra di formula è ricontrollata con una simulazione trade per trade a seme fisso (20.000 ripetizioni per controllo): tutte dentro l'errore di campionamento.
+- **Risultati:**
+  - scartare costa poco: con 106 trade (σ 1 R) si scarta il 90% delle candidate nulle perdendo il 10% di quelle a +0,25 R; con σ 1,25 R servono 165 trade;
+  - promuovere costa molto a +0,25 R (3.140 trade per l'80%, cioè 523 trade al mese in 6 mesi), poco a +0,40 R (197 trade, 33 al mese);
+  - una lettura a 3 mesi con soglia severa (z 2,9626, poi 1,9686 a 6 mesi; quota totale 2,5%) promuove presto le candidate forti e costa quasi nulla alle altre;
+  - aggiungere lo scarto a 3 mesi sotto +0,125 R non cambia l'errore al confine (2,50%) e quasi non tocca le promozioni.
+- **Non è una decisione:** cambia la proposta DGS-33 (12 mesi). Decide il titolare, sentito il DGS.

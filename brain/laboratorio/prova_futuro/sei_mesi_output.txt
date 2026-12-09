@@ -1,0 +1,85 @@
+=== A · Trade necessari ===
+sigma 1.0 R · scarto «media < +0,125 R» che scarta il 90% delle nulle (media 0) e perde il 10% delle buone a +0,25 R: 106 trade
+  promozione di una candidata a +0.25 R: 50% con  1537 trade, 80% con  3140 trade · in 6 mesi servono   523.3 trade al mese per l'80%
+  promozione di una candidata a +0.30 R: 50% con   385 trade, 80% con   785 trade · in 6 mesi servono   130.8 trade al mese per l'80%
+  promozione di una candidata a +0.35 R: 50% con   171 trade, 80% con   349 trade · in 6 mesi servono    58.2 trade al mese per l'80%
+  promozione di una candidata a +0.40 R: 50% con    97 trade, 80% con   197 trade · in 6 mesi servono    32.8 trade al mese per l'80%
+  promozione di una candidata a +0.50 R: 50% con    43 trade, 80% con    88 trade · in 6 mesi servono    14.7 trade al mese per l'80%
+sigma 1.25 R · scarto «media < +0,125 R» che scarta il 90% delle nulle (media 0) e perde il 10% delle buone a +0,25 R: 165 trade
+  promozione di una candidata a +0.25 R: 50% con  2401 trade, 80% con  4906 trade · in 6 mesi servono   817.7 trade al mese per l'80%
+  promozione di una candidata a +0.30 R: 50% con   601 trade, 80% con  1227 trade · in 6 mesi servono   204.5 trade al mese per l'80%
+  promozione di una candidata a +0.35 R: 50% con   267 trade, 80% con   546 trade · in 6 mesi servono    91.0 trade al mese per l'80%
+  promozione di una candidata a +0.40 R: 50% con   151 trade, 80% con   307 trade · in 6 mesi servono    51.2 trade al mese per l'80%
+  promozione di una candidata a +0.50 R: 50% con    67 trade, 80% con   137 trade · in 6 mesi servono    22.8 trade al mese per l'80%
+
+=== B · Probabilità di promozione entro 6 mesi, lettura unica a 6 mesi ===
+sigma 1.0 R · colonne: trade al mese     18.9       50      100      250      500
+  media +0.00 R                           0.00%    0.00%    0.00%    0.00%    0.00%
+  media +0.20 R                           2.50%    2.50%    2.50%    2.50%    2.50%
+  media +0.25 R                           7.66%   13.70%   23.11%   49.06%   78.19%
+  media +0.30 R                          18.49%   40.99%   68.78%   97.21%   99.98%
+  media +0.35 R                          35.74%   73.83%   95.68%   99.99%  100.00%
+  media +0.40 R                          56.59%   93.37%   99.84%  100.00%  100.00%
+  media +0.50 R                          89.05%   99.94%  100.00%  100.00%  100.00%
+sigma 1.25 R · colonne: trade al mese     18.9       50      100      250      500
+  media +0.00 R                           0.01%    0.00%    0.00%    0.00%    0.00%
+  media +0.20 R                           2.50%    2.50%    2.50%    2.50%    2.50%
+  media +0.25 R                           6.24%   10.26%   16.35%   34.06%   59.13%
+  media +0.30 R                          13.36%   28.29%   49.99%   87.25%   99.23%
+  media +0.35 R                          24.69%   54.72%   83.63%   99.64%  100.00%
+  media +0.40 R                          39.78%   79.14%   97.50%  100.00%  100.00%
+  media +0.50 R                          72.28%   98.60%  100.00%  100.00%  100.00%
+
+=== C · Due letture, a 3 e a 6 mesi (stessa quota totale 2,5%) ===
+soglie z: a 3 mesi 2.9626 (quota spesa 0.1525%), a 6 mesi 1.9686 (con una sola lettura: 1.9600)
+sigma 1.0 R · per ogni frequenza: promossa già a 3 mesi / promossa entro 6 mesi
+  media +0.20 R   18.9/mese  0.15%/ 2.50%     50/mese  0.15%/ 2.50%    100/mese  0.15%/ 2.50%    250/mese  0.15%/ 2.50%    500/mese  0.15%/ 2.50%
+  media +0.25 R   18.9/mese  0.49%/ 7.63%     50/mese  0.94%/13.64%    100/mese  1.80%/23.01%    250/mese  5.55%/48.89%    500/mese 15.24%/78.04%
+  media +0.30 R   18.9/mese  1.36%/18.41%     50/mese  4.11%/40.83%    100/mese 10.92%/68.60%    250/mese 41.14%/97.17%    500/mese 81.87%/99.98%
+  media +0.35 R   18.9/mese  3.36%/35.59%     50/mese 13.02%/73.67%    100/mese 35.77%/95.62%    250/mese 87.40%/99.99%    500/mese 99.78%/100.00%
+  media +0.40 R   18.9/mese  7.32%/56.41%     50/mese 30.39%/93.30%    100/mese 69.20%/99.83%    250/mese 99.40%/100.00%    500/mese 100.00%/100.00%
+  media +0.50 R   18.9/mese 24.27%/88.94%     50/mese 76.17%/99.94%    100/mese 98.72%/100.00%    250/mese 100.00%/100.00%    500/mese 100.00%/100.00%
+
+=== D · Scarto a 3 mesi: «scarta se la media osservata è sotto +0,125 R» ===
+sigma 1.0 R
+   18.9 trade al mese (  57 trade a 3 mesi): scartate  82.73% delle nulle, 17.27% delle buone a +0,25 R,  1.89% delle forti a +0,40 R
+     50 trade al mese ( 150 trade a 3 mesi): scartate  93.71% delle nulle,  6.29% delle buone a +0,25 R,  0.04% delle forti a +0,40 R
+    100 trade al mese ( 300 trade a 3 mesi): scartate  98.48% delle nulle,  1.52% delle buone a +0,25 R,  0.00% delle forti a +0,40 R
+    250 trade al mese ( 750 trade a 3 mesi): scartate  99.97% delle nulle,  0.03% delle buone a +0,25 R,  0.00% delle forti a +0,40 R
+    500 trade al mese (1500 trade a 3 mesi): scartate 100.00% delle nulle,  0.00% delle buone a +0,25 R,  0.00% delle forti a +0,40 R
+sigma 1.25 R
+   18.9 trade al mese (  57 trade a 3 mesi): scartate  77.49% delle nulle, 22.51% delle buone a +0,25 R,  4.84% delle forti a +0,40 R
+     50 trade al mese ( 150 trade a 3 mesi): scartate  88.97% delle nulle, 11.03% delle buone a +0,25 R,  0.35% delle forti a +0,40 R
+    100 trade al mese ( 300 trade a 3 mesi): scartate  95.84% delle nulle,  4.16% delle buone a +0,25 R,  0.01% delle forti a +0,40 R
+    250 trade al mese ( 750 trade a 3 mesi): scartate  99.69% delle nulle,  0.31% delle buone a +0,25 R,  0.00% delle forti a +0,40 R
+    500 trade al mese (1500 trade a 3 mesi): scartate  99.99% delle nulle,  0.01% delle buone a +0,25 R,  0.00% delle forti a +0,40 R
+
+=== E · Disegno completo in 6 mesi (scarto a 3 mesi sotto +0,125 R, promozione anticipata a 3 mesi, verdetto a 6 mesi) ===
+sigma 1.0 R · per ogni frequenza: scartata a 3 mesi / promossa a 3 mesi / promossa entro 6 mesi
+  media +0.00 R   18.9/mese 82.73%/ 0.00%/ 0.00%     50/mese 93.71%/ 0.00%/ 0.00%    100/mese 98.48%/ 0.00%/ 0.00%    250/mese 99.97%/ 0.00%/ 0.00%    500/mese 100.00%/ 0.00%/ 0.00%
+  media +0.20 R   18.9/mese 28.56%/ 0.15%/ 2.50%     50/mese 17.92%/ 0.15%/ 2.50%    100/mese  9.70%/ 0.15%/ 2.50%    250/mese  2.00%/ 0.15%/ 2.50%    500/mese  0.18%/ 0.15%/ 2.50%
+  media +0.25 R   18.9/mese 17.27%/ 0.49%/ 7.62%     50/mese  6.29%/ 0.94%/13.64%    100/mese  1.52%/ 1.80%/23.01%    250/mese  0.03%/ 5.55%/48.89%    500/mese  0.00%/15.24%/78.04%
+  media +0.30 R   18.9/mese  9.32%/ 1.36%/18.39%     50/mese  1.60%/ 4.11%/40.82%    100/mese  0.12%/10.92%/68.60%    250/mese  0.00%/41.14%/97.17%    500/mese  0.00%/81.87%/99.98%
+  media +0.35 R   18.9/mese  4.47%/ 3.36%/35.57%     50/mese  0.29%/13.02%/73.66%    100/mese  0.00%/35.77%/95.62%    250/mese  0.00%/87.40%/99.99%    500/mese  0.00%/99.78%/100.00%
+  media +0.40 R   18.9/mese  1.89%/ 7.32%/56.38%     50/mese  0.04%/30.39%/93.30%    100/mese  0.00%/69.20%/99.83%    250/mese  0.00%/99.40%/100.00%    500/mese  0.00%/100.00%/100.00%
+  media +0.50 R   18.9/mese  0.23%/24.27%/88.92%     50/mese  0.00%/76.17%/99.94%    100/mese  0.00%/98.72%/100.00%    250/mese  0.00%/100.00%/100.00%    500/mese  0.00%/100.00%/100.00%
+sigma 1.25 R · per ogni frequenza: scartata a 3 mesi / promossa a 3 mesi / promossa entro 6 mesi
+  media +0.00 R   18.9/mese 77.49%/ 0.00%/ 0.01%     50/mese 88.97%/ 0.00%/ 0.00%    100/mese 95.84%/ 0.00%/ 0.00%    250/mese 99.69%/ 0.00%/ 0.00%    500/mese 99.99%/ 0.00%/ 0.00%
+  media +0.20 R   18.9/mese 32.53%/ 0.15%/ 2.49%     50/mese 23.12%/ 0.15%/ 2.50%    100/mese 14.93%/ 0.15%/ 2.50%    250/mese  5.02%/ 0.15%/ 2.50%    500/mese  1.01%/ 0.15%/ 2.50%
+  media +0.25 R   18.9/mese 22.51%/ 0.39%/ 6.21%     50/mese 11.03%/ 0.67%/10.21%    100/mese  4.16%/ 1.16%/16.28%    250/mese  0.31%/ 3.09%/33.92%    500/mese  0.01%/ 7.88%/58.95%
+  media +0.30 R   18.9/mese 14.53%/ 0.92%/13.28%     50/mese  4.32%/ 2.37%/28.16%    100/mese  0.77%/ 5.74%/49.81%    250/mese  0.01%/22.01%/87.14%    500/mese  0.00%/55.40%/99.21%
+  media +0.35 R   18.9/mese  8.71%/ 1.99%/24.55%     50/mese  1.37%/ 6.77%/54.52%    100/mese  0.09%/18.83%/83.50%    250/mese  0.00%/62.69%/99.63%    500/mese  0.00%/95.40%/100.00%
+  media +0.40 R   18.9/mese  4.84%/ 3.97%/39.57%     50/mese  0.35%/15.79%/78.98%    100/mese  0.01%/42.41%/97.46%    250/mese  0.00%/92.21%/100.00%    500/mese  0.00%/99.94%/100.00%
+  media +0.50 R   18.9/mese  1.18%/12.49%/72.07%     50/mese  0.01%/49.07%/98.57%    100/mese  0.00%/88.38%/100.00%    250/mese  0.00%/99.98%/100.00%    500/mese  0.00%/100.00%/100.00%
+
+=== Controllo con simulazione trade per trade (seme fisso) ===
+  A · scarto con 106 trade, media +0.00: simulato 90.19%, formula ≈ 90%
+  A · scarto con 106 trade, media +0.25: simulato 9.61%, formula ≈ 10%
+  B · media +0.35, 50/mese: simulato 73.96%, formula 73.83%
+  B · media +0.40, 18.9/mese: simulato 56.54%, formula 56.59%
+  C · media +0.20, 100/mese: promossa entro 6 mesi simulato 2.35%, formula 2.50%
+  C · media +0.35, 50/mese: promossa entro 6 mesi simulato 74.05%, formula 73.67%
+  C · media +0.40, 50/mese: promossa entro 6 mesi simulato 93.53%, formula 93.30%
+  E · media +0.00, 100/mese: promossa entro 6 mesi simulato 0.00%, formula 0.00%
+  E · media +0.25, 50/mese: promossa entro 6 mesi simulato 13.71%, formula 13.64%
+  E · media +0.35, 100/mese: promossa entro 6 mesi simulato 95.47%, formula 95.62%
