@@ -2009,3 +2009,36 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Verificato da Claude sul codice di `f72acf6`:** con la selezione per prefisso dello stesso `mutazioni_percorso.py` (`startswith`), i prefissi EV0…EV4 scelgono 49 mutanti e EV5…EV9 ne scelgono 46; nessun identificativo EV a tre cifre. M00 è la corsa della suite sulla copia non mutata, prima dei mutanti. L'ordine degli argomenti (cartella, processi, prefissi) è quello del corridore.
 - **Causa delle interruzioni [dalle righe di `pmset` riferite da Gemini]:** il Mac era a batteria (60% e 69%) ed è andato in stop: il 09/12 per inattività alle 01:20:26, due minuti dopo l'ultima riga del log (01:18:14); il 05/12 durante una breve riattivazione di manutenzione (04:53:20–04:53:44), con l'ultima riga del log alle 04:53:40.
 - **Conseguenza:** `caffeinate -s` vale solo con il computer collegato alla corrente; a batteria resta solo `-i` e la batteria può esaurirsi. Serve che il titolare tenga il Mac collegato e con il coperchio aperto fino alla fine dei blocchi.
+
+## 2026-12-09 · v2.62 (risposta di Claude in chat verificata numero per numero)
+
+- **Materiale:** il documento Claude Docs «Accelerare la ricerca di strategie — piano tecnico (richiesta v3)», revisione 56, letto per intero dal connettore dei documenti, e le quattro risposte in chat incollate dal titolare. Copia redatta in `collaborazione/da-claude-chat/CLAUDE-CHAT-20261209-ACCELERARE.md` (SHA-256 `b8ea768c…8d7e93aa`): senza la menzione del titolare, i link al documento e i due grafici. Nuova cartella `da-claude-chat/`, aggiunta al README della collaborazione.
+- **Calcolo [CALCOLATO]** `laboratorio/prova_futuro/verifica_claude_chat.py` (SHA-256 `a4581043…458fd0b9`). L'uscita `verifica_claude_chat_output.txt` (SHA-256 `2b9abba9…ab7be0c8`) è identica su 3.13.18 e 3.9.25. I 103 controlli danno:
+  - 67 reggono;
+  - 6 reggono con un arrotondamento o una data diversi;
+  - 4 sono sbagliati;
+  - 26 sono conti di Claude Code sulle implicazioni.
+- **Fonte riletta sul PDF:** tabella 6 (p. 387) e sezione 2.
+  - 62 futures: 17 + 16 + 21 + 8.
+  - Sharpe lordo per classe: 1,73, 1,62, 1,42 e 0,87.
+- **Fatti esterni:**
+  - GitHub: 2.000 minuti gratuiti, Linux a 0,006 $ al minuto dal gennaio 2026.
+  - Databento: 125 $ di crediti, che scadono dopo 6 mesi.
+  - Kim e altri (2025): oltre 350 modelli, 60% su un dataset.
+  - Ron e altri (2026): 48 versioni, 429 guasti contro 115,36 attesi, 387,44 contro 130,99. Le ho lette su pagine che citano l'articolo, perché arxiv.org non è raggiungibile da qui.
+- **Esito, in `collaborazione/da-claude/VERIFICA-RISPOSTA-CLAUDE-CHAT-20261209.md`:**
+  - **Regge il punto centrale:** +0,25 R a trade sull'oro, con 19 trade al mese, vale uno Sharpe annuo di 3,77. La fonte sostiene 0,31–0,82 lordo per l'oro, e 0,36–0,63 per una seconda strada (la regressione dell'oro).
+  - **4 errori minori:**
+    - la colonna «€ per 1 € a trade» del paniere: 5,85 invece di 22,8;
+    - i costi in R: 0,03–0,05 invece di 0,025–0,040;
+    - i costi a 5 minuti: 0,07–0,12 invece di 0,061–0,098;
+    - il prezzo al minuto su GitHub: 0,008 $ invece di 0,006 $.
+  - **Punti deboli per la decisione:**
+    - lo spegnimento proposto spegne solo il 17,7% delle idee senza vantaggio entro 6 mesi;
+    - la replica del cancello 2 ha potenza 43,5% con Sharpe netto 1;
+    - il caveau a 1 bit sostituisce D-36 e v1.84. Per un'idea pubblicata valgono solo 860 sedute;
+    - «vale» richiede 31 anni con Sharpe 1;
+    - lo «0 €» del criterio attuale discende dall'ipotesi a priori.
+  - **Compatibilità:** D-33, D-66, D-36, D-14 e DGS-32 §b sono richiamate nel documento.
+- **Deviazione di Claude Code:** il controllo della regola del segno era nato su un solo flusso casuale e dava −2,0 e −2,4 errori standard. L'ho ridisegnato con 5 lotti indipendenti dopo aver visto lo scarto e ora dà +1,3. Tre semi esterni confermano la formula. Lo dichiaro nel documento, §8.
+- **Nessuna decisione presa:** il criterio a due livelli, il caveau a 1 bit e il calendario dei cancelli restano proposte per il titolare e il DGS.

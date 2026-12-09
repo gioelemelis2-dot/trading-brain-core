@@ -1,0 +1,119 @@
+
+=== 1 · R per trade e Sharpe annuo (σ = 1 R, trade indipendenti, conto da 10.000 € con volatilità 10%) ===
+[REGGE    ] oro all'obiettivo 0,25 R, 19 al mese → Sharpe: chat 3.77 · qui 3.775
+[REGGE    ] oro all'obiettivo 0,25 R, 19 al mese → € al mese su 10.000 €: chat 315 · qui 314.6
+[REGGE    ] oro all'obiettivo 0,25 R, 19 al mese → € al mese per 1 € a trade: chat 4.75 · qui 4.75
+[REGGE    ] oro alla soglia 0,20 R → Sharpe: chat 3.02 · qui 3.02
+[REGGE    ] oro alla soglia 0,20 R → € al mese su 10.000 €: chat 252 · qui 251.7
+[REGGE    ] oro alla soglia 0,20 R → € al mese per 1 € a trade: chat 3.8 · qui 3.8
+[REGGE    ] oro «realistico» 0,04 R → Sharpe: chat 0.6 · qui 0.604
+[REGGE    ] oro «realistico» 0,04 R → € al mese su 10.000 €: chat 50 · qui 50.3
+[REGGE    ] oro «realistico» 0,04 R → € al mese per 1 € a trade: chat 0.76 · qui 0.76
+[REGGE    ] paniere 30 futures, ρ 0,1, 0,04 R → Sharpe: chat 1.68 · qui 1.675
+[REGGE    ] paniere 30 futures, ρ 0,1, 0,04 R → € al mese su 10.000 €: chat 140 · qui 139.6
+[REGGE    ] ritmo alto 0,10 R, 200 al mese → Sharpe: chat 4.9 · qui 4.899
+[REGGE    ] ritmo alto 0,10 R, 200 al mese → € al mese su 10.000 €: chat 408 · qui 408.2
+[REGGE    ] ritmo alto 0,10 R, 200 al mese → € al mese per 1 € a trade: chat 20.0 · qui 20.0
+[REGGE    ] raro e grosso 0,25 R, 2 al mese → Sharpe: chat 1.22 · qui 1.225
+[REGGE    ] raro e grosso 0,25 R, 2 al mese → € al mese su 10.000 €: chat 102 · qui 102.1
+[REGGE    ] raro e grosso 0,25 R, 2 al mese → € al mese per 1 € a trade: chat 0.5 · qui 0.5
+[SBAGLIATO] paniere → € al mese per 1 € a trade: chat 5.85 · qui 22.8 · 5,85 = 0,04 × 146.2 trade «effettivi»; la correlazione cambia il rischio, non il guadagno atteso: con 1 € su ciascuno dei 570 trade reali il guadagno atteso è 22,8 €. La colonna in € su 10.000 € torna
+[REGGE    ] Sharpe 3,8 dell'obiettivo (sintesi): chat 3.8 · qui 3.77
+[REGGE    ] «vale» = Sharpe 0,5 → R per trade sull'oro (19 al mese): chat 0.03 · qui 0.0331
+[REGGE    ] idem con la frequenza del catalogo, 18,9 al mese: chat 0.03 · qui 0.0332
+[REGGE    ] 30 futures con ρ 0,1 → mercati effettivi: chat 7.7 · qui 7.692
+
+=== 2 · Trade e anni necessari (80% di potenza, quota 2,5% unilaterale) ===
+[REGGE    ] trade a +0,25 R contro il confine 0,20: chat 3140 · qui 3140
+[REGGE    ] trade a +0,25 R contro zero («esiste?»): chat 126 · qui 126
+[REGGE    ] rapporto fra i due: chat 25 · qui 25.0
+[REGGE    ] crescita dei trade con σ 1,25 R (%): chat 56 · qui 56.25
+[REGGE    ] σ di un trade −1/+1,5 R con vincita al 50%: chat 1.25 · qui 1.25
+[REGGE    ] trade a +0,25 R contro un margine ridotto a 0,10: chat 349 · qui 349
+[REGGE    ] costante T·Sharpe² (anni): chat 7.85 · qui 7.8489
+[REGGE-ARR] anni con Sharpe 1: chat 7.9 · qui 7.849 · 7,849 arrotondato due volte (7,85 → 7,9); a una cifra è 7,8, come in FATTIBILITA-I03
+[REGGE    ] anni con Sharpe 2: chat 2.0 · qui 1.96
+[REGGE    ] Sharpe che basta per decidere in 6 mesi: chat 3.96 · qui 3.962
+[REGGE-ARR] Sharpe che basta con i soli dati aperti dal 1/11/2023: chat 1.57 · qui 1.59 · 3.10 anni a oggi danno 1,59; con 3.23 anni, fino al cancello 2, 1.56
+[REGGE    ] Sharpe che basta con il caveau 2005–ottobre 2023: chat 0.65 · qui 0.646
+[REGGE    ] anni per «vale» (Sharpe 0,5): «più di 30»: chat 30 · qui 31.4 · 31,4 anni: regge come «più di 30»
+[REGGE-ARR] t atteso, paniere con Sharpe 2 sui dati aperti: chat 3.6 · qui 3.52 · 3,6 con il periodo fino al cancello 2 (3.59)
+[REGGE-ARR] t atteso, Sharpe 1,5: dati aperti / aperti più sigillati dopo l'articolo: chat 2,7 / 3,9 · qui 2.64 / 3.86 · fino al cancello 2: 2.69 / 3.89
+[REGGE    ] t atteso, 15 anni pre-2005 con Sharpe 1: chat 3.9 · qui 3.873
+[REGGE    ] oro da solo «10–30 anni»: chat 10–30 · qui Sharpe da 0.51 a 0.89 · è l'intervallo di Sharpe a cui corrispondono
+[REGGE    ] un'idea cattiva occupa «circa 100 trade, cioè 5 mesi» (mesi, σ 1, 106 trade): chat 5 · qui 5.61 · 106 trade da sei_mesi.py; con σ 1,25 sono 165 trade, 8,7 mesi
+[REGGE    ] 0,25 R con 2 trade al mese: «oltre 100 anni» per provarlo (anni): chat 100 · qui 130.8 · regge come «oltre 100»
+
+=== 3 · La stima sull'oro e la fonte (tabella 6, p. 387; sezione 2) ===
+[REGGE    ] Sharpe del portafoglio di materie prime = 4,34 / 3,05: chat 1.42 · qui 1.423
+[REGGE    ] futures dell'articolo: 17 + 16 + 21 + 8: chat 62 · qui 62
+[REGGE    ] Sharpe lordo dei portafogli per classe, η(rROD): chat 0,87–1,73 · qui 1,73 · 1,62 · 1,42 · 0,87 · azioni, titoli di Stato, materie prime, valute (tabella 6)
+[REGGE    ] Sharpe del singolo mercato con ρ 0: chat 0.31 · qui 0.31
+[REGGE    ] Sharpe del singolo mercato con ρ 0,3: chat 0.82 · qui 0.82
+[REGGE    ] per trade con ρ 0 (252 trade l'anno): chat 0.02 · qui 0.0195
+[REGGE    ] per trade con ρ 0,3: chat 0.05 · qui 0.0516
+[AGGIUNTA ] altra strada, dalla regressione dell'oro (R² aggiustato 0,25%): chat — · qui correlazione 0.0500 → 0.0399 per trade → Sharpe annuo 0.63 · cade dentro 0,31–0,82
+[AGGIUNTA ] altra strada, dalla regressione dell'oro (R² fuori campione 0,08%): chat — · qui correlazione 0.0283 → 0.0226 per trade → Sharpe annuo 0.36 · cade dentro 0,31–0,82
+[AGGIUNTA ] altra strada, dalla regressione dell'oro (t 2,95 su 9.044 osservazioni): chat — · qui correlazione 0.0310 → 0.0248 per trade → Sharpe annuo 0.39 · cade dentro 0,31–0,82
+[SBAGLIATO] costi in R dalle ipotesi della chat (0,005–0,008% del prezzo su 0,2% di movimento): chat 0,03–0,05 · qui 0.025–0.040 · il limite alto è 0,04, non 0,05; la conclusione non cambia
+[REGGE-ARR] netto per trade = lordo 0,02–0,05 meno costi: chat −0,03…+0,02 · qui con i costi della chat −0,03…+0,02; con i costi ricalcolati -0.021…+0.027 · «netto vicino a zero» regge in entrambi i casi
+[SBAGLIATO] costi in R con trade di 5 minuti: chat 0,07–0,12 · qui 0.061–0.098 · la chat ha moltiplicato per √6 i suoi 0,03–0,05; conclusione uguale
+
+=== 4 · Caveau, mercati e limiti ===
+[REGGE    ] anni dopo la fine del campione (maggio 2020): chat 6.5 · qui 6.61
+[REGGE    ] di cui aperti, da novembre 2023: chat 3.1 · qui 3.1
+[REGGE    ] di cui sigillati, giugno 2020–ottobre 2023: chat 3.4 · qui 3.41
+[REGGE    ] anni del caveau 2005–ottobre 2023: chat 18.83 · qui 18.83
+[REGGE    ] potenza del caveau intero, Sharpe 1, 4 verifiche (Bonferroni): chat 0.97 · qui 0.967
+[REGGE    ] potenza del caveau intero, Sharpe 1, 20 verifiche (Bonferroni): chat 0.91 · qui 0.906
+[REGGE    ] potenza del caveau intero, Sharpe 1, 40 verifiche (Bonferroni): chat 0.87 · qui 0.867
+[REGGE    ] potenza del caveau intero, Sharpe 0.75, 4 verifiche (Bonferroni): chat 0.78 · qui 0.775
+[REGGE    ] potenza del caveau intero, Sharpe 0.75, 20 verifiche (Bonferroni): chat 0.59 · qui 0.591
+[AGGIUNTA ] potenza per un'idea pubblicata: solo giugno 2020–ottobre 2023, Sharpe 1, 4 verifiche: chat — · qui 0.258 · 860 sedute, meno delle 1.000 di D-36
+[AGGIUNTA ] potenza per un'idea pubblicata: solo giugno 2020–ottobre 2023, Sharpe 1, 20 verifiche: chat — · qui 0.120 · 860 sedute, meno delle 1.000 di D-36
+[AGGIUNTA ] potenza per un'idea pubblicata: solo giugno 2020–ottobre 2023, Sharpe 1.5, 4 verifiche: chat — · qui 0.608 · 860 sedute, meno delle 1.000 di D-36
+[AGGIUNTA ] potenza per un'idea pubblicata: solo giugno 2020–ottobre 2023, Sharpe 1.5, 20 verifiche: chat — · qui 0.401 · 860 sedute, meno delle 1.000 di D-36
+[AGGIUNTA ] potenza per un'idea pubblicata: solo giugno 2020–ottobre 2023, Sharpe 2, 20 verifiche: chat — · qui 0.749 · 860 sedute, meno delle 1.000 di D-36
+[REGGE    ] tetto del paniere s/√ρ, s 0,75, ρ 0,1: chat 2.37 · qui 2.372
+[REGGE    ] tetto del paniere s/√ρ, s 0,75, ρ 0,3: chat 1.37 · qui 1.369
+[REGGE    ] vantaggio residuo dopo 7,9 anni con dimezzamento in 3: chat 0.16 · qui 0.161
+[REGGE    ] quota di promosse vere con π 5% (Ioannidis): chat 0.63 · qui 0.627
+[REGGE    ] quota di promosse vere con π 1% (Ioannidis): chat 0.24 · qui 0.244
+[REGGE    ] Grinold: correlazione 0,02 su 200 scommesse al giorno: chat 4.5 · qui 4.49
+[REGGE    ] filtro a metà dei giorni: vantaggio in più che serve (%): chat 41 · qui 41.42
+[REGGE    ] 10% di sedute perse → tempo in più (%): chat 11 · qui 11.11
+[REGGE    ] 20% di sedute perse → tempo in più (%): chat 25 · qui 25.0
+[REGGE    ] errori piantati: 10 × 0,2 × 0,2 sfuggiti a entrambi se indipendenti: chat 0.4 · qui 0.4
+
+=== 5 · Il criterio proposto (d1): che cosa implica ===
+[AGGIUNTA ] simulazione della chat, scenario centrale: quota di idee sopra +0,20 R: chat — · qui 0% (massimo +0.12 R) · lo «0 € al mese» del criterio attuale discende dall'ipotesi a priori, non dalla simulazione
+[AGGIUNTA ] «esiste» con z 2,76 a +0.04 R: trade per l'80%: chat — · qui 8.107 · oro 18,9 al mese: 429 mesi · paniere 130 al mese: 62.4 mesi
+[AGGIUNTA ] «esiste» con z 2,76 a +0.06 R: trade per l'80%: chat — · qui 3.603 · oro 18,9 al mese: 191 mesi · paniere 130 al mese: 27.7 mesi
+[AGGIUNTA ] «esiste» con z 2,76 a +0.12 R: trade per l'80%: chat — · qui 901 · oro 18,9 al mese: 48 mesi · paniere 130 al mese: 6.9 mesi
+[AGGIUNTA ] «vale» (limite inferiore dello Sharpe > 0,5) con Sharpe vero 1.0: anni per l'80%: chat — · qui 31.4 · con z 2,76 per le letture mensili: 51.9
+[AGGIUNTA ] «vale» (limite inferiore dello Sharpe > 0,5) con Sharpe vero 1.68: anni per l'80%: chat — · qui 5.6 · con z 2,76 per le letture mensili: 9.3
+[AGGIUNTA ] «vale» (limite inferiore dello Sharpe > 0,5) con Sharpe vero 2.0: anni per l'80%: chat — · qui 3.5 · con z 2,76 per le letture mensili: 5.8
+[AGGIUNTA ] spegnimento (limite superiore 90% < Sharpe 0,5) di un'idea senza vantaggio entro 3 mesi: chat — · qui 15.1% · uguale per qualsiasi numero di mercati
+[AGGIUNTA ] spegnimento (limite superiore 90% < Sharpe 0,5) di un'idea senza vantaggio entro 6 mesi: chat — · qui 17.7% · uguale per qualsiasi numero di mercati
+[AGGIUNTA ] spegnimento (limite superiore 90% < Sharpe 0,5) di un'idea senza vantaggio entro 12 mesi: chat — · qui 21.7% · uguale per qualsiasi numero di mercati
+[AGGIUNTA ] spegnimento (limite superiore 90% < Sharpe 0,5) di un'idea senza vantaggio entro 36 mesi: chat — · qui 33.9% · uguale per qualsiasi numero di mercati
+[AGGIUNTA ] cancello 2: potenza della replica sui dati aperti, Sharpe netto 0.5: chat — · qui 14.4% · un test unico a z 1,96 con 3.23 anni
+[AGGIUNTA ] cancello 2: potenza della replica sui dati aperti, Sharpe netto 1.0: chat — · qui 43.5% · un test unico a z 1,96 con 3.23 anni
+[AGGIUNTA ] cancello 2: potenza della replica sui dati aperti, Sharpe netto 1.5: chat — · qui 76.8% · un test unico a z 1,96 con 3.23 anni
+[AGGIUNTA ] cancello 2: potenza della replica sui dati aperti, Sharpe netto 2.0: chat — · qui 94.9% · un test unico a z 1,96 con 3.23 anni
+
+=== 6 · Costi e calendario ===
+[REGGE    ] GitHub gratuito: 2.000 minuti × 0,006 $ (prezzo dal gennaio 2026): chat 12 · qui 12.0
+[SBAGLIATO] GitHub: prezzo al minuto di Linux: chat 0,008 $ · qui 0,006 $ · 0,008 $ è il prezzo prima del taglio di gennaio 2026; con 0,008 $ i 2.000 minuti varrebbero 16 $
+[REGGE-ARR] due server: 8 € + 17–21 $ al mese: chat 25–30 € · qui 22.2–27.1 € senza IVA sul Windows; 25.3–31.3 € con IVA al 22% · cambio 1,10–1,20 $ per €
+[AGGIUNTA ] revisore esterno 150–300 € a 60–150 € l'ora: chat — · qui da 1 a 5 ore · poche ore per rileggere registro, schede e codice e rifare due decisioni
+[REGGE    ] 9 dicembre 2026 è mercoledì: chat mercoledì · qui mercoledì
+[REGGE    ] settimane da oggi al cancello 2 (22/01/2027): chat 6–8 · qui 6.3
+[REGGE    ] giorni da oggi al cancello 3 (9/3/2027): piano di 90 giorni: chat 90 · qui 90
+
+=== 7 · Controlli con simulazione (seme 20261209) ===
+[REGGE    ] soglia per 36 letture mensili con quota 2,5% (100000 percorsi): chat 2.76 · qui 2.759 · con 2,76 la quota stimata è 0.0250 ± 0.0005
+[AGGIUNTA ] Sharpe per trade della regola del segno con correlazione 0.05 (5 lotti da 1000000 trade): chat — · qui simulato 0.0405 ± 0.0004 (lotti: 0.0402, 0.0409, 0.0389, 0.0406, 0.0418) · formula 0.0399
+[AGGIUNTA ] spegnimento entro 6 mesi sull'oro, idee senza vantaggio (20000 prove, 113 trade): chat — · qui simulato 17.3% · formula 17.7%
+
+Totale: REGGE 67 · REGGE-ARR 6 · SBAGLIATO 4 · AGGIUNTA 26
