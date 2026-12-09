@@ -24,11 +24,11 @@ Lavoro della notte (piano: `piano/LAVORO-NOTTE-20261208.md`). Nessuna decisione 
 - Un test della bozza aspettava un valore sbagliato (0,999 invece di 0,977): corretta l'attesa, non il codice. Un mutante sopravviveva: aggiunto un test dell'integratore (v2.53).
 - Lo script delle tabelle arrotondava al più vicino invece che per eccesso: 2.292 e 2.784 trade invece di 2.293 e 2.785. Corretto e ricontrollato con un calcolo indipendente (v2.53).
 - Due impronte SHA-256 scritte male nel registro delle modifiche, corrette prima del commit.
-- **Ordine cambiato rispetto a quanto detto in chat:** avevo scritto che il commit `840425a` sarebbe partito solo con la corsa completa dei test in locale verde. È partito prima, perché l'ambiente chiede di salvare il lavoro a fine turno. Esito della corsa locale e di GitHub nella tabella qui sotto.
+- **Ordine cambiato rispetto a quanto detto in chat:** avevo scritto che il commit `840425a` sarebbe partito solo con la corsa completa dei test in locale verde. È partito prima, perché l'ambiente chiede di salvare il lavoro a fine turno. Dopo sono risultate verdi sia la corsa locale sia quella di GitHub (sezione «Test automatici su GitHub»): nessuna correzione è servita.
 
 ## Non arrivato
 
-- **Rapporto di Gemini** sul Giro 1: il ramo `rev/gemini-giro1` non esiste ancora (controllato l'08/12 alle 23:27 e alle 23:41 UTC).
+- **Rapporto di Gemini** sul Giro 1: il ramo `rev/gemini-giro1` non esiste ancora (controllato l'08/12 alle 23:27 e alle 23:41 UTC, il 09/12 alle 01:14 UTC).
 
 ## Test automatici su GitHub
 
@@ -39,11 +39,13 @@ Esito letto dai registri dei lavori di GitHub, non dichiarato. Il lavoro «mutan
 | `8f5c2e1` | messaggio 31 e calcolo delle coppie | verde, 34 suite, 898 prove (lavoro 147902620759) | verde, 34 suite, 898 prove (lavoro 147902620091) |
 | `b294f4b` | fonte di I-03 | verde, 34 suite, 898 prove (lavoro 147905583007) | verde, 34 suite, 898 prove (lavoro 147905583352) |
 | `9e54a66` | taratura v0.2 | verde, 34 suite, 898 prove (lavoro 147906352781) | verde, 34 suite, 898 prove (lavoro 147906352187) |
-| `840425a` | regole della prova sul futuro (suite nuova) | in corso | in corso |
+| `2157d44` (contiene `840425a`) | regole della prova sul futuro (suite nuova) e bozza del riepilogo | verde, 35 suite, 916 prove, `test_disegno_prova_futuro` 18 prove (lavoro 147913433881) | verde, 35 suite, 916 prove, `test_disegno_prova_futuro` 18 prove (lavoro 147913433318) |
+
+`840425a` e `2157d44` sono partiti con un solo invio: GitHub ha provato il commit in cima, `2157d44`, che differisce da `840425a` solo per il file del riepilogo (`git diff --stat`). Per questo `840425a` non ha verifiche proprie.
 
 **Corsa completa in locale** sul contenuto di `840425a` (finita alle 00:13 UTC del 09/12): verde su 3.13.18 e 3.9.25, 35 suite e 916 prove per versione (898 di prima più le 18 della suite nuova).
 
-`762d51f`, `6479d97` e `2157d44` contengono solo file `.md`: il flusso di GitHub non parte per loro, per scelta della configurazione.
+`762d51f`, `6479d97`, `39285f5` e `a0e5ed2` contengono solo file `.md`: il flusso di GitHub non parte per loro, per scelta della configurazione.
 
 ## Da decidere (titolare)
 
