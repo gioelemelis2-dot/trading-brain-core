@@ -1980,3 +1980,13 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Richiesta del titolare:** permettere di cambiare rischio/rendimento e R, proporre, aggiungere o potenziare macchine e ristrutturare il progetto, soprattutto se il tempo si dimezza e i risultati restano controllabili.
 - **Nel prompt:** nuovo punto 3 bis con queste libertà. Il confine +0,20 R esce dai vincoli fissi; restano fissi solo i vincoli di sicurezza e di controllo (demo, riserva, credenziali, conteggio delle prove, verificabilità).
 - **Condizione aggiunta da Claude:** ogni proposta che cambia R o il criterio si confronta in denaro, con la stessa probabilità di falsa promozione. Esempio della trappola delle unità dal calcolo delle coppie: 167 trade apparenti contro 1.130 veri (`laboratorio/ipotesi/fattibilita/coppie_correlate_output.txt`, righe 20–22).
+
+## 2026-12-09 · v2.59 (prompt per Claude in chat: versione 3, centrata sulle soluzioni)
+
+- **Richiesta del titolare:** il prompt era poco specifico e troppo legato al codice; serve che ragioni sulle soluzioni, anche costose, per potenziare il progetto.
+- **Riscritto** `collaborazione/da-claude/PROMPT-CLAUDE-CHAT-ACCELERARE-20261209.txt` (le versioni precedenti restano nella storia di git):
+  - ruolo di direttore tecnico di un fondo quantitativo con budget;
+  - progetto descritto in poche righe, senza riferimenti a codice, decisioni o registri;
+  - richieste puntuali: diagnosi; almeno 20 soluzioni per area (dati, mercati, infrastruttura, metodi, intelligenza artificiale, organizzazione, altro) con prodotto concreto, prezzo, risparmio di tempo, rischio e prova in piccolo; tre versioni del progetto per tre livelli di spesa; piano di 90 giorni; limiti veri;
+  - restano i quattro vincoli fissi (demo, periodo sigillato, conteggio delle prove, verificabilità) e il confronto in euro se si cambia unità o criterio.
+- **Numeri arrotondati** dalla tabella di `laboratorio/prova_futuro/leve_tempo_output.txt` (3.140 → circa 3.100; 785 → circa 790; 41,5 mesi → circa 42; 197 → circa 200; 88 → circa 90).
