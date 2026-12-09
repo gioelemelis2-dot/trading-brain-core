@@ -1955,3 +1955,14 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - una lettura a 3 mesi con soglia severa (z 2,9626, poi 1,9686 a 6 mesi; quota totale 2,5%) promuove presto le candidate forti e costa quasi nulla alle altre;
   - aggiungere lo scarto a 3 mesi sotto +0,125 R non cambia l'errore al confine (2,50%) e quasi non tocca le promozioni.
 - **Non è una decisione:** cambia la proposta DGS-33 (12 mesi). Decide il titolare, sentito il DGS.
+
+## 2026-12-09 · v2.56 (leve per accorciare il tempo di decisione, richiesta del titolare)
+
+- **Richiesta del titolare:** «Quindi non c'è nessuna via per accorciare il tempo? Ragionaci su e dammi soluzioni».
+- **Calcolo [CALCOLATO]** `laboratorio/prova_futuro/leve_tempo.py` (SHA-256 `a40c5a1b…e6ea12f2272`), uscita in `leve_tempo_output.txt`, identica su 3.13 e 3.9; tre controlli con simulazione a seme fisso dentro l'errore di campionamento.
+- **Basi verificate nelle decisioni:** D-46 (lo storico è il primo filtro, poi prova in avanti simulata, poi demo); D-36 (una verifica sulla riserva usa 1.000 sedute); registro v1.84 (circa 4 verifiche in tutto il progetto, riserva consumata per calendario).
+- **Risultati:**
+  - paniere di mercati: a +0,30 R in 6 mesi servono 6,9 mercati effettivi (7 indipendenti, 11 con correlazione 0,05, 21 con 0,10, impossibile con 0,20); la correlazione pone un tetto di 1/ρ mercati effettivi;
+  - variabile di controllo con correlazione 0,5 o 0,7: trade necessari × 0,75 o × 0,51;
+  - una verifica sulla riserva con 900 trade (un mercato) promuove l'85,08% delle candidate a +0,30 R in zero mesi di calendario; con 3 mercati effettivi il 73,83% di quelle a +0,25 R.
+- **Non è una decisione.** Usare la riserva come prova del vantaggio e la demo come prova dell'esecuzione, o combinarle, cambia il ruolo della prova sul futuro: decide il titolare, sentito il DGS.

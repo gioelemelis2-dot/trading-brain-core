@@ -1,0 +1,31 @@
+=== 1 · Paniere di mercati: quanti ne servono per decidere in 6 mesi (80% di promozione, sigma 1 R) ===
+  media +0.25 R: servono  27.7 mercati effettivi · rho 0.00:  28 mercati · rho 0.05: impossibile · rho 0.10: impossibile · rho 0.20: impossibile
+  media +0.30 R: servono   6.9 mercati effettivi · rho 0.00:   7 mercati · rho 0.05:  11 mercati · rho 0.10:  21 mercati · rho 0.20: impossibile
+  media +0.35 R: servono   3.1 mercati effettivi · rho 0.00:   4 mercati · rho 0.05:   4 mercati · rho 0.10:   4 mercati · rho 0.20:   7 mercati
+  tetto: con correlazione rho fra i mercati, i mercati effettivi non superano mai 1/rho (rho 0,10 → 10; rho 0,20 → 5). Esempio: 30 mercati a rho 0,10 valgono 7.69
+
+=== 2 · Meno rumore: variabile di controllo con correlazione rho e media nota ===
+  rho 0.3: rumore × 0.954, trade necessari × 0.91 (a +0,30 R: 715 invece di 785)
+  rho 0.5: rumore × 0.866, trade necessari × 0.75 (a +0,30 R: 589 invece di 785)
+  rho 0.7: rumore × 0.714, trade necessari × 0.51 (a +0,30 R: 401 invece di 785)
+
+=== 3 · Vantaggio più grande: trade e mesi per l'80% con 18,9 trade al mese (un mercato) ===
+  media +0.25 R:  3140 trade,  166.1 mesi
+  media +0.30 R:   785 trade,   41.5 mesi
+  media +0.35 R:   349 trade,   18.5 mesi
+  media +0.40 R:   197 trade,   10.4 mesi
+  media +0.50 R:    88 trade,    4.6 mesi
+
+=== 4 · Verifica sulla riserva: 1.000 sedute, zero mesi di calendario (prima apertura, quota 2,5%) ===
+  1 mercati effettivi (900 trade): promozione a +0,25 R 32.28% · +0,30 R 85.08% · +0,35 R 99.45%
+  3 mercati effettivi (2700 trade): promozione a +0,25 R 73.83% · +0,30 R 99.94% · +0,35 R 100.00%
+  5 mercati effettivi (4500 trade): promozione a +0,25 R 91.84% · +0,30 R 100.00% · +0,35 R 100.00%
+
+=== 5 · Riserva più futuro in un'unica prova fissata prima (stessa media vera nelle due parti) ===
+  media +0.25 R: dopo 900 trade della riserva ne servono altri 2240 in avanti per l'80% (118.5 mesi con un mercato, 23.7 con 5 effettivi)
+  media +0.30 R: dopo 900 trade della riserva ne servono altri 0 in avanti per l'80% (0.0 mesi con un mercato, 0.0 con 5 effettivi)
+
+=== Controlli con simulazione (seme fisso) ===
+  1 · 10 mercati con rho 0,20: mercati effettivi simulati 3.50, formula 3.57
+  2 · variabile di controllo con rho 0,5: varianza × 0.749 simulato, formula 0.750
+  4 · riserva, 900 trade a +0,30 R: promozione simulata 85.01%, formula 85.08%
