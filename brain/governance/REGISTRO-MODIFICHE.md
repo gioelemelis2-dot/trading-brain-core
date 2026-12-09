@@ -2042,3 +2042,16 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - **Compatibilità:** D-33, D-66, D-36, D-14 e DGS-32 §b sono richiamate nel documento.
 - **Deviazione di Claude Code:** il controllo della regola del segno era nato su un solo flusso casuale e dava −2,0 e −2,4 errori standard. L'ho ridisegnato con 5 lotti indipendenti dopo aver visto lo scarto e ora dà +1,3. Tre semi esterni confermano la formula. Lo dichiaro nel documento, §8.
 - **Nessuna decisione presa:** il criterio a due livelli, il caveau a 1 bit e il calendario dei cancelli restano proposte per il titolare e il DGS.
+
+## 2026-12-09 · v2.63 (messaggio a Claude in chat: obiezioni e richiesta di rifare il lavoro)
+
+- **Richiesta del titolare:** mostrare a Claude in chat tutte le obiezioni della verifica (v2.62) e chiedergli di rifare il lavoro sulla base della richiesta iniziale.
+- **Messaggio** `collaborazione/da-claude/MESSAGGIO-CLAUDE-CHAT-RIFARE-20261209.txt` (SHA-256 `7e8ae18e…7eca6f30`). Contiene:
+  - che cosa regge;
+  - i 4 errori, con arrotondamenti, date ed etichette;
+  - le obiezioni di sostanza A–F: leve già considerate, scarto a 6 mesi, «vale», cancello 2, caveau, confronto in euro;
+  - i fatti del progetto che non conosceva: macchina in revisione, denaro reale escluso, budget di 200–250 € al mese, due misure chieste dal revisore del metodo;
+  - la richiesta di rifare i cinque punti, con l'obiettivo dei 6 mesi al centro.
+- In fondo, la richiesta iniziale (versione 3), allegata identica: controllato con `diff` sul file del prompt.
+- **Scritto senza codici interni** (niente numeri di decisione), come chiesto dal titolare per la versione 3 del prompt.
+- **Errore di Claude Code, corretto:** nella risposta al titolare avevo scritto «la nostra regola di scarto ne elimina l'83% entro 3 mesi». In realtà è la regola studiata in `sei_mesi.py` per il disegno a 6 mesi: è una bozza, non una regola in vigore, e perde anche il 17,3% delle idee buone a +0,25 R (`sei_mesi_output.txt`, riga 45). Corretto nel messaggio e in `VERIFICA-RISPOSTA-CLAUDE-CHAT-20261209.md` §1.

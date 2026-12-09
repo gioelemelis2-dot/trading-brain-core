@@ -30,7 +30,7 @@
    - È la stessa costante di `FATTIBILITA-I03-20261208.md` §E (3,9 anni con Sharpe 1,42).
 3. **Le 4 cifre sbagliate non cambiano nessuna conclusione** (§2).
 4. **Tre punti deboli contano per la decisione** (§5).
-   - **Lo spegnimento proposto scarta lentamente.** Un'idea senza vantaggio si spegne entro 6 mesi nel 17,7% dei casi, con qualsiasi numero di mercati. Entro 3 anni la quota sale al 33,9%. La regola di scarto calcolata in `sei_mesi.py` ne scarta l'82,7% entro 3 mesi sull'oro. Va contro il tuo obiettivo di scartare molte strategie in 6 mesi.
+   - **Lo spegnimento proposto scarta lentamente.** Un'idea senza vantaggio si spegne entro 6 mesi nel 17,7% dei casi, con qualsiasi numero di mercati. Entro 3 anni la quota sale al 33,9%. La regola di scarto calcolata in `sei_mesi.py`, che è una bozza e non una regola in vigore, ne scarta l'82,7% entro 3 mesi sull'oro, perdendo il 17,3% delle idee buone a +0,25 R. Va contro il tuo obiettivo di scartare molte strategie in 6 mesi.
    - **Il cancello 2 ha due esiti, ma la replica ha poca potenza.** Sui dati aperti fino al 22/01/2027 la potenza è:
      - 14,4% con Sharpe netto 0,5;
      - 43,5% con Sharpe netto 1;
