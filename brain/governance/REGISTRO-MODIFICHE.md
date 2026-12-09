@@ -1966,3 +1966,11 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - variabile di controllo con correlazione 0,5 o 0,7: trade necessari × 0,75 o × 0,51;
   - una verifica sulla riserva con 900 trade (un mercato) promuove l'85,08% delle candidate a +0,30 R in zero mesi di calendario; con 3 mercati effettivi il 73,83% di quelle a +0,25 R.
 - **Non è una decisione.** Usare la riserva come prova del vantaggio e la demo come prova dell'esecuzione, o combinarle, cambia il ruolo della prova sul futuro: decide il titolare, sentito il DGS.
+
+## 2026-12-09 · v2.57 (prompt per Claude in chat: accelerare oltre gli schemi già proposti)
+
+- **Richiesta del titolare:** un prompt per Claude in chat che cerchi modi nuovi per accorciare i tempi, anche spendendo soldi (software, abbonamenti, macchine separate), fuori dagli schemi già proposti.
+- **File** `collaborazione/da-claude/PROMPT-CLAUDE-CHAT-ACCELERARE-20261209.txt`: contesto del progetto, numeri già verificati (v2.55, v2.56), vincoli, elenco di ciò che è già stato considerato, dieci ipotesi di lavoro da attaccare, formato della risposta con etichette [FATTO]/[STIMA]/[IPOTESI].
+- **Scritto nel prompt:** il collo di bottiglia è l'informazione nuova che arriva dal mercato, non la velocità di calcolo.
+- **Non incluso:** l'affermazione su Fable 5.2 e l'ipotesi di Riemann, che Claude non ha potuto verificare.
+- Nessun dato personale nel testo.

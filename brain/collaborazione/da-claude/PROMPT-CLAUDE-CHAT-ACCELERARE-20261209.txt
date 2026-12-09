@@ -1,0 +1,97 @@
+RICHIESTA A CLAUDE (CHAT) · 09/12/2026
+Come arrivare molto prima a decisioni affidabili su strategie di trading: proposte fuori dagli schemi
+
+Ragiona a lungo prima di rispondere. Ti chiedo idee nuove, non una ripetizione di quelle già fatte (elencate al punto 4). Puoi proporre di spendere soldi: dati, abbonamenti, software, servizi cloud, macchine separate, altri broker in demo, altri sistemi o agenti indipendenti. La tua risposta sarà controllata numero per numero da un altro Claude e da un revisore di metodo: scrivi solo ciò che sai dimostrare, e dichiara quando stimi.
+
+
+1 · IL PROGETTO IN BREVE
+
+Trading Brain è una macchina di ricerca che prova strategie di trading con regole severe, per non farsi ingannare dal caso.
+- Percorso: storico (primo filtro) → prova in avanti simulata sui dati nuovi di ogni giorno, senza ordini → demo con ordini veri su conto demo → solo dopo, e con una decisione separata, denaro reale.
+- Unità di misura: R, cioè il rischio di un trade (1 R = la perdita se scatta lo stop). Il risultato di una strategia è la media di R per trade, al netto dei costi.
+- Metro di decisione: intervallo di confidenza con bootstrap a blocchi, quota d'errore 2,5% su una coda.
+  - Promossa se il limite inferiore supera +0,20 R.
+  - Bocciata se il limite superiore è sotto +0,10 R.
+  - Altrimenti inconclusiva.
+- Obiettivo di pianificazione: vantaggio vero di +0,25 R per trade.
+- Dati storici divisi in due:
+  - sviluppo: dal 15/11/2023 in poi, già visto;
+  - riserva sigillata: dal 2005 a circa il 31/10/2023, che nessuno guarda. Una verifica consuma 1.000 sedute di calendario, e la riserva è comune a tutti i mercati sulle stesse date: basta per circa 4 verifiche in tutto. È utile, ma solo in parte.
+- Prima idea concreta (I-03): momento intraday sull'oro, da un articolo pubblicato (Baltussen, Da, Lammers e Martens, Journal of Financial Economics 142, 2021). Circa 0,9 trade per seduta, cioè 18,9 trade al mese su un solo mercato.
+- Dispersione per trade stimata fra 1 e 1,25 R.
+
+
+2 · IL PROBLEMA IN NUMERI
+
+Trade necessari per avere l'80% di probabilità di promuovere una strategia con vantaggio vero μ:
+n = ((1,96 + 0,84) · σ / (μ − 0,20))²     (σ = dispersione per trade in R; trade indipendenti)
+Tempo = n / trade al mese.
+
+Con σ = 1 R e un solo mercato a 18,9 trade al mese:
+| vantaggio vero | trade necessari | mesi |
+| +0,25 R | 3.140 | 166 |
+| +0,30 R | 785 | 41,5 |
+| +0,35 R | 349 | 18,5 |
+| +0,40 R | 197 | 10,4 |
+| +0,50 R | 88 | 4,6 |
+
+Scartare una strategia nulla costa molto meno: con 106 trade si scarta il 90% delle strategie senza vantaggio, perdendo il 10% di quelle a +0,25 R.
+
+L'obiettivo del titolare: entro 6 mesi aver scartato molte strategie e identificato quelle buone.
+
+Attenzione a un punto: il collo di bottiglia NON è la velocità di calcolo. È la quantità di informazione nuova e indipendente che arriva dal mercato in ogni unità di tempo. Più calcolo, da solo, non accorcia una prova in avanti. Se proponi più calcolo, spiega quale informazione nuova produce o in quale fase lo usi.
+
+
+3 · VINCOLI CHE NON SI TOCCANO
+
+- Ordini solo su conti demo. Denaro reale escluso finché non c'è una decisione separata.
+- Nessuno guarda il periodo riservato (2005 → ottobre 2023): né dati, né grafici, né backtest su piattaforme esterne. Molte piattaforme mostrano lo storico: va considerato.
+- Nessuna credenziale condivisa in chat.
+- Ogni prova si conta. Se si provano molte varianti e si sceglie la migliore, questo entra nel conto degli errori. Le regole si scrivono prima di guardare i risultati.
+- Il confine +0,20 R e la quota d'errore non si abbassano per fare prima. Puoi proporre di cambiarli solo con un argomento esplicito, sapendo che decide il titolare.
+- Ogni proposta deve poter essere verificata: come si dimostra che non introduce errori o falsi positivi?
+
+
+4 · CHE COSA ABBIAMO GIÀ CONSIDERATO (non ripeterlo, salvo per aggiungere qualcosa di davvero nuovo)
+
+a) Paniere di mercati per avere più trade al mese. Limite: con correlazione ρ fra i mercati, i mercati effettivi non superano mai 1/ρ (con ρ = 0,10, anche 30 mercati valgono 7,7).
+b) Letture a 3 e a 6 mesi: scarto veloce e promozione anticipata per le candidate forti, con la quota d'errore totale invariata.
+c) Ammettere solo candidate con vantaggio atteso grande. Limite: le stime fatte sullo sviluppo esagerano il vantaggio (si sceglie la migliore).
+d) Meno rumore con una variabile di controllo a media nota: con correlazione 0,5 servono il 25% di trade in meno, con 0,7 circa la metà. Lo stesso vale per le coppie di mercati correlati con una gamba di copertura.
+e) Molte candidate in parallelo in demo. Limite: la quota d'errore si divide, e con 10 candidate ognuna ha bisogno di circa 1,7 volte i trade.
+f) Più copie della stessa strategia su più software: non serve. Due copie con correlazione 0,95 danno il 2,6% di informazione in più.
+g) Riserva come prova del vantaggio e demo come prova dell'esecuzione. Limite: circa 4 verifiche in tutto.
+h) Abbassare il confine o alzare la quota d'errore: scartato, perché promuove strategie che dopo i costi non guadagnano.
+
+
+5 · LE NOSTRE IPOTESI DI LAVORO: ATTACCALE
+
+Per ognuna dimmi se è un limite vero (matematico o fisico) o solo un'abitudine, e che cosa succede se la rompi.
+1. Un trade = un'osservazione. Si può estrarre più informazione da ogni trade, da ogni giornata, da ciò che succede fra un trade e l'altro, dai trade non fatti?
+2. L'evidenza nuova viene solo dal mercato che arriva in tempo reale.
+3. La riserva è l'unico storico mai visto. Esistono altri dati che nessuno di noi ha mai visto (altri mercati, altri periodi, altre borse, altri strumenti) e che si possono comprare?
+4. Una strategia si prova da sola, una alla volta.
+5. Il numero di trade al mese è fissato dalla strategia e dal mercato.
+6. Il metro è frequentista, con letture prefissate.
+7. Servono l'80% di potenza e il 2,5% d'errore per ogni candidata.
+8. Le idee arrivano poche alla volta, scritte a mano.
+9. Il tempo che conta è quello di calendario.
+10. Serve sapere se una strategia è buona, prima di usarla anche solo in demo.
+
+
+6 · CHE COSA TI CHIEDO
+
+A) Almeno 15 proposte, di cui almeno 5 radicali, cioè che cambiano il modo di lavorare e non solo un parametro. Per ognuna:
+   - nome e idea in due righe;
+   - meccanismo: quale termine accorcia il tempo (trade al mese, dispersione σ, distanza μ − 0,20, informazione già esistente, numero di candidate smistate, altro) e perché;
+   - guadagno stimato, con il conto (usa la formula del punto 2);
+   - costo: euro al mese o una tantum, e tempo per costruirla;
+   - rischio per la validità (falsi positivi, distorsioni, dati che "vedono il futuro") e come lo si controlla;
+   - compatibilità con i vincoli del punto 3;
+   - come provarla in piccolo, prima di investire;
+   - etichetta per ogni affermazione: [FATTO] se lo sai con certezza (con la fonte), [STIMA] se è un tuo conto o una tua valutazione, [IPOTESI] se è da verificare.
+B) Le 3 proposte migliori per rapporto fra guadagno, costo e rischio, e un piano di 90 giorni per avviarle.
+C) I limiti veri: che cosa nessuna idea può superare e perché, distinguendo un limite matematico da un'abitudine.
+D) Prima di consegnare, critica le tue proposte come farebbe un revisore severo, e togli quelle che non reggono.
+
+Se pensi che una parte dell'obiettivo (6 mesi) sia irraggiungibile in modo onesto, dillo con il conto. Preferisco una verità scomoda a una promessa.
