@@ -28,7 +28,7 @@ Lavoro della notte (piano: `piano/LAVORO-NOTTE-20261208.md`). Nessuna decisione 
 
 ## Non arrivato
 
-- **Rapporto di Gemini** sul Giro 1: il ramo `rev/gemini-giro1` non esiste ancora (controllato l'08/12 alle 23:27 e alle 23:41 UTC, il 09/12 alle 01:14 UTC).
+- **Rapporto di Gemini** sul Giro 1: il ramo `rev/gemini-giro1` non esiste ancora (controllato l'08/12 alle 23:27 e alle 23:41 UTC, il 09/12 alle 01:14 e alle 02:45 UTC).
 
 ## Test automatici su GitHub
 
