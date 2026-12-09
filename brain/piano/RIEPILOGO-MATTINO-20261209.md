@@ -1,6 +1,6 @@
 # Riepilogo del mattino · 09/12/2026 · Claude
 
-Lavoro della notte (piano: `piano/LAVORO-NOTTE-20261208.md`). Nessuna decisione presa al posto del titolare. Il codice del candidato congelato `f72acf6` non è stato toccato. Nessun dato reale letto, nessun ordine, nessuna rete nei test.
+Lavoro della notte (piano: `piano/LAVORO-NOTTE-20261208.md`). Nessuna decisione presa al posto del titolare. Il codice del candidato congelato `f72acf6` non è stato toccato. Nessun dato reale letto, nessun ordine, nessuna rete nei test. Su richiesta del titolare («riparti ogni volta che il limite di utilizzo te lo permette») il lavoro ha avuto riprese automatiche alle 01:15, 02:45, 04:15 e 05:45 UTC: il piano era già finito alle 01:14, le riprese hanno fatto solo controlli.
 
 ## Fatto
 
@@ -18,7 +18,7 @@ Lavoro della notte (piano: `piano/LAVORO-NOTTE-20261208.md`). Nessuna decisione 
 2. **Con la futilità una candidata nulla finisce «fermata per futilità», quasi mai «bocciata».** Se il titolare vuole la bocciatura, serve una regola scritta. Oggi non c'è.
 3. **Con 1.000 repliche, il controllo di eccesso della taratura vede un tasso vero del 3% solo una volta su quattro** (25,28%). Se un eccesso del 3% conta, lo scenario B ha bisogno di più repliche. [CALCOLATO]
 
-## Errori di Claude nella notte (tutti corretti prima del commit, registrati)
+## Errori e scostamenti di Claude nella notte (registrati in `governance/REGISTRO-MODIFICHE.md`, v2.49, v2.53 e v2.54)
 
 - In chat avevo scritto «71% con 4 coppie»: supponeva coppie indipendenti. Con correlazione 0,1 fra coppie è 59,5%, con 0,2 è 51,0%. Corretto nel messaggio 31 (v2.49).
 - Un test della bozza aspettava un valore sbagliato (0,999 invece di 0,977): corretta l'attesa, non il codice. Un mutante sopravviveva: aggiunto un test dell'integratore (v2.53).
@@ -28,7 +28,7 @@ Lavoro della notte (piano: `piano/LAVORO-NOTTE-20261208.md`). Nessuna decisione 
 
 ## Non arrivato
 
-- **Rapporto di Gemini** sul Giro 1: il ramo `rev/gemini-giro1` non esiste ancora (controllato l'08/12 alle 23:27 e alle 23:41 UTC, il 09/12 alle 01:14 e alle 02:45 UTC).
+- **Rapporto di Gemini** sul Giro 1: il ramo `rev/gemini-giro1` non esiste ancora (controllato l'08/12 alle 23:27 e alle 23:41 UTC, il 09/12 alle 01:14, 02:45, 04:15 e 05:45 UTC).
 
 ## Test automatici su GitHub
 
@@ -45,7 +45,7 @@ Esito letto dai registri dei lavori di GitHub, non dichiarato. Il lavoro «mutan
 
 **Corsa completa in locale** sul contenuto di `840425a` (finita alle 00:13 UTC del 09/12): verde su 3.13.18 e 3.9.25, 35 suite e 916 prove per versione (898 di prima più le 18 della suite nuova).
 
-`762d51f`, `6479d97`, `39285f5` e `a0e5ed2` contengono solo file `.md`: il flusso di GitHub non parte per loro, per scelta della configurazione.
+`762d51f`, `6479d97`, `39285f5`, `a0e5ed2`, `c459f4e` e il commit finale di questo riepilogo contengono solo file `.md`: il flusso di GitHub non parte per loro, per scelta della configurazione.
 
 ## Da decidere (titolare)
 
@@ -54,7 +54,7 @@ Esito letto dai registri dei lavori di GitHub, non dichiarato. Il lavoro «mutan
 3. **Taratura v0.2:** criteri [DA FISSARE] del §4 e congelamento, sentito il DGS.
 4. **Riconciliazione di E-001:** punti 1–3, sentito il DGS.
 
-Le quattro bozze possono andare al DGS in un unico messaggio dopo la sua risposta al 31: non lo preparo senza il via del titolare.
+Le tre proposte dei punti 2–4 possono andare al DGS in un unico messaggio dopo la sua risposta al 31: non lo preparo senza il via del titolare.
 
 ## Limiti dichiarati
 

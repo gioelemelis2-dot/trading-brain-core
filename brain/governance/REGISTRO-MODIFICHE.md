@@ -1935,3 +1935,12 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - un test si aspettava una potenza condizionale > 0,999 con media intermedia 0,6; il valore vero è 0,977. Corretta l'attesa del test, non il codice; il conto è scritto nel test;
   - il mutante PF16 (pesi di Simpson scambiati) sopravviveva, perché sulle code gaussiane anche pesi sbagliati danno il risultato giusto. Aggiunto un test dell'integratore su un polinomio di terzo grado; ora è ucciso.
   - lo script delle tabelle arrotondava al più vicino i «trade per il 50% / 80%» invece che per eccesso: per le quote 0,833% e 0,417% dava 2.292 e 2.784 invece di 2.293 e 2.785 (valori esatti 2.292,46 e 2.784,16). Corretto con `ceil` e controllato con un calcolo indipendente (`statistics.NormalDist`); l'uscita ora riporta anche il valore esatto.
+
+## 2026-12-09 · v2.54 (notte: chiusura e riepilogo del mattino)
+
+- **Riepilogo** `piano/RIEPILOGO-MATTINO-20261209.md`: lavoro fatto, tre cose da sapere, errori, verifiche su GitHub lette dai registri dei lavori, decisioni del titolare.
+- **Verifiche:** `8f5c2e1`, `b294f4b`, `9e54a66` verdi su 3.13.18 e 3.9.25 (34 suite, 898 prove); `2157d44`, che contiene `840425a`, verde su entrambe (35 suite, 916 prove). Corsa completa in locale sul contenuto di `840425a`: verde su entrambe, 35 suite, 916 prove.
+- **Riprese automatiche** alle 01:15, 02:45, 04:15 e 05:45 UTC, su richiesta del titolare: solo controlli. Ramo `rev/gemini-giro1` assente a ogni controllo.
+- **Errori e scostamenti di Claude:**
+  - due impronte SHA-256 scritte male nella voce v2.53 (`disegno.py` e `tabella_disegno.py`), corrette prima del commit;
+  - in chat avevo detto che `840425a` sarebbe partito solo dopo la corsa locale verde; è partito prima, perché l'ambiente chiede di salvare il lavoro a fine turno. Corsa locale e GitHub sono poi risultati verdi.
