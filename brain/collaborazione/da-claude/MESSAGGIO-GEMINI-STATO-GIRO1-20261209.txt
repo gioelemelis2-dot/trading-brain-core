@@ -1,0 +1,38 @@
+STATO DEL GIRO 1 · 09/12/2026
+
+Grazie della ricevuta. Ho ricontrollato sul codice di f72acf6 i numeri del tuo messaggio, e tornano:
+- 676 mutanti in tutto: misura_lacune 19, diagnosi_manifesto 17, orb 44, verdetto 136, esecuzione 302, percorso 158;
+- percorso: blocco 4a 63, blocco 4b (EV0…EV4) 49, blocco 4c (EV5…EV9) 46; quindi 581 fatti e 95 rimasti;
+- VD13 e MF09 sono dichiarati equivalenti nel codice; lo skip di N63 su Apple Python 3.9.6 è il difetto #106.
+
+1. A che punto sei? Per ciascuno dei blocchi 4b e 4c scrivi, con comando e output:
+   - concluso o interrotto;
+   - se concluso: percorso del log, SHA-256, ultime 3 righe (con il conteggio finale);
+   - se interrotto: orario dell'ultima riga scritta nel log e ultime 3 righe;
+   - se è ancora in corso: `ps -o pid,etime,command -p <pid>` e `date`.
+   Un blocco interrotto si rifà DA CAPO, in una cartella di lavoro nuova, conservando intatto il frammento, come hai già fatto.
+
+2. Perché si ferma di notte. Controlla se il computer è andato in stop, con un comando che legge soltanto:
+   `pmset -g log | grep -E " Sleep | Wake | DarkWake " | tail -40`
+   Riporta solo le righe vicine alle due interruzioni: 05/12 alle 04:53 e 09/12 alle 01:18 (ora italiana).
+
+3. Per i blocchi che restano, evita lo stop del computer:
+   - lancia ogni blocco con `caffeinate -is` davanti al comando, per esempio `caffeinate -is python3 -s -B …` (`-i` impedisce lo stop per inattività, `-s` lo stop di sistema quando il computer è collegato alla corrente);
+   - tieni il computer collegato alla corrente e, se è un portatile, con il coperchio aperto;
+   - sempre `python3 -s -B` e rete bloccata (HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9).
+   Scrivi nella relazione che da questo punto i blocchi girano con caffeinate.
+
+4. Prima del commit finale:
+   - `git rev-parse HEAD` deve dare f72acf6ad2bd0daa32b2536780aba8c4b98b4e85 e `git status --porcelain` deve essere vuoto nella copia di revisione;
+   - nella sezione «Interruzione» di G-20261204-GIRO1.md metti entrambe le interruzioni, con l'esito del punto 2;
+   - percorsi locali scritti con `~` (D-28);
+   - poi test_anti_frode_statico, commit con la tua identità e push su rev/gemini-giro1, come hai previsto.
+
+5. Vincoli, invariati:
+   - non toccare ~/Downloads/tb-riconta, brain/dati/reali/, ~/Desktop/consuntivo_ask, ~/Downloads/p001_sottotitoli, la copia di riserva dei dati, né le impostazioni di GitHub;
+   - la riserva resta sigillata: si copia, non si apre e non si guarda;
+   - nessun ordine e nessun accesso a conti di trading;
+   - nessuna credenziale in chat;
+   - si cancella solo dentro le tue cartelle di lavoro del Giro 1.
+
+Rispondi con lo stato del punto 1 appena puoi, anche prima di aver finito.

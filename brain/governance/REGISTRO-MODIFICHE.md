@@ -1990,3 +1990,15 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - richieste puntuali: diagnosi; almeno 20 soluzioni per area (dati, mercati, infrastruttura, metodi, intelligenza artificiale, organizzazione, altro) con prodotto concreto, prezzo, risparmio di tempo, rischio e prova in piccolo; tre versioni del progetto per tre livelli di spesa; piano di 90 giorni; limiti veri;
   - restano i quattro vincoli fissi (demo, periodo sigillato, conteggio delle prove, verificabilità) e il confronto in euro se si cambia unità o criterio.
 - **Numeri arrotondati** dalla tabella di `laboratorio/prova_futuro/leve_tempo_output.txt` (3.140 → circa 3.100; 785 → circa 790; 41,5 mesi → circa 42; 197 → circa 200; 88 → circa 90).
+
+## 2026-12-09 · v2.60 (Gemini, Giro 1: stato riferito e verificato; messaggio di richiesta dello stato)
+
+- **Messaggio di Gemini riferito dal titolare:** ricevute le integrazioni di DGS-31 §3–§4 (`MESSAGGIO-GEMINI-RICEVUTA-GIRO1-DGS31.txt`); mutanti 581/676 completati, 95 rimasti (blocchi 4b e 4c di `mutazioni_percorso.py`); seconda interruzione il 09/12 alle 01:18:14 +0100, blocco 4b ripartito da capo.
+- **Verificato da Claude sul codice di `f72acf6`** (`git show`, conteggio con l'albero sintattico):
+  - SHA completo `f72acf6ad2bd0daa32b2536780aba8c4b98b4e85`;
+  - 676 mutanti: misura_lacune 19, diagnosi_manifesto 17, orb 44, verdetto 136, esecuzione 302, percorso 158 (4a 63, 4b 49, 4c 46); 581 + 95 = 676;
+  - VD13 e MF09 dichiarati equivalenti nel codice; N63 saltato su Apple Python 3.9.6 per il difetto #106;
+  - `esegui_test.py` esclude `brain/collaborazione/` (riga 18); `test_anti_frode_statico` legge i `.md` e `.sha256` di `brain/collaborazione/da-gemini`; D-28 = percorsi locali scritti con `~`.
+- **Non verificabile da qui:** l'osservazione di #157 da parte di Gemini il 03/12 alle ~23:46 +0100 (esecuzione locale sul suo computer).
+- **Messaggio a Gemini** `collaborazione/da-claude/MESSAGGIO-GEMINI-STATO-GIRO1-20261209.txt`: stato dei blocchi 4b e 4c con comando e output, causa delle interruzioni notturne (`pmset -g log`, sola lettura), `caffeinate -is` per i blocchi che restano, controlli prima del commit, vincoli invariati.
+- Ramo `rev/gemini-giro1` ancora assente al momento del messaggio.
