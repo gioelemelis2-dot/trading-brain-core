@@ -2002,3 +2002,10 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Non verificabile da qui:** l'osservazione di #157 da parte di Gemini il 03/12 alle ~23:46 +0100 (esecuzione locale sul suo computer).
 - **Messaggio a Gemini** `collaborazione/da-claude/MESSAGGIO-GEMINI-STATO-GIRO1-20261209.txt`: stato dei blocchi 4b e 4c con comando e output, causa delle interruzioni notturne (`pmset -g log`, sola lettura), `caffeinate -is` per i blocchi che restano, controlli prima del commit, vincoli invariati.
 - Ramo `rev/gemini-giro1` ancora assente al momento del messaggio.
+
+## 2026-12-09 · v2.61 (Gemini, Giro 1: stato delle 10:13 e causa delle interruzioni)
+
+- **Stato riferito da Gemini (09/12, 10:13 CET):** blocco 4b (EV0…EV4, 49 mutanti) ripartito da capo alle 10:04:41, alla copia di controllo M00; blocco 4c (EV5…EV9, 46) in coda nello stesso script; un processo; `caffeinate -is -w` agganciato allo script.
+- **Verificato da Claude sul codice di `f72acf6`:** con la selezione per prefisso dello stesso `mutazioni_percorso.py` (`startswith`), i prefissi EV0…EV4 scelgono 49 mutanti e EV5…EV9 ne scelgono 46; nessun identificativo EV a tre cifre. M00 è la corsa della suite sulla copia non mutata, prima dei mutanti. L'ordine degli argomenti (cartella, processi, prefissi) è quello del corridore.
+- **Causa delle interruzioni [dalle righe di `pmset` riferite da Gemini]:** il Mac era a batteria (60% e 69%) ed è andato in stop: il 09/12 per inattività alle 01:20:26, due minuti dopo l'ultima riga del log (01:18:14); il 05/12 durante una breve riattivazione di manutenzione (04:53:20–04:53:44), con l'ultima riga del log alle 04:53:40.
+- **Conseguenza:** `caffeinate -s` vale solo con il computer collegato alla corrente; a batteria resta solo `-i` e la batteria può esaurirsi. Serve che il titolare tenga il Mac collegato e con il coperchio aperto fino alla fine dei blocchi.
