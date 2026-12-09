@@ -3,6 +3,12 @@ Come arrivare molto prima a decisioni affidabili su strategie di trading: propos
 
 Ragiona a lungo prima di rispondere. Ti chiedo idee nuove, non una ripetizione di quelle già fatte (elencate al punto 4). Puoi proporre di spendere soldi: dati, abbonamenti, software, servizi cloud, macchine separate, altri broker in demo, altri sistemi o agenti indipendenti. La tua risposta sarà controllata numero per numero da un altro Claude e da un revisore di metodo: scrivi solo ciò che sai dimostrare, e dichiara quando stimi.
 
+Il titolare ti lascia ampia libertà (punto 3 bis). Sono idee per il progetto, non ordini. Puoi proporre di:
+- cambiare il rapporto rischio/rendimento e la definizione di R;
+- cambiare la macchina, renderla più potente, aggiungerne altre;
+- ristrutturare il progetto anche in modo profondo.
+Le idee che interessano di più sono quelle che almeno dimezzano il tempo e lasciano i risultati controllabili.
+
 
 1 · IL PROGETTO IN BREVE
 
@@ -42,14 +48,24 @@ L'obiettivo del titolare: entro 6 mesi aver scartato molte strategie e identific
 Attenzione a un punto: il collo di bottiglia NON è la velocità di calcolo. È la quantità di informazione nuova e indipendente che arriva dal mercato in ogni unità di tempo. Più calcolo, da solo, non accorcia una prova in avanti. Se proponi più calcolo, spiega quale informazione nuova produce o in quale fase lo usi.
 
 
-3 · VINCOLI CHE NON SI TOCCANO
+3 · VINCOLI CHE NON SI TOCCANO (sicurezza e controllo)
 
 - Ordini solo su conti demo. Denaro reale escluso finché non c'è una decisione separata.
 - Nessuno guarda il periodo riservato (2005 → ottobre 2023): né dati, né grafici, né backtest su piattaforme esterne. Molte piattaforme mostrano lo storico: va considerato.
 - Nessuna credenziale condivisa in chat.
 - Ogni prova si conta. Se si provano molte varianti e si sceglie la migliore, questo entra nel conto degli errori. Le regole si scrivono prima di guardare i risultati.
-- Il confine +0,20 R e la quota d'errore non si abbassano per fare prima. Puoi proporre di cambiarli solo con un argomento esplicito, sapendo che decide il titolare.
 - Ogni proposta deve poter essere verificata: come si dimostra che non introduce errori o falsi positivi?
+
+
+3 BIS · CHE COSA PUOI CAMBIARE (libertà data dal titolare)
+
+- Il rapporto rischio/rendimento delle strategie, la definizione di R, il criterio di successo (oggi: limite inferiore > +0,20 R, obiettivo +0,25 R).
+- La macchina stessa: renderla più potente, cambiarne la struttura, aggiungere altre macchine o sistemi separati, anche indipendenti dal computer del titolare.
+- L'organizzazione del progetto, anche in modo profondo.
+Condizioni:
+- Il guadagno di tempo deve essere vero, non un cambio di unità. Per ogni proposta che tocca R o il criterio, confronta prima e dopo in denaro: guadagno netto atteso per unità di capitale a rischio e per unità di tempo, con la stessa probabilità di promuovere per errore una strategia che non guadagna.
+- Esempio della trappola, già calcolato nel progetto (coppie con correlazione 0,8). Se si ridefinisce R sul rumore più basso e si tiene il confine a +0,20 R, sembrano bastare 167 trade invece di 1.130. Ma il confine in denaro è sceso al 60% di prima: con il confine riportato in denaro i trade tornano 1.130.
+- I risultati devono restare controllabili da chi rivede il lavoro.
 
 
 4 · CHE COSA ABBIAMO GIÀ CONSIDERATO (non ripeterlo, salvo per aggiungere qualcosa di davvero nuovo)
@@ -61,7 +77,7 @@ d) Meno rumore con una variabile di controllo a media nota: con correlazione 0,5
 e) Molte candidate in parallelo in demo. Limite: la quota d'errore si divide, e con 10 candidate ognuna ha bisogno di circa 1,7 volte i trade.
 f) Più copie della stessa strategia su più software: non serve. Due copie con correlazione 0,95 danno il 2,6% di informazione in più.
 g) Riserva come prova del vantaggio e demo come prova dell'esecuzione. Limite: circa 4 verifiche in tutto.
-h) Abbassare il confine o alzare la quota d'errore: scartato, perché promuove strategie che dopo i costi non guadagnano.
+h) Abbassare il confine o alzare la quota d'errore così com'è: scartato, perché promuove strategie che dopo i costi non guadagnano. Ora puoi proporre di ridefinire R, il rapporto rischio/rendimento o il criterio di successo, alle condizioni del punto 3 bis.
 
 
 5 · LE NOSTRE IPOTESI DI LAVORO: ATTACCALE
@@ -81,16 +97,16 @@ Per ognuna dimmi se è un limite vero (matematico o fisico) o solo un'abitudine,
 
 6 · CHE COSA TI CHIEDO
 
-A) Almeno 15 proposte, di cui almeno 5 radicali, cioè che cambiano il modo di lavorare e non solo un parametro. Per ognuna:
+A) Almeno 15 proposte, di cui almeno 5 radicali, cioè che cambiano il modo di lavorare e non solo un parametro, e almeno 3 che ristrutturano il progetto o aggiungono macchine. Per ognuna:
    - nome e idea in due righe;
    - meccanismo: quale termine accorcia il tempo (trade al mese, dispersione σ, distanza μ − 0,20, informazione già esistente, numero di candidate smistate, altro) e perché;
    - guadagno stimato, con il conto (usa la formula del punto 2);
    - costo: euro al mese o una tantum, e tempo per costruirla;
    - rischio per la validità (falsi positivi, distorsioni, dati che "vedono il futuro") e come lo si controlla;
-   - compatibilità con i vincoli del punto 3;
+   - compatibilità con i vincoli del punto 3 e, se cambia R o il criterio, il confronto in denaro del punto 3 bis;
    - come provarla in piccolo, prima di investire;
    - etichetta per ogni affermazione: [FATTO] se lo sai con certezza (con la fonte), [STIMA] se è un tuo conto o una tua valutazione, [IPOTESI] se è da verificare.
-B) Le 3 proposte migliori per rapporto fra guadagno, costo e rischio, e un piano di 90 giorni per avviarle.
+B) Le 3 proposte migliori per rapporto fra guadagno, costo e rischio, e un piano di 90 giorni per avviarle. Dì per ognuna se il tempo almeno si dimezza, con il conto.
 C) I limiti veri: che cosa nessuna idea può superare e perché, distinguendo un limite matematico da un'abitudine.
 D) Prima di consegnare, critica le tue proposte come farebbe un revisore severo, e togli quelle che non reggono.
 

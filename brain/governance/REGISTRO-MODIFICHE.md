@@ -1974,3 +1974,9 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Scritto nel prompt:** il collo di bottiglia è l'informazione nuova che arriva dal mercato, non la velocità di calcolo.
 - **Non incluso:** l'affermazione su Fable 5.2 e l'ipotesi di Riemann, che Claude non ha potuto verificare.
 - Nessun dato personale nel testo.
+
+## 2026-12-09 · v2.58 (prompt per Claude in chat: più libertà)
+
+- **Richiesta del titolare:** permettere di cambiare rischio/rendimento e R, proporre, aggiungere o potenziare macchine e ristrutturare il progetto, soprattutto se il tempo si dimezza e i risultati restano controllabili.
+- **Nel prompt:** nuovo punto 3 bis con queste libertà. Il confine +0,20 R esce dai vincoli fissi; restano fissi solo i vincoli di sicurezza e di controllo (demo, riserva, credenziali, conteggio delle prove, verificabilità).
+- **Condizione aggiunta da Claude:** ogni proposta che cambia R o il criterio si confronta in denaro, con la stessa probabilità di falsa promozione. Esempio della trappola delle unità dal calcolo delle coppie: 167 trade apparenti contro 1.130 veri (`laboratorio/ipotesi/fattibilita/coppie_correlate_output.txt`, righe 20–22).
