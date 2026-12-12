@@ -256,6 +256,11 @@ M = {
     'LG65 stato al fermo riletto di nuovo dopo il rilascio (#161)': [(EV, '        if not hasattr(e, "stato_al_fermo"):', '        if True:')],
     'LG66 fermo all ingresso dell esclusiva senza stato (#161)': [(EV, '        if not hasattr(e, "stato_al_fermo"):', '        if False:')],
     'LG67 guasto all apertura dell esclusiva senza stato al fermo (#160)': [(EV, '    except (ValueError, OSError, S.NonSigillata) as e:                                    # #160, #161', '    except (ValueError, S.NonSigillata) as e:')],
+    'LG68 riserva non canonica letta come quella vera (#161)': [(EV, '        if ANCORA_GIT and Path(riserva).resolve() != (Path(RADICE) / REL_RISERVA).resolve():', '        if False:')],
+    'LG69 riserva non canonica anche senza ancoraggio (#161)': [(EV, '        if ANCORA_GIT and Path(riserva).resolve() != (Path(RADICE) / REL_RISERVA).resolve():', '        if Path(riserva).resolve() != (Path(RADICE) / REL_RISERVA).resolve():')],
+    'LG70 riserva canonica confrontata senza risolvere il percorso (#161)': [(EV, '        if ANCORA_GIT and Path(riserva).resolve() != (Path(RADICE) / REL_RISERVA).resolve():', '        if ANCORA_GIT and Path(riserva) != Path(RADICE) / REL_RISERVA:')],
+    'LG71 riserva canonica scambiata con quella non canonica (#161)': [(EV, '        if ANCORA_GIT and Path(riserva).resolve() != (Path(RADICE) / REL_RISERVA).resolve():', '        if ANCORA_GIT and Path(riserva).resolve() == (Path(RADICE) / REL_RISERVA).resolve():')],
+    'LG72 riserva non canonica detta rifiuto (#161)': [(EV, '            return "non verificabile"               # #161: --riserva non canonico, la prenotazione vera non è letta', '            return "rifiuto"')],
 }
 
 def copia(dest):

@@ -1928,7 +1928,10 @@ class TestAvvioVerifica(unittest.TestCase):
         r = self.avvia(f"--scheda={self.scheda}", "--registro", "x", "--riserva", "x", "--prenotazione", "P1",
                        "--cache", "x", "--cache-sviluppo", "x", "--rapporto", str(self.dir / "r.txt"), "--ora", ORA)
         self.assertNotIn("FERMO prima di importare", r.stderr)
-        self.assertIn("RIFIUTATA", r.stderr)                            # arriva all'esecutore (registri finti)
+        # arriva all'esecutore, che si ferma sui registri finti. Dal 12/12 (#161, DGS-36 §2): fuori dai registri
+        # canonici lo stato della prenotazione non è verificabile. Prima: «RIFIUTATA»
+        self.assertEqual((r.returncode, r.stderr), (2, f"{NON_VERIFICABILE}il registro deve essere quello canonico del "
+                                                       f"repository ({EV.REL_REGISTRO_PROVE}), non x\n"))
 
     def test_abbreviazione_dell_opzione_rifiutata(self):
         self.sigilla()
@@ -1943,7 +1946,10 @@ class TestAvvioVerifica(unittest.TestCase):
                        "--cache", "x", "--cache-sviluppo", "x", "--rapporto", str(self.dir / "r.txt"), "--ora", ORA)
         self.assertNotIn("FERMO prima di importare", r.stderr)
         self.assertNotIn("avvio.py verifica", r.stderr)                 # l'esecutore riconosce il lanciatore
-        self.assertIn("RIFIUTATA", r.stderr)                            # poi si ferma sui registri finti
+        # poi si ferma sui registri finti. Dal 12/12 (#161, DGS-36 §2): fuori dai registri canonici lo stato della
+        # prenotazione non è verificabile. Prima: «RIFIUTATA»
+        self.assertEqual((r.returncode, r.stderr), (2, f"{NON_VERIFICABILE}il registro deve essere quello canonico del "
+                                                       f"repository ({EV.REL_REGISTRO_PROVE}), non x\n"))
 
 
 class TestAlfaTotale(Percorso):
@@ -3307,6 +3313,48 @@ class TestFermi160e161(Percorso):
                 if durevole == "illeggibile":
                     r.write_text("{", encoding="utf-8")
                 self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+
+    def test_161_riserva_non_canonica_non_prova_il_rifiuto(self):
+        # Trovato da Claude il 12/12, dopo la CI rossa di de46999: con l'ancoraggio acceso (come dal lanciatore) un
+        # fermo che arriva PRIMA dell'ancoraggio, qui --ora errata, con un --riserva che non è il registro canonico
+        # non prova nulla sulla prenotazione vera. P1 è autorizzata nel registro canonico; il file indicato è assente,
+        # o è una copia vecchia in cui P1 è ancora «prenotata». Prima: «RIFIUTATA prima dell'autorizzazione o della
+        # lettura», che nasconde l'autorizzazione precedente (il difetto di #161). Con il registro canonico: «Ripresa
+        # interrotta…». In nessun caso si scrive o si legge la finestra
+        import contextlib
+        import io
+        import os
+        scheda = self.prepara()
+        vecchia = self.d / "copia_vecchia.json"
+        shutil.copyfile(self.riserva, vecchia)                                    # P1 ancora «prenotato»
+        RV.autorizza(self.riserva, "P1", 1, "h" * 64, ORA)
+        radice = self.d / "radice"
+        canonica = radice / EV.REL_RISERVA
+        canonica.parent.mkdir(parents=True)
+        shutil.copyfile(self.riserva, canonica)                                   # P1 autorizzata nel canonico
+        assente = self.d / "assente.json"
+        causa = "--ora 'ora-errata' non è nel formato AAAA-MM-GGThh:mm:ssZ\n"
+        for riserva, attesa in ((assente, NON_VERIFICABILE), (vecchia, NON_VERIFICABILE), (canonica, RIPRESA)):
+            with self.subTest(riserva=riserva.name):
+                prima = [p.read_bytes() for p in (vecchia, canonica)]
+                argomenti = ["--scheda", str(scheda), "--registro", str(self.registro), "--riserva", str(riserva),
+                             "--prenotazione", "P1", "--cache", str(self.cache), "--cache-sviluppo", str(self.cache_sv),
+                             "--rapporto", str(self.d / "r.txt"), "--ora", "ora-errata"]
+                errore, uscita = io.StringIO(), io.StringIO()
+                with mock.patch.object(EV, "ANCORA_GIT", True), mock.patch.object(EV, "RADICE", radice), \
+                        contextlib.redirect_stderr(errore), contextlib.redirect_stdout(uscita):
+                    rc = EV.main(argomenti)
+                self.assertEqual((rc, uscita.getvalue(), errore.getvalue()), (2, "", attesa + causa))
+                self.assertEqual([p.read_bytes() for p in (vecchia, canonica)], prima)
+                self.assertFalse(assente.exists())
+        self.assertEqual(self.chiamate, [])
+        # lo stesso dal classificatore: fuori dal registro canonico nulla è provato, qualunque cosa dica il file (anche
+        # una copia autorizzata); il percorso relativo del registro canonico è il registro canonico
+        traccia = {"stato": None, "autorizzata": False, "letture": 0, "esclusiva": True, "ancora_fallita": False}
+        with mock.patch.object(EV, "ANCORA_GIT", True), mock.patch.object(EV, "RADICE", radice):
+            self.assertEqual([EV.stato_al_fermo(Path(r), "P1", traccia) for r in
+                              (assente, vecchia, self.riserva, canonica, os.path.relpath(canonica))],
+                             ["non verificabile"] * 3 + ["ripresa interrotta"] * 2)
 
 
 class TestConsegnaDelRapporto164(Percorso):

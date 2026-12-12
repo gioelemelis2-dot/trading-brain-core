@@ -109,8 +109,11 @@ def stato_al_fermo(riserva: Path, id_: str, traccia: dict) -> str:
     confronta con lo stato visto all'inizio (`stato`), con ciò che questa esecuzione ha fatto (`autorizzata`, `letture`
     della finestra) e con ciò che non ha potuto accertare (`esclusiva` non presa, `ancora_fallita`). Un'autorizzazione
     non torna indietro: se c'è, resta detta; uno stato non autorizzato vale solo con l'esclusiva e i registri canonici.
-    Con l'esclusiva presa si rilegge PRIMA di rilasciarla: dopo, un altro processo può già cambiare la prenotazione."""
+    Con l'esclusiva presa si rilegge PRIMA di rilasciarla: dopo, un altro processo può già cambiare la prenotazione.
+    Con l'ancoraggio acceso un file che non è il registro canonico non prova nulla, anche prima dell'ancoraggio."""
     try:
+        if ANCORA_GIT and Path(riserva).resolve() != (Path(RADICE) / REL_RISERVA).resolve():
+            return "non verificabile"               # #161: --riserva non canonico, la prenotazione vera non è letta
         q = RV._ricostruisci(RV._leggi(riserva)).prenotazioni.get(id_) if os.path.lexists(riserva) else None
         stato, esito = (q["stato"], q["esito"]) if q is not None else (None, None)
     except Exception:                                          # registro illeggibile o incoerente: nulla di provato
