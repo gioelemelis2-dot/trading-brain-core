@@ -110,10 +110,12 @@ class Percorso(unittest.TestCase):
         self.riserva = self.d / "riserva.json"
         RV.crea(self.riserva, date(2005, 1, 1), date(2023, 10, 31), 0.05, ORA)
         self.chiamate = []
+        self.letture = []                                     # #163: (modalità, inizio, fine) chiesti al caricatore
         vero = C.carica
 
         def conta(*a, **k):
             self.chiamate.append(a[4])                                   # modalità: sviluppo o verifica
+            self.letture.append((a[4], a[2], a[3]))
             return vero(*a, **k)
         p = mock.patch.object(C, "carica", side_effect=conta)
         p.start()
@@ -1418,8 +1420,8 @@ class TestAvvioVerifica(unittest.TestCase):
         self.assertEqual(json.loads(r2.stdout)["esito_tecnico"], "rapporto rigenerato")
         self.assertEqual(riserva.read_bytes(), prima)
 
-    def repository_git_con_prenotazione(self):
-        """Repository git di prova con remoto finto: sigillo e prenotazione P1 già spinti."""
+    def repository_git_con_prenotazione(self, fine=FINE):
+        """Repository git di prova con remoto finto: sigillo e prenotazione P1 (da LETTURA a `fine`) già spinti."""
         import subprocess
         remoto = Path(self._t.name + "-remoto.git")
         self.addCleanup(shutil.rmtree, remoto, True)
@@ -1431,7 +1433,7 @@ class TestAvvioVerifica(unittest.TestCase):
         registro, riserva = self.dir / EV.REL_REGISTRO_PROVE, self.dir / EV.REL_RISERVA
         S.sigilla(registro, "H-T127", self.scheda, ["V-T"], ORA, codice=EV.impronte_codice(self.dir))
         RV.crea(riserva, date(2005, 1, 1), date(2023, 10, 31), 0.05, ORA)
-        RV.prenota(riserva, "P1", "H-T127", LETTURA, FINE, S.impronta(self.scheda), ORA)
+        RV.prenota(riserva, "P1", "H-T127", LETTURA, fine, S.impronta(self.scheda), ORA)
         subprocess.run(g + ["add", "-A"], check=True)
         subprocess.run(g + ["commit", "-q", "-m", "sigillo e prenotazione"], check=True)
         subprocess.run(g + ["push", "-q", "-u", "origin", "principale"], check=True, capture_output=True)
@@ -1481,6 +1483,20 @@ class TestAvvioVerifica(unittest.TestCase):
         s = RV.stato(riserva)
         self.assertEqual((s["aperture"], s["giorni"]["consumato"]), ([], 0))                  # nessun consumo
         self.assertEqual([(x["id"], x["m"]) for x in s["rifiuti"]], [("P1", 2)])            # rifiuto durevole
+
+    def test_163_storia_impegnata_insufficiente_dal_processo_F(self):
+        # #163, D-71: lettera F dal processo vero, con l'ancora e il controllo dell'ambiente accesi. Zero date
+        # accessorie: codice 2, causa, registri canonici invariati, nessun rapporto. Prima: «promossa», codice 0
+        self.scheda.write_text(testo_scheda(contratto("H-T127", date_accessorie=0)), encoding="utf-8")
+        registro, riserva = self.repository_git_con_prenotazione(fine=M.fine_per_sedute(LETTURA, 1000))
+        prima = (registro.read_bytes(), riserva.read_bytes())
+        rapporto = self.dir / "r.txt"
+        r = self.avvia(*self.argomenti_validi(rapporto))
+        self.assertEqual(r.returncode, 2, r.stderr[-600:])
+        self.assertIn("RIFIUTATA prima dell'autorizzazione o della lettura: storia impegnata insufficiente (#163): la "
+                      "finestra di lettura dà 0 sedute prima della prima seduta valutata", r.stderr)
+        self.assertEqual((registro.read_bytes(), riserva.read_bytes()), prima)
+        self.assertEqual((r.stdout, rapporto.exists()), ("", False))
 
     def test_file_difforme_dal_processo_codice_3(self):
         registro, riserva = self.repository_git_con_prenotazione()
@@ -2099,6 +2115,7 @@ class TestLacuneNeiDati(Percorso):
         self.cache = base / "cache_copia"
         shutil.copytree(CACHE["cache"], self.cache)
         self.chiamate.clear()
+        self.letture.clear()
 
     def sostituisci(self, lato, g, corpo, esito):
         """Scrive un file diverso per il giorno `g` e aggiorna in modo COERENTE la sua riga nel registro."""
@@ -2269,6 +2286,53 @@ class TestLacuneNeiDati(Percorso):
                 self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": "BID", "causa": "record mancante",
                                                   "prima_delle_0845": True, "tocca_lo_storico": True}])
                 self.assertEqual(rec["sedute_non_valutabili"], [x.isoformat() for x in self.verifica[300:fino]])
+
+    # #163 (G1-06), D-71, `piano/REGOLE-V2-GIRO1.md` §4: l'insufficienza della storia scoperta solo nei dati è la riga 13,
+    # con il consumo conservato. Le 25 sedute accessorie ci sono, ma i dati ne ammettono meno di 20: sedute con 23 minuti
+    # BID del range per sette minuti senza scambi su entrambi i lati, che non sono lacune. Una seduta della verifica con
+    # meno di 20 sedute ammesse prima ha somma e numero ignoti: «non decidibile» senza un veto accertato, «bocciata» con
+    # un veto accertato e indipendente, con la traccia nel record e nel rapporto. Nessuna lettura prima della finestra
+    # impegnata (vietato estendere a ritroso). Oracolo: 25 − 5 = 20 sedute ammesse prima della prima seduta della
+    # verifica, 25 − 6 = 19; la seconda ne ha 19 + 1 = 20. Prima: la prima seduta valeva (0, 0) e l'esito era «promossa»
+    def test_163_storia_insufficiente_scoperta_nei_dati(self):
+        sette = [f"08:{m:02d}" for m in range(1, 8)]
+        self.assertEqual(len(self.accessorie), 25)
+
+        def saltate(n):                                  # n sedute accessorie con 23 minuti BID del range, una ogni 4
+            return [(lato, g, (), sette) for g in self.accessorie[2:2 + 4 * n:4] for lato in ("BID", "ASK")]
+        v1, v2 = self.verifica[0].isoformat(), self.verifica[1].isoformat()
+        veto = {"soglia": 5.0, "minimo_trade": 50}                      # ogni blocco completo fallisce
+        casi = (("20 sedute ammesse prima: controllo", 5, {}, "promossa", []),
+                ("19 sedute ammesse prima", 6, {}, "non decidibile", [v1]),
+                ("19 sedute ammesse prima e veto accertato", 6, {"veto_blocchi": veto}, "bocciata", [v1]))
+        for nome, n, k, esito, senza in casi:
+            with self.subTest(caso=nome):
+                self.ricomincia()
+                modifiche = saltate(n)
+                self.assertEqual(len(modifiche), 2 * n)
+                for lato, g, togli, fermi in modifiche:
+                    self.sostituisci(lato, g, self.giornata(lato, g, togli, fermi), "dati")
+                r = self.esegui(self.prepara(**k))
+                rec = RV.record_esito(self.riserva, "P1")
+                self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", esito))
+                self.assertEqual((rec["lacune"], rec["sedute_non_valutabili"]), ([], []))     # nessuna lacuna
+                self.assertEqual(rec["sedute_senza_storia"], senza)
+                self.assertEqual(rec["coppie"][0][1:], [None, None] if senza else [rec["coppie"][0][1], 1])
+                self.assertEqual(rec["coppie"][1][0], v2)
+                self.assertEqual(rec["coppie"][1][2], 1)                  # 20 sedute ammesse prima: opera
+                self.assertEqual(self.letture, [("sviluppo", *SVILUPPO), ("verifica", LETTURA, FINE)])
+                s = RV.stato(self.riserva)
+                self.assertEqual([(a["id"], a["esito"]) for a in s["aperture"]], [("P1", esito)])
+                self.assertEqual(s["giorni"]["consumato"], (FINE - LETTURA).days + 1)   # il consumo resta
+                testo = Path(r["rapporto"]).read_text(encoding="utf-8")
+                riga = f"- sedute senza la storia nei dati: 1 (prima {v1}), somma e numero ignoti [MISURA]"
+                if esito == "non decidibile":
+                    self.assertEqual(rec["causa"], f"storia insufficiente nei dati: 1 sedute della verifica con meno "
+                                                   f"di 20 sedute ammesse prima (prima {v1})")
+                if esito == "bocciata":
+                    self.assertEqual(rec["causa"], "veto: blocchi")
+                self.assertEqual(riga in testo.splitlines(), bool(senza))
+                self.assertEqual(testo, EV.rapporto_da_record(rec))
 
     def test_109_minuto_senza_scambi_su_un_lato_solo_e_lacuna(self):
         g = self.verifica[300]
@@ -2634,6 +2698,77 @@ class TestCriterioContraddittorio162(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, f"seduta {g.isoformat()}: esito indeterminato"):
             EV.coppie(tr, [g])
         self.assertEqual(EV.coppie(tr, [date(2011, 1, 5)]), [(0, 0)])
+
+
+class TestStoriaImpegnata163(Percorso):
+    """#163 (G1-06, sonda C-06), D-71, `piano/REGOLE-V2-GIRO1.md` §4: una richiesta strutturalmente insufficiente si
+    ferma in F, prima di ogni scrittura e di ogni lettura. Le sedute del calendario impegnato prima della prima seduta
+    valutata sono lo storico delle mediane di H-002 e devono essere almeno 20, nella finestra di lettura e nel periodo di
+    sviluppo. Oracolo indipendente, contato a mano sul calendario: dal 04/01/2010 (lunedì; in gennaio nessuna chiusura
+    dopo il 1°) 0 date accessorie danno 0 sedute, 10 ne danno 8 (4–8 e 11–13), 20 ne danno 15, 25 ne danno 19 (fino a
+    venerdì 28), 26 e 27 ne danno 20 (fino a venerdì 29; il 30 è sabato). Nello sviluppo dal 01/01/2024 (lunedì,
+    chiuso) 26 date danno 19 sedute (2–5, 8–12, 15–19, 22–26); dall'08/01/2024 ne danno 20."""
+
+    CONTATE_A_MANO = {0: 0, 10: 8, 20: 15, 25: 19, 26: 20, 27: 20}
+    SVILUPPO_DA_LUNEDI = ("2024-01-08", "2024-12-31")
+
+    def nuovi_registri(self, nome):
+        base = self.d / nome
+        base.mkdir()
+        self.registro, self.riserva = base / "registro_prove.json", base / "riserva.json"
+        RV.crea(self.riserva, date(2005, 1, 1), date(2023, 10, 31), 0.05, ORA)
+        self.chiamate.clear()
+        self.letture.clear()
+
+    def test_oracolo_contato_senza_il_codice(self):
+        """L'oracolo, ricontato senza il calendario del codice: i feriali dal 04/01/2010, che in quel gennaio sono tutti
+        sedute, e quelli dello sviluppo senza il 01/01/2024."""
+        for k, n in self.CONTATE_A_MANO.items():
+            self.assertEqual(sum(1 for i in range(k) if (LETTURA + timedelta(days=i)).weekday() < 5), n)
+        self.assertEqual(sum(1 for i in range(1, 26) if (date(2024, 1, 1) + timedelta(days=i)).weekday() < 5), 19)
+        self.assertEqual(sum(1 for i in range(26) if (date(2024, 1, 8) + timedelta(days=i)).weekday() < 5), 20)
+
+    def test_c06_storia_impegnata_insufficiente_e_F(self):
+        for k in (0, 10, 20, 25):
+            n = self.CONTATE_A_MANO[k]
+            with self.subTest(date_accessorie=k, sedute=n):
+                self.nuovi_registri(f"insufficiente_{k}")
+                scheda = self.prepara(fine=M.fine_per_sedute(LETTURA + timedelta(days=k), 1000), date_accessorie=k)
+                prima = (self.registro.read_bytes(), self.riserva.read_bytes())
+                with self.assertRaisesRegex(ValueError, rf"^storia impegnata insufficiente \(#163\): la finestra di "
+                                            rf"lettura dà {n} sedute prima della prima seduta valutata "
+                                            rf"\({LETTURA.isoformat()} incluso, "
+                                            rf"{(LETTURA + timedelta(days=k)).isoformat()} escluso\), ne servono 20: "
+                                            rf"richiesta strutturalmente insufficiente, nessuna scrittura né lettura$"):
+                    self.esegui(scheda)
+                self.assertEqual(self.chiamate, [])                                      # nessuna lettura
+                self.assertEqual((self.registro.read_bytes(), self.riserva.read_bytes()), prima)   # niente scritto
+                self.assertFalse((self.d / "rapporto_P1.txt").exists())
+
+    def test_c06_storia_impegnata_di_20_sedute_accettata(self):
+        for k in (26, 27):
+            with self.subTest(date_accessorie=k):
+                self.nuovi_registri(f"accettata_{k}")
+                fine = M.fine_per_sedute(LETTURA + timedelta(days=k), 1000)
+                r = self.esegui(self.prepara(fine=fine, date_accessorie=k, sviluppo=list(self.SVILUPPO_DA_LUNEDI)))
+                self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "promossa"))
+                rec = RV.record_esito(self.riserva, "P1")
+                self.assertEqual(rec["sedute_senza_storia"], [])
+                self.assertEqual(rec["coppie"][0][0], M.sedute(LETTURA + timedelta(days=k), fine)[0].isoformat())
+                self.assertEqual(rec["coppie"][0][2], 1)                  # la prima seduta della verifica opera
+                self.assertEqual(self.letture, [("sviluppo", date(2024, 1, 8), date(2024, 12, 31)),
+                                                ("verifica", LETTURA, fine)])         # nessuna lettura a ritroso
+
+    def test_sviluppo_con_storia_insufficiente_e_F(self):
+        k = 26                                                  # 20 sedute nella lettura, 19 nello sviluppo
+        scheda = self.prepara(fine=M.fine_per_sedute(LETTURA + timedelta(days=k), 1000), date_accessorie=k)
+        prima = (self.registro.read_bytes(), self.riserva.read_bytes())
+        with self.assertRaisesRegex(ValueError, r"^storia impegnata insufficiente \(#163\): il periodo di sviluppo dà "
+                                                r"19 sedute prima della prima seduta valutata \(2024-01-01 incluso, "
+                                                r"2024-01-27 escluso\), ne servono 20"):
+            self.esegui(scheda)
+        self.assertEqual(self.chiamate, [])
+        self.assertEqual((self.registro.read_bytes(), self.riserva.read_bytes()), prima)
 
 
 if __name__ == "__main__":

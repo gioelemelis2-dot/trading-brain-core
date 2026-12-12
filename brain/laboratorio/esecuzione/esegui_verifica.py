@@ -11,7 +11,9 @@ Ordine, con i rifiuti PRIMA di ogni lettura dei dati:
     senza leggere nulla;
  3. sigillo della scheda e del codice (impronte di tutti i file eseguibili);
  4. finestra: la prenotazione è la finestra di LETTURA; le prime `date_accessorie` sono storia (mediane), la
-    verifica è il resto e deve contenere esattamente `sedute` sedute (D-37);
+    verifica è il resto e deve contenere esattamente `sedute` sedute (D-37). Le date accessorie devono dare almeno 20
+    sedute di storia del calendario, nella lettura e nello sviluppo (#163, D-71): altrimenti la richiesta è
+    strutturalmente insufficiente e si ferma qui, senza scritture né letture;
  5. quota: j e α_j previsti dal registro; diversa da 2,5% (la sola collaudata) → rifiuto durevole (D-50);
  6. screening sullo sviluppo (D-36, D-47), registrato nel registro delle prove;
  7. manifesto della finestra (insieme atteso contro registro dello scaricamento): anomalie → nessuna autorizzazione;
@@ -19,12 +21,14 @@ Ordine, con i rifiuti PRIMA di ogni lettura dei dati:
     variante, seme) e il ricontrollo della quota sotto il blocco: se un'altra apertura è arrivata prima, rifiuto;
  9. lettura con i byte verificati file per file; un file difforme dà un esito tecnico registrato, e il consumo resta;
 10. coppie giornaliere (S, K) per seduta, veto per blocchi, verdetto D-31 con N dal registro canonico; una seduta
-    non valutabile (lacuna, o minuto contraddittorio prima dell'ingresso) o con un trade a esito indeterminato (minuto
-    contraddittorio a posizione aperta, #162) resta fra le impegnate con somma e numero ignoti;
+    non valutabile (lacuna, o minuto contraddittorio prima dell'ingresso), senza 20 sedute ammesse prima nei dati letti
+    (#163, riga 13) o con un trade a esito indeterminato (minuto contraddittorio a posizione aperta, #162) resta fra le
+    impegnate con somma e numero ignoti;
 11. esito e record nel registro della riserva, esito nel registro delle prove, rapporto tipizzato dal record.
 I criteri di H-002 compaiono solo come descrizione: il verdetto è D-31.
 """
 import argparse
+import bisect
 import contextlib
 import fcntl
 import hashlib
@@ -157,6 +161,29 @@ def sedute(inizio: date, fine: date) -> List[date]:
             out.append(g)
         g += timedelta(days=1)
     return out
+
+
+def storia_impegnata(inizio: date, primo: date, storia: int, dove: str) -> int:
+    """#163, D-71 (`piano/REGOLE-V2-GIRO1.md` §4): le sedute del calendario impegnato in [`inizio`, `primo`), prima
+    della prima seduta valutata, sono lo storico delle mediane; meno di `storia` sedute è una richiesta strutturalmente
+    insufficiente, da fermare in F prima di ogni scrittura e di ogni lettura. Ordine e unicità vengono da `sedute`; la
+    precedenza (`inizio` ≤ `primo`) dalle date accessorie non negative; il confine destro dal conteggio delle sedute
+    valutate. Lo storico mancante non si cerca prima di `inizio`: niente estensioni a ritroso senza impegno."""
+    n = len(sedute(inizio, primo - timedelta(days=1)))
+    if n < storia:
+        raise ValueError(f"storia impegnata insufficiente (#163): {dove} dà {n} sedute prima della prima seduta "
+                         f"valutata ({inizio.isoformat()} incluso, {primo.isoformat()} escluso), ne servono {storia}: "
+                         "richiesta strutturalmente insufficiente, nessuna scrittura né lettura")
+    return n
+
+
+def senza_storia_nei_dati(ammesse: set, giorni_verifica: List[date], storia: int) -> List[date]:
+    """#163, riga 13 (DGS-22): le sedute della verifica che nei dati letti hanno meno di `storia` sedute ammesse allo
+    storico prima di sé (`ammesse_allo_storico`, la stessa regola di `orb_londra.prepara`): il calendario impegnato
+    basta, i dati no. Somma e numero ignoti, consumo conservato. Conta ogni seduta della verifica, anche una che i dati
+    non ammettono, come le dipendenze di #158."""
+    ordinate = sorted(ammesse)
+    return [g for g in giorni_verifica if bisect.bisect_left(ordinate, g) < storia]
 
 
 def coppie(trade: List[dict], giorni: List[date]) -> List[tuple]:
@@ -345,6 +372,9 @@ def rapporto_da_record(rec: dict) -> str:
         righe.append(f"- lacune nei dati: {len(rec['lacune'])} (prima: {rec['lacune'][0]['giorno']} "
                      f"{rec['lacune'][0]['lato']} {rec['lacune'][0]['causa']}); sedute non valutabili: "
                      f"{len(rec.get('sedute_non_valutabili') or [])} [MISURA]")
+    if rec.get("sedute_senza_storia"):                                                    # #163, riga 13
+        righe.append(f"- sedute senza la storia nei dati: {len(rec['sedute_senza_storia'])} (prima "
+                     f"{rec['sedute_senza_storia'][0]}), somma e numero ignoti [MISURA]")
     if rec.get("trade_indeterminati"):                                                    # #162, D-71 (3)
         x = rec["trade_indeterminati"][0]
         righe.append(f"- trade con esito indeterminato: {len(rec['trade_indeterminati'])} (primo {x['data']} "
@@ -538,6 +568,9 @@ def _esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, 
     giorni_verifica = sedute(*verifica)                                                  # 4
     if len(giorni_verifica) != c["sedute"]:
         raise ValueError(f"la finestra di verifica ha {len(giorni_verifica)} sedute, la scheda ne dichiara {c['sedute']}")
+    par = VARIANTI[c["variante"]]
+    storia_impegnata(lettura[0], verifica[0], par.sessioni_rif, "la finestra di lettura")                # #163, D-71
+    storia_impegnata(sv[0], sv[0] + timedelta(days=c["date_accessorie"]), par.sessioni_rif, "il periodo di sviluppo")
     autorizzata = p["stato"] == "autorizzato"
     if not autorizzata:                                                                   # 5
         j, q = RV.quota_prevista(riserva, c["m"])
@@ -547,8 +580,7 @@ def _esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, 
             return risultato("rifiutata per quota", None, motivo=f"quota {q!r}")
     else:
         j, q = p["autorizzazione"]["j"], p["autorizzazione"]["alfa_j"]
-    par = VARIANTI[c["variante"]]                                                         # 6
-    man_sv = MF.manifesto(cache_sviluppo, c["mercato"], sv[0], sv[1])                  # PIANO-D51 §3.2
+    man_sv = MF.manifesto(cache_sviluppo, c["mercato"], sv[0], sv[1])                  # 6; PIANO-D51 §3.2
     if man_sv["anomalie"]:
         raise ValueError(f"manifesto dello sviluppo con anomalie: {'; '.join(man_sv['anomalie'][:10])}")
     bid, ask, _ = leggi(cache_sviluppo, sv[0], sv[1], "sviluppo", MF.attese(man_sv))   # byte verificati
@@ -613,9 +645,10 @@ def _esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, 
         indeterminati = [x for x in dentro if x["r"] is None]                             # #162, D-71 (3)
         lacune = lacune_nei_dati(bid, ask, tutte, info["registrati"],
                                  contraddittori_prima_dell_ingresso(giorni_sim))        # #144, #109, #162
-        nv = set(non_valutabili(lacune, tutte, giorni_verifica, par.sessioni_rif,
-                                ammesse_allo_storico(bid, tutte, par)))                 # #158, D-71 (1)
-        ignote = nv | {x["data"] for x in indeterminati}          # #162: sedute impegnate con somma e numero ignoti
+        ammesse = ammesse_allo_storico(bid, tutte, par)
+        nv = set(non_valutabili(lacune, tutte, giorni_verifica, par.sessioni_rif, ammesse))          # #158, D-71 (1)
+        senza_storia = senza_storia_nei_dati(ammesse, giorni_verifica, par.sessioni_rif)             # #163, riga 13
+        ignote = nv | set(senza_storia) | {x["data"] for x in indeterminati}     # #162, #163: somma e numero ignoti
         noti = [x for x in dentro if x["r"] is not None]
         cp = [(None, None) if g in ignote else x for g, x in zip(giorni_verifica, coppie(noti, giorni_verifica))]
         veto = V.veto_blocchi(cp, c["veto_blocchi"]["soglia"], c["veto_blocchi"]["minimo_trade"])
@@ -626,6 +659,9 @@ def _esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, 
             if nv:
                 parti.append(f"dati mancanti o incompleti: {len(nv)} sedute non valutabili, {len(lacune)} lacune "
                              f"(prima {lacune[0]['giorno']} {lacune[0]['lato']} {lacune[0]['causa']})")
+            if senza_storia:
+                parti.append(f"storia insufficiente nei dati: {len(senza_storia)} sedute della verifica con meno di "
+                             f"{par.sessioni_rif} sedute ammesse prima (prima {senza_storia[0].isoformat()})")
             if indeterminati:
                 x = indeterminati[0]
                 parti.append(f"esito indeterminato: {len(indeterminati)} trade a posizione aperta con un minuto "
@@ -634,6 +670,7 @@ def _esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, 
             causa = "; ".join(parti)
         rec.update(esito=v["esito"], esito_tecnico="completata", causa=causa, verdetto=v,
                    lacune=lacune, sedute_non_valutabili=[g.isoformat() for g in giorni_verifica if g in nv],
+                   sedute_senza_storia=[g.isoformat() for g in senza_storia],                    # #163, riga 13
                    trade_indeterminati=[{"data": x["data"].isoformat(), "lato": x["lato"],
                                          "minuto_contraddittorio": _ora_di_londra(x["minuto_contraddittorio"]),
                                          "stato": "posizione aperta, esito indeterminato"} for x in indeterminati],

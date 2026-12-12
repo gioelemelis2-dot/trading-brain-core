@@ -135,7 +135,7 @@ M = {
     'MF22 osservazioni dei doppioni non conservate (DGS-25)': [(MF, '"osservazioni": [{k: r.get(k) or "" for k in ("esito", "ora_utc", "http", "tentativi")}\n                                              for r in righe]})', '"osservazioni": []})')],
     'EV70 seduta attesa senza dati non vista nel catalogo (#144)': [(EV, 'if stati.get((lato, g.isoformat())) == "nessun dato"]', 'if False]')],
     'EV71 catalogo e lacune solo sulla finestra di verifica (#144)': [(EV, '    tutte = sedute(*lettura)', '    tutte = sedute(*verifica)')],
-    'EV72 lacune ignorate nel verdetto (#144)': [(EV, '        nv = set(non_valutabili(lacune, tutte, giorni_verifica, par.sessioni_rif,\n                                ammesse_allo_storico(bid, tutte, par)))', '        nv = set()')],   # riallineato il 12/12 (#158, #162)
+    'EV72 lacune ignorate nel verdetto (#144)': [(EV, '        nv = set(non_valutabili(lacune, tutte, giorni_verifica, par.sessioni_rif, ammesse))', '        nv = set()')],   # riallineato il 12/12 (#158, #162, #163)
     'EV73 storico del segnale non esteso dopo la lacuna (#144)': [(EV, 'for g in tutte[i + 1:] if x["tocca_lo_storico"] else []:', 'for g in tutte[i + 1:i + 1] if x["tocca_lo_storico"] else []:')],   # riallineato il 02/12 (#109) e il 12/12 (#158)
     'EV74 lacune cercate solo sul BID (#144)': [(EV, 'for lato, altro in (("BID", "ASK"), ("ASK", "BID")):', 'for lato, altro in (("BID", "ASK"),):')],   # riallineato il 02/12 (#109)
     'EV75 seduta vuota non distinta (#144)': [(EV, '            if len(mancanti) == len(attesi):', '            if False:')],   # riallineato il 02/12 (#109): «incompleto» è ora «record mancante» (EV89)
@@ -196,7 +196,7 @@ M = {
     'LG07 sedute escluse con certezza contate fra le 20 (#158)': [(EV, 'certe += (ammesse is None or g in ammesse) and g not in incerte', 'certe += g not in incerte')],
     'LG08 sedute con storico incerto contate fra le 20 (#158) (atteso EQUIVALENTE: la catena della seduta incerta più tarda arriva almeno altrettanto lontano; ricevute/2026-12-12-lotto-giro1/equivalenza_lg08.py)': [(EV, 'certe += (ammesse is None or g in ammesse) and g not in incerte', 'certe += ammesse is None or g in ammesse')],
     'LG09 catena: sedute già colpite non contano (#158)': [(EV, '            colpite.add(g)\n            certe += (ammesse is None or g in ammesse) and g not in incerte', '            certe += (ammesse is None or g in ammesse) and g not in incerte and g not in colpite\n            colpite.add(g)')],
-    'LG10 ammissione non passata nel percorso ordinario (#158)': [(EV, '                                ammesse_allo_storico(bid, tutte, par)))', '                                None))')],   # riallineato il 12/12 (#162)
+    'LG10 ammissione non passata nel percorso ordinario (#158)': [(EV, 'par.sessioni_rif, ammesse))', 'par.sessioni_rif, None))')],   # riallineato il 12/12 (#162, #163)
     'LG11 ammissione dell esecutore diversa da prepara (#158)': [(EV, 'return {g for g in tutte if O.ammessa_allo_storico(g, minuti_bid.get(g, []), par)}', 'return {g for g in tutte if minuti_bid.get(g)}')],
     'LG12 minuto delle 08:30 nel range (#158)': [(O, 'return [t for t in minuti_bid if inizio <= t < inizio + timedelta(minutes=par.or_minuti)]', 'return [t for t in minuti_bid if inizio <= t <= inizio + timedelta(minutes=par.or_minuti)]')],
     'LG13 effetto esaurito dopo 21 osservazioni certe invece di 20 (#158)': [(EV, '        if certe == storia:\n                break', '        if certe == storia + 1:\n                break')],
@@ -204,7 +204,7 @@ M = {
     'LG14 minuti contraddittori prima dell ingresso non passati alle lacune (#162)': [(EV, '                                 contraddittori_prima_dell_ingresso(giorni_sim))', '                                 None)')],
     'LG15 minuto contraddittorio: criterio senza il minuto dello spread (#162)': [(EV, '"tocca_lo_storico": s0 < confine or spread is None or s0 <= spread})', '"tocca_lo_storico": s0 < confine})')],
     'LG16 minuto contraddittorio: spread indisponibile che non tocca lo storico (#162)': [(EV, 's0 < confine or spread is None or s0 <= spread})', 's0 < confine or (spread is not None and s0 <= spread)})')],
-    'LG17 esito indeterminato non fra le sedute ignote (#162)': [(EV, '        ignote = nv | {x["data"] for x in indeterminati}', '        ignote = nv')],
+    'LG17 esito indeterminato non fra le sedute ignote (#162)': [(EV, '        ignote = nv | set(senza_storia) | {x["data"] for x in indeterminati}', '        ignote = nv | set(senza_storia)')],   # riallineato il 12/12 (#163)
     'LG18 coppie senza il rifiuto dell esito indeterminato (#162)': [(EV, '        if x["data"] in chieste and x["r"] is None:', '        if False:')],
     'LG19 primo minuto contraddittorio preso dal più tardo (#162)': [(EV, 's0 = int((min(contraddittori[g]) - mezzanotte).total_seconds())', 's0 = int((max(contraddittori[g]) - mezzanotte).total_seconds())')],
     'LG20 criteri di H-002 sui soli esiti noti (#162)': [(EV, 'descrizione_h002=None if indeterminati else O.metriche(dentro),', 'descrizione_h002=O.metriche(noti),')],
@@ -213,6 +213,20 @@ M = {
     'LG23 censimento con il minuto delle 16:45 (#162)': [(EV, '            if inizio <= t < fine:\n                out.append({"giorno": g.isoformat(), "minuto": _ora_di_londra(t),', '            if inizio <= t <= fine:\n                out.append({"giorno": g.isoformat(), "minuto": _ora_di_londra(t),')],
     'LG24 rapporto senza la riga dei trade indeterminati (#162)': [(EV, '    if rec.get("trade_indeterminati"):', '    if False:')],
     'LG25 causa senza l esito indeterminato (#162)': [(EV, '            if indeterminati:\n                x = indeterminati[0]', '            if False:\n                x = indeterminati[0]')],
+    # #163 (G1-06), D-71: storia impegnata (F prima di scritture e letture) e storia scoperta insufficiente nei dati
+    'LG26 storia impegnata della lettura non controllata (#163)': [(EV, 'storia_impegnata(lettura[0], verifica[0], par.sessioni_rif, "la finestra di lettura")', 'None')],
+    'LG27 storia impegnata dello sviluppo non controllata (#163)': [(EV, 'storia_impegnata(sv[0], sv[0] + timedelta(days=c["date_accessorie"]), par.sessioni_rif, "il periodo di sviluppo")', 'None')],
+    'LG28 storia impegnata di 20 sedute rifiutata (#163)': [(EV, '    if n < storia:\n        raise ValueError(f"storia impegnata', '    if n <= storia:\n        raise ValueError(f"storia impegnata')],
+    'LG29 storia impegnata con la prima seduta valutata (#163)': [(EV, 'n = len(sedute(inizio, primo - timedelta(days=1)))', 'n = len(sedute(inizio, primo))')],
+    'LG30 storia impegnata controllata dopo lo screening (#163)': [(EV, '    storia_impegnata(lettura[0], verifica[0], par.sessioni_rif, "la finestra di lettura")                # #163, D-71\n    storia_impegnata(sv[0], sv[0] + timedelta(days=c["date_accessorie"]), par.sessioni_rif, "il periodo di sviluppo")\n', ''), (EV, '    man = MF.manifesto(cache, c["mercato"], lettura[0], lettura[1])                       # 7\n', '    storia_impegnata(lettura[0], verifica[0], par.sessioni_rif, "la finestra di lettura")\n    storia_impegnata(sv[0], sv[0] + timedelta(days=c["date_accessorie"]), par.sessioni_rif, "il periodo di sviluppo")\n    man = MF.manifesto(cache, c["mercato"], lettura[0], lettura[1])                       # 7\n')],
+    'LG31 sedute senza storia non fra le ignote (#163)': [(EV, '        ignote = nv | set(senza_storia) | {x["data"] for x in indeterminati}', '        ignote = nv | {x["data"] for x in indeterminati}')],
+    'LG32 storia nei dati contata con la seduta stessa (#163)': [(EV, 'bisect.bisect_left(ordinate, g) < storia', 'bisect.bisect_right(ordinate, g) < storia')],
+    'LG33 storia nei dati con il confine <= (#163)': [(EV, 'bisect.bisect_left(ordinate, g) < storia]', 'bisect.bisect_left(ordinate, g) <= storia]')],
+    'LG34 storia nei dati sul calendario invece che sulle ammesse (#163)': [(EV, 'senza_storia = senza_storia_nei_dati(ammesse, giorni_verifica, par.sessioni_rif)', 'senza_storia = senza_storia_nei_dati(set(tutte), giorni_verifica, par.sessioni_rif)')],
+    'LG35 causa senza la storia insufficiente (#163)': [(EV, '            if senza_storia:\n                parti.append(', '            if False:\n                parti.append(')],
+    'LG36 record senza le sedute senza storia (#163)': [(EV, 'sedute_senza_storia=[g.isoformat() for g in senza_storia],', 'sedute_senza_storia=[],')],
+    'LG37 rapporto senza la riga della storia (#163)': [(EV, '    if rec.get("sedute_senza_storia"):', '    if False:')],
+    'LG38 lettura della verifica estesa a ritroso (#163)': [(EV, 'bid, ask, info = leggi(cache, lettura[0], lettura[1], "verifica", MF.attese(man))', 'bid, ask, info = leggi(cache, lettura[0] - timedelta(days=7), lettura[1], "verifica", MF.attese(man))')],
 }
 
 def copia(dest):
