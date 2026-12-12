@@ -114,3 +114,23 @@ Nessuna riga resta «da provare».
 - l'attestazione del lanciatore (D-54).
 
 **Interfaccia:** ricevuta dal processo vero fatta per i codici 3 di I e Q (01/12); si congelano col candidato.
+
+## 5. Casi del giro contato 1 (D-71, 12/12/2026)
+
+Regole: `piano/REGOLE-V2-GIRO1.md`. Ogni caso si prova prima sul vecchio candidato (prova rossa) e poi sul nuovo. Il codice d'uscita si controlla insieme a messaggio, stato e seguito.
+
+| Difetto | Caso | Atteso | Stato |
+|---|---|---|---|
+| #158 | Storico con sedute saltate (meno di 24 minuti del range) dentro le 20 successive alla lacuna | Non valutabile fino a 20 osservazioni successive certamente ammesse (sonda C-01: la seduta 10 + 21 non è valutabile) | da provare nel lotto |
+| #158 | La lacuna cambia la selezione (24 → 23 minuti) | Copertura delle 20 successive conservata; nessun falso via libera | da provare nel lotto |
+| #158 | 19, 20 e 21 osservazioni intermedie; ammissione incerta al confine 23/24; lacune sovrapposte; data accessoria | Date, storico e primo giorno recuperato uguali al riferimento autonomo da `prepara` | da provare nel lotto |
+| #159 | Spread ai minuti 08:29, 08:30, 16:44, 16:45, 16:46; quotazioni esterne alla sessione cambiate | Spread solo in [08:30, 16:45); storico ed esiti invariati; senza spread «spread indisponibile», seduta non valutabile (C-02) | da provare nel lotto |
+| #159 | Cambiano solo dati successivi alla decisione | Decisione della seduta invariata | da provare nel lotto |
+| #160 | Errore del sistema operativo all'apertura e durante la lettura, dopo l'autorizzazione | Codice 2, avviso DGS-28, nessun esito definitivo; ripresa possibile. Dati difformi (I): codice 3 | da provare nel lotto |
+| #161 | Ripresa già autorizzata fermata prima della lettura; arresto prima di acquisire lo stato; avvio concorrente | Messaggio «Ripresa interrotta…» o «Stato dell'autorizzazione non verificabile…»; nessuna ripetizione automatica | da provare nel lotto |
+| #162 | Minuto contraddittorio prima dell'ingresso (range, spread, segnale, ingresso) | Seduta non valutabile, nessun ordine, ingresso non spostato | da provare nel lotto |
+| #162 | Minuto contraddittorio a posizione aperta (C-05 e #108, due direzioni, solo stop, solo target, entrambi, nessuno, apertura oltre il livello, due estremi errati) | Posizione registrata, esito indeterminato, verdetto «non decidibile» salvo veto accertato indipendente; respinti +1,42236 R e lo stop imputato | da provare nel lotto |
+| #162 | Anomalia dopo l'uscita; chiusura ordinaria su dati integri | Uscita accertata conservata; esito normale | da provare nel lotto |
+| #163 | Date accessorie che danno meno di 20 osservazioni (C-06: 0, 10, 20) | F prima di scritture e letture; insufficienza solo nei dati → riga 13 con consumo conservato | da provare nel lotto |
+| #164 a | Destinazione del rapporto non creabile: rilevabile prima / sopravvenuta dopo l'esito | F con controllo dell'antenato / codice 2 «rapporto non consegnato», nessun residuo, rigenerazione R identica | da provare nel lotto |
+| #164 b | `.lettura` sostituito da una cartella | Codice 2 prima della lettura, nessuna cancellazione automatica, registri invariati | da provare nel lotto |

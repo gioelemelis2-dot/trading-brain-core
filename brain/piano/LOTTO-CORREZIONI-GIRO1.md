@@ -1,0 +1,42 @@
+# Lotto unico di correzioni del giro contato 1 · D-71 · aperto il 12/12/2026
+
+**Regole:** `piano/REGOLE-V2-GIRO1.md`. **Casi d'accettazione:** `piano/ACCETTAZIONE-ULTIMO-LOTTO.md` §5.
+
+**Metodo (DGS-36 §5.2):**
+- per ogni difetto, prima una prova che fallisce sul vecchio codice, poi la correzione e i controlli positivi;
+- mutanti su Python 3.13 e 3.9;
+- nessun giro indipendente informale;
+- questa tabella si riusa per il resoconto.
+
+Il candidato congelato `f72acf6` non si tocca: il lavoro è sul ramo `feat/esecutore-h002`, e il nuovo candidato si congela alla fine.
+
+## Tabella per difetto
+
+| Difetto | Ingresso | Evento | Oracolo indipendente | Uscita attesa | Registri | Letture | Ripresa | Codice |
+|---|---|---|---|---|---|---|---|---|
+| #159 | seduta con primo minuto eseguibile dopo le 16:44, o nessuno in sessione | ricerca del minuto dello spread | minuti attesi costruiti a mano: 08:29, 08:30, 16:44, 16:45, 16:46 | spread solo in [08:30, 16:45); altrimenti «spread indisponibile», seduta non valutabile, storico secondo #158 | invariati | nessuna in più | — | `orb_londra.minuto_dello_spread`, `esegui_verifica.lacune_nei_dati` |
+| #158 | lacuna che tocca lo storico; sedute saltate (meno di 24 minuti del range) nelle 20 successive; ammissione incerta 23/24 | calcolo delle sedute non valutabili | riferimento autonomo da `prepara`: date attese a mano con 19, 20 e 21 osservazioni, lacune sovrapposte, data accessoria | non valutabili fino a 20 osservazioni successive certamente ammesse; nessuna catena | invariati | nessuna in più | — | `esegui_verifica.non_valutabili` (con l'ammissione di `prepara`) |
+| #162 | minuto con ASK sotto il BID prima dell'ingresso o a posizione aperta (C-05, #108) | simulazione e verdetto | costruttore sintetico che conosce il prezzo vero, tenuto separato dall'esecutore | prima dell'ingresso: seduta non valutabile; a posizione aperta: trade registrato con esito indeterminato e verdetto «non decidibile» salvo veto accertato indipendente | data, causa, stato della posizione e consumo conservati | nessuna in più | — | `orb_londra.prepara`, `simula`, `resoconto`; `esegui_verifica` (verdetto) |
+| #163 | contratto con date accessorie insufficienti (0, 10, 20) | lettura del contratto | conteggio delle sedute del calendario impegnato, fatto a parte | F prima di scritture e letture; insufficienza solo nei dati: riga 13 | nessuna scrittura (F) / consumo conservato (riga 13) | zero (F) | — | `esegui_verifica.leggi_contratto` |
+| #160 | errore del sistema operativo su un file della finestra dopo l'autorizzazione | apertura e lettura | stato atteso scritto prima della prova | codice 2, avviso DGS-28, nessun esito definitivo; dati difformi (I): codice 3 | eventi già avvenuti conservati | quelle già fatte | ripresa possibile dopo la riparazione | `caricatore._leggi_cache`, `esegui_verifica.esegui` e `main` |
+| #161 | ripresa di una prenotazione già autorizzata; arresto prima di acquisire lo stato; avvio concorrente | fermo prima della lettura | stato iniziale ed eventi durevoli del lancio | «Ripresa interrotta…» oppure «Stato dell'autorizzazione non verificabile…»; nessuna ripetizione automatica | invariati | zero nel lancio corrente | dopo verifica dello stato | `esegui_verifica` (`traccia`), lanciatore |
+| #164 a | cartella del rapporto non creabile, rilevabile prima o sopravvenuta dopo l'esito | consegna del rapporto | antenato esistente più vicino controllato a parte | F prima / codice 2 «rapporto non consegnato» dopo; nessun residuo | esito e consumo intatti | zero in più | R con byte identici, senza letture | `esegui_verifica._scrivi_rapporto`, controllo di #148 |
+| #164 b | `.lettura` sostituito da una cartella | acquisizione dell'esclusiva | stato del file system prima e dopo | codice 2 prima della lettura, nessuna cancellazione automatica | invariati | zero | dopo ripristino controllato | `esegui_verifica._esclusiva` |
+
+## Ordine di lavoro
+
+1. #159 e #158: stesso punto, cioè storico e dipendenze.
+2. #162: simulatore e verdetto.
+3. #163.
+4. #160, #161, #164 a e b: fermi e riprese.
+5. **Prima del congelamento:**
+   - #157 chiuso sul nuovo candidato;
+   - N63 riconciliato (fatto il 12/12, `ricevute/2026-12-12-dgs35-36/log/n63_piattaforma.txt`);
+   - suite, accettazione §5 e campagna completa dei mutanti su 3.13 e 3.9;
+   - indice con impronte, privilegi e differenze dal candidato `f72acf6`.
+
+## Avanzamento
+
+| Passo | Stato | Commit | Prove |
+|---|---|---|---|
+| Regole versione 2, D-71, accettazione §5, taratura v0.3 | fatto (12/12) | questo commit | — |

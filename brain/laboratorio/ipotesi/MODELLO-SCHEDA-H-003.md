@@ -95,6 +95,11 @@ Se una risposta è «no», la scheda va nello stato «in attesa di banco».
   ```
   - **Regola R+:** nella sessione, una seduta ha una lacuna se su un lato **manca il record** di un minuto, oppure se un minuto è **senza scambi su un solo lato** mentre l'altro ha scambi. Se entrambi i record del minuto hanno volume riportato zero, R+ considera il minuto privo di lacuna (DGS-28: un volume riportato zero non dice come si è mosso il prezzo dentro il minuto).
   - **Conseguenza:** la seduta è non valutabile (S e K ignoti); se la lacuna tocca lo storico lo sono anche le 20 sedute successive. Tocca lo storico una lacuna prima delle 08:45 (range 08:00–08:30), oppure fino al minuto da cui viene lo spread (il primo eseguibile dalle 08:30, anche dopo le 08:45), oppure qualunque lacuna se la seduta non ha minuti eseguibili dalle 08:30 (D-64, #156). Un minuto è eseguibile se l'ASK non è sotto il BID su apertura, massimo, minimo e chiusura (D-64, #108). Una lacuna vista nel catalogo prima dell'autorizzazione ferma la richiesta (G); una scoperta leggendo i dati dà «non decidibile», salvo un veto accertato su blocchi completi (#144).
+  - **Versione 2 delle regole (D-71, 12/12/2026, dal prossimo candidato):** il testo sopra è la versione 1, che resta per riprodurre il giro 1. Nella versione 2 (`piano/REGOLE-V2-GIRO1.md`):
+    - sono non valutabili anche le sedute il cui storico può cambiare composizione o valore per un dato incerto; l'effetto finisce quando prima della seduta ci sono 20 osservazioni successive certamente ammesse e integre (§1);
+    - lo spread si cerca solo in [08:30, 16:45); senza spread la seduta non è valutabile (§2);
+    - un minuto contraddittorio prima dell'ingresso si tratta come una lacuna. A posizione aperta l'esito è indeterminato e il verdetto «non decidibile», salvo veto accertato indipendente (§3).
+    - Il campo `storia` del contratto e il codice si adeguano nel lotto di correzioni del giro 1.
   - **Costo misurato sullo sviluppo** (`ricevute/2026-12-02-misura-lacune/`): 0 sedute su 754. Sulla riserva: [NON VERIFICATO].
   - Un'altra ipotesi con altri orari o altri ingressi dichiara la propria regola; il codice va adeguato e provato **prima** del sigillo.
 

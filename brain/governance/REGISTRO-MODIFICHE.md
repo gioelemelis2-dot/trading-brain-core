@@ -2129,3 +2129,19 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - la gravità di #161.
 - **Controlli:** in locale tutte le suite verdi su 3.13.18 e 3.9.25 (36 suite, 921 prove per versione). Su GitHub `4495b90`: suite su 3.13.18 e 3.9.25 verdi, 36 suite e 921 prove per versione, 0 rosse; `mutanti` saltato come previsto [CALCOLATO dai log dei lavori].
 - **Nota per il titolare:** DGS-36 non dà istruzioni di aprire altri laboratori né di anticipare la verifica. D-66 resta in vigore; la demo cTrader di D-70 resta all'iscrizione e alla prova D2.
+
+## 2026-12-12 · v2.69 (D-71: si accolgono i pareri di DGS-36; regole versione 2; lotto aperto)
+
+- **Decisione del titolare** («Accetto pareri DGS-36»), dopo la spiegazione dei testi con esempi: **D-71** in `governance/DECISIONI.md`.
+  - Testi di DGS-36 per #158 (storico), #159 (spread in [08:30, 16:45)) e #162 (minuto contraddittorio: prima dell'ingresso come una lacuna; a posizione aperta esito indeterminato e verdetto «non decidibile»).
+  - D-56 invariata, con il criterio prospettico del DGS per i rinvii futuri.
+  - #161 bloccante; gravità degli altri come da DGS-36.
+  - Piano del lotto unico.
+- **Regole versione 2** in `piano/REGOLE-V2-GIRO1.md`: 9 citazioni di DGS-36, controllate identiche al testo (confronto automatico). La versione 1 (D-62 punto 4, D-64 punti 1 e 2) resta per riprodurre il giro 1. Le righe D-62 e D-64 avevano 5 colonne su 7: completate con la nota su D-71. Nota aggiunta a D-56.
+- **Aggiornati:**
+  - `ipotesi/MODELLO-SCHEDA-H-003.md`: nota sulla versione 2; il campo `storia` del contratto cambia nel lotto;
+  - `piano/ACCETTAZIONE-ULTIMO-LOTTO.md`: §5, 13 casi del giro 1, tutti «da provare nel lotto»;
+  - `laboratorio/PROPOSTA-TARATURA-COMPLETA.md` v0.3: scenari L e C, con la rettifica di DGS-36 alla frase di DGS-29 sullo scenario L;
+  - `laboratorio/REGISTRO-DIFETTI.md`: gravità di #161 e #164 secondo D-71, conferma per le altre righe.
+- **Lotto aperto:** `piano/LOTTO-CORREZIONI-GIRO1.md`, con una tabella per difetto (ingresso, evento, oracolo, uscita, registri, letture, ripresa) e l'ordine di lavoro. Il codice non è ancora cambiato.
+- **Solo documenti:** nessun controllo automatico previsto (`paths-ignore`).
