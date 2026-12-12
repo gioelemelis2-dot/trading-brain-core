@@ -18,7 +18,9 @@ Ordine, con i rifiuti PRIMA di ogni lettura dei dati:
  8. autorizzazione con l'impegno (scheda, codice, metro, finestra, registri, elenco con impronte, N, quota,
     variante, seme) e il ricontrollo della quota sotto il blocco: se un'altra apertura è arrivata prima, rifiuto;
  9. lettura con i byte verificati file per file; un file difforme dà un esito tecnico registrato, e il consumo resta;
-10. coppie giornaliere (S, K) per seduta, veto per blocchi, verdetto D-31 con N dal registro canonico;
+10. coppie giornaliere (S, K) per seduta, veto per blocchi, verdetto D-31 con N dal registro canonico; una seduta
+    non valutabile (lacuna, o minuto contraddittorio prima dell'ingresso) o con un trade a esito indeterminato (minuto
+    contraddittorio a posizione aperta, #162) resta fra le impegnate con somma e numero ignoti;
 11. esito e record nel registro della riserva, esito nel registro delle prove, rapporto tipizzato dal record.
 I criteri di H-002 compaiono solo come descrizione: il verdetto è D-31.
 """
@@ -158,8 +160,13 @@ def sedute(inizio: date, fine: date) -> List[date]:
 
 
 def coppie(trade: List[dict], giorni: List[date]) -> List[tuple]:
+    """(S, K) per seduta di `giorni`. #162, D-71 (3): una seduta con un trade a esito indeterminato non ha coppia, e si
+    ferma con un errore esplicito invece di sommare i soli esiti noti; il chiamante la mette fra le ignote."""
     per_giorno: Dict[date, list] = {}
+    chieste = set(giorni)
     for x in trade:
+        if x["data"] in chieste and x["r"] is None:
+            raise ValueError(f"seduta {x['data'].isoformat()}: {x['motivo']}")
         per_giorno.setdefault(x["data"], []).append(x["r"])
     return [(sum(per_giorno.get(g, [])), len(per_giorno.get(g, []))) for g in giorni]
 
@@ -168,7 +175,46 @@ def _secondi(g: date, ora) -> int:
     return int((O._utc(g, ora) - datetime(g.year, g.month, g.day, tzinfo=timezone.utc)).total_seconds())
 
 
-def lacune_nei_dati(bid: dict, ask: dict, giorni: List[date], registrati: dict) -> List[dict]:
+def _ora_di_londra(t: datetime) -> str:
+    return t.astimezone(O.LONDRA).strftime("%H:%M")
+
+
+def contraddittori_prima_dell_ingresso(giorni: List[O.Giorno]) -> Dict[date, List[datetime]]:
+    """#162, D-71 (3): per ogni seduta di `orb_londra.prepara`, i minuti contraddittori che servono al range, allo
+    spread dello storico, al segnale o all'ingresso (funzioni date da `prepara`). Solo le sedute che ne hanno."""
+    out: Dict[date, List[datetime]] = {}
+    for g in giorni:
+        minuti = [c["minuto"] for c in g.contraddittori if c["funzioni"]]
+        if minuti:
+            out[g.data] = minuti
+    return out
+
+
+def minuti_contraddittori(bid: dict, ask: dict, tutte: List[date], giorni: List[O.Giorno],
+                          indeterminati: List[dict]) -> List[dict]:
+    """#162, D-71 (3): ogni minuto contraddittorio (BID e ASK, l'ASK sotto il BID su almeno una componente) delle sedute
+    del calendario `tutte` nella sessione 08:00–16:45 di Londra, una volta sola, con le componenti e le funzioni:
+    quelle prima dell'ingresso da `orb_londra.prepara`, più «posizione» per il minuto che rende indeterminato un trade.
+    Anche nelle sedute non ammesse allo storico, che non usano nessun minuto. Nessun prezzo (spirito di #73)."""
+    funzioni = {(x.data, c["minuto"]): c["funzioni"] for x in giorni for c in x.contraddittori}
+    posizione = {(x["data"], x["minuto_contraddittorio"]) for x in indeterminati}
+    per_data: Dict[date, List[datetime]] = {}
+    for t in sorted(bid):
+        if t in ask and not O.quote_eseguibili(bid[t], ask[t]):
+            per_data.setdefault(t.astimezone(O.LONDRA).date(), []).append(t)
+    out = []
+    for g in tutte:
+        inizio, fine = O._utc(g, C.SESSIONE[0]), O._utc(g, C.SESSIONE[1])
+        for t in per_data.get(g, []):
+            if inizio <= t < fine:
+                out.append({"giorno": g.isoformat(), "minuto": _ora_di_londra(t),
+                            "componenti": O.componenti_contraddittorie(bid[t], ask[t]),
+                            "funzioni": funzioni.get((g, t), []) + (["posizione"] if (g, t) in posizione else [])})
+    return out
+
+
+def lacune_nei_dati(bid: dict, ask: dict, giorni: List[date], registrati: dict,
+                    contraddittori: Optional[Dict[date, List[datetime]]] = None) -> List[dict]:
     """#144, #109 (regola R+ di D-63): per ogni seduta attesa e per ogni lato, nella sessione 08:00–16:45 di Londra,
     - «vuoto»: nessun record nella sessione;
     - «record mancante»: manca il record di almeno un minuto;
@@ -178,7 +224,10 @@ def lacune_nei_dati(bid: dict, ask: dict, giorni: List[date], registrati: dict) 
     dello storico (il primo eseguibile dalle 08:30, che può essere dopo le 08:45), oppure qualunque minuto se la seduta
     non ha minuti eseguibili dalle 08:30. Scoperte solo leggendo i dati: il catalogo le dava come «dati».
     #159, D-71 (2): una seduta senza minuto dello spread in [08:30, 16:45) e senza altre lacune ha la voce
-    «spread indisponibile» (lato «BID e ASK»): non è valutabile e tocca lo storico, anche senza record R+ mancanti."""
+    «spread indisponibile» (lato «BID e ASK»): non è valutabile e tocca lo storico, anche senza record R+ mancanti.
+    #162, D-71 (3): una seduta con minuti contraddittori prima dell'ingresso (`contraddittori`, da
+    `contraddittori_prima_dell_ingresso`) ha la voce «minuto contraddittorio» (lato «BID e ASK»), con lo stesso criterio
+    sul primo di quei minuti: tocca lo storico se è prima delle 08:45, o fino al minuto dello spread, o senza spread."""
     scambi = {"BID": set(), "ASK": set()}
     for lato, minuti in (("BID", bid), ("ASK", ask)):
         for t in minuti:
@@ -214,6 +263,11 @@ def lacune_nei_dati(bid: dict, ask: dict, giorni: List[date], registrati: dict) 
         if spread is None and len(out) == prima:
             out.append({"giorno": g.isoformat(), "lato": "BID e ASK", "causa": "spread indisponibile",
                         "prima_delle_0845": False, "tocca_lo_storico": True})
+        if contraddittori and g in contraddittori:                                       # #162, D-71 (3)
+            s0 = int((min(contraddittori[g]) - mezzanotte).total_seconds())
+            out.append({"giorno": g.isoformat(), "lato": "BID e ASK", "causa": "minuto contraddittorio",
+                        "prima_delle_0845": s0 < confine,
+                        "tocca_lo_storico": s0 < confine or spread is None or s0 <= spread})
     return out
 
 
@@ -291,6 +345,16 @@ def rapporto_da_record(rec: dict) -> str:
         righe.append(f"- lacune nei dati: {len(rec['lacune'])} (prima: {rec['lacune'][0]['giorno']} "
                      f"{rec['lacune'][0]['lato']} {rec['lacune'][0]['causa']}); sedute non valutabili: "
                      f"{len(rec.get('sedute_non_valutabili') or [])} [MISURA]")
+    if rec.get("trade_indeterminati"):                                                    # #162, D-71 (3)
+        x = rec["trade_indeterminati"][0]
+        righe.append(f"- trade con esito indeterminato: {len(rec['trade_indeterminati'])} (primo {x['data']} "
+                     f"{x['minuto_contraddittorio']}, {x['lato']}: {x['stato']}); somma e numero della seduta ignoti "
+                     "[MISURA]")
+    if rec.get("minuti_contraddittori"):
+        x = rec["minuti_contraddittori"][0]
+        righe.append(f"- minuti contraddittori: {len(rec['minuti_contraddittori'])} (primo {x['giorno']} {x['minuto']}, "
+                     f"componenti {', '.join(x['componenti'])}, funzioni {', '.join(x['funzioni']) or 'nessuna'}) "
+                     "[MISURA]")
     if rec.get("verdetto") is not None:
         righe.append(V.rapporto(rec["verdetto"]))
     else:
@@ -300,6 +364,9 @@ def rapporto_da_record(rec: dict) -> str:
     if d is not None:
         righe.append("- criteri di H-002 (solo descrizione, non cambiano l'esito D-31): "
                      + json.dumps(d, ensure_ascii=False, sort_keys=True) + " [DERIVATO]")             # #141 (b)
+    elif rec.get("trade_indeterminati"):                                                    # #162, D-71 (3)
+        righe.append("- criteri di H-002: non calcolati, un trade ha l'esito indeterminato (nessuna misura sui soli "
+                     "esiti noti) [REGOLA]")
     return "\n".join(righe) + "\n"
 
 
@@ -486,8 +553,11 @@ def _esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, 
         raise ValueError(f"manifesto dello sviluppo con anomalie: {'; '.join(man_sv['anomalie'][:10])}")
     bid, ask, _ = leggi(cache_sviluppo, sv[0], sv[1], "sviluppo", MF.attese(man_sv))   # byte verificati
     giorni_sv = sedute(sv[0] + timedelta(days=c["date_accessorie"]), sv[1])
-    scr = V.screening(coppie(O.trade(O.prepara(bid, ask, par), par), giorni_sv), c["screening_seme"],
-                      c["potenza_stimata"])
+    try:
+        cp_sv = coppie(O.trade(O.prepara(bid, ask, par), par), giorni_sv)
+    except ValueError as e:                    # #162: lo screening non accetta coppie ignote (`V.screening`)
+        raise ValueError(f"screening non calcolabile: {e}") from None
+    scr = V.screening(cp_sv, c["screening_seme"], c["potenza_stimata"])
     if not scr["ammessa"]:
         raise ValueError(f"screening non superato: {'; '.join(scr['cause'])}")
     _registra_una_volta(registro, c["ipotesi"], {"ruolo": "sviluppo", "variante": c["variante"],
@@ -537,21 +607,39 @@ def _esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, 
         rec.update(esito="non decidibile", esito_tecnico="file difforme", causa=f"file difforme: {e}", verdetto=None,
                    descrizione_h002=None)
     else:
-        tr = O.trade(O.prepara(bid, ask, par), par)                                        # 10
+        giorni_sim = O.prepara(bid, ask, par)                                              # 10
+        tr = O.trade(giorni_sim, par)
         dentro = [x for x in tr if verifica[0] <= x["data"] <= verifica[1]]
-        lacune = lacune_nei_dati(bid, ask, tutte, info["registrati"])                     # #144, #109
-        ignote = set(non_valutabili(lacune, tutte, giorni_verifica, par.sessioni_rif,
-                                    ammesse_allo_storico(bid, tutte, par)))             # #158, D-71 (1)
-        cp = [(None, None) if g in ignote else x for g, x in zip(giorni_verifica, coppie(dentro, giorni_verifica))]
+        indeterminati = [x for x in dentro if x["r"] is None]                             # #162, D-71 (3)
+        lacune = lacune_nei_dati(bid, ask, tutte, info["registrati"],
+                                 contraddittori_prima_dell_ingresso(giorni_sim))        # #144, #109, #162
+        nv = set(non_valutabili(lacune, tutte, giorni_verifica, par.sessioni_rif,
+                                ammesse_allo_storico(bid, tutte, par)))                 # #158, D-71 (1)
+        ignote = nv | {x["data"] for x in indeterminati}          # #162: sedute impegnate con somma e numero ignoti
+        noti = [x for x in dentro if x["r"] is not None]
+        cp = [(None, None) if g in ignote else x for g, x in zip(giorni_verifica, coppie(noti, giorni_verifica))]
         veto = V.veto_blocchi(cp, c["veto_blocchi"]["soglia"], c["veto_blocchi"]["minimo_trade"])
         v = V.verdetto(cp, c["seme"], [veto], contesto=ctx)
         causa = v["causa"]
         if ignote and v["esito"] != "bocciata":                 # DGS-22: senza veto accertato, non decidibile
-            causa = (f"dati mancanti o incompleti: {len(ignote)} sedute non valutabili, {len(lacune)} lacune "
-                     f"(prima {lacune[0]['giorno']} {lacune[0]['lato']} {lacune[0]['causa']})")
+            parti = []
+            if nv:
+                parti.append(f"dati mancanti o incompleti: {len(nv)} sedute non valutabili, {len(lacune)} lacune "
+                             f"(prima {lacune[0]['giorno']} {lacune[0]['lato']} {lacune[0]['causa']})")
+            if indeterminati:
+                x = indeterminati[0]
+                parti.append(f"esito indeterminato: {len(indeterminati)} trade a posizione aperta con un minuto "
+                             f"contraddittorio (primo {x['data'].isoformat()} "
+                             f"{_ora_di_londra(x['minuto_contraddittorio'])})")
+            causa = "; ".join(parti)
         rec.update(esito=v["esito"], esito_tecnico="completata", causa=causa, verdetto=v,
-                   lacune=lacune, sedute_non_valutabili=[g.isoformat() for g in giorni_verifica if g in ignote],
-                   descrizione_h002=O.metriche(dentro),
+                   lacune=lacune, sedute_non_valutabili=[g.isoformat() for g in giorni_verifica if g in nv],
+                   trade_indeterminati=[{"data": x["data"].isoformat(), "lato": x["lato"],
+                                         "minuto_contraddittorio": _ora_di_londra(x["minuto_contraddittorio"]),
+                                         "stato": "posizione aperta, esito indeterminato"} for x in indeterminati],
+                   minuti_contraddittori=minuti_contraddittori(bid, ask, tutte, giorni_sim,
+                                                               [x for x in tr if x["r"] is None]),
+                   descrizione_h002=None if indeterminati else O.metriche(dentro),   # #162: non sui soli noti
                    coppie=[[g.isoformat(), s, k] for g, (s, k) in zip(giorni_verifica, cp)],   # DGS-16: in ordine
                    feriali_esclusi=[g.isoformat() for g in (verifica[0] + timedelta(days=i)
                                                             for i in range((verifica[1] - verifica[0]).days + 1))

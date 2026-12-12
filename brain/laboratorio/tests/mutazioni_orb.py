@@ -44,8 +44,9 @@ M = {
     "O22 stop della vendita in salto eseguito al livello": [(F, "(max(stop, a[0]) + par.slip_uscita", "(stop + par.slip_uscita")],
     "O23 uscita di fine sessione senza limite di attesa": [(F, "fine <= t < fine + par.attesa_max", "fine <= t")],
     "O24 ingresso in ritardo ammesso": [(F, "elif sessione[0] >= fine_candela + par.attesa_max:", "elif False:")],
-    "O25 spread negativo eseguibile": [(F, "return t in ask_t and quote_eseguibili(bid[t], ask[t])",
-                                         "return t in ask_t")],
+    "O25 minuto contraddittorio saltato (#108, prima di #162)": [   # riallineato il 12/12 (#162): era «spread negativo eseguibile»
+        (F, "quotati = [t for t in dopo_segnale if t in ask_t]",
+         "quotati = [t for t in dopo_segnale if t in ask_t and quote_eseguibili(bid[t], ask[t])]")],
     "O26 costo di riferimento senza lo spread": [(F, "costo = median(spread_prec) + par.commissione", "costo = par.commissione")],
     "O27 festivi inglesi ignorati": [(F, "return festivi_inglesi(anno) | {", "return set() | {")],
     "O28 Natale di sabato senza secondo sostituto": [(F, "s |= {date(anno, 12, 27), date(anno, 12, 28)}", "s |= {date(anno, 12, 27)}")],
@@ -76,6 +77,48 @@ M = {
     "O43 massimo ASK non controllato (#108)": [(F, "return all(x >= y for x, y in zip(a, b))",
                                                 "return all(x >= y for i, (x, y) in enumerate(zip(a, b)) if i != 1)")],
     "O44 spread cercato da dopo le 08:30 (#156)": [(F, "if dalle <= t < fino and t in ask", "if dalle < t < fino and t in ask")],   # riallineato il 12/12 (#159)
+    # --- lotto del giro 1 (D-71 (3), 12/12/2026) · #162: minuto contraddittorio ---
+    "O45 minuto contraddittorio a posizione aperta usato come integro (#162)": [(F, "        if not quote_eseguibili(b, a):", "        if False:")],
+    "O46 dopo il minuto contraddittorio la posizione sopravvive (#162)": [
+        (F, "            motivo, t_contraddittorio = INDETERMINATO, t\n            break",
+         "            motivo, t_contraddittorio = INDETERMINATO, t\n            continue")],
+    "O47 minuto contraddittorio del range non usato (#162)": [(F, "            if t in or_t:\n                f.append(\"range\")",
+                                                               "            if False:\n                f.append(\"range\")")],
+    "O48 minuto contraddittorio dello spread non usato (#162)": [(F, "                f.append(\"spread\")", "                pass")],
+    "O49 senza spread in sessione nessun minuto dello spread (#162)": [(F, "(t_spread is None or t < t_spread)",
+                                                                        "(t_spread is not None and t < t_spread)")],
+    "O50 chiusura contraddittoria della candela non usata (#162)": [(F, "                if dentro[-1] in funzioni:", "                if False:")],
+    "O51 ingresso contraddittorio non usato (#162)": [(F, "                        if sessione[0] in funzioni:", "                        if False:")],
+    "O52 disciplina della lacuna non applicata (#162)": [(F, "        if any(funzioni.values()):", "        if False:")],
+    "O53 ordine dalla barra contraddittoria (#162)": [(F, "    if not quote_eseguibili(b0, a0):", "    if False:")],
+    "O54 resoconto solo su apertura e chiusura (#162.4)": [(F, "and not quote_eseguibili(bid[t], ask[t]))",
+                                                            "and not (ask[t][0] >= bid[t][0] and ask[t][3] >= bid[t][3]))")],
+    "O55 metriche sui soli esiti noti (#162)": [(F, "    if any(x[\"r\"] is None for x in tr):",
+                                                 "    tr = [x for x in tr if x[\"r\"] is not None]\n    if False:")],
+    "O56 esito indeterminato sostituito dall'ultima chiusura (#162)": [
+        (F, "    if motivo is None:                         # nessuna quotazione", "    if uscita is None:                         # nessuna quotazione")],
+    "O57 ASK uguale al BID contraddittorio (#162)": [(F, "return [n for n, x, y in zip(COMPONENTI, a, b) if x < y]",
+                                                      "return [n for n, x, y in zip(COMPONENTI, a, b) if x <= y]")],
+    "O58 minuti contraddittori cercati senza l'attesa dopo le 16:30 (#162)": [
+        (F, "inizio_c, fine_c = _utc(g, time(8, 0)), fine + par.attesa_max", "inizio_c, fine_c = _utc(g, time(8, 0)), fine")],
+    "O59 minuti contraddittori cercati dalle 08:30 (#162)": [
+        (F, "inizio_c, fine_c = _utc(g, time(8, 0)), fine + par.attesa_max", "inizio_c, fine_c = _utc(g, time(8, 30)), fine + par.attesa_max")],
+    "O60 finestra dello spread dalle 08:00 per i minuti contraddittori (#162)": [
+        (F, "inizio_s, fine_s = _utc(g, time(8, 30)), _utc(g, FINE_SPREAD)", "inizio_s, fine_s = _utc(g, time(8, 0)), _utc(g, FINE_SPREAD)")],
+    "O61 meno di 20 sessioni: minuti contraddittori ignorati (#162)": [
+        (F, 'out.append(chiudi(Giorno(g, a, alto, basso, False, "meno di 20 sessioni precedenti"), funzioni))',
+         'out.append(Giorno(g, a, alto, basso, False, "meno di 20 sessioni precedenti"))')],
+    "O62 range oltre il tetto: minuti contraddittori ignorati (#162)": [
+        (F, 'out.append(chiudi(Giorno(g, a, alto, basso, False, "range oltre il tetto"), funzioni))',
+         'out.append(Giorno(g, a, alto, basso, False, "range oltre il tetto"))')],
+    "O63 spread delle precedenti mancante: minuti contraddittori ignorati (#162)": [
+        (F, 'out.append(chiudi(Giorno(g, a, alto, basso, False, "manca lo spread delle sessioni precedenti"), funzioni))',
+         'out.append(Giorno(g, a, alto, basso, False, "manca lo spread delle sessioni precedenti"))')],
+    "O64 range sotto i costi: minuti contraddittori ignorati (#162)": [
+        (F, 'out.append(chiudi(Giorno(g, a, alto, basso, False, "range sotto il minimo dei costi"), funzioni))',
+         'out.append(Giorno(g, a, alto, basso, False, "range sotto il minimo dei costi"))')],
+    "O65 giorno valido: minuti contraddittori ignorati (#162)": [(F, "        out.append(chiudi(giorno, funzioni))", "        out.append(giorno)")],
+    "O66 benchmark sui soli esiti noti (#162)": [(F, "    if any(x[\"r\"] is None for x in out):", "    if False:")],
 }
 
 

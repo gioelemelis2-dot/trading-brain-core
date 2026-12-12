@@ -208,7 +208,8 @@ class TestCasiLimite(unittest.TestCase):
         self.assertIsNone(O.simula(g, "acquisto", O.V_T))
         g = [x for x in O.prepara(m.bid, m.ask) if x.data == G][0]
         t0, b0, a0 = g.minuti[0]
-        g.minuti[0] = (t0, (2003.0, 2020.0, 2003.0, 2003.0), a0)                    # target toccato nel 1° minuto
+        b = (2003.0, 2020.0, 2003.0, 2003.0)                                        # target toccato nel 1° minuto
+        g.minuti[0] = (t0, b, tuple(x + 0.3 for x in b))     # #162: ASK coerente (prima: massimo ASK sotto il BID)
         self.assertNotEqual(O.simula(g, "acquisto", O.V_T)["uscita"], 2011.5 - 100)  # non conta lì
         self.assertEqual(O.simula(g, "acquisto", O.V_T)["motivo"], "target")
         self.assertGreater(O.simula(g, "acquisto", O.V_T)["entrata"], 2003.0)
@@ -219,7 +220,8 @@ class TestCasiLimite(unittest.TestCase):
         m.giornata(G, rialzo)
         g = [x for x in O.prepara(m.bid, m.ask) if x.data == G][0]
         t1, b1, a1 = g.minuti[1]
-        g.minuti[1] = (t1, (2003.0, 2020.0, 1990.0, 2003.0), a1)
+        b = (2003.0, 2020.0, 1990.0, 2003.0)
+        g.minuti[1] = (t1, b, tuple(x + 0.3 for x in b))     # #162: ASK coerente (prima: massimo ASK sotto il BID)
         self.assertEqual(O.simula(g, "acquisto", O.V_T)["motivo"], "stop")
 
 
@@ -293,7 +295,8 @@ class TestDopoLaMutazione(unittest.TestCase):
         giorni = self.mercato_con(rialzo)
         g = [x for x in giorni if x.data == G][0]
         t0, b0, a0 = g.minuti[0]
-        g.minuti[0] = (t0, (2003.0, 2020.0, 2003.0, 2003.0), a0)
+        b = (2003.0, 2020.0, 2003.0, 2003.0)
+        g.minuti[0] = (t0, b, tuple(x + 0.3 for x in b))     # #162: ASK coerente (prima: massimo ASK sotto il BID)
         t1, b1, a1 = g.minuti[1]
         g.minuti[1] = (t1, (2003.0, 2003.0, 1997.0, 1997.0), a1)
         self.assertEqual(O.simula(g, "acquisto", O.V_T)["motivo"], "stop")
@@ -373,22 +376,29 @@ class TestRiletturaGemini(unittest.TestCase):
         self.assertEqual(O.trade([g], O.V_T), [])
 
     def test_spread_negativo_minuto_non_eseguibile(self):
-        """Un minuto con ASK sotto il BID è un dato errato: non si usa per eseguire (come se mancasse) e si conta.
-        Escludere il GIORNO sarebbe uno sguardo al futuro: alle 08:45, quando si entra, il minuto delle 09:00 non si
-        conosce ancora (errore di Claude nella prima stesura di questo test)."""
+        """Un minuto con ASK sotto il BID è un dato contraddittorio. Escludere il GIORNO sarebbe uno sguardo al futuro:
+        alle 08:45, quando si entra, il minuto delle 09:00 non si conosce ancora (errore di Claude nella prima stesura
+        di questo test). Rivista per #162, D-71 (3): prima il minuto «non si usava per eseguire, come se mancasse» e si
+        contava fra gli scartati (D-64 punto 2), così uno stop su quel minuto spariva (C-05). Ora, a posizione aperta,
+        il minuto resta fra i minuti del giorno e l'esito del trade è indeterminato; il trade non si cancella."""
+        t9 = datetime(2026, 1, 7, 9, 0, tzinfo=UTC)
+
         def rompi(m):
-            t = datetime(2026, 1, 7, 9, 0, tzinfo=UTC)
-            b = m.bid[t]
-            m.ask[t] = (b[0] - 0.5, b[1], b[2] - 0.5, b[3])
+            b = m.bid[t9]
+            m.ask[t9] = (b[0] - 0.5, b[1], b[2] - 0.5, b[3])
         g = self.prepara(rialzo, modifica=rompi)[0]
         self.assertTrue(g.valido)
-        self.assertNotIn(datetime(2026, 1, 7, 9, 0, tzinfo=UTC), [x[0] for x in g.minuti])
-        self.assertEqual(g.minuti_scartati, 1)
+        self.assertIn(t9, [x[0] for x in g.minuti])
+        x = O.simula(g, "acquisto", O.V_T)
+        self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+                         (O.INDETERMINATO, None, None, t9))
 
     def test_108_estremi_ask_sotto_bid_minuto_non_eseguibile(self):
         """#108, D-64 (2): con apertura e chiusura in regola, un minimo o un massimo ASK sotto quelli BID è comunque
-        incompatibile con ASK ≥ BID istante per istante: il minuto non è eseguibile e si conta fra gli scartati. Prima
-        lo si usava: con il minimo ASK sotto il minimo BID una vendita prendeva un target falso (sonda del 02/12)."""
+        incompatibile con ASK ≥ BID istante per istante: il minuto è contraddittorio. Prima di #108 lo si usava (con il
+        minimo ASK sotto il minimo BID una vendita prendeva un target falso, sonda del 02/12); con #108 lo si scartava,
+        e uno stop su quel minuto spariva (C-05). Rivista per #162, D-71 (3): a posizione aperta l'esito è
+        indeterminato, il trade resta registrato."""
         t9 = datetime(2026, 1, 7, 9, 0, tzinfo=UTC)
         for indice, nome in ((2, "minimo"), (1, "massimo")):
             with self.subTest(estremo=nome):
@@ -398,8 +408,8 @@ class TestRiletturaGemini(unittest.TestCase):
                     m.ask[t9] = tuple(a)
                 g = self.prepara(rialzo, modifica=rompi)[0]
                 self.assertTrue(g.valido)
-                self.assertNotIn(t9, [x[0] for x in g.minuti])
-                self.assertEqual(g.minuti_scartati, 1)
+                self.assertIn(t9, [x[0] for x in g.minuti])
+                self.assertEqual([(x["motivo"], x["r"]) for x in O.trade([g], O.V_T)], [(O.INDETERMINATO, None)])
 
     def test_spread_dello_storico_dal_minuto_delle_0830_compreso(self):
         """§3, #156 (03/12, scritta DOPO il codice per il mutante O44 sopravvissuto: dichiarato): lo spread dello storico
@@ -849,7 +859,8 @@ class TestCasiScopertiGemini(unittest.TestCase):
         il target): conta lo stop, all'uscita 1998 − 0,20 = 1997,8."""
         g = self.prepara(rialzo)[0]
         t0, b0, a0 = g.minuti[0]
-        g.minuti[0] = (t0, (2003.0, 2020.0, 1997.9, 2003.0), a0)
+        b = (2003.0, 2020.0, 1997.9, 2003.0)
+        g.minuti[0] = (t0, b, tuple(x + 0.3 for x in b))     # #162: ASK coerente (prima: massimo ASK sotto il BID)
         x = O.simula(g, "acquisto", O.V_T)
         self.assertEqual(x["motivo"], "stop")
         self.assertAlmostEqual(x["uscita"], 1997.8)
@@ -874,6 +885,321 @@ class TestCasiScopertiGemini(unittest.TestCase):
         giorni = {x.data: x for x in O.prepara(m.bid, m.ask)}
         for d in (date(2026, 10, 23), lunedi):
             self.assertEqual((giorni[d].ra_alto, giorni[d].ra_basso, giorni[d].motivo), (2002.0, 1998.0, "valido"), d)
+
+
+class TestMinutoContraddittorio162(unittest.TestCase):
+    """#162 (G1-05: sonde S05a/b/c di Gemini, C-05 di Claude), D-71 (3), `piano/REGOLE-V2-GIRO1.md` §3. Un minuto con
+    BID e ASK e l'ASK sotto il BID su almeno una componente (apertura, massimo, minimo, chiusura) è contraddittorio:
+    - prima dell'ingresso, se serve al range, allo spread dello storico, al segnale o all'ingresso: disciplina della
+      lacuna, cioè nessun ordine dalla barra, ingresso non spostato, seduta non valutabile;
+    - a posizione aperta: il trade resta registrato con ingresso, once e stop, l'esito è indeterminato (nessun prezzo
+      d'uscita, nessuno stop imputato, nessuna sopravvivenza presunta);
+    - dopo un'uscita accertata: nessun effetto; ogni minuto si conta una volta sola.
+    Prima (D-64 punto 2) il minuto si saltava sempre, anche quello dello stop. Numeri a mano: acquisto con ingresso
+    ASK 2003,3 + 0,10 = 2003,4, stop 1998, target 2003,4 + 1,5 × 5,4 = 2011,5, once floor(500 / 5,67) = 88; vendita con
+    ingresso BID 1997 − 0,10 = 1996,9, stop 2002, target 1996,9 − 1,5 × 5,1 = 1989,25, once floor(500 / 5,37) = 93."""
+
+    T910 = datetime(2026, 1, 7, 9, 10, tzinfo=UTC)
+
+    @staticmethod
+    def ferma(t):
+        """Range 1998–2002 (A = 4), poi fermo a 2000: nessun segnale."""
+        if time(8, 0) <= t.time() < time(8, 30):
+            return 2000.0, 2002.0, 1998.0, 2000.0
+        return 2000.0, 2000.0, 2000.0, 2000.0
+
+    @staticmethod
+    def discesa(t):
+        """Range 1998–2002; candela 08:30–08:45 a 1997 (vendita all'apertura BID delle 08:45); poi fermo a 1997."""
+        if time(8, 0) <= t.time() < time(8, 30):
+            return 2000.0, 2002.0, 1998.0, 2000.0
+        return 1997.0, 1997.0, 1997.0, 1997.0
+
+    @staticmethod
+    def rompi(hh, mm, indici=(2,), giorno=G):
+        """Le componenti `indici` dell'ASK del minuto hh:mm (UTC = Londra a gennaio) 0,1 sotto quelle BID."""
+        def f(m):
+            t = datetime(giorno.year, giorno.month, giorno.day, hh, mm, tzinfo=UTC)
+            a = list(m.ask[t])
+            for i in indici:
+                a[i] = m.bid[t][i] - 0.1
+            m.ask[t] = tuple(a)
+        return f
+
+    def prima(self, modifica, prezzo_fn=rialzo, par=O.V_T):
+        """(Giorno di G, trade di G) con la `modifica` dei minuti; senza modifica, `rialzo` vince al target alle 10:10."""
+        m = Mercato()
+        m.storia(G)
+        m.giornata(G, prezzo_fn)
+        modifica(m)
+        giorni = O.prepara(m.bid, m.ask, par)
+        return [x for x in giorni if x.data == G][0], [x for x in O.trade(giorni, par) if x["data"] == G]
+
+    @staticmethod
+    def percorso(lato, barra, dopo):
+        """Range 1998–2002; candela 08:30–08:45 a 2003 (acquisto) o 1997 (vendita), fermo lì fino alle 09:09; alle 09:10
+        la barra BID `barra`; dalle 09:11 fermo a `dopo`."""
+        fermo = 2003.0 if lato == "acquisto" else 1997.0
+
+        def f(t):
+            hm = t.time()
+            if time(8, 0) <= hm < time(8, 30):
+                return 2000.0, 2002.0, 1998.0, 2000.0
+            if hm < time(8, 0):
+                return 2000.0, 2000.0, 2000.0, 2000.0
+            if hm < time(9, 10):
+                return fermo, fermo, fermo, fermo
+            if hm == time(9, 10):
+                return barra
+            return dopo, dopo, dopo, dopo
+        return f
+
+    def esito(self, lato, barra, dopo, rotte=(), par=O.V_T):
+        """Il trade di G; `rotte`: indici delle componenti ASK delle 09:10 portate 0,1 sotto quelle BID."""
+        g, tr = self.prima(self.rompi(9, 10, rotte), self.percorso(lato, barra, dopo), par)
+        self.assertEqual(len(tr), 1)                                   # il trade non si cancella
+        return tr[0]
+
+    # barra BID delle 09:10 (ASK = BID + 0,3) e motivo dell'uscita con dati integri
+    ACQUISTO = {"solo stop": ((2002.0, 2002.5, 1995.0, 1996.0), "stop"),
+                "solo target": ((2004.0, 2012.0, 2003.5, 2011.0), "target"),
+                "stop e target": ((2004.0, 2012.0, 1995.0, 2000.0), "stop"),
+                "nessuno dei due": ((2003.0, 2004.0, 2002.0, 2003.5), "fine sessione"),
+                "apertura oltre lo stop": ((1996.0, 1996.5, 1995.0, 1996.0), "stop")}
+    VENDITA = {"solo stop": ((1998.0, 2005.0, 1997.5, 2004.0), "stop"),
+               "solo target": ((1996.0, 1996.5, 1988.0, 1989.0), "target"),
+               "stop e target": ((1996.0, 2005.0, 1988.0, 1995.0), "stop"),
+               "nessuno dei due": ((1997.0, 1998.0, 1996.0, 1997.0), "fine sessione"),
+               "apertura oltre lo stop": ((2003.0, 2003.5, 2002.5, 2003.0), "stop")}
+    ROTTURE = (((0,), "apertura"), ((1,), "massimo"), ((2,), "minimo"), ((3,), "chiusura"),
+               ((1, 2), "massimo e minimo"))
+
+    def test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni(self):
+        """Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+        due fino alle 16:30, stop in salto). Con la barra delle 09:10 contraddittoria su qualunque componente, o su due
+        insieme: trade registrato con lo stesso ingresso, le stesse once e lo stesso stop, esito ignoto."""
+        for lato, casi, dopo, stop in (("acquisto", self.ACQUISTO, 2003.0, 1998.0),
+                                       ("vendita", self.VENDITA, 1997.0, 2002.0)):
+            for caso, (barra, motivo) in casi.items():
+                integro = self.esito(lato, barra, dopo)
+                with self.subTest(lato=lato, caso=caso, dati="integri"):
+                    self.assertEqual((integro["lato"], integro["motivo"]), (lato, motivo))
+                    self.assertIsNotNone(integro["r"])
+                for indici, nome in self.ROTTURE:
+                    with self.subTest(lato=lato, caso=caso, ask_sotto_il_bid=nome):
+                        x = self.esito(lato, barra, dopo, indici)
+                        self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+                                         (O.INDETERMINATO, None, None, self.T910))
+                        self.assertEqual((x["lato"], x["entrata"], x["once"], x["stop"]),
+                                         (lato, integro["entrata"], integro["once"], stop))
+
+    def test_c05_lo_stop_non_diventa_target_e_non_si_imputa(self):
+        """C-05 con i numeri di questo mercato: alle 09:10 il BID scende a 1995, sotto lo stop (uscita 1998 − 0,2 =
+        1997,8: 88 × (−5,6 − 0,07) / 500 = −0,99792 R); dalle 09:11 il prezzo è a 2013, oltre il target. Con un solo
+        estremo ASK sotto quello BID il minuto si saltava e il trade chiudeva al target alle 09:11 (88 × (8,1 − 0,07) /
+        500 = +1,41328 R). Il costruttore conosce l'esito vero (lo stop), il simulatore vede solo la barra
+        contraddittoria: esito ignoto, né +1,41328 né −0,99792."""
+        barra = (2002.0, 2002.5, 1995.0, 1996.0)
+        integro = self.esito("acquisto", barra, 2013.0)
+        self.assertEqual(integro["motivo"], "stop")
+        self.assertAlmostEqual(integro["r"], -0.99792, places=9)
+        for indici, nome in (((1,), "massimo"), ((2,), "minimo")):
+            with self.subTest(estremo=nome):
+                x = self.esito("acquisto", barra, 2013.0, indici)
+                self.assertEqual((x["motivo"], x["r"], x["uscita"]), (O.INDETERMINATO, None, None))
+
+    def test_prima_dell_ingresso_seduta_non_valutabile_senza_ordine(self):
+        """S05b e varianti: un minuto contraddittorio del range (08:10), dello spread dello storico (08:30, il primo
+        dalle 08:30), della chiusura della candela del segnale (08:44) o dell'ingresso (08:45): seduta non valutabile,
+        nessun trade. Prima il trade si faceva comunque (+1,41328 R), e con l'ingresso contraddittorio si entrava
+        alle 08:46: un ingresso spostato. Lo stesso per la vendita."""
+        casi = (("acquisto, range 08:10", self.rompi(8, 10), rialzo),
+                ("acquisto, spread 08:30", self.rompi(8, 30), rialzo),
+                ("acquisto, chiusura del segnale 08:44", self.rompi(8, 44, (3,)), rialzo),
+                ("acquisto, ingresso 08:45", self.rompi(8, 45, (0,)), rialzo),
+                ("vendita, chiusura del segnale 08:44", self.rompi(8, 44, (3,)), self.discesa),
+                ("vendita, ingresso 08:45", self.rompi(8, 45, (1,)), self.discesa))
+        for nome, modifica, prezzo_fn in casi:
+            with self.subTest(caso=nome):
+                g, tr = self.prima(modifica, prezzo_fn)
+                self.assertEqual((g.motivo, g.minuti, tr), (O.PRIMA_DELL_INGRESSO, None, []))
+
+    def test_s05b_picco_falso_nel_range_e_falso_segnale(self):
+        """G1-S05b: (1) un massimo BID falso alle 08:10 (2020, con il massimo ASK 2002,3 sotto) allargava il range
+        (A = 22: «range oltre il tetto»); (2) in una giornata senza segnale una chiusura BID contraddittoria alle 08:44
+        (2003, sopra il massimo del range, con la chiusura ASK 2002,5 sotto) dava un acquisto. Ora: non valutabile."""
+        def picco(m):
+            t = datetime(2026, 1, 7, 8, 10, tzinfo=UTC)
+            m.bid[t] = (2000.0, 2020.0, 1998.0, 2000.0)
+            m.ask[t] = (2000.3, 2002.3, 1998.3, 2000.3)
+
+        def chiusura(m):
+            t = datetime(2026, 1, 7, 8, 44, tzinfo=UTC)
+            m.bid[t] = (2000.0, 2003.0, 2000.0, 2003.0)
+            m.ask[t] = (2000.3, 2003.3, 2000.3, 2002.5)
+        for nome, modifica, prezzo_fn in (("picco nel range", picco, rialzo), ("falso segnale", chiusura, self.ferma)):
+            with self.subTest(caso=nome):
+                g, tr = self.prima(modifica, prezzo_fn)
+                self.assertEqual((g.motivo, tr), (O.PRIMA_DELL_INGRESSO, []))
+
+    def test_giornata_senza_segnale_con_chiusura_contraddittoria(self):
+        """Giorno valido senza segnale: la chiusura della candela 10:00–10:15 (minuto delle 10:14) è contraddittoria.
+        Se il BID vero avesse chiuso fuori dal range ci sarebbe stato un trade: non valutabile (prima: «valido», 0)."""
+        g, tr = self.prima(self.rompi(10, 14, (3,)), self.ferma)
+        self.assertEqual((g.motivo, tr), (O.PRIMA_DELL_INGRESSO, []))
+
+    def test_seduta_non_valida_con_minuto_contraddittorio_prima_dell_ingresso(self):
+        """Anche in una seduta non valida per una condizione del §3 un minuto contraddittorio del range (08:10) o dello
+        spread dello storico (08:30) rende la seduta non valutabile ed è elencato con la sua funzione: il range e lo
+        spread della seduta entrano nello storico delle successive. Senza quel minuto resta il motivo certo."""
+        def senza_storia(m):
+            for t in [t for t in m.bid if t.date() != G]:
+                del m.bid[t], m.ask[t]
+
+        def storia_senza_ask(m):
+            for t in [t for t in m.ask if t.date() != G]:
+                del m.ask[t]
+
+        def solo_range(basso, alto):
+            def f(t):
+                if time(8, 0) <= t.time() < time(8, 30):
+                    return 2000.0, alto, basso, 2000.0
+                return 2000.0, 2000.0, 2000.0, 2000.0
+            return f
+        casi = (("meno di 20 sessioni precedenti", senza_storia, rialzo, (8, 10), "range"),
+                ("range oltre il tetto", lambda m: None, solo_range(1994.0, 2006.0), (8, 30), "spread"),  # 12 > 2 × 5
+                ("manca lo spread delle sessioni precedenti", storia_senza_ask, rialzo, (8, 30), "spread"),
+                ("range sotto il minimo dei costi", lambda m: None, solo_range(1999.0, 2001.0), (8, 10), "range"))  # 2 < 2,82
+        for motivo, modifica, prezzo_fn, (hh, mm), funzione in casi:
+            with self.subTest(motivo=motivo):
+                g, tr = self.prima(modifica, prezzo_fn)
+                self.assertEqual((g.motivo, g.contraddittori, tr), (motivo, [], []))
+
+                def rotta(m, modifica=modifica, hh=hh, mm=mm):
+                    modifica(m)
+                    self.rompi(hh, mm)(m)
+                g, tr = self.prima(rotta, prezzo_fn)
+                self.assertEqual((g.motivo, [(c["minuto"].strftime("%H:%M"), c["funzioni"]) for c in g.contraddittori],
+                                  tr), (O.PRIMA_DELL_INGRESSO, [(f"{hh:02d}:{mm:02d}", [funzione])], []))
+
+    def test_controllo_minuti_non_usati_prima_dell_ingresso(self):
+        """Controllo (verde anche prima): alle 08:40 il minuto non è del range, viene dopo quello dello spread (08:30),
+        non chiude la candela (08:44) e non è l'ingresso: il trade resta al target, +1,41328 R. In una giornata senza
+        segnale un minuto delle 10:05 non chiude la candela 10:00–10:15: «valido», nessun trade."""
+        g, tr = self.prima(self.rompi(8, 40))
+        self.assertEqual((g.motivo, [x["motivo"] for x in tr]), ("valido", ["target"]))
+        self.assertAlmostEqual(tr[0]["r"], 1.41328, places=6)
+        g, tr = self.prima(self.rompi(10, 5), self.ferma)
+        self.assertEqual((g.motivo, g.lato, tr), ("valido", None, []))
+
+    def test_controllo_dopo_l_uscita_nessun_effetto(self):
+        """Controllo (verde anche prima): V-T esce al target alle 10:10, un minuto contraddittorio alle 10:30 non cambia
+        nulla; V-S esce all'apertura delle 16:30, uno alle 16:31 nemmeno (88 × (8,4 − 0,07) / 500 = 1,46608 R)."""
+        g, tr = self.prima(self.rompi(10, 30, (0,)))
+        self.assertEqual([(x["motivo"], round(x["r"], 5)) for x in tr], [("target", 1.41328)])
+        g, tr = self.prima(self.rompi(16, 31, (0,)), par=O.V_S)
+        self.assertEqual([(x["motivo"], round(x["r"], 5)) for x in tr], [("fine sessione", 1.46608)])
+
+    def test_minuto_dell_uscita_contraddittorio(self):
+        """Il minuto in cui l'uscita si accerta è contraddittorio: esito indeterminato. V-T: il target si tocca alle 10:10
+        (prima: minuto saltato, uscita al target alle 10:11). V-S: l'uscita è all'apertura delle 16:30 (prima: si usava
+        quella delle 16:31)."""
+        for par, nome, (hh, mm) in ((O.V_T, "V-T", (10, 10)), (O.V_S, "V-S", (16, 30))):
+            with self.subTest(variante=nome):
+                g, tr = self.prima(self.rompi(hh, mm, (0,)), par=par)
+                self.assertEqual([(x["motivo"], x["r"], x["uscita"]) for x in tr], [(O.INDETERMINATO, None, None)])
+
+    def test_simula_primo_minuto_contraddittorio_nessun_ordine(self):
+        """Difesa di `simula`: dalla barra contraddittoria non si genera un ordine, anche se un chiamante la mette per
+        prima fra i minuti (prima: trade dal prezzo di quella barra)."""
+        g, _ = self.prima(lambda m: None)
+        t0, b0, a0 = g.minuti[0]
+        g.minuti[0] = (t0, b0, (a0[0], a0[1], b0[2] - 0.1, a0[3]))
+        self.assertIsNone(O.simula(g, "acquisto", O.V_T))
+
+    def test_ogni_minuto_una_volta_con_componenti_e_funzioni(self):
+        """Il Giorno elenca ogni minuto contraddittorio della sessione 08:00–16:45, una volta sola, con le componenti
+        con l'ASK sotto il BID e le funzioni che lo usano prima dell'ingresso (nessuna per quelli non usati)."""
+        def tre(m):
+            for f in (self.rompi(8, 10, (1, 2)), self.rompi(8, 40), self.rompi(10, 30, (3,))):
+                f(m)
+        g, tr = self.prima(tre)
+        self.assertEqual([(c["minuto"].strftime("%H:%M"), c["componenti"], c["funzioni"]) for c in g.contraddittori],
+                         [("08:10", ["massimo", "minimo"], ["range"]), ("08:40", ["minimo"], []),
+                          ("10:30", ["chiusura"], [])])
+        self.assertEqual((g.motivo, tr), (O.PRIMA_DELL_INGRESSO, []))
+
+    def test_senza_spread_in_sessione_ogni_minuto_dalle_0830_serve_allo_spread(self):
+        """Tutti i minuti dalle 08:30 alle 16:44 contraddittori: nessuno spread in sessione (#159), quindi ognuno poteva
+        dare lo spread; 08:44 chiude anche la candela del segnale, 08:45 è anche l'ingresso. 495 minuti."""
+        def tutti(m):
+            for t in [t for t in m.ask if t.date() == G and time(8, 30) <= t.time() < time(16, 45)]:
+                m.ask[t] = tuple(x - 0.5 for x in m.bid[t])
+        g, tr = self.prima(tutti)
+        funzioni = {c["minuto"].strftime("%H:%M"): c["funzioni"] for c in g.contraddittori}
+        self.assertEqual(len(funzioni), 495)
+        self.assertEqual((funzioni["08:30"], funzioni["08:44"], funzioni["08:45"], funzioni["16:44"]),
+                         (["spread"], ["spread", "segnale"], ["spread", "ingresso"], ["spread"]))
+        self.assertEqual((g.motivo, tr), (O.PRIMA_DELL_INGRESSO, []))
+
+    def test_resoconto_conta_ogni_minuto_contraddittorio_una_volta(self):
+        """#162.4: il resoconto contava solo apertura e chiusura (0 con un solo estremo ASK sotto quello BID). Ora la
+        regola è quella di `quote_eseguibili`, una volta per minuto anche con due componenti; il conteggio è lo stesso
+        dei minuti elencati da `prepara` (qui in una seduta della storia, alle 08:10)."""
+        storia = giorni_lavorativi_prima(G, 1)[0]
+        for indici in ((2,), (1,), (1, 2)):
+            with self.subTest(componenti=indici):
+                m = Mercato()
+                m.storia(G)
+                m.giornata(G, rialzo)
+                self.rompi(8, 10, indici, giorno=storia)(m)
+                self.assertEqual(O.resoconto(m.bid, m.ask)["minuti_spread_negativo"], 1)
+                self.assertEqual(sum(len(x.contraddittori) for x in O.prepara(m.bid, m.ask)), 1)
+
+    def test_componenti_e_regola_di_quote_eseguibili(self):
+        """Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+        esattamente quando `quote_eseguibili` è falso. ASK uguale al BID: non contraddittorio."""
+        import itertools
+        b = (10.0, 12.0, 9.0, 11.0)
+        for sotto in itertools.product((False, True), repeat=4):
+            a = tuple(x - 0.5 if s else x + 0.5 for x, s in zip(b, sotto))
+            with self.subTest(sotto=sotto):
+                attese = [n for n, s in zip(("apertura", "massimo", "minimo", "chiusura"), sotto) if s]
+                self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+                self.assertEqual(O.quote_eseguibili(b, a), not attese)
+        self.assertEqual(O.componenti_contraddittorie(b, b), [])
+
+    def test_specchio_rifiuta_un_esito_indeterminato(self):
+        """Benchmark dello sviluppo (`specchio`): la strategia compra ed esce allo stop alle 09:10; la vendita speculare
+        (ingresso 2002,9, stop 2008,3, target 1994,8) resta aperta fino alle 16:30. Con un minuto contraddittorio alle
+        10:00 il suo esito è indeterminato: nessun benchmark sui soli esiti noti, errore esplicito (prima: il minuto si
+        saltava). Il lato della strategia, uscito prima del minuto, resta."""
+        barra = self.ACQUISTO["solo stop"][0]
+        for rotto in (False, True):
+            m = Mercato()
+            m.storia(G)
+            m.giornata(G, self.percorso("acquisto", barra, 1996.0))
+            if rotto:
+                self.rompi(10, 0)(m)
+            giorni = O.prepara(m.bid, m.ask, O.V_T)
+            with self.subTest(minuto_contraddittorio_alle_1000=rotto):
+                compro = O.specchio(giorni, O.V_T, lato_fisso="acquisto")
+                self.assertEqual([(x["data"], x["motivo"]) for x in compro], [(G, "stop")])
+                if rotto:
+                    with self.assertRaisesRegex(ValueError, "benchmark non calcolabile"):
+                        O.specchio(giorni, O.V_T, lato_fisso="vendita")
+                else:
+                    vendo = O.specchio(giorni, O.V_T, lato_fisso="vendita")
+                    self.assertEqual([(x["data"], x["lato"], x["motivo"]) for x in vendo],
+                                     [(G, "vendita", "fine sessione")])
+
+    def test_metriche_rifiutano_un_esito_indeterminato(self):
+        """Nessuna misura sui soli casi superstiti: con un trade a esito indeterminato le metriche si fermano con un
+        errore esplicito (prima: TypeError), invece di una media sui soli esiti noti."""
+        tr = [{"data": G, "lato": "acquisto", "r": 1.0},
+              {"data": date(2026, 1, 8), "lato": "vendita", "r": None, "motivo": "esito indeterminato"}]
+        with self.assertRaisesRegex(ValueError, "indeterminato"):
+            O.metriche(tr)
 
 
 if __name__ == "__main__":

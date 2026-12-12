@@ -2352,5 +2352,289 @@ class TestLacuneNeiDati(Percorso):
         self.assertEqual((rec["lacune"], rec["sedute_non_valutabili"]), ([], []))
 
 
+
+class TestContraddittorio162(Percorso):
+    """#162 (G1-05), D-71 (3), `piano/REGOLE-V2-GIRO1.md` §3, dal processo intero. Un minuto con BID e ASK e l'ASK sotto
+    il BID su almeno una componente è contraddittorio:
+    - prima dell'ingresso, se serve al range, allo spread dello storico, al segnale o all'ingresso, è una voce delle
+      lacune («minuto contraddittorio», lato «BID e ASK»): la seduta non è valutabile e lo storico segue #158;
+    - a posizione aperta il trade resta registrato con esito indeterminato: la seduta resta fra le impegnate con somma e
+      numero ignoti, il verdetto è «non decidibile» salvo un veto già accertato su blocchi completi, il consumo resta;
+    - il record e il rapporto elencano i trade indeterminati e i minuti contraddittori, senza prezzi (spirito di #73).
+    C-05 nel mercato sintetico (prezzi in millesimi nelle barre): ingresso ASK 1.203,3 + 0,10 = 1.203,4, stop 1.197,5,
+    floor(500 / (1.203,4 − 1.197,3 + 0,07)) = 81 once; dalle 08:46 alle 09:09 il prezzo resta a 1.203; alle 09:10 il BID
+    scende a 1.195 (uscita 1.197,5 − 0,2 = 1.197,3: 81 × (−6,1 − 0,07) / 500 = −0,99954 R); dalle 09:11 il prezzo è a
+    1.213, oltre il target 1.212,25. Prima: con un estremo ASK sotto quello BID alle 09:10 il minuto si saltava e il
+    trade chiudeva al target alle 09:11 (+1,42236 R): la verifica restava «promossa». Il costruttore conosce il prezzo
+    vero (lo stop); l'esecutore vede solo la barra contraddittoria."""
+
+    FERMO = {f"{h:02d}:{m:02d}": (M.P + 3_000, M.P + 3_000, M.P + 2_900, M.P + 3_100)
+             for h, m in [(8, x) for x in range(46, 60)] + [(9, x) for x in range(10)]}
+    C05 = {**FERMO, "09:10": (1_202_000, 1_196_000, 1_195_000, 1_202_500)}       # apertura, chiusura, minimo, massimo
+    ROTTURE = {"massimo": {"09:10": (1_202_300, 1_196_300, 1_195_300, 1_202_400)},
+               "minimo": {"09:10": (1_202_300, 1_196_300, 1_194_900, 1_202_800)}}
+    DOPO_L_USCITA = {"10:00": (M.P + 13_300, M.P + 13_300, M.P + 12_800, M.P + 13_400)}   # minimo ASK sotto il BID
+
+    def setUp(self):
+        super().setUp()
+        self.verifica = EV.sedute(INIZIO, FINE)
+
+    def ricomincia(self):
+        """Registri e cache nuovi per un sotto-caso (come in TestLacuneNeiDati, senza ripetere setUp)."""
+        self._n = getattr(self, "_n", 0) + 1
+        base = self.d / f"caso_{self._n}"
+        base.mkdir()
+        self.registro, self.riserva = base / "registro_prove.json", base / "riserva.json"
+        RV.crea(self.riserva, date(2005, 1, 1), date(2023, 10, 31), 0.05, ORA)
+        self.cache = base / "cache_copia"
+        shutil.copytree(CACHE["cache"], self.cache)
+        self.chiamate.clear()
+
+    @staticmethod
+    def sostituisci(cache, lato, g, corpo):
+        """Scrive un file diverso per il giorno `g` e aggiorna in modo COERENTE la sua riga nel registro."""
+        import csv
+        import hashlib
+        cartella = "XAUUSD" if lato == "BID" else "XAUUSD_ASK"
+        (cache / cartella / f"{g.isoformat()}.bi5").write_bytes(corpo)
+        reg = cache / f"registro_scaricamento_XAUUSD_{lato}.csv"
+        with open(reg, newline="", encoding="utf-8") as f:
+            righe = list(csv.DictReader(f))
+        for r in righe:
+            if r["giorno"] == g.isoformat():
+                r.update(esito="dati", byte=len(corpo), sha256=hashlib.sha256(corpo).hexdigest())
+        with open(reg, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=M.CAMPI)
+            w.writeheader()
+            w.writerows(righe)
+
+    def giornata(self, cache, g, bid=None, ask=None):
+        """La giornata vinta del mercato sintetico con le barre BID `bid` e ASK `ask` cambiate: {«hh:mm» di Londra:
+        (apertura, chiusura, minimo, massimo)} in millesimi; l'ASK di un minuto non dato è il BID + 0,300. Ogni barra
+        resta coerente sul proprio lato (il decodificatore rifiuta un OHLC incoerente)."""
+        from datetime import datetime, timezone
+        bid, ask = bid or {}, ask or {}
+        mezzanotte = datetime(g.year, g.month, g.day, tzinfo=timezone.utc)
+        rb, ra = [], []
+        for s, o, c, lo, hi, v in M._minuti(g, True):
+            hhmm = (mezzanotte + timedelta(seconds=s)).astimezone(M.O.LONDRA).strftime("%H:%M")
+            b = bid.get(hhmm, (o, c, lo, hi))
+            rb.append((s, *b, v))
+            ra.append((s, *ask.get(hhmm, tuple(x + M.SPREAD for x in b)), v))
+        for lato, record in (("BID", rb), ("ASK", ra)):
+            self.sostituisci(cache, lato, g, M._bi5(record))
+
+    def esito_con(self, modifiche, **k):
+        """`modifiche`: (seduta, barre BID, barre ASK); registri e cache nuovi. (risultato, record)."""
+        self.ricomincia()
+        for g, bid, ask in modifiche:
+            self.giornata(self.cache, g, bid, ask)
+        r = self.esegui(self.prepara(**k))
+        return r, RV.record_esito(self.riserva, "P1")
+
+    def eventi(self):
+        return [e["tipo"] for e in json.loads(self.riserva.read_text(encoding="utf-8"))["eventi"]]
+
+    @staticmethod
+    def righe_162(testo):
+        return [x for x in testo.splitlines() if "indeterminato" in x or "contraddittori" in x]
+
+    def test_c05_controllo_dati_integri_e_minuto_dopo_l_uscita(self):
+        """Controllo: con dati integri lo stop delle 09:10 è accertato (−0,99954 R) e la verifica resta promossa; un minuto
+        contraddittorio alle 10:00, dopo l'uscita, non cambia nulla, ma si censisce senza funzioni. Le voci già esistenti
+        erano giuste anche prima; quelle nuove del record mancavano."""
+        g = self.verifica[300]
+        r, rec = self.esito_con([(g, self.C05, self.DOPO_L_USCITA)])
+        with self.subTest(voci="esistenti"):
+            self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "promossa"))
+            coppia = [c for c in rec["coppie"] if c[0] == g.isoformat()][0]
+            self.assertAlmostEqual(coppia[1], -0.99954, places=9)
+            self.assertEqual(coppia[2], 1)
+            self.assertEqual((rec["lacune"], rec["sedute_non_valutabili"]), ([], []))
+        with self.subTest(voci="nuove"):
+            self.assertEqual(rec["trade_indeterminati"], [])
+            self.assertEqual(rec["minuti_contraddittori"], [{"giorno": g.isoformat(), "minuto": "10:00",
+                                                             "componenti": ["minimo"], "funzioni": []}])
+
+    def test_c05_a_posizione_aperta_esito_indeterminato_non_decidibile(self):
+        g = self.verifica[300]
+        for nome, ask in self.ROTTURE.items():
+            with self.subTest(estremo_ask_sotto_il_bid=nome):
+                r, rec = self.esito_con([(g, self.C05, ask)])
+                self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "non decidibile"))
+                self.assertIn([g.isoformat(), None, None], rec["coppie"])          # né +1,42236 né −0,99954
+                self.assertEqual(sum(1 for c in rec["coppie"] if c[1] is None), 1)
+                self.assertEqual((rec["lacune"], rec["sedute_non_valutabili"]), ([], []))
+                self.assertEqual(rec["trade_indeterminati"],
+                                 [{"data": g.isoformat(), "lato": "acquisto", "minuto_contraddittorio": "09:10",
+                                   "stato": "posizione aperta, esito indeterminato"}])
+                self.assertEqual(rec["minuti_contraddittori"], [{"giorno": g.isoformat(), "minuto": "09:10",
+                                                                 "componenti": [nome], "funzioni": ["posizione"]}])
+                self.assertIn("esito indeterminato", rec["causa"])
+                self.assertIsNone(rec["descrizione_h002"])                 # nessuna misura sui soli esiti noti
+                self.assertEqual(self.chiamate, ["sviluppo", "verifica"])
+                self.assertEqual(self.eventi(), ["prenotazione", "autorizzazione", "esito"])
+                s = RV.stato(self.riserva)
+                self.assertEqual([(a["id"], a["esito"]) for a in s["aperture"]], [("P1", "non decidibile")])
+                self.assertEqual(s["giorni"]["consumato"], (FINE - LETTURA).days + 1)        # il consumo resta
+                righe = self.righe_162(Path(r["rapporto"]).read_text(encoding="utf-8"))
+                attese = (f"- trade con esito indeterminato: 1 (primo {g.isoformat()} 09:10",
+                          f"- minuti contraddittori: 1 (primo {g.isoformat()} 09:10",
+                          "- criteri di H-002: non calcolati, un trade ha l'esito indeterminato")
+                self.assertEqual(len(righe), 3, righe)
+                for x, inizio in zip(righe, attese):
+                    self.assertTrue(x.startswith(inizio), x)
+                    self.assertNotRegex(x, r"\d+\.\d+")                                # nessun prezzo (#73)
+
+    def test_prima_dell_ingresso_disciplina_della_lacuna(self):
+        """Minuto contraddittorio del range (08:10, prima delle 08:45: la seduta e le 20 successive) o dell'ingresso
+        (08:45, dopo il minuto dello spread delle 08:30: solo la seduta). Prima: nessuna lacuna, il trade si faceva."""
+        g = self.verifica[300]
+        casi = (("08:10", (M.P + 300, M.P + 300, M.P - 2_600, M.P + 2_800), "range", True, 321),
+                ("08:45", (M.P + 3_300, M.P + 3_300, M.P + 2_800, M.P + 3_400), "ingresso", False, 301))
+        for hhmm, barra, funzione, prima, fino in casi:
+            with self.subTest(minuto=hhmm):
+                r, rec = self.esito_con([(g, None, {hhmm: barra})])
+                self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "non decidibile"))
+                self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": "BID e ASK",
+                                                  "causa": "minuto contraddittorio", "prima_delle_0845": prima,
+                                                  "tocca_lo_storico": prima}])
+                attese = [x.isoformat() for x in self.verifica[300:fino]]
+                self.assertEqual(rec["sedute_non_valutabili"], attese)
+                self.assertEqual([c for c in rec["coppie"] if c[1] is None], [[x, None, None] for x in attese])
+                self.assertEqual(rec["trade_indeterminati"], [])
+                self.assertEqual(rec["minuti_contraddittori"], [{"giorno": g.isoformat(), "minuto": hhmm,
+                                                                 "componenti": ["minimo"], "funzioni": [funzione]}])
+                self.assertIn("minuto contraddittorio", rec["causa"])
+
+    def test_veto_accertato_o_no_con_esiti_indeterminati(self):
+        """Un veto accertato su blocchi completi indipendenti dall'anomalia prevale (bocciata); con un esito
+        indeterminato in ogni blocco il veto non è accertato (non decidibile). Prima: 4 blocchi completi, bocciata."""
+        veto = {"soglia": 5.0, "minimo_trade": 50}
+        rotta = self.ROTTURE["minimo"]
+        r, rec = self.esito_con([(self.verifica[900], self.C05, rotta)], veto_blocchi=veto)
+        self.assertEqual((r["esito"], rec["causa"]), ("bocciata", "veto: blocchi"))
+        self.assertEqual([x["data"] for x in rec["trade_indeterminati"]], [self.verifica[900].isoformat()])
+        idx = (100, 350, 600, 850)
+        r, rec = self.esito_con([(self.verifica[i], self.C05, rotta) for i in idx], veto_blocchi=veto)
+        self.assertEqual(r["esito"], "non decidibile")
+        self.assertEqual([x["data"] for x in rec["trade_indeterminati"]], [self.verifica[i].isoformat() for i in idx])
+
+    def test_screening_fermo_su_un_esito_indeterminato_nello_sviluppo(self):
+        """Lo screening non accetta coppie ignote (`V.screening`): un trade a esito indeterminato nei dati di sviluppo
+        ferma prima del manifesto della finestra e dell'autorizzazione, senza consumo e senza tentativo. Prima: il
+        minuto si saltava e lo screening contava +1,42236 R."""
+        self.ricomincia()
+        self.cache_sv = self.d / "sviluppo_copia"
+        shutil.copytree(CACHE["sviluppo"], self.cache_sv)
+        g = EV.sedute(date(2024, 3, 1), date(2024, 3, 31))[5]
+        self.giornata(self.cache_sv, g, self.C05, self.ROTTURE["massimo"])
+        scheda = self.prepara()
+        prima = self.riserva.read_bytes()
+        with self.assertRaisesRegex(ValueError, f"screening non calcolabile: seduta {g.isoformat()}: esito indeterminato"):
+            self.esegui(scheda)
+        self.assertEqual((self.chiamate, self.riserva.read_bytes()), (["sviluppo"], prima))
+
+
+class TestCriterioContraddittorio162(unittest.TestCase):
+    """#162, D-71 (3): le voci «minuto contraddittorio» di `lacune_nei_dati` per i minuti contraddittori prima
+    dell'ingresso (funzioni da `orb_londra.prepara`), con il criterio delle lacune: prima delle 08:45 oppure fino al
+    minuto dello spread, o spread indisponibile, tocca lo storico. Il censimento del record e le coppie."""
+
+    def setUp(self):
+        self.sedute = M.sedute(date(2011, 1, 3), M.fine_per_sedute(date(2011, 1, 3), 60))
+        self.k = self.sedute[30]
+        self.par = EV.VARIANTI["V-T"]
+
+    @staticmethod
+    def rompi(ask, bid, g, hhmm, indice=2):
+        """La componente `indice` dell'ASK del minuto «hh:mm» di Londra sotto quella BID."""
+        from datetime import time as ora_
+        t = M.O._utc(g, ora_(*map(int, hhmm.split(":"))))
+        a = list(ask[t])
+        a[indice] = bid[t][indice] - 0.0001
+        ask[t] = tuple(a)
+        return t
+
+    def esito(self, rotti, fermi_dalle_0830=0, tutti_non_eseguibili=False):
+        bid, ask, reg = TestConfineDelloStorico.dati(self, self.sedute, self.k, fermi_dalle_0830, (),
+                                                     tutti_non_eseguibili)
+        for hhmm in rotti:
+            self.rompi(ask, bid, self.k, hhmm)
+        contr = EV.contraddittori_prima_dell_ingresso(EV.O.prepara(bid, ask, self.par))
+        lac = EV.lacune_nei_dati(bid, ask, self.sedute, reg, contr)
+        return lac, EV.non_valutabili(lac, self.sedute, self.sedute, 20)
+
+    def test_criterio_prima_delle_0845_o_fino_al_minuto_dello_spread(self):
+        k, s = self.k, self.sedute
+        casi = (("range 08:10", ["08:10"], 0, (True, True), s[30:51]),
+                ("chiusura della candela del segnale 08:44", ["08:44"], 0, (True, True), s[30:51]),
+                ("ingresso 08:45, spread delle 08:30", ["08:45"], 0, (False, False), [k]),
+                ("spread 08:45, con 08:30–08:44 senza scambi", ["08:45"], 15, (False, True), s[30:51]),
+                ("due minuti: conta il primo", ["08:45", "08:44"], 0, (True, True), s[30:51]))
+        for nome, rotti, fermi, (prima, tocca), nv in casi:
+            with self.subTest(caso=nome):
+                lac, out = self.esito(rotti, fermi)
+                self.assertEqual(lac, [{"giorno": k.isoformat(), "lato": "BID e ASK", "causa": "minuto contraddittorio",
+                                        "prima_delle_0845": prima, "tocca_lo_storico": tocca}])
+                self.assertEqual(out, nv)
+
+    def test_controllo_minuti_non_usati_prima_dell_ingresso(self):
+        """Controllo: 08:40 (dopo il minuto dello spread, fuori dal range, non chiude una candela, non è l'ingresso) e
+        10:00 (dopo l'uscita al target delle 08:46): nessuna voce."""
+        for rotti in (["08:40"], ["10:00"]):
+            with self.subTest(minuti=rotti):
+                self.assertEqual(self.esito(rotti), ([], []))
+
+    def test_senza_spread_in_sessione_due_voci(self):
+        """Ogni minuto dalle 08:30 alle 16:44 contraddittorio: «spread indisponibile» (#159) e «minuto contraddittorio»
+        (dalle 08:30 ognuno poteva dare lo spread; il primo, alle 08:30, è prima delle 08:45); la seduta e le 20
+        successive. Errore di Claude nella prima stesura: attendevo «prima_delle_0845» falso. Con 08:30–08:44 senza
+        scambi su entrambi i lati il primo è alle 08:45: tocca lo storico perché lo spread manca."""
+        for fermi, prima in ((0, True), (15, False)):
+            with self.subTest(fermi_dalle_0830=fermi):
+                lac, nv = self.esito([], fermi, tutti_non_eseguibili=True)
+                self.assertEqual([(x["causa"], x["prima_delle_0845"], x["tocca_lo_storico"]) for x in lac],
+                                 [("spread indisponibile", False, True), ("minuto contraddittorio", prima, True)])
+                self.assertEqual(nv, self.sedute[30:51])
+
+    def test_censimento_nelle_sedute_del_calendario(self):
+        """Ogni minuto contraddittorio delle sedute del calendario nella sessione 08:00–16:45, una volta, con componenti e
+        funzioni: anche in una seduta non ammessa allo storico (23 minuti del range) e nel minuto che rende indeterminato
+        un trade («posizione»); non alle 07:59 né alle 16:45."""
+        from datetime import time as ora_
+        k, j, m = self.k, self.sedute[40], self.sedute[35]
+        bid, ask, _ = TestConfineDelloStorico.dati(self, self.sedute, k)
+        for minuto in range(1, 8):                                        # j: 23 minuti del range, non ammessa
+            t = M.O._utc(j, ora_(8, minuto))
+            del bid[t], ask[t]
+        for hhmm in ("07:59", "16:45"):                                    # fuori dalla sessione
+            t = M.O._utc(k, ora_(*map(int, hhmm.split(":"))))
+            bid[t], ask[t] = (1201.0, 1201.0, 1201.0, 1201.0), (1200.9, 1200.9, 1200.9, 1200.9)
+        self.rompi(ask, bid, k, "08:10")
+        self.rompi(ask, bid, k, "10:00", 1)
+        self.rompi(ask, bid, j, "09:00", 0)
+        t_m = self.rompi(ask, bid, m, "08:46")                             # la posizione è aperta: target alle 08:46
+        giorni = EV.O.prepara(bid, ask, self.par)
+        tr = EV.O.trade(giorni, self.par)
+        indeterminati = [x for x in tr if x["r"] is None]
+        self.assertEqual([(x["data"], x["minuto_contraddittorio"]) for x in indeterminati], [(m, t_m)])
+        self.assertEqual(EV.minuti_contraddittori(bid, ask, self.sedute, giorni, indeterminati),
+                         [{"giorno": k.isoformat(), "minuto": "08:10", "componenti": ["minimo"], "funzioni": ["range"]},
+                          {"giorno": k.isoformat(), "minuto": "10:00", "componenti": ["massimo"], "funzioni": []},
+                          {"giorno": m.isoformat(), "minuto": "08:46", "componenti": ["minimo"],
+                           "funzioni": ["posizione"]},
+                          {"giorno": j.isoformat(), "minuto": "09:00", "componenti": ["apertura"], "funzioni": []}])
+
+    def test_coppie_rifiutano_un_esito_indeterminato(self):
+        """Nessuna somma sui soli esiti noti: una seduta con un trade a esito indeterminato non ha coppia (prima:
+        TypeError); un trade fuori dalle sedute chieste non conta."""
+        g = date(2011, 1, 4)
+        tr = [{"data": g, "lato": "acquisto", "r": None, "motivo": EV.O.INDETERMINATO}]
+        with self.assertRaisesRegex(ValueError, f"seduta {g.isoformat()}: esito indeterminato"):
+            EV.coppie(tr, [g])
+        self.assertEqual(EV.coppie(tr, [date(2011, 1, 5)]), [(0, 0)])
+
+
 if __name__ == "__main__":
     unittest.main()

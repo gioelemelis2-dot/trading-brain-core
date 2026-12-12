@@ -4,11 +4,13 @@ Esegue SOLO le regole scritte in brain/laboratorio/ipotesi/H-002-ORB-v3.md (v3.1
 Prezzi: minuti BID e ASK di Dukascopy (float). Segnali e range sui BID; esecuzioni dal lato giusto:
 - acquisto: entra all'ASK, stop quando il BID tocca RA basso, target e uscita al BID;
 - vendita: entra al BID, stop quando l'ASK tocca RA alto, target e uscita all'ASK.
-Un minuto è eseguibile solo se esistono sia il BID sia l'ASK.
+Un minuto è eseguibile solo se esistono sia il BID sia l'ASK, con l'ASK non sotto il BID (#108). Un minuto con BID e
+ASK e l'ASK sotto il BID è contraddittorio (#162, D-71 (3)): prima dell'ingresso rende la seduta non valutabile, a
+posizione aperta rende l'esito indeterminato.
 
 Non apre dati da solo e non sceglie periodi: riceve i minuti dal chiamante, che deve rispettare DA-26.
 """
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime, time, timedelta, timezone
 from math import sqrt
 from statistics import mean, median, stdev
@@ -122,6 +124,17 @@ def quote_eseguibili(b: Quota, a: Quota) -> bool:
     return all(x >= y for x, y in zip(a, b))
 
 
+COMPONENTI = ("apertura", "massimo", "minimo", "chiusura")
+PRIMA_DELL_INGRESSO = "minuto contraddittorio prima dell'ingresso"
+INDETERMINATO = "esito indeterminato: minuto contraddittorio a posizione aperta"
+
+
+def componenti_contraddittorie(b: Quota, a: Quota) -> List[str]:
+    """#162, D-71 (3): le componenti con l'ASK sotto il BID. Il minuto (con BID e ASK) è contraddittorio se ce n'è
+    almeno una, cioè esattamente quando `quote_eseguibili` è falso; si conta una volta sola, con le sue componenti."""
+    return [n for n, x, y in zip(COMPONENTI, a, b) if x < y]
+
+
 FINE_SPREAD = time(16, 45)                                     # D-71 (2), #159: spread solo in [08:30, 16:45)
 
 
@@ -157,13 +170,21 @@ class Giorno:
     valido: bool                      # tutte le condizioni del §3, filtro dell'ampiezza compreso
     motivo: str
     lato: Optional[str] = None        # "acquisto" / "vendita" / None
-    minuti: Optional[list] = None     # minuti eseguibili dall'ingresso al primo minuto ≥ fine sessione (se entro 15')
-    minuti_scartati: int = 0          # minuti con ASK sotto il BID (dato errato): non eseguibili
+    minuti: Optional[list] = None     # minuti con BID e ASK dall'ingresso al primo minuto ≥ fine sessione (se entro 15')
+    # #162: i minuti contraddittori della sessione, {"minuto", "componenti", "funzioni"}; funzioni prima dell'ingresso
+    # fra "range", "spread" (dello storico), "segnale" e "ingresso"
+    contraddittori: list = field(default_factory=list)
 
 
 def prepara(bid: Dict[datetime, Quota], ask: Dict[datetime, Quota], par: Parametri = V_T) -> List[Giorno]:
-    """Un Giorno per ogni data di Londra con almeno un minuto BID nella sessione. Usa SOLO dati fino al momento di
-    ogni decisione: mediana delle sessioni PRECEDENTI, segnale su candele complete, ingresso al minuto dopo."""
+    """Un Giorno per ogni data di Londra ammessa allo storico. Usa SOLO dati fino al momento di ogni decisione:
+    mediana delle sessioni PRECEDENTI, segnale su candele complete, ingresso al minuto dopo.
+    #162, D-71 (3): ogni minuto contraddittorio dalle 08:00 alla fine della sessione più l'attesa (16:45) è elencato
+    nel Giorno con le componenti e le funzioni che lo usano prima dell'ingresso: range, spread dello storico (fino al
+    minuto dello spread, o ogni minuto della sua finestra se manca), chiusura di una candela esaminata per il segnale,
+    ingresso. Con almeno una funzione la seduta non è valutabile (`PRIMA_DELL_INGRESSO`): nessun ordine dalla barra e
+    nessun ingresso spostato al minuto dopo. A posizione aperta il minuto resta fra i minuti del giorno: decide
+    `simula`. Ogni funzione si decide con dati noti in quel momento (lo spread è prima dell'ingresso)."""
     per_data: Dict[date, list] = {}
     for t in sorted(bid):
         per_data.setdefault(t.astimezone(LONDRA).date(), []).append(t)
@@ -172,8 +193,12 @@ def prepara(bid: Dict[datetime, Quota], ask: Dict[datetime, Quota], par: Paramet
     out = []
     ask_t = set(ask)
 
-    def eseguibile(t):
-        return t in ask_t and quote_eseguibili(bid[t], ask[t])
+    def chiudi(giorno, funzioni):
+        giorno.contraddittori = [{"minuto": t, "componenti": componenti_contraddittorie(bid[t], ask[t]),
+                                  "funzioni": funzioni[t]} for t in sorted(funzioni)]
+        if any(funzioni.values()):                  # #162: disciplina della lacuna, nessun ordine dalla barra
+            giorno.valido, giorno.motivo, giorno.minuti = False, PRIMA_DELL_INGRESSO, None
+        return giorno
     for g in sorted(per_data):
         if not ammessa_allo_storico(g, per_data[g], par):         # #158: la stessa regola delle dipendenze
             continue
@@ -187,18 +212,27 @@ def prepara(bid: Dict[datetime, Quota], ask: Dict[datetime, Quota], par: Paramet
         storico_a.append(a)                                     # mediane: solo le sessioni PRECEDENTI
         t_spread = minuto_dello_spread(g, per_data[g], bid, ask)  # §3: dalle 08:30, qualunque sia il range
         storico_spread.append((ask[t_spread][0] - bid[t_spread][0]) if t_spread else None)
+        inizio_c, fine_c = _utc(g, time(8, 0)), fine + par.attesa_max     # #162: i minuti contraddittori
+        funzioni = {t: [] for t in per_data[g] if inizio_c <= t < fine_c and t in ask_t
+                    and not quote_eseguibili(bid[t], ask[t])}
+        inizio_s, fine_s = _utc(g, time(8, 30)), _utc(g, FINE_SPREAD)      # la finestra dello spread (#159)
+        for t, f in funzioni.items():
+            if t in or_t:
+                f.append("range")
+            if inizio_s <= t < fine_s and (t_spread is None or t < t_spread):   # poteva dare lo spread
+                f.append("spread")
         if rif is None:
-            out.append(Giorno(g, a, alto, basso, False, "meno di 20 sessioni precedenti"))
+            out.append(chiudi(Giorno(g, a, alto, basso, False, "meno di 20 sessioni precedenti"), funzioni))
             continue
         if a > par.tetto * rif:
-            out.append(Giorno(g, a, alto, basso, False, "range oltre il tetto"))
+            out.append(chiudi(Giorno(g, a, alto, basso, False, "range oltre il tetto"), funzioni))
             continue
         if len(spread_prec) < par.spread_min:
-            out.append(Giorno(g, a, alto, basso, False, "manca lo spread delle sessioni precedenti"))
+            out.append(chiudi(Giorno(g, a, alto, basso, False, "manca lo spread delle sessioni precedenti"), funzioni))
             continue
         costo = median(spread_prec) + par.commissione + par.slip_ingresso + par.slip_uscita
         if a < par.molt_costi * costo:
-            out.append(Giorno(g, a, alto, basso, False, "range sotto il minimo dei costi"))
+            out.append(chiudi(Giorno(g, a, alto, basso, False, "range sotto il minimo dei costi"), funzioni))
             continue
         giorno = Giorno(g, a, alto, basso, True, "valido")
         # candele BID da 15 minuti allineate in UTC, aperte fra la fine del range e l'ultimo segnale
@@ -208,36 +242,44 @@ def prepara(bid: Dict[datetime, Quota], ask: Dict[datetime, Quota], par: Paramet
         while t_candela <= ultimo:
             dentro = [t for t in per_data[g] if t_candela <= t < t_candela + timedelta(minutes=15)]
             if dentro:
+                if dentro[-1] in funzioni:                      # #162: la chiusura della candela decide il segnale
+                    funzioni[dentro[-1]].append("segnale")
                 chiusura = bid[dentro[-1]][3]
                 lato = "acquisto" if chiusura > alto else "vendita" if chiusura < basso else None
                 if lato:
                     giorno.lato = lato
                     fine_candela = t_candela + timedelta(minutes=15)
                     dopo_segnale = [t for t in per_data[g] if t >= fine_candela]
-                    giorno.minuti_scartati = sum(1 for t in dopo_segnale if t in ask_t and not eseguibile(t))
-                    eseguibili = [t for t in dopo_segnale if eseguibile(t)]
-                    sessione = [t for t in eseguibili if t < fine]
-                    dopo = [t for t in eseguibili if fine <= t < fine + par.attesa_max][:1]
+                    quotati = [t for t in dopo_segnale if t in ask_t]     # #162: i contraddittori non si saltano
+                    sessione = [t for t in quotati if t < fine]
+                    dopo = [t for t in quotati if fine <= t < fine + par.attesa_max][:1]
                     if not sessione:
                         giorno.motivo = "nessun minuto eseguibile dopo il segnale"
                     elif sessione[0] >= fine_candela + par.attesa_max:
                         giorno.motivo = "ingresso oltre la candela successiva"
                     else:
+                        if sessione[0] in funzioni:
+                            funzioni[sessione[0]].append("ingresso")
                         giorno.minuti = [(t, bid[t], ask[t]) for t in sessione + dopo]
                     break
             t_candela += timedelta(minutes=15)
-        out.append(giorno)
+        out.append(chiudi(giorno, funzioni))
     return out
 
 
 def simula(giorno: Giorno, lato: str, par: Parametri, stop_livello: Optional[float] = None) -> Optional[dict]:
     """Un trade nella direzione `lato` dal primo minuto di `giorno.minuti`. Lo stop predefinito è il lato opposto del
     range; per i benchmark e il confronto casuale si passa `stop_livello` (stessa distanza, dalla parte giusta).
-    Restituisce None se il trade non si fa (prezzo già oltre lo stop, rischio < 0,25 A)."""
+    Restituisce None se il trade non si fa (prezzo già oltre lo stop, rischio < 0,25 A, primo minuto contraddittorio).
+    #162, D-71 (3): un minuto contraddittorio a posizione aperta, prima di un'uscita accertata, rende l'esito
+    indeterminato: il trade resta con ingresso, stop, rischio e once, senza prezzo d'uscita e senza R
+    (`motivo` = `INDETERMINATO`, `minuto_contraddittorio`); non si presume che la posizione sia sopravvissuta."""
     if not giorno.minuti:
         return None
     fine = _utc(giorno.data, par.fine_sessione)
     t0, b0, a0 = giorno.minuti[0]
+    if not quote_eseguibili(b0, a0):                                     # #162: nessun ordine dalla barra
+        return None
     su = lato == "acquisto"
     if su:
         stop = giorno.ra_basso if stop_livello is None else stop_livello
@@ -256,6 +298,9 @@ def simula(giorno: Giorno, lato: str, par: Parametri, stop_livello: Optional[flo
                                                 entrata - par.target_r * rischio)
     uscita, motivo = None, None
     for k, (t, b, a) in enumerate(giorno.minuti):
+        if not quote_eseguibili(b, a):                                   # #162: l'esito dipende da questo minuto
+            motivo, t_contraddittorio = INDETERMINATO, t
+            break
         if t >= fine:                                                    # fine sessione: apertura del minuto
             uscita = (b[0] - par.slip_uscita - par.stress) if su else (a[0] + par.slip_uscita + par.stress)
             motivo = "fine sessione"
@@ -270,17 +315,20 @@ def simula(giorno: Giorno, lato: str, par: Parametri, stop_livello: Optional[flo
             if (b[1] >= target) if su else (a[2] <= target):
                 uscita, motivo = target, "target"
                 break
-    if uscita is None:                         # nessuna quotazione fra le 16:30 e le 16:45: ultima chiusura nota
+    if motivo is None:                         # nessuna quotazione fra le 16:30 e le 16:45: ultima chiusura nota
         t, b, a = giorno.minuti[-1]
         uscita = (b[3] - par.slip_uscita - par.stress) if su else (a[3] + par.slip_uscita + par.stress)
         motivo = "fine sessione senza quotazioni"
-    per_oncia = (uscita - entrata) if su else (entrata - uscita)
     perdita_allo_stop = (entrata - (stop - par.slip_uscita - par.stress)) if su else \
         ((stop + par.slip_uscita + par.stress) - entrata)
     # aritmetica esatta ai milionesimi di USD: in float 10,00 può valere 10,000000000000064 e togliere un'oncia
     once = round(par.rischio_usd * MICRO) // round((perdita_allo_stop + par.commissione) * MICRO)
     if once < 1:
         return None
+    if motivo == INDETERMINATO:
+        return {"data": giorno.data, "lato": lato, "entrata": entrata, "uscita": None, "motivo": motivo,
+                "once": once, "r": None, "stop": stop, "rischio": rischio, "minuto_contraddittorio": t_contraddittorio}
+    per_oncia = (uscita - entrata) if su else (entrata - uscita)
     netto = once * (per_oncia - par.commissione)
     return {"data": giorno.data, "lato": lato, "entrata": entrata, "uscita": uscita, "motivo": motivo,
             "once": once, "r": netto / par.rischio_usd}
@@ -300,7 +348,8 @@ def trade(giorni: List[Giorno], par: Parametri) -> List[dict]:
 def specchio(giorni: List[Giorno], par: Parametri, lato_fisso: Optional[str] = None,
              lati: Optional[Dict[date, str]] = None) -> List[dict]:
     """Benchmark: stessi giorni e orari d'ingresso della strategia, direzione fissa (`lato_fisso`) o data per giorno
-    (`lati`), stop alla STESSA distanza della strategia ma dalla parte giusta."""
+    (`lati`), stop alla STESSA distanza della strategia ma dalla parte giusta. #162, D-71 (3): con un esito
+    indeterminato (minuto contraddittorio a posizione aperta) si ferma con un errore esplicito, come `metriche`."""
     if lato_fisso is None and lati is None:
         raise ValueError("serve una direzione fissa o una direzione per ogni giorno")
     out = []
@@ -322,12 +371,18 @@ def specchio(giorni: List[Giorno], par: Parametri, lato_fisso: Optional[str] = N
         r = simula(replace(g, a=0.0), lato, par, stop_livello=stop)            # a=0: niente filtro sul rischio
         if r:
             out.append(r)
+    if any(x["r"] is None for x in out):                # #162, D-71 (3): nessun benchmark sui soli esiti noti
+        raise ValueError("benchmark non calcolabile: un trade ha l'esito indeterminato (minuto contraddittorio a "
+                         "posizione aperta)")
     return out
 
 
 def metriche(tr: List[dict]) -> dict:
     if not tr:
         return {"n": 0}
+    if any(x["r"] is None for x in tr):                        # #162, D-71 (3): nessuna misura sui soli esiti noti
+        raise ValueError("metriche non calcolabili: un trade ha l'esito indeterminato (minuto contraddittorio a "
+                         "posizione aperta)")
     rs = [x["r"] for x in tr]
     cum = picco = dd = 0.0
     serie = peggiore = 0
@@ -360,8 +415,9 @@ def somma_ultimi_anni(tr: List[dict], anni: int) -> float:
 
 
 def resoconto(bid: Dict[datetime, Quota], ask: Dict[datetime, Quota], par: Parametri = V_T) -> dict:
-    """Conteggi per il rapporto: giorni per motivo (anche quelli che non arrivano a prepara) e minuti con spread
-    negativo in tutte le sessioni di base, dalle 08:00 alle 16:45 di Londra."""
+    """Conteggi per il rapporto: giorni per motivo (anche quelli che non arrivano a prepara) e minuti contraddittori
+    (BID e ASK, con l'ASK sotto il BID su almeno una componente: #162.4, la regola di `quote_eseguibili`, una volta per
+    minuto) in tutte le sessioni di base, dalle 08:00 alle 16:45 di Londra. Chiave storica: `minuti_spread_negativo`."""
     giorni = prepara(bid, ask, par)
     per_motivo: Dict[str, int] = {}
     for g in giorni:
@@ -375,7 +431,7 @@ def resoconto(bid: Dict[datetime, Quota], ask: Dict[datetime, Quota], par: Param
         if d in base:
             inizio, fine = _utc(d, time(8, 0)), _utc(d, par.fine_sessione) + par.attesa_max
             negativi += sum(1 for t in ts if inizio <= t < fine and t in ask
-                            and not (ask[t][0] >= bid[t][0] and ask[t][3] >= bid[t][3]))
+                            and not quote_eseguibili(bid[t], ask[t]))
         elif d.weekday() >= 5 or d in esclusi(d.year):
             per_motivo["fine settimana o festivo"] = per_motivo.get("fine settimana o festivo", 0) + 1
         else:
