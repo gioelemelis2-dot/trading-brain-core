@@ -96,6 +96,34 @@ def tieni_esclusiva(riserva):
     return pr
 
 
+# #160, #161 (D-71, DGS-36 §2, DGS-28 Q2): i testi del fermo copiati dai pareri, con l'apostrofo semplice degli altri
+# messaggi del lanciatore; segue la causa. Il testo per l'autorizzazione di questa esecuzione fermata prima della
+# lettura è composto da frasi di DGS-28 e DGS-36 (proposta di Claude, da confermare)
+RIFIUTO = "RIFIUTATA prima dell'autorizzazione o della lettura: "
+NON_VERIFICABILE = ("Stato dell'autorizzazione non verificabile. Verifica sospesa. Riconciliare i registri prima di "
+                    "riprendere. Causa: ")
+RIPRESA = ("Ripresa interrotta. La prenotazione era già autorizzata. Questa esecuzione si è fermata prima della "
+           "lettura. Una lettura precedente resta possibile. Conservare la ricevuta e verificare lo stato prima di "
+           "riprendere. Causa: ")
+DGS28 = ("Verifica interrotta dopo l'autorizzazione. La finestra potrebbe essere già stata letta. Nessun nuovo "
+         "tentativo è stato avviato. Conservare la ricevuta e identificare la causa prima di rilanciare. Causa: ")
+NON_LETTA = ("Verifica interrotta dopo l'autorizzazione. Questa esecuzione si è fermata prima della lettura. Nessun "
+             "nuovo tentativo è stato avviato. Conservare la ricevuta e identificare la causa prima di rilanciare. "
+             "Causa: ")
+ESITO = "ESITO REGISTRATO, rapporto non consegnato: "
+SEGUITO_ESITO = (". Riparare la causa e rilanciare lo stesso comando: i registri si riconciliano e il rapporto si "
+                 "rigenera dal record, senza leggere i dati")
+
+
+def collega_o_copia(a, b):
+    """Copia veloce di una cache sintetica: collegamento fisico, o copia se il collegamento non si può fare."""
+    import os
+    try:
+        os.link(a, b)
+    except OSError:
+        shutil.copy2(a, b)
+
+
 class Percorso(unittest.TestCase):
     """Cache sintetiche comuni; registri nuovi per ogni prova."""
 
@@ -1498,6 +1526,251 @@ class TestAvvioVerifica(unittest.TestCase):
         self.assertEqual((registro.read_bytes(), riserva.read_bytes()), prima)
         self.assertEqual((r.stdout, rapporto.exists()), ("", False))
 
+    # #160, #161 (D-71, DGS-36 §2): fermi e riprese dal processo vero, con l'ancora e il controllo dell'ambiente accesi
+    def copia_cache(self, nome):
+        cache = Path(self._t.name + f"-cache-{nome}")
+        self.addCleanup(shutil.rmtree, cache, True)
+        shutil.copytree(CACHE["cache"], cache, copy_function=collega_o_copia)
+        return cache
+
+    def cache_con_cartella(self, nome, lato, giorno):
+        """Una cartella al posto del .bi5 di `giorno` (come C-03): il manifesto passa, perché i registri dello
+        scaricamento sono intatti; l'apertura del file, dopo l'autorizzazione, no."""
+        cache = self.copia_cache(nome)
+        f = cache / lato / f"{giorno.isoformat()}.bi5"
+        self.assertTrue(f.is_file())
+        f.unlink()                                                        # è un collegamento: l'originale resta
+        f.mkdir()
+        return cache, f
+
+    def ripristina(self, f):
+        f.rmdir()
+        collega_o_copia(CACHE["cache"] / f.parent.name / f.name, f)
+
+    def cache_senza_riga(self, nome, giorno):
+        """Anomalia del manifesto (come C-04): la riga ASK di `giorno` tolta dal registro dello scaricamento."""
+        cache = self.copia_cache(nome)
+        reg = cache / "registro_scaricamento_XAUUSD_ASK.csv"
+        righe = reg.read_text(encoding="utf-8").splitlines(keepends=True)
+        reg.unlink()
+        reg.write_text("".join(x for x in righe if f",{giorno.isoformat()}," not in x), encoding="utf-8")
+        return cache
+
+    def pubblica(self, messaggio):
+        import subprocess
+        g = ["git", "-C", str(self.dir), "-c", "user.name=t", "-c", "user.email=t@invalid"]
+        subprocess.run(g + ["add", "-A"], check=True)
+        subprocess.run(g + ["commit", "-q", "-m", messaggio], check=True)
+        subprocess.run(g + ["push", "-q"], check=True, capture_output=True)
+
+    def autorizzata_senza_esito(self, registro, riserva, rapporto):
+        """Gli eventi già avvenuti restano, senza esito né nuovo tentativo: una prenotazione, una autorizzazione
+        (j = 1), il consumo intero, la voce «verifica» nel registro delle prove, nessun rapporto."""
+        p = RV.prenotazione(riserva, "P1")
+        self.assertEqual((p["stato"], p["esito"], p["autorizzazione"]["j"]), ("autorizzato", None, 1))
+        self.assertEqual([e["tipo"] for e in json.loads(riserva.read_text(encoding="utf-8"))["eventi"]],
+                         ["prenotazione", "autorizzazione"])
+        self.assertEqual(RV.stato(riserva)["giorni"]["consumato"], (FINE - LETTURA).days + 1)
+        self.assertEqual([e["ruolo"] for e in S.leggi(registro)["esecuzioni"]], ["sviluppo", "verifica"])
+        self.assertFalse(rapporto.exists())
+
+    def ripresa_completata(self, r, registro, riserva, rapporto):
+        """Ripresa dalla stessa autorizzazione: codice 0, «promossa», j = 1, un solo esito, rapporto dal record."""
+        self.assertEqual(r.returncode, 0, r.stderr[-600:])
+        uscita = json.loads(r.stdout)
+        self.assertEqual((uscita["esito_tecnico"], uscita["esito"]), ("completata", "promossa"))
+        self.assertEqual([(a["id"], a["j"], a["esito"]) for a in RV.stato(riserva)["aperture"]],
+                         [("P1", 1, "promossa")])
+        self.assertEqual([e["tipo"] for e in json.loads(riserva.read_text(encoding="utf-8"))["eventi"]],
+                         ["prenotazione", "autorizzazione", "esito"])
+        self.assertEqual([e["ruolo"] for e in S.leggi(registro)["esecuzioni"]], ["sviluppo", "verifica", "esito"])
+        self.assertEqual(rapporto.read_bytes(), EV.rapporto_da_record(RV.record_esito(riserva, "P1")).encode("utf-8"))
+
+    def test_160_guasto_all_apertura_poi_ripresa_dal_processo(self):
+        # #160: guasto dell'ambiente all'apertura del primo file della finestra (BID del primo giorno), dopo
+        # l'autorizzazione. Codice 2, testo di DGS-28 e causa, nessun esito, eventi conservati; ripristinato il file,
+        # lo stesso comando riprende dalla stessa autorizzazione. Prima: codice 1 con traceback
+        registro, riserva = self.repository_git_con_prenotazione()
+        primo = M.sedute(LETTURA, FINE)[0]
+        self.assertEqual(primo, LETTURA)
+        cache, f = self.cache_con_cartella("apertura", "XAUUSD", primo)
+        rapporto = self.dir / "r.txt"
+        r = self.avvia(*self.argomenti_validi(rapporto, cache))
+        self.assertEqual((r.returncode, r.stdout), (2, ""), r.stderr[-600:])
+        self.assertEqual(r.stderr, f"{DGS28}[Errno 21] Is a directory: '{f}'\n")
+        self.autorizzata_senza_esito(registro, riserva, rapporto)
+        self.pubblica("stato dopo il guasto")
+        self.ripristina(f)
+        self.ripresa_completata(self.avvia(*self.argomenti_validi(rapporto, cache)), registro, riserva, rapporto)
+
+    def test_160_guasto_durante_la_lettura_anche_persistente_poi_ripresa_dal_processo(self):
+        # #160: guasto a metà lettura (ASK dell'undicesima seduta valutata, come C-03). Con il guasto ancora presente
+        # lo stesso comando si ferma di nuovo allo stesso modo, senza seconda autorizzazione (DGS-36 §4: provare anche
+        # il guasto persistente); ripristinato il file, completa. Prima: codice 1 con traceback
+        registro, riserva = self.repository_git_con_prenotazione()
+        cache, f = self.cache_con_cartella("lettura", "XAUUSD_ASK", M.sedute(INIZIO, FINE)[10])
+        rapporto = self.dir / "r.txt"
+        for volta in ("prima", "guasto persistente"):
+            r = self.avvia(*self.argomenti_validi(rapporto, cache))
+            self.assertEqual((r.returncode, r.stdout), (2, ""), (volta, r.stderr[-600:]))
+            self.assertEqual(r.stderr, f"{DGS28}[Errno 21] Is a directory: '{f}'\n", volta)
+            self.autorizzata_senza_esito(registro, riserva, rapporto)
+            if volta == "prima":
+                self.pubblica("stato dopo il guasto")
+        self.ripristina(f)
+        self.ripresa_completata(self.avvia(*self.argomenti_validi(rapporto, cache)), registro, riserva, rapporto)
+
+    def test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_processo(self):
+        # #161 (C-04, G1-S06a): ripresa di una prenotazione già autorizzata che si ferma prima della lettura per
+        # un'anomalia del manifesto. Testo di DGS-36 per la ripresa interrotta, registri invariati (nessun tentativo
+        # dopo l'autorizzazione); con la cache pulita completa. Prima: «RIFIUTATA prima dell'autorizzazione…»
+        registro, riserva = self.repository_git_con_prenotazione()
+        cache, f = self.cache_con_cartella("apertura", "XAUUSD", LETTURA)
+        rapporto = self.dir / "r.txt"
+        self.assertEqual(self.avvia(*self.argomenti_validi(rapporto, cache)).returncode, 2)
+        self.pubblica("stato dopo il guasto")
+        prima = (registro.read_bytes(), riserva.read_bytes())
+        anomala = self.cache_senza_riga("anomalia", M.sedute(INIZIO, FINE)[10])
+        r = self.avvia(*self.argomenti_validi(rapporto, anomala))
+        self.assertEqual((r.returncode, r.stdout), (2, ""), r.stderr[-600:])
+        self.assertTrue(r.stderr.startswith(RIPRESA + "manifesto con anomalie: "), r.stderr[-600:])
+        self.assertEqual((registro.read_bytes(), riserva.read_bytes()), prima)
+        self.autorizzata_senza_esito(registro, riserva, rapporto)
+        self.ripresa_completata(self.avvia(*self.argomenti_validi(rapporto)), registro, riserva, rapporto)
+
+    def test_161_arresto_prima_di_acquisire_lo_stato_dal_processo(self):
+        # #161: arresti prima di leggere lo stato della prenotazione. Prenotazione ancora da autorizzare: ancora git
+        # mancante (ramo senza versione remota), stato non verificabile; --rapporto cartella (#148), rifiuto. Dopo
+        # un'autorizzazione: registri non pubblicati (ancora) o --rapporto cartella, ripresa interrotta. Registri
+        # invariati in ogni caso; poi la richiesta valida completa. Prima: «RIFIUTATA prima dell'autorizzazione…»
+        import subprocess
+        registro, riserva = self.repository_git_con_prenotazione()
+        rapporto = self.dir / "r.txt"
+        cartella = Path(self._t.name + "-rapporto-cartella")       # fuori dalla cartella di lancio (#95)
+        self.addCleanup(shutil.rmtree, cartella, True)
+        cartella.mkdir()
+        g = ["git", "-C", str(self.dir)]
+        subprocess.run(g + ["branch", "-q", "--unset-upstream"], check=True)
+        prima = (registro.read_bytes(), riserva.read_bytes())
+        r = self.avvia(*self.argomenti_validi(rapporto))
+        self.assertEqual((r.returncode, r.stdout), (2, ""), r.stderr[-600:])
+        self.assertEqual(r.stderr, NON_VERIFICABILE + "il ramo non ha una versione remota (GitHub): spingerlo prima "
+                                                      "con git push -u\n")
+        subprocess.run(g + ["branch", "-q", "-u", "origin/principale"], check=True)
+        r = self.avvia(*self.argomenti_validi(cartella))
+        self.assertEqual((r.returncode, r.stdout), (2, ""), r.stderr[-600:])
+        self.assertEqual(r.stderr, f"{RIFIUTO}--rapporto {cartella} è una cartella o non è un file regolare\n")
+        self.assertEqual((registro.read_bytes(), riserva.read_bytes()), prima)
+        cache, f = self.cache_con_cartella("apertura", "XAUUSD", LETTURA)
+        self.assertEqual(self.avvia(*self.argomenti_validi(rapporto, cache)).returncode, 2)   # autorizzata, non letta
+        prima = (registro.read_bytes(), riserva.read_bytes())
+        r = self.avvia(*self.argomenti_validi(rapporto))                          # registri non ancora pubblicati
+        self.assertEqual((r.returncode, r.stdout), (2, ""), r.stderr[-600:])
+        self.assertEqual(r.stderr, f"{RIPRESA}{EV.REL_REGISTRO_PROVE} ha modifiche non committate: committarlo e "
+                                   f"spingerlo prima di eseguire\n")
+        self.pubblica("stato dopo il guasto")
+        r = self.avvia(*self.argomenti_validi(cartella))
+        self.assertEqual((r.returncode, r.stdout), (2, ""), r.stderr[-600:])
+        self.assertEqual(r.stderr, f"{RIPRESA}--rapporto {cartella} è una cartella o non è un file regolare\n")
+        self.assertEqual((registro.read_bytes(), riserva.read_bytes()), prima)
+        self.autorizzata_senza_esito(registro, riserva, rapporto)
+        self.ripresa_completata(self.avvia(*self.argomenti_validi(rapporto)), registro, riserva, rapporto)
+
+    def test_161_avvio_concorrente_dal_processo(self):
+        # #161: un altro processo tiene l'esclusiva. Con la prenotazione ancora da autorizzare l'altro può
+        # autorizzarla in ogni momento: stato non verificabile. Con la prenotazione già autorizzata: ripresa
+        # interrotta. Registri invariati, nessun rapporto; morto l'altro, la stessa richiesta completa
+        registro, riserva = self.repository_git_con_prenotazione()
+        rapporto = self.dir / "r.txt"
+        occupata = "verifica in corso in un altro processo sulla stessa riserva: nessuna lettura né scrittura; " \
+                   "riprovare quando è finita (se quel processo è morto, il blocco è già libero)\n"
+        for attesa in (NON_VERIFICABILE, RIPRESA):
+            if attesa is RIPRESA:
+                cache, f = self.cache_con_cartella("apertura", "XAUUSD", LETTURA)
+                self.assertEqual(self.avvia(*self.argomenti_validi(rapporto, cache)).returncode, 2)
+                self.pubblica("stato dopo il guasto")
+            prima = (registro.read_bytes(), riserva.read_bytes())
+            pr = tieni_esclusiva(riserva)
+            try:
+                r = self.avvia(*self.argomenti_validi(rapporto))
+            finally:
+                pr.kill()
+                pr.wait()
+            self.assertEqual((r.returncode, r.stdout, r.stderr), (2, "", attesa + occupata))
+            self.assertEqual((registro.read_bytes(), riserva.read_bytes()), prima)
+            self.assertFalse(rapporto.exists())
+        self.ripresa_completata(self.avvia(*self.argomenti_validi(rapporto)), registro, riserva, rapporto)
+
+    def test_161_registro_della_riserva_illeggibile_dal_processo(self):
+        # #161: lo stato non si può accertare (registro della riserva troncato): stato non verificabile, nessuna
+        # ripetizione automatica, nessuna scrittura; riparato il registro, la richiesta valida completa
+        import subprocess
+        registro, riserva = self.repository_git_con_prenotazione()
+        rapporto = self.dir / "r.txt"
+        buono = riserva.read_bytes()
+        riserva.write_bytes(buono[:len(buono) // 2])
+        prima = registro.read_bytes()
+        r = self.avvia(*self.argomenti_validi(rapporto))
+        self.assertEqual((r.returncode, r.stdout), (2, ""), r.stderr[-600:])
+        self.assertTrue(r.stderr.startswith(NON_VERIFICABILE), r.stderr[-600:])
+        self.assertEqual((registro.read_bytes(), riserva.read_bytes()), (prima, buono[:len(buono) // 2]))
+        self.assertFalse(rapporto.exists())
+        subprocess.run(["git", "-C", str(self.dir), "checkout", "-q", "--", EV.REL_RISERVA], check=True)
+        self.assertEqual(riserva.read_bytes(), buono)
+        r = self.avvia(*self.argomenti_validi(rapporto))
+        self.assertEqual(r.returncode, 0, r.stderr[-600:])
+        self.assertEqual(json.loads(r.stdout)["esito"], "promossa")
+
+    def test_164a_antenato_del_rapporto_che_e_un_file_F_dal_processo(self):
+        # #164a (C-07): --rapporto sotto un FILE che non è la cartella madre. Impedimento già rilevabile: F prima di
+        # ogni scrittura e lettura (antenato esistente più vicino), codice 2, registri invariati, nessun rapporto;
+        # con un rapporto valido la richiesta completa. Prima: autorizzazione ed esito registrati, poi codice 1
+        registro, riserva = self.repository_git_con_prenotazione()
+        un_file = Path(self._t.name + "-un-file")                    # fuori dalla cartella di lancio (#95)
+        self.addCleanup(lambda: un_file.unlink() if un_file.exists() else None)
+        un_file.write_text("x", encoding="utf-8")
+        prima = (registro.read_bytes(), riserva.read_bytes())
+        r = self.avvia(*self.argomenti_validi(un_file / "sotto" / "r.txt"))
+        self.assertEqual((r.returncode, r.stdout), (2, ""), r.stderr[-600:])
+        self.assertEqual(r.stderr, f"{RIFIUTO}la cartella del rapporto {un_file / 'sotto'} non si può creare: "
+                                   f"{un_file} è un file, non una cartella\n")
+        self.assertEqual((registro.read_bytes(), riserva.read_bytes()), prima)
+        self.assertEqual(un_file.read_text(encoding="utf-8"), "x")
+        rapporto = self.dir / "r.txt"
+        r = self.avvia(*self.argomenti_validi(rapporto))
+        self.assertEqual(r.returncode, 0, r.stderr[-600:])
+        self.assertEqual(rapporto.read_bytes(), EV.rapporto_da_record(RV.record_esito(riserva, "P1")).encode("utf-8"))
+
+    def test_164b_lettura_che_e_una_cartella_dal_processo(self):
+        # #164b (C-07 b, G1-S08): <riserva>.lettura sostituito da una cartella mentre un altro processo tiene ancora
+        # l'esclusiva sul file di prima. Fermo controllato con codice 2 prima di ogni lettura: niente esclusiva nuova
+        # (nessun aggiramento), nessuna cancellazione automatica, registri invariati. Ripristino controllato (morto
+        # l'altro, tolta la cartella): la richiesta valida completa. Prima: codice 1 con traceback
+        registro, riserva = self.repository_git_con_prenotazione()
+        lettura = riserva.with_name(riserva.name + ".lettura")
+        rapporto = self.dir / "r.txt"
+        pr = tieni_esclusiva(riserva)
+        try:
+            lettura.unlink()                                        # il concorrente tiene il blocco sul file tolto
+            lettura.mkdir()
+            prima = (registro.read_bytes(), riserva.read_bytes())
+            r = self.avvia(*self.argomenti_validi(rapporto))
+        finally:
+            pr.kill()
+            pr.wait()
+        self.assertEqual((r.returncode, r.stdout), (2, ""), r.stderr[-600:])
+        self.assertEqual(r.stderr, f"{NON_VERIFICABILE}esclusiva di lettura non utilizzabile: {EV.REL_RISERVA}.lettura "
+                                   f"non è un file regolare: nessuna lettura né scrittura, nessuna cancellazione. Verificare che "
+                                   f"nessun'altra verifica sia in corso, ripristinare il file e rilanciare\n")
+        self.assertEqual((registro.read_bytes(), riserva.read_bytes()), prima)
+        self.assertTrue(lettura.is_dir())                                   # nessuna cancellazione automatica
+        self.assertFalse(rapporto.exists())
+        lettura.rmdir()                                                     # ripristino controllato
+        r = self.avvia(*self.argomenti_validi(rapporto))
+        self.assertEqual(r.returncode, 0, r.stderr[-600:])
+        self.assertEqual(json.loads(r.stdout)["esito"], "promossa")
+        self.assertTrue(lettura.is_file())
+
     def test_file_difforme_dal_processo_codice_3(self):
         registro, riserva = self.repository_git_con_prenotazione()
         cache = Path(self._t.name + "-cache-difforme")
@@ -1775,11 +2048,11 @@ class TestConsegnaTardivaDelRapporto(Percorso):
         self.assertIn("rapporto non consegnato", errore.getvalue())
         self.assertEqual(RV.record_esito(self.riserva, "P1")["esito"], "promossa")       # esito durevole
         self.assertEqual([e["ruolo"] for e in S.leggi(self.registro)["esecuzioni"]], ["sviluppo", "verifica", "esito"])
-        self.assertEqual(sorted(x.name for x in rap.parent.iterdir()), [])                # niente orfani né parziali
+        self.assertFalse(rap.parent.exists())        # niente orfani né parziali, né la cartella creata (#164a, D-71)
         with self.assertRaises(EV.RapportoNonConsegnato):                                 # anche chiamando esegui
             with mock.patch.object(EV, "os", finto):
                 self.esegui(scheda, rapporto=rap)
-        self.assertEqual(sorted(x.name for x in rap.parent.iterdir()), [])
+        self.assertFalse(rap.parent.exists())
         self.chiamate.clear()
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(EV.main(arg), 0)                                # destinazione riparata: R
@@ -1959,7 +2232,8 @@ class TestRegressioniR1906(Percorso):
 
     def test_155_fermo_dopo_l_autorizzazione_detto_dal_main(self):
         # #155 (02/12): il fermo per ambiente dopo la lettura (T) lascia la prenotazione autorizzata senza esito; il
-        # lanciatore lo deve dire, non «RIFIUTATA prima dell'autorizzazione o della lettura». Codice 2, come prima
+        # lanciatore lo deve dire, non «RIFIUTATA prima dell'autorizzazione o della lettura». Codice 2, come prima.
+        # Dal 12/12 (#160, DGS-36 §2) con il testo di DGS-28 al posto di «FERMATA DOPO L'AUTORIZZAZIONE…»
         import contextlib
         import io
         scheda = self.prepara()
@@ -1979,8 +2253,7 @@ class TestRegressioniR1906(Percorso):
                 contextlib.redirect_stderr(errore), contextlib.redirect_stdout(io.StringIO()):
             rc = EV.main(argomenti)
         self.assertEqual(rc, 2)
-        self.assertIn("FERMATA DOPO L'AUTORIZZAZIONE", errore.getvalue())
-        self.assertIn("ambiente non pulito dopo la lettura", errore.getvalue())
+        self.assertEqual(errore.getvalue(), DGS28 + "ambiente non pulito dopo la lettura (simulato)\n")   # #160: DGS-28
         self.assertNotIn("prima dell'autorizzazione", errore.getvalue())
         p = RV.prenotazione(self.riserva, "P1")
         self.assertEqual((p["stato"], p["esito"]), ("autorizzato", None))
@@ -2769,6 +3042,430 @@ class TestStoriaImpegnata163(Percorso):
             self.esegui(scheda)
         self.assertEqual(self.chiamate, [])
         self.assertEqual((self.registro.read_bytes(), self.riserva.read_bytes()), prima)
+
+
+class TestFermi160e161(Percorso):
+    """#160 e #161 (D-71, DGS-36 §2, DGS-28 Q2): al fermo il lanciatore dice soltanto ciò che è provato sullo stato
+    durevole della prenotazione e su ciò che questa esecuzione ha fatto. Codice 2; nessun esito creato dal fermo; un
+    arresto prima della lettura non cancella un'autorizzazione precedente; la ripresa usa la stessa autorizzazione."""
+
+    def main(self, scheda, id_="P1", rapporto=None):
+        import contextlib
+        import io
+        argomenti = ["--scheda", str(scheda), "--registro", str(self.registro), "--riserva", str(self.riserva),
+                     "--prenotazione", id_, "--cache", str(self.cache), "--cache-sviluppo", str(self.cache_sv),
+                     "--rapporto", str(rapporto or self.d / "r.txt"), "--ora", ORA]
+        errore, uscita = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stderr(errore), contextlib.redirect_stdout(uscita):
+            rc = EV.main(argomenti)
+        return rc, errore.getvalue(), uscita.getvalue()
+
+    def guasto_nella_lettura(self, dopo):
+        """Alla lettura della finestra (non dello sviluppo) il file .bi5 numero `dopo` + 1 non si apre, come con
+        `chmod 000` da utente senza privilegi (G1-S06b)."""
+        conta = C.carica.side_effect
+        vera = Path.read_bytes
+        letti = []
+
+        def legge(percorso):
+            if percorso.suffix == ".bi5":
+                if len(letti) == dopo:
+                    raise PermissionError(13, "Permission denied (simulato)")
+                letti.append(percorso.name)
+            return vera(percorso)
+
+        def carica(*a, **k):
+            if a[4] != "verifica":
+                return conta(*a, **k)
+            with mock.patch.object(Path, "read_bytes", legge):
+                return conta(*a, **k)
+        return mock.patch.object(C, "carica", side_effect=carica), letti
+
+    def voce_che_cade(self, ruolo):
+        """La scrittura della voce `ruolo` nel registro delle prove non riesce (disco pieno)."""
+        vera = S.registra_esecuzioni
+
+        def registra(registro, ipotesi, voci, ora):
+            if any(v["ruolo"] == ruolo for v in voci):
+                raise OSError(28, "No space left on device (simulato)")
+            return vera(registro, ipotesi, voci, ora)
+        return mock.patch.object(S, "registra_esecuzioni", side_effect=registra)
+
+    def autorizzata_senza_esito(self, ruoli=("sviluppo", "verifica")):
+        p = RV.prenotazione(self.riserva, "P1")
+        self.assertEqual((p["stato"], p["esito"], p["autorizzazione"]["j"]), ("autorizzato", None, 1))
+        self.assertEqual([e["tipo"] for e in json.loads(self.riserva.read_text(encoding="utf-8"))["eventi"]],
+                         ["prenotazione", "autorizzazione"])
+        self.assertEqual([e["ruolo"] for e in S.leggi(self.registro)["esecuzioni"]], list(ruoli))
+        self.assertFalse((self.d / "r.txt").exists())
+
+    def ripresa(self, scheda, letture_prima):
+        rc, err, out = self.main(scheda)
+        self.assertEqual((rc, err), (0, ""))
+        self.assertEqual((json.loads(out)["esito_tecnico"], json.loads(out)["esito"]), ("completata", "promossa"))
+        self.assertEqual(self.chiamate, letture_prima + ["sviluppo", "verifica"])
+        self.assertEqual([(a["id"], a["j"]) for a in RV.stato(self.riserva)["aperture"]], [("P1", 1)])
+        self.assertEqual([e["ruolo"] for e in S.leggi(self.registro)["esecuzioni"]], ["sviluppo", "verifica", "esito"])
+
+    def guasto_poi_ripresa(self, dopo):
+        scheda = self.prepara()
+        guasto, letti = self.guasto_nella_lettura(dopo)
+        with guasto:
+            rc, err, out = self.main(scheda)
+        self.assertEqual((rc, out, len(letti)), (2, "", dopo))
+        self.assertEqual(err, DGS28 + "[Errno 13] Permission denied (simulato)\n")
+        self.assertEqual(self.chiamate, ["sviluppo", "verifica"])          # una sola lettura: nessun nuovo tentativo
+        self.autorizzata_senza_esito()
+        self.ripresa(scheda, ["sviluppo", "verifica"])
+
+    def test_160_guasto_all_apertura_dal_main(self):
+        # #160: dopo l'autorizzazione il primo file della finestra non si apre. Codice 2, testo di DGS-28 e causa;
+        # una sola lettura della finestra; eventi conservati, nessun esito; la ripresa completa dalla stessa
+        # autorizzazione. Prima: PermissionError fuori dal main (codice 1)
+        self.guasto_poi_ripresa(0)
+
+    def test_160_guasto_durante_la_lettura_dal_main(self):
+        # #160: come sopra, ma il guasto arriva all'undicesimo file, a lettura avviata
+        self.guasto_poi_ripresa(10)
+
+    def test_160_guasto_dopo_l_autorizzazione_prima_della_lettura_dal_main(self):
+        # #160: la voce «verifica» non si scrive subito dopo l'autorizzazione di questa esecuzione: la finestra non
+        # è stata letta, quindi il testo di DGS-28 («potrebbe essere già stata letta») non è provato. Testo composto
+        # da frasi di DGS-28 e DGS-36; codice 2; nessuna lettura; la ripresa completa. Prima: OSError fuori dal main
+        scheda = self.prepara()
+        with self.voce_che_cade("verifica"):
+            rc, err, out = self.main(scheda)
+        self.assertEqual((rc, out), (2, ""))
+        self.assertEqual(err, NON_LETTA + "[Errno 28] No space left on device (simulato)\n")
+        self.assertEqual(self.chiamate, ["sviluppo"])
+        self.autorizzata_senza_esito(ruoli=("sviluppo",))
+        self.ripresa(scheda, ["sviluppo"])
+
+    def test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_main(self):
+        # #161 (G1-S06a): dopo un fermo, la ripresa si ferma prima della lettura per N cresciuto o per un'anomalia
+        # del manifesto della finestra: testo di DGS-36 per la ripresa interrotta, registri invariati, nessuna
+        # lettura della finestra; poi la ripresa pulita completa. Prima: «RIFIUTATA prima dell'autorizzazione…»
+        scheda = self.prepara()
+        guasto, _ = self.guasto_nella_lettura(0)
+        with guasto:
+            self.assertEqual(self.main(scheda)[0], 2)
+        prima = (self.registro.read_bytes(), self.riserva.read_bytes())
+        vero_n = EV.n_globale
+        with mock.patch.object(EV, "n_globale", lambda r, d: dict(vero_n(r, d), n_prove=vero_n(r, d)["n_prove"] + 1)):
+            rc, err, out = self.main(scheda)
+        self.assertEqual((rc, out), (2, ""))
+        self.assertEqual(err, RIPRESA + "'P1' già autorizzata con dati, N, m o impegno diversi: non è una ripetizione "
+                                        "tecnica\n")
+        vero_m = MF.manifesto
+
+        def manifesto(cartella, mercato, a, b):
+            m = vero_m(cartella, mercato, a, b)
+            return dict(m, anomalie=m["anomalie"] + ["riga tolta (simulata)"]) if a == LETTURA else m
+        with mock.patch.object(MF, "manifesto", manifesto):
+            rc, err, out = self.main(scheda)
+        self.assertEqual((rc, out), (2, ""))
+        self.assertEqual(err, RIPRESA + "manifesto con anomalie: riga tolta (simulata)\n")
+        self.assertEqual((self.registro.read_bytes(), self.riserva.read_bytes()), prima)
+        self.assertEqual(self.chiamate, ["sviluppo", "verifica", "sviluppo", "sviluppo"])
+        self.autorizzata_senza_esito()
+        self.ripresa(scheda, ["sviluppo", "verifica", "sviluppo", "sviluppo"])
+
+    def test_161_esito_registrato_poi_rigenerazione_senza_letture_dal_main(self):
+        # #161: l'esito di questa esecuzione è durevole, poi la voce «esito» non si scrive nel registro delle prove.
+        # Il fermo lo dice («ESITO REGISTRATO»), non «nessun nuovo esito»; lo stesso comando riconcilia il registro
+        # e rigenera il rapporto senza leggere i dati. Prima: OSError fuori dal main
+        scheda = self.prepara()
+        with self.voce_che_cade("esito"):
+            rc, err, out = self.main(scheda)
+        self.assertEqual((rc, out), (2, ""))
+        self.assertEqual(err, ESITO + "[Errno 28] No space left on device (simulato)" + SEGUITO_ESITO + "\n")
+        self.assertEqual(RV.record_esito(self.riserva, "P1")["esito"], "promossa")
+        self.assertEqual([e["ruolo"] for e in S.leggi(self.registro)["esecuzioni"]], ["sviluppo", "verifica"])
+        self.assertFalse((self.d / "r.txt").exists())
+        self.chiamate.clear()
+        rc, err, out = self.main(scheda)
+        self.assertEqual((rc, err, json.loads(out)["esito_tecnico"]), (0, "", "rapporto rigenerato"))
+        self.assertEqual(self.chiamate, [])
+        self.assertEqual([e["ruolo"] for e in S.leggi(self.registro)["esecuzioni"]], ["sviluppo", "verifica", "esito"])
+        self.assertEqual((self.d / "r.txt").read_text(encoding="utf-8"),
+                         EV.rapporto_da_record(RV.record_esito(self.riserva, "P1")))
+
+    def test_161_rifiuto_preliminare_resta_rifiuto_dal_main(self):
+        # Il rifiuto prima dell'autorizzazione resta tale, anche per un guasto dell'ambiente (lo sviluppo non si
+        # legge): codice 2, nessuna autorizzazione né lettura della finestra. Prima: OSError fuori dal main
+        scheda = self.prepara()
+        conta = C.carica.side_effect
+
+        def carica(*a, **k):
+            if a[4] == "sviluppo":
+                raise PermissionError(13, "Permission denied (simulato)")
+            return conta(*a, **k)
+        prima = self.riserva.read_bytes()
+        with mock.patch.object(C, "carica", side_effect=carica):
+            rc, err, out = self.main(scheda)
+        self.assertEqual((rc, out, err), (2, "", RIFIUTO + "[Errno 13] Permission denied (simulato)\n"))
+        self.assertEqual(self.riserva.read_bytes(), prima)
+        altra = self.d / "altra.md"
+        altra.write_text(testo_scheda(contratto("H-T127", seme=99)), encoding="utf-8")
+        rc, err, out = self.main(altra)
+        self.assertEqual((rc, out, err), (2, "", RIFIUTO + "la prenotazione 'P1' è di un'altra ipotesi o di un'altra "
+                                                           "scheda\n"))
+        self.assertEqual(self.riserva.read_bytes(), prima)
+
+    def test_161_stato_riletto_prima_di_rilasciare_l_esclusiva(self):
+        # Lo stato al fermo si rilegge con l'esclusiva ancora presa: dopo il rilascio un altro processo può già cambiare
+        # la prenotazione. Qui il registro della riserva diventa illeggibile proprio al rilascio (un altro attore): il
+        # fermo dice ciò che valeva con l'esclusiva (rifiuto preliminare), non «non verificabile». Prima della
+        # correzione dell'ordine lo stato si rileggeva dopo il rilascio
+        scheda = self.prepara()
+        conta = C.carica.side_effect
+        vero_flock = EV.fcntl.flock
+        integro = self.riserva.read_bytes()
+
+        def carica(*a, **k):
+            if a[4] == "sviluppo":
+                raise PermissionError(13, "Permission denied (simulato)")
+            return conta(*a, **k)
+
+        def flock(f, op):
+            if op == EV.fcntl.LOCK_UN and str(getattr(f, "name", "")).endswith(".lettura"):
+                self.riserva.write_bytes(b'{"rotto')                              # un altro attore, al rilascio
+            return vero_flock(f, op)
+        with mock.patch.object(C, "carica", side_effect=carica), mock.patch.object(EV.fcntl, "flock", flock):
+            rc, err, out = self.main(scheda)
+        self.assertEqual(self.riserva.read_bytes(), b'{"rotto')                   # il rilascio è avvenuto
+        self.riserva.write_bytes(integro)
+        self.assertEqual((rc, out, err), (2, "", RIFIUTO + "[Errno 13] Permission denied (simulato)\n"))
+        rc, err, out = self.main(scheda)                                          # registro ripristinato: completa
+        self.assertEqual((rc, err, json.loads(out)["esito"]), (0, "", "promossa"))
+
+    def test_161_registro_della_riserva_sostituito_durante_la_lettura(self):
+        # Gli eventi durevoli del lancio corrente contano: se durante la lettura il registro della riserva torna alla
+        # versione di prima dell'autorizzazione di questa esecuzione, lo stato durevole smentisce ciò che l'esecuzione
+        # ha fatto e non si può dire «rifiuto»: stato non verificabile
+        scheda = self.prepara()
+        vecchia = self.riserva.read_bytes()
+        conta = C.carica.side_effect
+
+        def carica(*a, **k):
+            if a[4] == "verifica":
+                self.riserva.write_bytes(vecchia)
+                raise OSError(5, "Input/output error (simulato)")
+            return conta(*a, **k)
+        with mock.patch.object(C, "carica", side_effect=carica):
+            rc, err, out = self.main(scheda)
+        self.assertEqual((rc, out, err), (2, "", NON_VERIFICABILE + "[Errno 5] Input/output error (simulato)\n"))
+
+    def test_161_classificazione_contata_a_mano(self):
+        # Oracolo scritto a mano dalla regola (DGS-36 §2, DGS-28 Q2), senza il codice: stato durevole riletto e
+        # traccia dell'esecuzione (stato visto all'inizio, autorizzazione, letture della finestra, esclusiva, ancora)
+        base = {"stato": None, "autorizzata": False, "letture": 0, "esclusiva": True, "ancora_fallita": False}
+        casi = [
+            ("illeggibile", {}, "non verificabile"),
+            ("illeggibile", {"stato": "autorizzato", "autorizzata": True, "letture": 1}, "non verificabile"),
+            ("assente", {}, "rifiuto"),
+            ("sconosciuta", {}, "rifiuto"),
+            ("prenotato", {}, "rifiuto"),
+            ("prenotato", {"stato": "prenotato"}, "rifiuto"),
+            ("prenotato", {"esclusiva": False}, "non verificabile"),
+            ("prenotato", {"ancora_fallita": True}, "non verificabile"),
+            ("prenotato", {"stato": "autorizzato"}, "non verificabile"),
+            ("prenotato", {"stato": "prenotato", "autorizzata": True, "letture": 1}, "non verificabile"),
+            ("rifiutato", {"esclusiva": False}, "rifiuto"),
+            ("rifiutato", {"ancora_fallita": True}, "non verificabile"),
+            ("rilasciato", {}, "rifiuto"),
+            ("autorizzato", {}, "ripresa interrotta"),
+            ("autorizzato", {"esclusiva": False}, "ripresa interrotta"),
+            ("autorizzato", {"ancora_fallita": True}, "ripresa interrotta"),
+            ("autorizzato", {"stato": "autorizzato"}, "ripresa interrotta"),
+            ("autorizzato", {"stato": "autorizzato", "autorizzata": True}, "ripresa interrotta"),
+            ("autorizzato", {"stato": "autorizzato", "autorizzata": True, "letture": 1}, "dopo l'autorizzazione"),
+            ("autorizzato", {"stato": "prenotato", "autorizzata": True}, "autorizzata, non letta"),
+            ("autorizzato", {"stato": "prenotato"}, "autorizzata, non letta"),
+            ("autorizzato", {"stato": "prenotato", "autorizzata": True, "letture": 1}, "dopo l'autorizzazione"),
+            ("con esito", {}, "ripresa interrotta"),
+            ("con esito", {"stato": "autorizzato"}, "ripresa interrotta"),
+            ("con esito", {"stato": "prenotato"}, "autorizzata, non letta"),
+            ("con esito", {"stato": "prenotato", "autorizzata": True, "letture": 1}, "esito registrato"),
+            ("con esito", {"stato": "autorizzato", "autorizzata": True, "letture": 1}, "esito registrato"),
+        ]
+        for i, (durevole, traccia, atteso) in enumerate(casi):
+            with self.subTest(i=i, durevole=durevole, traccia=traccia):
+                r = self.d / f"riserva_{i}.json"
+                if durevole != "assente":
+                    RV.crea(r, date(2005, 1, 1), date(2023, 10, 31), 0.05, ORA)
+                if durevole not in ("assente", "sconosciuta", "illeggibile"):
+                    RV.prenota(r, "P1", "H-T127", LETTURA, FINE, "0" * 64, ORA)
+                if durevole == "rifiutato":
+                    RV.rifiuta(r, "P1", 1, 0.025, "quota non collaudata", "prima dell'autorizzazione", "0" * 64, ORA)
+                if durevole == "rilasciato":
+                    RV.rilascia(r, "P1", ORA, "titolare", "prova")
+                if durevole in ("autorizzato", "con esito"):
+                    RV.autorizza(r, "P1", 1, "a" * 64, ORA)
+                if durevole == "con esito":
+                    RV.rendiconta(r, "P1", "promossa", ORA)
+                if durevole == "illeggibile":
+                    r.write_text("{", encoding="utf-8")
+                self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+
+
+class TestConsegnaDelRapporto164(Percorso):
+    """#164 a e b (D-71, DGS-36 §2): impedimento della destinazione già rilevabile → F, prima di ogni scrittura e
+    lettura, guardando l'antenato esistente più vicino; impedimento sopravvenuto dopo l'esito durevole → codice 2
+    «rapporto non consegnato» in creazione, scrittura temporanea e sostituzione finale, con esito e consumo intatti,
+    nessun residuo e rigenerazione R identica senza letture. `.lettura` cartella: fermo controllato prima di leggere."""
+
+    def main(self, scheda, rapporto, os_finto=None):
+        import contextlib
+        import io
+        argomenti = ["--scheda", str(scheda), "--registro", str(self.registro), "--riserva", str(self.riserva),
+                     "--prenotazione", "P1", "--cache", str(self.cache), "--cache-sviluppo", str(self.cache_sv),
+                     "--rapporto", str(rapporto), "--ora", ORA]
+        errore, uscita = io.StringIO(), io.StringIO()
+        with contextlib.ExitStack() as pila:
+            if os_finto is not None:
+                pila.enter_context(mock.patch.object(EV, "os", os_finto))
+            pila.enter_context(contextlib.redirect_stderr(errore))
+            pila.enter_context(contextlib.redirect_stdout(uscita))
+            rc = EV.main(argomenti)
+        return rc, errore.getvalue(), uscita.getvalue()
+
+    def os_che_cade(self, **cadute):
+        import os
+        import types
+        finto = types.SimpleNamespace(**{k: getattr(os, k) for k in dir(os) if not k.startswith("__")})
+        for nome, errore in cadute.items():
+            setattr(finto, nome, lambda *a, _e=errore, **k: (_ for _ in ()).throw(_e))
+        return finto
+
+    def test_164a_cartella_in_sola_lettura_F(self):
+        # #164a (G1-S06c, da utente senza privilegi): l'antenato esistente più vicino non è scrivibile. F prima di
+        # ogni scrittura e lettura; registri invariati. Il test simula `os.access` (da root ogni cartella è scrivibile)
+        import os
+        scheda = self.prepara()
+        chiusa = self.d / "chiusa"
+        chiusa.mkdir()
+        vera = os.access
+        finto = self.os_che_cade()
+        finto.access = lambda p, modo, *a, **k: False if Path(p) == chiusa else vera(p, modo, *a, **k)
+        prima = (self.registro.read_bytes(), self.riserva.read_bytes())
+        rc, err, out = self.main(scheda, chiusa / "sotto" / "r.txt", finto)
+        self.assertEqual((rc, out), (2, ""))
+        self.assertEqual(err, f"{RIFIUTO}la cartella del rapporto {chiusa / 'sotto'} non si può creare: {chiusa} non "
+                              f"è scrivibile\n")
+        self.assertEqual((self.registro.read_bytes(), self.riserva.read_bytes(), self.chiamate), prima + ([],))
+        rc, err, out = self.main(scheda, chiusa / "r.txt", finto)                  # la madre esiste, chiusa
+        self.assertEqual((rc, out, err), (2, "", f"{RIFIUTO}la cartella del rapporto {chiusa} non è scrivibile\n"))
+        self.assertEqual((self.registro.read_bytes(), self.riserva.read_bytes(), self.chiamate), prima + ([],))
+
+    def test_164a_consegna_che_cade_dopo_l_esito_poi_R(self):
+        # #164a: l'impedimento arriva dopo l'esito durevole, nella creazione della cartella (un file comparso al suo
+        # posto durante la lettura), nella creazione del file temporaneo, nella scrittura temporanea o nella
+        # sostituzione finale. Codice 2 «rapporto non consegnato», esito e consumo intatti, nessun residuo (né file
+        # temporanei né le due cartelle create per la consegna); riparata la destinazione, R identica senza letture.
+        # Prima, per la creazione: codice 1
+        import tempfile
+        vero_mkstemp = tempfile.mkstemp
+        for fase in ("creazione", "file temporaneo", "scrittura temporanea", "sostituzione finale"):
+            with self.subTest(fase=fase):
+                self.registro.unlink(missing_ok=True)
+                self.riserva.unlink()
+                RV.crea(self.riserva, date(2005, 1, 1), date(2023, 10, 31), 0.05, ORA)
+                scheda = self.prepara()
+                base = self.d / fase.replace(" ", "_")
+                base.mkdir()
+                rapporto = base / "uscita" / "sotto" / "r.txt"
+                finto = None
+                conta = C.carica.side_effect
+
+                def mkstemp(*a, **k):
+                    if fase == "file temporaneo" and k.get("dir") is not None and Path(k["dir"]) == rapporto.parent:
+                        raise OSError(28, "No space left on device (simulato)")
+                    return vero_mkstemp(*a, **k)
+
+                def carica(*a, **k):
+                    if a[4] == "verifica" and fase == "creazione":
+                        (base / "uscita").write_text("comparso durante la lettura", encoding="utf-8")
+                    return conta(*a, **k)
+                if fase == "scrittura temporanea":
+                    finto = self.os_che_cade(fsync=OSError(5, "Input/output error (simulato)"))
+                if fase == "sostituzione finale":
+                    finto = self.os_che_cade(replace=OSError(28, "No space left on device (simulato)"))
+                self.chiamate.clear()
+                with mock.patch.object(C, "carica", side_effect=carica), \
+                        mock.patch.object(EV.tempfile, "mkstemp", side_effect=mkstemp):
+                    rc, err, out = self.main(scheda, rapporto, finto)
+                self.assertEqual((rc, out), (2, ""))
+                self.assertTrue(err.startswith(f"ESITO REGISTRATO, rapporto non consegnato: {rapporto}: "), err)
+                self.assertTrue(err.endswith(". Riparare la destinazione e rilanciare lo stesso comando: il rapporto "
+                                             "si rigenera dal record, senza leggere i dati\n"), err)
+                s = RV.stato(self.riserva)
+                self.assertEqual([(a["id"], a["esito"]) for a in s["aperture"]], [("P1", "promossa")])
+                self.assertEqual(s["giorni"]["consumato"], (FINE - LETTURA).days + 1)
+                self.assertEqual([e["ruolo"] for e in S.leggi(self.registro)["esecuzioni"]],
+                                 ["sviluppo", "verifica", "esito"])
+                if fase == "creazione":
+                    self.assertEqual(sorted(x.name for x in base.iterdir()), ["uscita"])
+                    self.assertTrue((base / "uscita").is_file())
+                    (base / "uscita").unlink()                            # riparazione della destinazione
+                else:
+                    self.assertEqual(sorted(x.name for x in base.iterdir()), [])   # nemmeno le cartelle create
+                self.chiamate.clear()
+                rc, err, out = self.main(scheda, rapporto)
+                self.assertEqual((rc, err, json.loads(out)["esito_tecnico"]), (0, "", "rapporto rigenerato"))
+                self.assertEqual(self.chiamate, [])
+                self.assertEqual(rapporto.read_text(encoding="utf-8"),
+                                 EV.rapporto_da_record(RV.record_esito(self.riserva, "P1")))
+                self.assertEqual(sorted(x.name for x in rapporto.parent.iterdir()), ["r.txt"])
+
+    def test_164b_lettura_che_e_una_cartella(self):
+        # #164b: `.lettura` è una cartella. Fermo controllato con codice 2 prima di ogni lettura, registri invariati,
+        # nessuna cancellazione; con la prenotazione già autorizzata, ripresa interrotta. Tolta la cartella, completa.
+        # Anche una coda (FIFO) al posto del file si ferma subito, senza aprirla: la prova tiene aperto un lettore, così
+        # un'apertura (se ci fosse) non resterebbe appesa e si vedrebbe nell'esito
+        import os
+        scheda = self.prepara()
+        lettura = self.riserva.with_name(self.riserva.name + ".lettura")
+        causa = (f"esclusiva di lettura non utilizzabile: {lettura} non è un file regolare: nessuna lettura né "
+                 f"scrittura, nessuna cancellazione. Verificare che nessun'altra verifica sia in corso, ripristinare il "
+                 f"file e rilanciare\n")
+        lettura.mkdir()
+        prima = (self.registro.read_bytes(), self.riserva.read_bytes())
+        rc, err, out = self.main(scheda, self.d / "r.txt")
+        self.assertEqual((rc, out, err), (2, "", NON_VERIFICABILE + causa))
+        self.assertEqual((self.registro.read_bytes(), self.riserva.read_bytes(), self.chiamate), prima + ([],))
+        self.assertTrue(lettura.is_dir())
+        lettura.rmdir()
+        os.mkfifo(lettura)
+        lettore = os.open(lettura, os.O_RDONLY | os.O_NONBLOCK)
+        try:
+            rc, err, out = self.main(scheda, self.d / "r.txt")
+        finally:
+            os.close(lettore)
+        self.assertEqual((rc, out, err), (2, "", NON_VERIFICABILE + causa))
+        lettura.unlink()
+        conta = C.carica.side_effect
+
+        def carica(*a, **k):
+            if a[4] == "verifica":
+                raise OSError(5, "Input/output error (simulato)")
+            return conta(*a, **k)
+        with mock.patch.object(C, "carica", side_effect=carica):
+            self.assertEqual(self.main(scheda, self.d / "r.txt")[0], 2)        # autorizzata, senza esito
+        lettura.unlink()
+        lettura.mkdir()
+        prima = (self.registro.read_bytes(), self.riserva.read_bytes())
+        rc, err, out = self.main(scheda, self.d / "r.txt")
+        self.assertEqual((rc, out, err), (2, "", RIPRESA + causa))
+        self.assertEqual((self.registro.read_bytes(), self.riserva.read_bytes()), prima)
+        lettura.rmdir()
+        self.chiamate.clear()
+        with mock.patch.object(EV, "open", create=True, side_effect=OSError(13, "Permission denied (simulato)")):
+            rc, err, out = self.main(scheda, self.d / "r.txt")      # l'esclusiva non si apre: stesso fermo, nessuna
+        self.assertEqual((rc, out, err), (2, "", RIPRESA + "[Errno 13] Permission denied (simulato)\n"))  # lettura
+        self.assertEqual((self.registro.read_bytes(), self.riserva.read_bytes(), self.chiamate), prima + ([],))
+        rc, err, out = self.main(scheda, self.d / "r.txt")
+        self.assertEqual((rc, err, json.loads(out)["esito"]), (0, "", "promossa"))
 
 
 if __name__ == "__main__":

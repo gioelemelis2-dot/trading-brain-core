@@ -26,6 +26,11 @@ Ordine, con i rifiuti PRIMA di ogni lettura dei dati:
     impegnate con somma e numero ignoti;
 11. esito e record nel registro della riserva, esito nel registro delle prove, rapporto tipizzato dal record.
 I criteri di H-002 compaiono solo come descrizione: il verdetto è D-31.
+
+Un fermo (codice 2) rilegge lo stato durevole della prenotazione, senza scrivere, e il lanciatore dice soltanto ciò che
+è provato: rifiuto prima dell'autorizzazione, ripresa interrotta, stato non verificabile, verifica interrotta dopo
+l'autorizzazione (testo di DGS-28) o esito registrato (#160, #161, D-71, DGS-36 §2). Vale anche per un guasto del
+sistema operativo, che prima usciva con codice 1.
 """
 import argparse
 import bisect
@@ -36,6 +41,7 @@ import json
 import math
 import os
 import re
+import stat
 import sys
 import tempfile
 from datetime import date, datetime, time, timedelta, timezone
@@ -73,15 +79,65 @@ class SchedaNonConforme(ValueError):
     """La scheda non ha un contratto H-003 valido: nessuna prenotazione può essere autorizzata con essa."""
 
 
-class FermataDopoAutorizzazione(ValueError):
-    """#155: errore dopo l'autorizzazione e prima dell'esito durevole (per esempio T, ambiente cambiato dopo la
-    lettura). La prenotazione resta autorizzata; rimossa la causa, lo stesso comando riprende e rilegge la finestra.
-    Il lanciatore lo dice, invece di «RIFIUTATA prima dell'autorizzazione o della lettura»."""
-
-
 class RapportoNonConsegnato(Exception):
     """#152: la consegna del rapporto è fallita DOPO che record ed esito sono durevoli. Non è un rifiuto: l'esito
     resta; riparata la destinazione, la ripresa rigenera il rapporto dal record."""
+
+
+# #160, #161 (D-71, DGS-36 §2, DGS-28 Q2): i testi del fermo, scelti da `stato_al_fermo`; segue la causa. Il testo
+# «autorizzata, non letta» è composto da frasi di DGS-28 e DGS-36 (proposta, da confermare): lì la finestra non è
+# stata letta, quindi la frase di DGS-28 «potrebbe essere già stata letta» non è provata
+TESTI_DEL_FERMO = {
+    "rifiuto": "RIFIUTATA prima dell'autorizzazione o della lettura",
+    "non verificabile": "Stato dell'autorizzazione non verificabile. Verifica sospesa. Riconciliare i registri prima "
+                        "di riprendere.",
+    "ripresa interrotta": "Ripresa interrotta. La prenotazione era già autorizzata. Questa esecuzione si è fermata "
+                          "prima della lettura. Una lettura precedente resta possibile. Conservare la ricevuta e "
+                          "verificare lo stato prima di riprendere.",
+    "dopo l'autorizzazione": "Verifica interrotta dopo l'autorizzazione. La finestra potrebbe essere già stata letta. "
+                             "Nessun nuovo tentativo è stato avviato. Conservare la ricevuta e identificare la causa "
+                             "prima di rilanciare.",
+    "autorizzata, non letta": "Verifica interrotta dopo l'autorizzazione. Questa esecuzione si è fermata prima della "
+                              "lettura. Nessun nuovo tentativo è stato avviato. Conservare la ricevuta e identificare "
+                              "la causa prima di rilanciare.",
+    "esito registrato": "ESITO REGISTRATO, rapporto non consegnato",
+}
+
+
+def stato_al_fermo(riserva: Path, id_: str, traccia: dict) -> str:
+    """#160, #161: quale testo del fermo è provato. Rilegge, senza scrivere, lo stato durevole della prenotazione e lo
+    confronta con lo stato visto all'inizio (`stato`), con ciò che questa esecuzione ha fatto (`autorizzata`, `letture`
+    della finestra) e con ciò che non ha potuto accertare (`esclusiva` non presa, `ancora_fallita`). Un'autorizzazione
+    non torna indietro: se c'è, resta detta; uno stato non autorizzato vale solo con l'esclusiva e i registri canonici.
+    Con l'esclusiva presa si rilegge PRIMA di rilasciarla: dopo, un altro processo può già cambiare la prenotazione."""
+    try:
+        q = RV._ricostruisci(RV._leggi(riserva)).prenotazioni.get(id_) if os.path.lexists(riserva) else None
+        stato, esito = (q["stato"], q["esito"]) if q is not None else (None, None)
+    except Exception:                                          # registro illeggibile o incoerente: nulla di provato
+        return "non verificabile"
+    iniziale = traccia.get("stato")
+    if stato != "autorizzato":
+        if iniziale == "autorizzato" or traccia.get("autorizzata") or traccia.get("ancora_fallita"):
+            return "non verificabile"               # il registro smentisce l'esecuzione, o non è quello canonico
+        if stato == "prenotato" and not traccia.get("esclusiva"):
+            return "non verificabile"               # senza l'esclusiva un altro processo può autorizzarla
+        return "rifiuto"
+    if esito is not None and traccia.get("letture"):
+        return "esito registrato"                   # l'esito di questa esecuzione è durevole
+    if traccia.get("letture"):
+        return "dopo l'autorizzazione"              # la lettura della finestra è cominciata
+    if iniziale == "prenotato":
+        return "autorizzata, non letta"             # autorizzata durante questa esecuzione, nessuna lettura
+    return "ripresa interrotta"                     # già autorizzata prima, nessuna lettura in questa esecuzione
+
+
+def testo_del_fermo(chiave: str, causa) -> str:
+    if chiave == "rifiuto":
+        return f"{TESTI_DEL_FERMO[chiave]}: {causa}"
+    if chiave == "esito registrato":
+        return (f"{TESTI_DEL_FERMO[chiave]}: {causa}. Riparare la causa e rilanciare lo stesso comando: i registri si "
+                f"riconciliano e il rapporto si rigenera dal record, senza leggere i dati")
+    return f"{TESTI_DEL_FERMO[chiave]} Causa: {causa}"
 
 
 def _intero(x, minimo=0) -> bool:
@@ -337,10 +393,23 @@ def _json(x):
 
 def _scrivi_rapporto(percorso: Path, testo: str) -> None:
     percorso = Path(percorso)
-    percorso.parent.mkdir(parents=True, exist_ok=True)
-    try:
+    nuove = []                                     # #164a: le cartelle che crea la consegna, da togliere se fallisce
+    cartella = percorso.parent
+    while not os.path.lexists(cartella) and cartella != cartella.parent:
+        nuove.append(cartella)
+        cartella = cartella.parent
+
+    def senza_residui():
+        for c in nuove:                                          # dalla più interna; solo se vuote
+            try:
+                os.rmdir(c)
+            except OSError:
+                pass
+    try:                                                         # #164a: creazione e file temporaneo
+        percorso.parent.mkdir(parents=True, exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=percorso.parent, prefix=f".{percorso.name}.")
     except OSError as e:
+        senza_residui()
         raise RapportoNonConsegnato(f"{percorso}: {e}") from None
     try:                                                         # #152: nessun file temporaneo orfano
         with os.fdopen(fd, "w", encoding="utf-8") as f:
@@ -353,6 +422,7 @@ def _scrivi_rapporto(percorso: Path, testo: str) -> None:
             os.unlink(tmp)
         except OSError:
             pass
+        senza_residui()
         raise RapportoNonConsegnato(f"{percorso}: {e}") from None
 
 
@@ -469,7 +539,12 @@ def _esclusiva(riserva: Path):
     if not riserva.is_file():                       # nessun registro: il passo 2 rifiuta come prima
         yield
         return
-    with open(riserva.with_name(riserva.name + ".lettura"), "a") as f:
+    lettura = riserva.with_name(riserva.name + ".lettura")
+    if os.path.lexists(lettura) and not stat.S_ISREG(os.lstat(lettura).st_mode):   # #164b, D-71: cartella, coda,
+        raise ValueError(f"esclusiva di lettura non utilizzabile: {lettura} non è un file regolare: nessuna lettura "
+                         f"né scrittura, nessuna cancellazione. Verificare che nessun'altra verifica sia in corso, "
+                         f"ripristinare il file e rilanciare")   # collegamento: non si apre, non si toglie, non si aggira
+    with open(lettura, "a") as f:
         try:
             fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
@@ -484,22 +559,29 @@ def _esclusiva(riserva: Path):
 
 def esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, cache_sviluppo: Path,
            rapporto: Path, ora: str) -> dict:
-    with _esclusiva(riserva):                                                            # #154, prima del passo 2
-        traccia = {"autorizzata": False}
-        try:
-            return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora, traccia)
-        except ValueError as e:
-            if traccia["autorizzata"] and not isinstance(e, FermataDopoAutorizzazione):        # #155
-                raise FermataDopoAutorizzazione(str(e)) from e
-            raise
+    traccia = {"stato": None, "autorizzata": False, "letture": 0, "esclusiva": False, "ancora_fallita": False}
+    try:
+        with _esclusiva(riserva):                                                        # #154, prima del passo 2
+            traccia["esclusiva"] = True
+            try:
+                return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora, traccia)
+            except (ValueError, OSError, S.NonSigillata) as e:          # #160, #161: riletto prima del rilascio
+                e.stato_al_fermo = stato_al_fermo(riserva, id_, traccia)
+                raise
+    except (ValueError, OSError, S.NonSigillata) as e:                                    # #160, #161
+        if not hasattr(e, "stato_al_fermo"):                            # fermo all'ingresso dell'esclusiva
+            e.stato_al_fermo = stato_al_fermo(riserva, id_, traccia)
+        raise
 
 
 def _esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, cache_sviluppo: Path,
             rapporto: Path, ora: str, traccia: Optional[dict] = None) -> dict:
+    traccia = {} if traccia is None else traccia
     chiamate = {"sviluppo": 0, "verifica": 0}
 
     def leggi(cartella, inizio, fine, modalita, attese=None):
         chiamate[modalita] += 1
+        traccia["letture"] = chiamate["verifica"]                       # #160: la lettura della finestra è cominciata
         return C.carica(Path(cartella) / c["mercato"], Path(cartella) / f"{c['mercato']}_ASK", inizio, fine, modalita,
                         registro, c["ipotesi"], scheda, attese=attese)
 
@@ -520,9 +602,23 @@ def _esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, 
         raise ValueError(f"--rapporto {rapporto} è una cartella o non è un file regolare")
     if rapporto.parent.exists() and not rapporto.parent.is_dir():
         raise ValueError(f"la cartella del rapporto {rapporto.parent} è un file")
+    antenato = rapporto.parent                         # #164a, D-71: l'antenato esistente più vicino, già qui (F)
+    while not os.path.lexists(antenato) and antenato != antenato.parent:
+        antenato = antenato.parent
+    dove = f"la cartella del rapporto {rapporto.parent}" + ("" if antenato == rapporto.parent else
+                                                             f" non si può creare: {antenato}")
+    if not antenato.is_dir():
+        raise ValueError(f"{dove} è un file, non una cartella")
+    if not os.access(antenato, os.W_OK | os.X_OK):
+        raise ValueError(f"{dove} non è scrivibile")
     sha_scheda = S.impronta(scheda)
-    versioni_prove, versioni_riserva = _ancora(registro, riserva) if ANCORA_GIT else ([], [])   # PIANO-D51 §3.1
+    try:
+        versioni_prove, versioni_riserva = _ancora(registro, riserva) if ANCORA_GIT else ([], [])   # PIANO-D51 §3.1
+    except (ValueError, OSError):
+        traccia["ancora_fallita"] = True                     # #161: i registri sul disco non sono quelli canonici
+        raise
     p = RV.prenotazione(riserva, id_)                                                    # 2
+    traccia["stato"] = p["stato"]                                                        # #161: lo stato iniziale
     testa = json.loads(Path(riserva).read_text(encoding="utf-8"))["riserva"]
     if testa.get("alfa_tot") != ALFA_TOTALE:                                             # #145: α fissato da D-38
         raise ValueError(f"α totale del registro della riserva {testa.get('alfa_tot')!r} diverso da D-38 ({ALFA_TOTALE})")
@@ -627,8 +723,7 @@ def _esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, 
         RV.rifiuta(riserva, id_, c["m"], V.QUOTA, f"quota {q2!r} non collaudata: {e}", "ricontrollo all'autorizzazione",
                    sha_scheda, ora)
         return risultato("rifiutata per quota", None, motivo=str(e))
-    if traccia is not None:
-        traccia["autorizzata"] = True                                    # #155: da qui un errore è dopo l'autorizzazione
+    traccia["autorizzata"] = True                                        # #155: da qui un errore è dopo l'autorizzazione
     _registra_una_volta(registro, c["ipotesi"], {"ruolo": "verifica", "variante": c["variante"],
                                                 "impronta_impegno": h, "prenotazione": id_}, ora)
     rec = {"prenotazione": id_, "j": j, "quota": q, "n_globale": ctx["n_prove"], "impronta_impegno": h,
@@ -714,13 +809,8 @@ def main(argv=None) -> int:
         return 2
     try:
         r = esegui(x.scheda, x.registro, x.riserva, x.prenotazione, x.cache, x.cache_sviluppo, x.rapporto, x.ora)
-    except FermataDopoAutorizzazione as e:                                                   # #155
-        print(f"FERMATA DOPO L'AUTORIZZAZIONE (la finestra può essere già stata letta), nessun nuovo esito: {e}. "
-              f"La prenotazione resta autorizzata: rimossa la causa, lo stesso comando riprende dalla stessa "
-              f"autorizzazione", file=sys.stderr)
-        return 2
-    except (ValueError, S.NonSigillata) as e:
-        print(f"RIFIUTATA prima dell'autorizzazione o della lettura: {e}", file=sys.stderr)
+    except (ValueError, OSError, S.NonSigillata) as e:                                      # #155, #160, #161
+        print(testo_del_fermo(getattr(e, "stato_al_fermo", "non verificabile"), e), file=sys.stderr)
         return 2
     except RapportoNonConsegnato as e:                                                      # #152
         print(f"ESITO REGISTRATO, rapporto non consegnato: {e}. Riparare la destinazione e rilanciare lo stesso "
