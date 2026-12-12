@@ -1,0 +1,1122 @@
+revisione del codice: d198c32 (git archive), test: file definitivi di #162
+interprete: Python 3.9.25
+dcf9937fca049e086a26f227a1f5def2fb97aae698c201fec425479a7dc716cb  brain/laboratorio/tests/test_orb_londra.py
+d08391c838ef159e7b96f05019c8aa254073367fab4244793fb4802e18f7b454  brain/laboratorio/tests/test_esegui_verifica.py
+prove: brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162 brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini.test_spread_negativo_minuto_non_eseguibile brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini.test_108_estremi_ask_sotto_bid_minuto_non_eseguibile brain.laboratorio.tests.test_orb_londra.TestCasiLimite.test_prezzo_gia_oltre_lo_stop_e_target_nel_minuto_d_ingresso brain.laboratorio.tests.test_orb_londra.TestCasiLimite.test_stop_e_target_nello_stesso_minuto_conta_lo_stop brain.laboratorio.tests.test_orb_londra.TestDopoLaMutazione.test_target_nel_minuto_d_ingresso_non_conta brain.laboratorio.tests.test_orb_londra.TestCasiScopertiGemini.test_stop_e_target_nel_minuto_d_ingresso brain.laboratorio.tests.test_esegui_verifica.TestContraddittorio162 brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162
+test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle ... test_c05_lo_stop_non_diventa_target_e_non_si_imputa (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+C-05 con i numeri di questo mercato: alle 09:10 il BID scende a 1995, sotto lo stop (uscita 1998 − 0,2 = ... test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio ... ERROR
+test_controllo_dopo_l_uscita_nessun_effetto (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Controllo (verde anche prima): V-T esce al target alle 10:10, un minuto contraddittorio alle 10:30 non cambia ... ok
+test_controllo_minuti_non_usati_prima_dell_ingresso (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Controllo (verde anche prima): alle 08:40 il minuto non è del range, viene dopo quello dello spread (08:30), ... ok
+test_giornata_senza_segnale_con_chiusura_contraddittoria (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Giorno valido senza segnale: la chiusura della candela 10:00–10:15 (minuto delle 10:14) è contraddittoria. ... ERROR
+test_metriche_rifiutano_un_esito_indeterminato (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Nessuna misura sui soli casi superstiti: con un trade a esito indeterminato le metriche si fermano con un ... ERROR
+test_minuto_dell_uscita_contraddittorio (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Il minuto in cui l'uscita si accerta è contraddittorio: esito indeterminato. V-T: il target si tocca alle 10:10 ... test_ogni_minuto_una_volta_con_componenti_e_funzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Il Giorno elenca ogni minuto contraddittorio della sessione 08:00–16:45, una volta sola, con le componenti ... ERROR
+test_prima_dell_ingresso_seduta_non_valutabile_senza_ordine (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+S05b e varianti: un minuto contraddittorio del range (08:10), dello spread dello storico (08:30, il primo ... test_resoconto_conta_ogni_minuto_contraddittorio_una_volta (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+#162.4: il resoconto contava solo apertura e chiusura (0 con un solo estremo ASK sotto quello BID). Ora la ... test_s05b_picco_falso_nel_range_e_falso_segnale (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+G1-S05b: (1) un massimo BID falso alle 08:10 (2020, con il massimo ASK 2002,3 sotto) allargava il range ... test_seduta_non_valida_con_minuto_contraddittorio_prima_dell_ingresso (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Anche in una seduta non valida per una condizione del §3 un minuto contraddittorio del range (08:10) o dello ... test_senza_spread_in_sessione_ogni_minuto_dalle_0830_serve_allo_spread (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Tutti i minuti dalle 08:30 alle 16:44 contraddittori: nessuno spread in sessione (#159), quindi ognuno poteva ... ERROR
+test_simula_primo_minuto_contraddittorio_nessun_ordine (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Difesa di `simula`: dalla barra contraddittoria non si genera un ordine, anche se un chiamante la mette per ... FAIL
+test_specchio_rifiuta_un_esito_indeterminato (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Benchmark dello sviluppo (`specchio`): la strategia compra ed esce allo stop alle 09:10; la vendita speculare ... test_spread_negativo_minuto_non_eseguibile (brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini)
+Un minuto con ASK sotto il BID è un dato contraddittorio. Escludere il GIORNO sarebbe uno sguardo al futuro: ... FAIL
+test_108_estremi_ask_sotto_bid_minuto_non_eseguibile (brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini)
+#108, D-64 (2): con apertura e chiusura in regola, un minimo o un massimo ASK sotto quelli BID è comunque ... test_prezzo_gia_oltre_lo_stop_e_target_nel_minuto_d_ingresso (brain.laboratorio.tests.test_orb_londra.TestCasiLimite) ... ok
+test_stop_e_target_nello_stesso_minuto_conta_lo_stop (brain.laboratorio.tests.test_orb_londra.TestCasiLimite) ... ok
+test_target_nel_minuto_d_ingresso_non_conta (brain.laboratorio.tests.test_orb_londra.TestDopoLaMutazione)
+O10. Nel minuto d'ingresso il BID tocca 2020 (oltre il target 2011,5), poi scende sotto 1998: stop. ... ok
+test_stop_e_target_nel_minuto_d_ingresso (brain.laboratorio.tests.test_orb_londra.TestCasiScopertiGemini)
+Acquisto: nel minuto d'ingresso il BID apre a 2003, scende a 1997,9 (sotto lo stop 1998) e sale a 2020 (oltre ... ok
+test_c05_a_posizione_aperta_esito_indeterminato_non_decidibile (brain.laboratorio.tests.test_esegui_verifica.TestContraddittorio162) ... test_c05_controllo_dati_integri_e_minuto_dopo_l_uscita (brain.laboratorio.tests.test_esegui_verifica.TestContraddittorio162)
+Controllo: con dati integri lo stop delle 09:10 è accertato (−0,99954 R) e la verifica resta promossa; un minuto ... test_prima_dell_ingresso_disciplina_della_lacuna (brain.laboratorio.tests.test_esegui_verifica.TestContraddittorio162)
+Minuto contraddittorio del range (08:10, prima delle 08:45: la seduta e le 20 successive) o dell'ingresso ... test_screening_fermo_su_un_esito_indeterminato_nello_sviluppo (brain.laboratorio.tests.test_esegui_verifica.TestContraddittorio162)
+Lo screening non accetta coppie ignote (`V.screening`): un trade a esito indeterminato nei dati di sviluppo ... FAIL
+test_veto_accertato_o_no_con_esiti_indeterminati (brain.laboratorio.tests.test_esegui_verifica.TestContraddittorio162)
+Un veto accertato su blocchi completi indipendenti dall'anomalia prevale (bocciata); con un esito ... ERROR
+test_censimento_nelle_sedute_del_calendario (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162)
+Ogni minuto contraddittorio delle sedute del calendario nella sessione 08:00–16:45, una volta, con componenti e ... FAIL
+test_controllo_minuti_non_usati_prima_dell_ingresso (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162)
+Controllo: 08:40 (dopo il minuto dello spread, fuori dal range, non chiude una candela, non è l'ingresso) e ... test_coppie_rifiutano_un_esito_indeterminato (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162)
+Nessuna somma sui soli esiti noti: una seduta con un trade a esito indeterminato non ha coppia (prima: ... ERROR
+test_criterio_prima_delle_0845_o_fino_al_minuto_dello_spread (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162) ... test_senza_spread_in_sessione_due_voci (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162)
+Ogni minuto dalle 08:30 alle 16:44 contraddittorio: «spread indisponibile» (#159) e «minuto contraddittorio» ... 
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='solo stop', ask_sotto_il_bid='apertura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='solo stop', ask_sotto_il_bid='massimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='solo stop', ask_sotto_il_bid='minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='solo stop', ask_sotto_il_bid='chiusura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='solo stop', ask_sotto_il_bid='massimo e minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='solo target', ask_sotto_il_bid='apertura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='solo target', ask_sotto_il_bid='massimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='solo target', ask_sotto_il_bid='minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='solo target', ask_sotto_il_bid='chiusura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='solo target', ask_sotto_il_bid='massimo e minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='stop e target', ask_sotto_il_bid='apertura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='stop e target', ask_sotto_il_bid='massimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='stop e target', ask_sotto_il_bid='minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='stop e target', ask_sotto_il_bid='chiusura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='stop e target', ask_sotto_il_bid='massimo e minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='nessuno dei due', ask_sotto_il_bid='apertura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='nessuno dei due', ask_sotto_il_bid='massimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='nessuno dei due', ask_sotto_il_bid='minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='nessuno dei due', ask_sotto_il_bid='chiusura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='nessuno dei due', ask_sotto_il_bid='massimo e minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='apertura oltre lo stop', ask_sotto_il_bid='apertura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='apertura oltre lo stop', ask_sotto_il_bid='massimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='apertura oltre lo stop', ask_sotto_il_bid='minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='apertura oltre lo stop', ask_sotto_il_bid='chiusura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='acquisto', caso='apertura oltre lo stop', ask_sotto_il_bid='massimo e minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='solo stop', ask_sotto_il_bid='apertura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='solo stop', ask_sotto_il_bid='massimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='solo stop', ask_sotto_il_bid='minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='solo stop', ask_sotto_il_bid='chiusura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='solo stop', ask_sotto_il_bid='massimo e minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='solo target', ask_sotto_il_bid='apertura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='solo target', ask_sotto_il_bid='massimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='solo target', ask_sotto_il_bid='minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='solo target', ask_sotto_il_bid='chiusura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='solo target', ask_sotto_il_bid='massimo e minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='stop e target', ask_sotto_il_bid='apertura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='stop e target', ask_sotto_il_bid='massimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='stop e target', ask_sotto_il_bid='minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='stop e target', ask_sotto_il_bid='chiusura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='stop e target', ask_sotto_il_bid='massimo e minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='nessuno dei due', ask_sotto_il_bid='apertura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='nessuno dei due', ask_sotto_il_bid='massimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='nessuno dei due', ask_sotto_il_bid='minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='nessuno dei due', ask_sotto_il_bid='chiusura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='nessuno dei due', ask_sotto_il_bid='massimo e minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='apertura oltre lo stop', ask_sotto_il_bid='apertura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='apertura oltre lo stop', ask_sotto_il_bid='massimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='apertura oltre lo stop', ask_sotto_il_bid='minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='apertura oltre lo stop', ask_sotto_il_bid='chiusura')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (lato='vendita', caso='apertura oltre lo stop', ask_sotto_il_bid='massimo e minimo')
+Con dati integri l'uscita è accertata (stop, target, stop prima del target nello stesso minuto, nessuna delle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 991, in test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni
+    self.assertEqual((x["motivo"], x["r"], x["uscita"], x["minuto_contraddittorio"]),
+KeyError: 'minuto_contraddittorio'
+
+======================================================================
+ERROR: test_c05_lo_stop_non_diventa_target_e_non_si_imputa (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (estremo='massimo')
+C-05 con i numeri di questo mercato: alle 09:10 il BID scende a 1995, sotto lo stop (uscita 1998 − 0,2 =
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1009, in test_c05_lo_stop_non_diventa_target_e_non_si_imputa
+    self.assertEqual((x["motivo"], x["r"], x["uscita"]), (O.INDETERMINATO, None, None))
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'INDETERMINATO'
+
+======================================================================
+ERROR: test_c05_lo_stop_non_diventa_target_e_non_si_imputa (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (estremo='minimo')
+C-05 con i numeri di questo mercato: alle 09:10 il BID scende a 1995, sotto lo stop (uscita 1998 − 0,2 =
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1009, in test_c05_lo_stop_non_diventa_target_e_non_si_imputa
+    self.assertEqual((x["motivo"], x["r"], x["uscita"]), (O.INDETERMINATO, None, None))
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'INDETERMINATO'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(False, False, False, False))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(False, False, False, True))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(False, False, True, False))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(False, False, True, True))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(False, True, False, False))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(False, True, False, True))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(False, True, True, False))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(False, True, True, True))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(True, False, False, False))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(True, False, False, True))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(True, False, True, False))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(True, False, True, True))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(True, True, False, False))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(True, True, False, True))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(True, True, True, False))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (sotto=(True, True, True, True))
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1168, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, a), attese)
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_componenti_e_regola_di_quote_eseguibili (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Le 16 combinazioni: le componenti elencate sono quelle con l'ASK sotto il BID, e il minuto è contraddittorio
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1170, in test_componenti_e_regola_di_quote_eseguibili
+    self.assertEqual(O.componenti_contraddittorie(b, b), [])
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'componenti_contraddittorie'
+
+======================================================================
+ERROR: test_giornata_senza_segnale_con_chiusura_contraddittoria (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Giorno valido senza segnale: la chiusura della candela 10:00–10:15 (minuto delle 10:14) è contraddittoria.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1049, in test_giornata_senza_segnale_con_chiusura_contraddittoria
+    self.assertEqual((g.motivo, tr), (O.PRIMA_DELL_INGRESSO, []))
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'PRIMA_DELL_INGRESSO'
+
+======================================================================
+ERROR: test_metriche_rifiutano_un_esito_indeterminato (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Nessuna misura sui soli casi superstiti: con un trade a esito indeterminato le metriche si fermano con un
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1202, in test_metriche_rifiutano_un_esito_indeterminato
+    O.metriche(tr)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/simulatori/orb_londra.py", line 335, in metriche
+    cum += r
+TypeError: unsupported operand type(s) for +=: 'float' and 'NoneType'
+
+======================================================================
+ERROR: test_minuto_dell_uscita_contraddittorio (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (variante='V-T')
+Il minuto in cui l'uscita si accerta è contraddittorio: esito indeterminato. V-T: il target si tocca alle 10:10
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1110, in test_minuto_dell_uscita_contraddittorio
+    self.assertEqual([(x["motivo"], x["r"], x["uscita"]) for x in tr], [(O.INDETERMINATO, None, None)])
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'INDETERMINATO'
+
+======================================================================
+ERROR: test_minuto_dell_uscita_contraddittorio (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (variante='V-S')
+Il minuto in cui l'uscita si accerta è contraddittorio: esito indeterminato. V-T: il target si tocca alle 10:10
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1110, in test_minuto_dell_uscita_contraddittorio
+    self.assertEqual([(x["motivo"], x["r"], x["uscita"]) for x in tr], [(O.INDETERMINATO, None, None)])
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'INDETERMINATO'
+
+======================================================================
+ERROR: test_ogni_minuto_una_volta_con_componenti_e_funzioni (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Il Giorno elenca ogni minuto contraddittorio della sessione 08:00–16:45, una volta sola, con le componenti
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1127, in test_ogni_minuto_una_volta_con_componenti_e_funzioni
+    self.assertEqual([(c["minuto"].strftime("%H:%M"), c["componenti"], c["funzioni"]) for c in g.contraddittori],
+AttributeError: 'Giorno' object has no attribute 'contraddittori'
+
+======================================================================
+ERROR: test_prima_dell_ingresso_seduta_non_valutabile_senza_ordine (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (caso='acquisto, range 08:10')
+S05b e varianti: un minuto contraddittorio del range (08:10), dello spread dello storico (08:30, il primo
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1025, in test_prima_dell_ingresso_seduta_non_valutabile_senza_ordine
+    self.assertEqual((g.motivo, g.minuti, tr), (O.PRIMA_DELL_INGRESSO, None, []))
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'PRIMA_DELL_INGRESSO'
+
+======================================================================
+ERROR: test_prima_dell_ingresso_seduta_non_valutabile_senza_ordine (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (caso='acquisto, spread 08:30')
+S05b e varianti: un minuto contraddittorio del range (08:10), dello spread dello storico (08:30, il primo
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1025, in test_prima_dell_ingresso_seduta_non_valutabile_senza_ordine
+    self.assertEqual((g.motivo, g.minuti, tr), (O.PRIMA_DELL_INGRESSO, None, []))
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'PRIMA_DELL_INGRESSO'
+
+======================================================================
+ERROR: test_prima_dell_ingresso_seduta_non_valutabile_senza_ordine (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (caso='acquisto, chiusura del segnale 08:44')
+S05b e varianti: un minuto contraddittorio del range (08:10), dello spread dello storico (08:30, il primo
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1025, in test_prima_dell_ingresso_seduta_non_valutabile_senza_ordine
+    self.assertEqual((g.motivo, g.minuti, tr), (O.PRIMA_DELL_INGRESSO, None, []))
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'PRIMA_DELL_INGRESSO'
+
+======================================================================
+ERROR: test_prima_dell_ingresso_seduta_non_valutabile_senza_ordine (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (caso='acquisto, ingresso 08:45')
+S05b e varianti: un minuto contraddittorio del range (08:10), dello spread dello storico (08:30, il primo
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1025, in test_prima_dell_ingresso_seduta_non_valutabile_senza_ordine
+    self.assertEqual((g.motivo, g.minuti, tr), (O.PRIMA_DELL_INGRESSO, None, []))
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'PRIMA_DELL_INGRESSO'
+
+======================================================================
+ERROR: test_prima_dell_ingresso_seduta_non_valutabile_senza_ordine (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (caso='vendita, chiusura del segnale 08:44')
+S05b e varianti: un minuto contraddittorio del range (08:10), dello spread dello storico (08:30, il primo
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1025, in test_prima_dell_ingresso_seduta_non_valutabile_senza_ordine
+    self.assertEqual((g.motivo, g.minuti, tr), (O.PRIMA_DELL_INGRESSO, None, []))
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'PRIMA_DELL_INGRESSO'
+
+======================================================================
+ERROR: test_prima_dell_ingresso_seduta_non_valutabile_senza_ordine (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (caso='vendita, ingresso 08:45')
+S05b e varianti: un minuto contraddittorio del range (08:10), dello spread dello storico (08:30, il primo
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1025, in test_prima_dell_ingresso_seduta_non_valutabile_senza_ordine
+    self.assertEqual((g.motivo, g.minuti, tr), (O.PRIMA_DELL_INGRESSO, None, []))
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'PRIMA_DELL_INGRESSO'
+
+======================================================================
+ERROR: test_s05b_picco_falso_nel_range_e_falso_segnale (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (caso='picco nel range')
+G1-S05b: (1) un massimo BID falso alle 08:10 (2020, con il massimo ASK 2002,3 sotto) allargava il range
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1043, in test_s05b_picco_falso_nel_range_e_falso_segnale
+    self.assertEqual((g.motivo, tr), (O.PRIMA_DELL_INGRESSO, []))
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'PRIMA_DELL_INGRESSO'
+
+======================================================================
+ERROR: test_s05b_picco_falso_nel_range_e_falso_segnale (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (caso='falso segnale')
+G1-S05b: (1) un massimo BID falso alle 08:10 (2020, con il massimo ASK 2002,3 sotto) allargava il range
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1043, in test_s05b_picco_falso_nel_range_e_falso_segnale
+    self.assertEqual((g.motivo, tr), (O.PRIMA_DELL_INGRESSO, []))
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'PRIMA_DELL_INGRESSO'
+
+======================================================================
+ERROR: test_seduta_non_valida_con_minuto_contraddittorio_prima_dell_ingresso (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (motivo='meno di 20 sessioni precedenti')
+Anche in una seduta non valida per una condizione del §3 un minuto contraddittorio del range (08:10) o dello
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1076, in test_seduta_non_valida_con_minuto_contraddittorio_prima_dell_ingresso
+    self.assertEqual((g.motivo, g.contraddittori, tr), (motivo, [], []))
+AttributeError: 'Giorno' object has no attribute 'contraddittori'
+
+======================================================================
+ERROR: test_seduta_non_valida_con_minuto_contraddittorio_prima_dell_ingresso (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (motivo='range oltre il tetto')
+Anche in una seduta non valida per una condizione del §3 un minuto contraddittorio del range (08:10) o dello
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1076, in test_seduta_non_valida_con_minuto_contraddittorio_prima_dell_ingresso
+    self.assertEqual((g.motivo, g.contraddittori, tr), (motivo, [], []))
+AttributeError: 'Giorno' object has no attribute 'contraddittori'
+
+======================================================================
+ERROR: test_seduta_non_valida_con_minuto_contraddittorio_prima_dell_ingresso (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (motivo='manca lo spread delle sessioni precedenti')
+Anche in una seduta non valida per una condizione del §3 un minuto contraddittorio del range (08:10) o dello
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1076, in test_seduta_non_valida_con_minuto_contraddittorio_prima_dell_ingresso
+    self.assertEqual((g.motivo, g.contraddittori, tr), (motivo, [], []))
+AttributeError: 'Giorno' object has no attribute 'contraddittori'
+
+======================================================================
+ERROR: test_seduta_non_valida_con_minuto_contraddittorio_prima_dell_ingresso (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (motivo='range sotto il minimo dei costi')
+Anche in una seduta non valida per una condizione del §3 un minuto contraddittorio del range (08:10) o dello
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1076, in test_seduta_non_valida_con_minuto_contraddittorio_prima_dell_ingresso
+    self.assertEqual((g.motivo, g.contraddittori, tr), (motivo, [], []))
+AttributeError: 'Giorno' object has no attribute 'contraddittori'
+
+======================================================================
+ERROR: test_senza_spread_in_sessione_ogni_minuto_dalle_0830_serve_allo_spread (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Tutti i minuti dalle 08:30 alle 16:44 contraddittori: nessuno spread in sessione (#159), quindi ognuno poteva
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1139, in test_senza_spread_in_sessione_ogni_minuto_dalle_0830_serve_allo_spread
+    funzioni = {c["minuto"].strftime("%H:%M"): c["funzioni"] for c in g.contraddittori}
+AttributeError: 'Giorno' object has no attribute 'contraddittori'
+
+======================================================================
+ERROR: test_c05_controllo_dati_integri_e_minuto_dopo_l_uscita (brain.laboratorio.tests.test_esegui_verifica.TestContraddittorio162) (voci='nuove')
+Controllo: con dati integri lo stop delle 09:10 è accertato (−0,99954 R) e la verifica resta promossa; un minuto
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2455, in test_c05_controllo_dati_integri_e_minuto_dopo_l_uscita
+    self.assertEqual(rec["trade_indeterminati"], [])
+KeyError: 'trade_indeterminati'
+
+======================================================================
+ERROR: test_veto_accertato_o_no_con_esiti_indeterminati (brain.laboratorio.tests.test_esegui_verifica.TestContraddittorio162)
+Un veto accertato su blocchi completi indipendenti dall'anomalia prevale (bocciata); con un esito
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2517, in test_veto_accertato_o_no_con_esiti_indeterminati
+    self.assertEqual([x["data"] for x in rec["trade_indeterminati"]], [self.verifica[900].isoformat()])
+KeyError: 'trade_indeterminati'
+
+======================================================================
+ERROR: test_controllo_minuti_non_usati_prima_dell_ingresso (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162) (minuti=['08:40'])
+Controllo: 08:40 (dopo il minuto dello spread, fuori dal range, non chiude una candela, non è l'ingresso) e
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2587, in test_controllo_minuti_non_usati_prima_dell_ingresso
+    self.assertEqual(self.esito(rotti), ([], []))
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2564, in esito
+    contr = EV.contraddittori_prima_dell_ingresso(EV.O.prepara(bid, ask, self.par))
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'contraddittori_prima_dell_ingresso'
+
+======================================================================
+ERROR: test_controllo_minuti_non_usati_prima_dell_ingresso (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162) (minuti=['10:00'])
+Controllo: 08:40 (dopo il minuto dello spread, fuori dal range, non chiude una candela, non è l'ingresso) e
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2587, in test_controllo_minuti_non_usati_prima_dell_ingresso
+    self.assertEqual(self.esito(rotti), ([], []))
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2564, in esito
+    contr = EV.contraddittori_prima_dell_ingresso(EV.O.prepara(bid, ask, self.par))
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'contraddittori_prima_dell_ingresso'
+
+======================================================================
+ERROR: test_coppie_rifiutano_un_esito_indeterminato (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162)
+Nessuna somma sui soli esiti noti: una seduta con un trade a esito indeterminato non ha coppia (prima:
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2633, in test_coppie_rifiutano_un_esito_indeterminato
+    tr = [{"data": g, "lato": "acquisto", "r": None, "motivo": EV.O.INDETERMINATO}]
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'INDETERMINATO'
+
+======================================================================
+ERROR: test_criterio_prima_delle_0845_o_fino_al_minuto_dello_spread (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162) (caso='range 08:10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2577, in test_criterio_prima_delle_0845_o_fino_al_minuto_dello_spread
+    lac, out = self.esito(rotti, fermi)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2564, in esito
+    contr = EV.contraddittori_prima_dell_ingresso(EV.O.prepara(bid, ask, self.par))
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'contraddittori_prima_dell_ingresso'
+
+======================================================================
+ERROR: test_criterio_prima_delle_0845_o_fino_al_minuto_dello_spread (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162) (caso='chiusura della candela del segnale 08:44')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2577, in test_criterio_prima_delle_0845_o_fino_al_minuto_dello_spread
+    lac, out = self.esito(rotti, fermi)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2564, in esito
+    contr = EV.contraddittori_prima_dell_ingresso(EV.O.prepara(bid, ask, self.par))
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'contraddittori_prima_dell_ingresso'
+
+======================================================================
+ERROR: test_criterio_prima_delle_0845_o_fino_al_minuto_dello_spread (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162) (caso='ingresso 08:45, spread delle 08:30')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2577, in test_criterio_prima_delle_0845_o_fino_al_minuto_dello_spread
+    lac, out = self.esito(rotti, fermi)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2564, in esito
+    contr = EV.contraddittori_prima_dell_ingresso(EV.O.prepara(bid, ask, self.par))
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'contraddittori_prima_dell_ingresso'
+
+======================================================================
+ERROR: test_criterio_prima_delle_0845_o_fino_al_minuto_dello_spread (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162) (caso='spread 08:45, con 08:30–08:44 senza scambi')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2577, in test_criterio_prima_delle_0845_o_fino_al_minuto_dello_spread
+    lac, out = self.esito(rotti, fermi)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2564, in esito
+    contr = EV.contraddittori_prima_dell_ingresso(EV.O.prepara(bid, ask, self.par))
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'contraddittori_prima_dell_ingresso'
+
+======================================================================
+ERROR: test_criterio_prima_delle_0845_o_fino_al_minuto_dello_spread (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162) (caso='due minuti: conta il primo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2577, in test_criterio_prima_delle_0845_o_fino_al_minuto_dello_spread
+    lac, out = self.esito(rotti, fermi)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2564, in esito
+    contr = EV.contraddittori_prima_dell_ingresso(EV.O.prepara(bid, ask, self.par))
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'contraddittori_prima_dell_ingresso'
+
+======================================================================
+ERROR: test_senza_spread_in_sessione_due_voci (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162) (fermi_dalle_0830=0)
+Ogni minuto dalle 08:30 alle 16:44 contraddittorio: «spread indisponibile» (#159) e «minuto contraddittorio»
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2596, in test_senza_spread_in_sessione_due_voci
+    lac, nv = self.esito([], fermi, tutti_non_eseguibili=True)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2564, in esito
+    contr = EV.contraddittori_prima_dell_ingresso(EV.O.prepara(bid, ask, self.par))
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'contraddittori_prima_dell_ingresso'
+
+======================================================================
+ERROR: test_senza_spread_in_sessione_due_voci (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162) (fermi_dalle_0830=15)
+Ogni minuto dalle 08:30 alle 16:44 contraddittorio: «spread indisponibile» (#159) e «minuto contraddittorio»
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2596, in test_senza_spread_in_sessione_due_voci
+    lac, nv = self.esito([], fermi, tutti_non_eseguibili=True)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2564, in esito
+    contr = EV.contraddittori_prima_dell_ingresso(EV.O.prepara(bid, ask, self.par))
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'contraddittori_prima_dell_ingresso'
+
+======================================================================
+FAIL: test_resoconto_conta_ogni_minuto_contraddittorio_una_volta (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (componenti=(2,))
+#162.4: il resoconto contava solo apertura e chiusura (0 con un solo estremo ASK sotto quello BID). Ora la
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1156, in test_resoconto_conta_ogni_minuto_contraddittorio_una_volta
+    self.assertEqual(O.resoconto(m.bid, m.ask)["minuti_spread_negativo"], 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_resoconto_conta_ogni_minuto_contraddittorio_una_volta (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (componenti=(1,))
+#162.4: il resoconto contava solo apertura e chiusura (0 con un solo estremo ASK sotto quello BID). Ora la
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1156, in test_resoconto_conta_ogni_minuto_contraddittorio_una_volta
+    self.assertEqual(O.resoconto(m.bid, m.ask)["minuti_spread_negativo"], 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_resoconto_conta_ogni_minuto_contraddittorio_una_volta (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (componenti=(1, 2))
+#162.4: il resoconto contava solo apertura e chiusura (0 con un solo estremo ASK sotto quello BID). Ora la
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1156, in test_resoconto_conta_ogni_minuto_contraddittorio_una_volta
+    self.assertEqual(O.resoconto(m.bid, m.ask)["minuti_spread_negativo"], 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_simula_primo_minuto_contraddittorio_nessun_ordine (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162)
+Difesa di `simula`: dalla barra contraddittoria non si genera un ordine, anche se un chiamante la mette per
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1118, in test_simula_primo_minuto_contraddittorio_nessun_ordine
+    self.assertIsNone(O.simula(g, "acquisto", O.V_T))
+AssertionError: {'data': datetime.date(2026, 1, 7), 'lato': 'acquisto', 'entrata': 2003.3999999999999, 'uscita': 2011.4999999999995, 'motivo': 'target', 'once': 88, 'r': 1.413279999999944} is not None
+
+======================================================================
+FAIL: test_specchio_rifiuta_un_esito_indeterminato (brain.laboratorio.tests.test_orb_londra.TestMinutoContraddittorio162) (minuto_contraddittorio_alle_1000=True)
+Benchmark dello sviluppo (`specchio`): la strategia compra ed esce allo stop alle 09:10; la vendita speculare
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 1190, in test_specchio_rifiuta_un_esito_indeterminato
+    O.specchio(giorni, O.V_T, lato_fisso="vendita")
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_spread_negativo_minuto_non_eseguibile (brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini)
+Un minuto con ASK sotto il BID è un dato contraddittorio. Escludere il GIORNO sarebbe uno sguardo al futuro:
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 391, in test_spread_negativo_minuto_non_eseguibile
+    self.assertIn(t9, [x[0] for x in g.minuti])
+AssertionError: datetime.datetime(2026, 1, 7, 9, 0, tzinfo=datetime.timezone.utc) not found in [datetime.datetime(2026, 1, 7, 8, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 30, tzinfo=datetime.timezone.utc)]
+
+======================================================================
+FAIL: test_108_estremi_ask_sotto_bid_minuto_non_eseguibile (brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini) (estremo='minimo')
+#108, D-64 (2): con apertura e chiusura in regola, un minimo o un massimo ASK sotto quelli BID è comunque
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 411, in test_108_estremi_ask_sotto_bid_minuto_non_eseguibile
+    self.assertIn(t9, [x[0] for x in g.minuti])
+AssertionError: datetime.datetime(2026, 1, 7, 9, 0, tzinfo=datetime.timezone.utc) not found in [datetime.datetime(2026, 1, 7, 8, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 30, tzinfo=datetime.timezone.utc)]
+
+======================================================================
+FAIL: test_108_estremi_ask_sotto_bid_minuto_non_eseguibile (brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini) (estremo='massimo')
+#108, D-64 (2): con apertura e chiusura in regola, un minimo o un massimo ASK sotto quelli BID è comunque
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_orb_londra.py", line 411, in test_108_estremi_ask_sotto_bid_minuto_non_eseguibile
+    self.assertIn(t9, [x[0] for x in g.minuti])
+AssertionError: datetime.datetime(2026, 1, 7, 9, 0, tzinfo=datetime.timezone.utc) not found in [datetime.datetime(2026, 1, 7, 8, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 8, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 9, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 10, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 11, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 12, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 13, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 14, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 30, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 31, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 32, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 33, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 34, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 35, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 36, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 37, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 38, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 39, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 40, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 41, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 42, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 43, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 44, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 45, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 46, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 47, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 48, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 49, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 50, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 51, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 52, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 53, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 54, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 55, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 56, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 57, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 58, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 15, 59, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 1, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 2, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 3, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 4, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 5, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 6, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 7, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 8, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 9, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 10, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 11, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 12, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 13, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 14, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 15, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 16, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 17, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 18, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 19, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 20, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 21, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 22, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 23, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 24, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 25, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 26, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 27, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 28, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 29, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 7, 16, 30, tzinfo=datetime.timezone.utc)]
+
+======================================================================
+FAIL: test_c05_a_posizione_aperta_esito_indeterminato_non_decidibile (brain.laboratorio.tests.test_esegui_verifica.TestContraddittorio162) (estremo_ask_sotto_il_bid='massimo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2464, in test_c05_a_posizione_aperta_esito_indeterminato_non_decidibile
+    self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "non decidibile"))
+AssertionError: Tuples differ: ('completata', 'promossa') != ('completata', 'non decidibile')
+
+First differing element 1:
+'promossa'
+'non decidibile'
+
+- ('completata', 'promossa')
++ ('completata', 'non decidibile')
+
+======================================================================
+FAIL: test_c05_a_posizione_aperta_esito_indeterminato_non_decidibile (brain.laboratorio.tests.test_esegui_verifica.TestContraddittorio162) (estremo_ask_sotto_il_bid='minimo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2464, in test_c05_a_posizione_aperta_esito_indeterminato_non_decidibile
+    self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "non decidibile"))
+AssertionError: Tuples differ: ('completata', 'promossa') != ('completata', 'non decidibile')
+
+First differing element 1:
+'promossa'
+'non decidibile'
+
+- ('completata', 'promossa')
++ ('completata', 'non decidibile')
+
+======================================================================
+FAIL: test_prima_dell_ingresso_disciplina_della_lacuna (brain.laboratorio.tests.test_esegui_verifica.TestContraddittorio162) (minuto='08:10')
+Minuto contraddittorio del range (08:10, prima delle 08:45: la seduta e le 20 successive) o dell'ingresso
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2498, in test_prima_dell_ingresso_disciplina_della_lacuna
+    self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "non decidibile"))
+AssertionError: Tuples differ: ('completata', 'promossa') != ('completata', 'non decidibile')
+
+First differing element 1:
+'promossa'
+'non decidibile'
+
+- ('completata', 'promossa')
++ ('completata', 'non decidibile')
+
+======================================================================
+FAIL: test_prima_dell_ingresso_disciplina_della_lacuna (brain.laboratorio.tests.test_esegui_verifica.TestContraddittorio162) (minuto='08:45')
+Minuto contraddittorio del range (08:10, prima delle 08:45: la seduta e le 20 successive) o dell'ingresso
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2498, in test_prima_dell_ingresso_disciplina_della_lacuna
+    self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", "non decidibile"))
+AssertionError: Tuples differ: ('completata', 'promossa') != ('completata', 'non decidibile')
+
+First differing element 1:
+'promossa'
+'non decidibile'
+
+- ('completata', 'promossa')
++ ('completata', 'non decidibile')
+
+======================================================================
+FAIL: test_screening_fermo_su_un_esito_indeterminato_nello_sviluppo (brain.laboratorio.tests.test_esegui_verifica.TestContraddittorio162)
+Lo screening non accetta coppie ignote (`V.screening`): un trade a esito indeterminato nei dati di sviluppo
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2535, in test_screening_fermo_su_un_esito_indeterminato_nello_sviluppo
+    self.esegui(scheda)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_censimento_nelle_sedute_del_calendario (brain.laboratorio.tests.test_esegui_verifica.TestCriterioContraddittorio162)
+Ogni minuto contraddittorio delle sedute del calendario nella sessione 08:00–16:45, una volta, con componenti e
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso162f_d198c32/brain/laboratorio/tests/test_esegui_verifica.py", line 2621, in test_censimento_nelle_sedute_del_calendario
+    self.assertEqual([(x["data"], x["minuto_contraddittorio"]) for x in indeterminati], [(m, t_m)])
+AssertionError: Lists differ: [] != [(datetime.date(2011, 2, 22), datetime.dat[52 chars]tc))]
+
+Second list contains 1 additional elements.
+First extra element 0:
+(datetime.date(2011, 2, 22), datetime.datetime(2011, 2, 22, 8, 46, tzinfo=datetime.timezone.utc))
+
+- []
++ [(datetime.date(2011, 2, 22),
++   datetime.datetime(2011, 2, 22, 8, 46, tzinfo=datetime.timezone.utc))]
+
+----------------------------------------------------------------------
+Ran 32 tests in 131.346s
+
+FAILED (failures=14, errors=99)
+rc=1

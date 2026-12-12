@@ -2209,3 +2209,79 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - un mio comando di controllo lanciato senza `-B` ha lasciato `brain/laboratorio/simulatori/__pycache__`. La prova d'ambiente di `test_esegui_h002` l'ha segnalato: KO su 3.13 nella prima corsa completa (log `158_suite_py313_prima_corsa_KO.txt`). Cartella tolta, suite rifatte da capo;
   - il primo nome di LG13 («una seduta incerta non conta per la propria lacuna») non descriveva il mutante; corretto prima della corsa.
 - Log in `laboratorio/ricevute/2026-12-12-lotto-giro1/log/`.
+
+## 2026-12-12 · v2.72 (lotto del giro 1: #162 corretto)
+
+- **#162** (D-71 (3), `piano/REGOLE-V2-GIRO1.md` §3), commit `4f5c461`. Un minuto con BID e ASK e l'ASK sotto il BID su almeno una componente (apertura, massimo, minimo, chiusura) è contraddittorio; non si scarta più.
+  - `orb_londra`:
+    - nuove `componenti_contraddittorie` (il minuto è contraddittorio esattamente quando `quote_eseguibili` è falso), `COMPONENTI`, `PRIMA_DELL_INGRESSO` e `INDETERMINATO`;
+    - `Giorno.contraddittori` al posto di `minuti_scartati`: ogni minuto contraddittorio dalle 08:00 alle 16:45, una volta, con le componenti e le funzioni che lo usano prima dell'ingresso:
+      - range;
+      - spread dello storico: ogni minuto prima di quello dello spread, oppure tutta la finestra [08:30, 16:45) se lo spread manca;
+      - chiusura di una candela esaminata per il segnale;
+      - ingresso;
+    - `prepara`: con almeno una funzione la seduta non è valutabile (`PRIMA_DELL_INGRESSO`), anche se non era valida per un'altra condizione del §3 di H-002. Nessun ordine dalla barra e nessun ingresso spostato al minuto dopo;
+    - `simula`: nessun ordine da un primo minuto contraddittorio. A posizione aperta, prima di un'uscita accertata, il trade resta con ingresso, stop, rischio e once, e l'esito è indeterminato (`r` e `uscita` nulli, `minuto_contraddittorio`). Un'uscita accertata prima resta;
+    - `metriche` e `specchio` (benchmark dello sviluppo) si fermano con un errore esplicito se un esito è indeterminato: nessuna misura sui soli esiti noti. Prima si sarebbe fermato con un `TypeError`;
+    - `resoconto` conta i minuti contraddittori con la regola di `quote_eseguibili`, una volta per minuto (#162.4; prima solo apertura e chiusura). La chiave resta `minuti_spread_negativo`.
+  - `esegui_verifica`:
+    - `coppie` si ferma con un errore esplicito su una seduta chiesta che ha un esito indeterminato;
+    - nuove `contraddittori_prima_dell_ingresso` e `minuti_contraddittori`. Il censimento va nel record, anche per le sedute non ammesse allo storico; il minuto che rende indeterminato un trade ha la funzione «posizione». Nessun prezzo (spirito di #73);
+    - `lacune_nei_dati`, con l'argomento nuovo e facoltativo `contraddittori`: voce «minuto contraddittorio» (lato «BID e ASK»), con il criterio delle lacune sul primo di quei minuti. Tocca lo storico se è prima delle 08:45, fino al minuto dello spread, o se lo spread manca;
+    - passo 10:
+      - le sedute ignote sono le non valutabili più quelle con un esito indeterminato;
+      - le coppie si calcolano sui soli esiti noti per le altre sedute;
+      - la causa ha due parti;
+      - il record ha i campi nuovi `trade_indeterminati` (data, lato, ora di Londra, stato) e `minuti_contraddittori`;
+      - `descrizione_h002` è nulla quando ci sono esiti indeterminati;
+      - il rapporto ha le righe nuove;
+    - screening dello sviluppo: con un esito indeterminato si ferma («screening non calcolabile: …») prima del manifesto della finestra, dell'autorizzazione e di ogni scrittura.
+- **Prove scritte prima:**
+  - `test_orb_londra.TestMinutoContraddittorio162`, 16 prove:
+    - 14 della prima stesura;
+    - `test_seduta_non_valida_con_minuto_contraddittorio_prima_dell_ingresso`, aggiunta dopo l'analisi dei mutanti;
+    - `test_specchio_rifiuta_un_esito_indeterminato`, aggiunta quando ho visto il ramo dello sviluppo. Rossa sull'albero di lavoro senza il controllo («ValueError not raised»), verde dopo;
+  - riviste `TestRiletturaGemini.test_spread_negativo_minuto_non_eseguibile` e `test_108_estremi_ask_sotto_bid_minuto_non_eseguibile`: il minuto contraddittorio non si salta più;
+  - `test_esegui_verifica.TestContraddittorio162`, 5 prove dal processo intero con C-05: −0,99954 R con dati integri; con la barra contraddittoria «non decidibile», coppia ignota, record, rapporto e consumo;
+  - `test_esegui_verifica.TestCriterioContraddittorio162`, 5 prove: criterio delle voci, censimento, coppie;
+  - **corse rosse** con i file di prova definitivi, su 3.13.18 e 3.9.25, sia sul codice di prima (`d198c32`) sia sul candidato congelato (`f72acf6`), da copie estratte con `git archive`. Esito: 32 prove, 26 rosse e 6 verdi; contando i sotto-casi, 14 fallimenti e 99 errori, cioè 113 esiti rossi uguali nelle 4 corse [CALCOLATO dai log]:
+    - errori: funzioni, campi e costanti nuove mancanti (46 `AttributeError`, 52 `KeyError`) e la media con un esito nullo (1 `TypeError`);
+    - fallimenti, 14: la verifica restava «promossa» (C-05 chiudeva a target: 2; minuto prima dell'ingresso senza lacuna: 2); il minuto saltato, assente dai minuti del giorno (3); nessun trade indeterminato censito (1); il resoconto contava 0 invece di 1 (3); nessun fermo esplicito, in screening e `specchio` (2); un trade generato dalla barra contraddittoria (1);
+    - verdi anche prima, come atteso: i 2 controlli del simulatore e le 4 prove con i dati corretti. Il controllo di C-05 dal processo intero è verde nella parte «esistenti» e rosso in quella «nuove», perché i campi del record mancavano;
+    - log `162_rosso_d198c32_*.txt` e `162_rosso_f72acf6_*.txt`;
+  - **verdi dopo:** 32/32 su 3.13.18 e 3.9.25. Copia estratta con `git archive` dall'albero poi committato come `4f5c461` (0 righe di differenza in `brain/` e `.github/`). Log `162_verde_py313.txt` e `162_verde_py39.txt`.
+- **Prove esistenti con dati corretti, attese invariate.** 4 prove avevano barre fatte a mano con il massimo ASK (2003,3) sotto il massimo BID (2020), quindi contraddittorie senza saperlo:
+  - `TestCasiLimite.test_prezzo_gia_oltre_lo_stop_e_target_nel_minuto_d_ingresso`;
+  - `TestCasiLimite.test_stop_e_target_nello_stesso_minuto_conta_lo_stop`;
+  - `TestDopoLaMutazione.test_target_nel_minuto_d_ingresso_non_conta`;
+  - `TestCasiScopertiGemini.test_stop_e_target_nel_minuto_d_ingresso`.
+  - Ora l'ASK è il BID + 0,3. Le 4 prove sono verdi anche sul codice di prima e su `f72acf6` (controlli nelle corse rosse), quindi provano la stessa cosa di prima.
+  - Sono prove anteriori al 03/12, fuori dalla storia della copia locale; i commit del repository sono tutti di Claude.
+- **Mutanti:**
+  - `mutazioni_orb.py`: O25 riallineato e con un significato nuovo. Prima rendeva eseguibile un minuto contraddittorio («spread negativo eseguibile»); ora che il codice non lo salta più, il difetto da sorvegliare è saltarlo di nuovo: «minuto contraddittorio saltato (#108, prima di #162)». Nuovi O45–O66;
+  - `mutazioni_percorso.py`: EV72 e LG10 riallineati al passo 10 nuovo; nuovi LG14–LG25;
+  - controllo di unicità su tutti i file dei mutanti: ogni bersaglio compare una volta;
+  - le aggiunte servono. Sul codice di `4f5c461`, con i file di prova di prima delle aggiunte (impronte nel log) e con quelli definitivi:
+    - copie non mutate verdi con entrambi;
+    - O63, O64 e LG16 vivi prima delle aggiunte, uccisi dopo;
+    - O61 e O62 erano già uccisi prima.
+    - Log `162_prova_aggiunte_py313.txt`;
+  - corse dei mutanti da una copia fissa del commit d'appoggio `1fb6014` (stesso albero di `4f5c461`, `40600e7`), copie non mutate verdi: del percorso (EV72, LG10, LG14–LG25) 14/14 uccisi su 3.13.18 e 3.9.25; `mutazioni_orb.py` 66/66 uccisi su entrambe; nessun equivalente dichiarato [CALCOLATO dai log `162_mutanti_percorso_*.txt` e `162_mutanti_orb_*.txt`].
+- **Suite complete:**
+  - in locale, sul commit d'appoggio `1fb6014` (stesso albero di `4f5c461`, `40600e7`): 36 suite e 962 prove per versione, 0 rosse, su 3.13.18 e 3.9.25 (log `162_suite_py313.txt` e `162_suite_py39.txt`);
+  - controlli su GitHub di `4f5c461`: suite su 3.13.18 e 3.9.25 verdi, 36 suite e 962 prove per versione, 0 rosse; `mutanti` saltato come previsto [CALCOLATO dai log dei lavori 150708678096 e 150708677688].
+- **Da segnalare al DGS** (scelte di Claude dove le regole non dicono nulla):
+  1. Sviluppo, screening: con un esito indeterminato in una seduta di sviluppo lo screening si ferma, invece di calcolarsi sui soli esiti noti. Il §3 parla della verifica.
+  2. Sviluppo, `esegui_h002`: si ferma con l'errore di `metriche` (trade della strategia) o di `specchio` (benchmark).
+  3. Lo screening dello sviluppo non applica la disciplina della lacuna, come già per le lacune R+: una seduta di sviluppo con un minuto contraddittorio prima dell'ingresso non ha trade e conta (0, 0).
+  4. Sullo sviluppo non ho misurato quanti minuti contraddittori ci sono, né quanti a posizione aperta [NON VERIFICATO]. Basta un minuto a posizione aperta perché sviluppo e screening si fermino. Serve una misura sul Mac, sul solo periodo di sviluppo (D-29).
+  5. Lettura delle funzioni: lo «spread» comprende ogni minuto contraddittorio prima del minuto dello spread effettivo (ognuno poteva darlo: stesso criterio di #156); il «segnale» comprende la chiusura di ogni candela esaminata, anche senza segnale (una chiusura falsa può nascondere un segnale).
+  6. Una seduta non valida per un'altra condizione, con un minuto contraddittorio del range o dello spread, diventa non valutabile: il suo range e il suo spread entrano nello storico delle successive. Il suo motivo certo non compare più nel conteggio per motivo del `resoconto`.
+  7. Non implementati: il ramo «fonte indipendente» (per il prossimo candidato nessuna fonte è ammessa) e lo scenario «stop» di sensibilità.
+- **Residuo:** la scheda H-002 (righe 24–25, 61 e 79–80) parla ancora di minuti «eseguibili» con la regola di prima di #108. Dice anche che un minuto con ASK sotto il BID «non si usa (come se mancasse) e si conta». Va allineata nella scheda versione 2, prima del congelamento (passo 5 del lotto).
+- **Errori di Claude:**
+  - nella prima stesura di `test_senza_spread_in_sessione_due_voci` attendevo «prima_delle_0845» falso, ma il primo minuto contraddittorio è alle 08:30. Il codice era giusto; ho corretto l'attesa;
+  - nella prima stesura di `prepara` avevo riusato i nomi `dalle, fino`. Così i bersagli dei mutanti O44, LG01, LG02 e LG03 comparivano due volte. Ho rinominato le variabili prima delle corse;
+  - nella prima stesura mancavano tre coperture: i rami «manca lo spread» e «sotto il minimo dei costi» (O63 e O64) e lo spread mancante con il primo minuto dalle 08:45 (LG16). Li ho trovati nell'analisi dei mutanti, prima delle corse;
+  - avevo dimenticato il benchmark dello sviluppo (`specchio`), che si sarebbe fermato con un `TypeError`. L'ho trovato scrivendo questo registro. Le corse già partite (suite e mutanti) sono state interrotte e rifatte da capo sul codice definitivo. Anche le prime corse rosse sono state rifatte con i file di prova definitivi; le prime non sono nelle ricevute.
+- Log in `laboratorio/ricevute/2026-12-12-lotto-giro1/log/` (prefisso `162_`).

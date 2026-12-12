@@ -32,6 +32,8 @@ Il candidato congelato `f72acf6` non si tocca: il lavoro è sul ramo `feat/esecu
 5. **Prima del congelamento:**
    - #157 chiuso sul nuovo candidato;
    - campo `storia` del contratto H-003 (`dati_indispensabili`) che distingue la versione 2 dalla 1: oggi il codice nuovo accetta gli stessi valori dichiarati dalla scheda della versione 1 (spread senza limite superiore, propagazione a 20 date). Scheda H-002 e codice insieme, con la prova che una scheda versione 1 è rifiutata;
+   - testo della scheda H-002 sul minuto contraddittorio (righe 24–25, 61 e 79–80: «eseguibile» con la regola di prima di #108, «non si usa e si conta») allineato al §3 delle regole versione 2, nella stessa scheda versione 2;
+   - da decidere con il DGS (v2.72): misura dei minuti contraddittori sullo sviluppo, solo sviluppo (D-29), perché un solo minuto a posizione aperta ferma sviluppo e screening;
    - N63 riconciliato (fatto il 12/12, `ricevute/2026-12-12-dgs35-36/log/n63_piattaforma.txt`);
    - suite, accettazione §5 e campagna completa dei mutanti su 3.13 e 3.9;
    - indice con impronte, privilegi e differenze dal candidato `f72acf6`.
@@ -43,3 +45,4 @@ Il candidato congelato `f72acf6` non si tocca: il lavoro è sul ramo `feat/esecu
 | Regole versione 2, D-71, accettazione §5, taratura v0.3 | fatto (12/12) | questo commit | — |
 | #159 spread in [08:30, 16:45) e «spread indisponibile» | fatto (12/12) | `a5ed367` (v2.70) | `TestFinestraDelloSpread159`: rossa prima, verde dopo; suite 36/926 verdi; mutanti LG01–LG06 6/6 su 3.13.18 e 3.9.25 |
 | #158 storico a 20 osservazioni certe (D-71 (1)) | fatto (12/12) | `71e888a` (v2.71) | `TestStoricoIncerto158` e `test_158_seduta_saltata_e_ammissione_incerta`: rosse prima, anche su `f72acf6`; verdi dopo; suite 36/36 e 936 prove per versione, in locale e su GitHub; mutanti del percorso 10/11 (LG08 equivalente dichiarato), orb 44/44, su 3.13.18 e 3.9.25 |
+| #162 minuto contraddittorio (D-71 (3)) | fatto (12/12) | `4f5c461` (v2.72) | `TestMinutoContraddittorio162` (16), `TestContraddittorio162` (5), `TestCriterioContraddittorio162` (5), 2 prove riviste e 4 con i dati corretti: rosse prima, anche su `f72acf6`; verdi dopo; suite 36/36 e 962 prove per versione, in locale e su GitHub; mutanti del percorso 14/14, orb 66/66, su 3.13.18 e 3.9.25 |

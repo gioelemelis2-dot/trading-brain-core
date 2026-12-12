@@ -1,0 +1,17 @@
+codice: /tmp/claude-0/s/344282799600/scratchpad/verde162 (albero 1fb6014f1ebba8a498078ad20a5d1d3573be0321), 3.13.18
+test_orb_londra.py: prima delle aggiunte a74f6d25d019f611, ora dcf9937fca049e08
+test_esegui_verifica.py: prima delle aggiunte 5ed98293eba0bc25, ora d08391c838ef159e
+M00   prima delle aggiunte   VIVO   (OK) · test_orb_londra
+M00   ora                    VIVO   (OK) · test_orb_londra
+M00   prima delle aggiunte   VIVO   (OK) · test_esegui_verifica.TestCriterioContraddittorio162
+M00   ora                    VIVO   (OK) · test_esegui_verifica.TestCriterioContraddittorio162
+O61   prima delle aggiunte   UCCISO (FAILED (failures=3)) · test_orb_londra
+O61   ora                    UCCISO (FAILED (failures=4)) · test_orb_londra
+O62   prima delle aggiunte   UCCISO (FAILED (failures=1)) · test_orb_londra
+O62   ora                    UCCISO (FAILED (failures=2)) · test_orb_londra
+O63   prima delle aggiunte   VIVO   (OK) · test_orb_londra
+O63   ora                    UCCISO (FAILED (failures=1)) · test_orb_londra
+O64   prima delle aggiunte   VIVO   (OK) · test_orb_londra
+O64   ora                    UCCISO (FAILED (failures=1)) · test_orb_londra
+LG16  prima delle aggiunte   VIVO   (OK) · test_esegui_verifica.TestCriterioContraddittorio162
+LG16  ora                    UCCISO (FAILED (failures=1)) · test_esegui_verifica.TestCriterioContraddittorio162

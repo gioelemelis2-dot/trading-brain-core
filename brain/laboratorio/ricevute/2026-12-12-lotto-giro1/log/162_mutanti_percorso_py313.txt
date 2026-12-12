@@ -1,0 +1,19 @@
+albero 1fb6014f1ebba8a498078ad20a5d1d3573be0321, Python 3.13.18, prefissi EV72,LG10,LG14,LG15,LG16,LG17,LG18,LG19,LG20,LG21,LG22,LG23,LG24,LG25
+M00 copia non mutata: suite verde
+UCCISO EV72 lacune ignorate nel verdetto (#144)
+UCCISO LG10 ammissione non passata nel percorso ordinario (#158)
+UCCISO LG14 minuti contraddittori prima dell ingresso non passati alle lacune (#162)
+UCCISO LG15 minuto contraddittorio: criterio senza il minuto dello spread (#162)
+UCCISO LG16 minuto contraddittorio: spread indisponibile che non tocca lo storico (#162)
+UCCISO LG17 esito indeterminato non fra le sedute ignote (#162)
+UCCISO LG18 coppie senza il rifiuto dell esito indeterminato (#162)
+UCCISO LG19 primo minuto contraddittorio preso dal più tardo (#162)
+UCCISO LG20 criteri di H-002 sui soli esiti noti (#162)
+UCCISO LG21 screening senza il fermo esplicito (#162)
+UCCISO LG22 minuto della posizione aperta non segnato (#162)
+UCCISO LG23 censimento con il minuto delle 16:45 (#162)
+UCCISO LG24 rapporto senza la riga dei trade indeterminati (#162)
+UCCISO LG25 causa senza l esito indeterminato (#162)
+
+14/14 mutanti uccisi (3.13.18); equivalenti dichiarati vivi: 0
+rc=0
