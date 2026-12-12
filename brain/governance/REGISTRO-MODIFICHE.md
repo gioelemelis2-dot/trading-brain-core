@@ -2163,3 +2163,49 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Suite complete** su 3.13.18 e 3.9.25: 36 suite, 926 prove, 0 rosse.
 - **Mutanti** LG01–LG06 aggiunti a `mutazioni_percorso.py`: 6/6 uccisi su entrambe le versioni.
 - Log in `laboratorio/ricevute/2026-12-12-lotto-giro1/log/`.
+- **Controlli su GitHub di `a5ed367`:** suite su 3.13.18 e 3.9.25 verdi, 36 suite e 926 prove per versione, 0 rosse; `mutanti` saltato come previsto [CALCOLATO dai log dei lavori].
+- **Prove rosse e candidato congelato:** fra `f72acf6` e il commit da cui sono partite le prove rosse (`1320da1`) il codice differisce solo per `simulatori/momento_intraday.py`, nuovo e non usato dall'esecutore (più un file `.md`); `orb_londra.py` ed `esegui_verifica.py` sono identici [VERIFICATO con `git diff --stat f72acf6 1320da1`]. Le prove rosse di #159 valgono quindi anche sul candidato.
+
+## 2026-12-12 · v2.71 (lotto del giro 1: #158 corretto)
+
+- **#158** (D-71 (1), `piano/REGOLE-V2-GIRO1.md` §1), commit `71e888a`:
+  - nuove `orb_londra.minuti_del_range` e `orb_londra.ammessa_allo_storico` (feriale, non esclusa, almeno 24 dei 30 minuti BID del range). `prepara` usa la funzione al posto della condizione scritta nel ciclo: la regola d'ammissione è una sola;
+  - nuova `esegui_verifica.ammesse_allo_storico`: le sedute del calendario che i dati letti ammettono allo storico;
+  - `esegui_verifica.non_valutabili`, con l'argomento nuovo e facoltativo `ammesse`: una lacuna che tocca lo storico rende non valutabili la sua seduta e le successive finché, prima della seduta, non ci sono 20 osservazioni successive certamente ammesse e integre;
+    - una seduta esclusa con certezza non conta;
+    - una seduta con un'altra lacuna che tocca lo storico non conta;
+    - una seduta colpita solo per lo storico ricevuto conta (niente catena);
+    - una lacuna che non tocca lo storico colpisce solo la sua seduta, che resta un'osservazione certa;
+  - il percorso ordinario passa le ammesse lette dai dati.
+  - Senza `ammesse` (sonde storiche del giro 1) contano tutte le sedute: per una lacuna isolata il risultato è quello di prima.
+- **Prove scritte prima:**
+  - `test_esegui_verifica.TestStoricoIncerto158`, 9 prove con indici contati a mano:
+    - 19, 20 e 21 osservazioni intermedie valide;
+    - esclusione certa prima della lacuna e dopo il recupero;
+    - lacune sovrapposte, nei due ordini;
+    - lacuna che non tocca lo storico;
+    - data accessoria e bordo della finestra;
+    - senza elenco delle ammesse;
+    - confine 23/24 minuti, sabato e festivo;
+    - ammesse dell'esecutore uguali a quelle di `prepara`;
+    - storico effettivo di `prepara` nei due mondi possibili del dato incerto (24 minuti, ammessa; 23, esclusa). La seduta 46 ha storici diversi, contati a mano (con il dato contiene la 25; senza arretra fino alla 24, 22 date prima), quindi va esclusa. La 47 è la prima recuperata, con lo stesso storico nei due mondi. Fuori dalle non valutabili lo storico è uguale nei due mondi e nei dati letti (18 sedute);
+  - `TestLacuneNeiDati.test_158_seduta_saltata_e_ammissione_incerta`, dal processo intero, casi A, B e C del §1.
+  - Rosse con il file di prova definitivo, su 3.13.18 e 3.9.25, sia sul codice di prima (`a5ed367`) sia sul candidato congelato (`f72acf6`), da copie estratte con `git archive`: 8 errori (funzioni e argomento mancanti) e 2 fallimenti (casi A e C: il 23/05/2011, seduta 321, restava valutabile). Il caso B di controllo era già verde. Verdi dopo. Log `158_rosso_a5ed367_*.txt` e `158_rosso_f72acf6_*.txt`: stesse prove fallite, cambiano solo i percorsi delle copie e i tempi.
+- **Mutanti:**
+  - EV72, EV73, EV82 ed EV95 riallineati al testo nuovo; LG07–LG13 nuovi in `mutazioni_percorso.py`;
+  - LG08 (sedute con storico incerto contate fra le 20) è **dichiarato equivalente**: la catena della seduta incerta più tarda arriva almeno altrettanto lontano. Dimostrazione per induzione e prova esaustiva in `ricevute/2026-12-12-lotto-giro1/equivalenza_lg08.py`: 0 differenze su 1.679.616 casi (8 sedute, storia 3) e su 20.000 casi casuali (fino a 80 sedute, storia 20), su 3.13.18 e 3.9.25. Controllo positivo sullo stesso spazio: LG07, non equivalente, differisce in 238.400 casi. Il controllo resta nel codice perché ripete alla lettera il testo di D-71;
+  - mutanti del percorso (`mutazioni_percorso.py`, prefissi EV72, EV73, EV82, EV95, LG07–LG13) da una copia fissa di `71e888a` estratta con `git archive`: 10/11 uccisi su 3.13.18 e su 3.9.25; l'undicesimo è LG08, vivo come atteso perché dichiarato equivalente. Copia non mutata verde (M00) su entrambe [CALCOLATO dai log `158_mutanti_percorso_py313.txt` e `158_mutanti_percorso_py39.txt`];
+  - mutanti di `orb_londra` (`mutazioni_orb.py`): 44/44 uccisi su 3.13.18 e 3.9.25, compresi O04, O05 e O39 sulla funzione nuova e O44 riallineato.
+- **Suite complete:**
+  - in locale, sul codice di `71e888a`, rifatte da capo dopo l'errore del `__pycache__`: 36 suite e 936 prove per versione, 0 rosse, su 3.13.18 e 3.9.25 (log `158_suite_py313.txt` e `158_suite_py39.txt`). La prima corsa su 3.13 aveva 35 suite verdi e 1 KO, `test_esegui_h002` per la cartella lasciata da me; quella su 3.9 era già verde;
+  - prove di #158 e `test_orb_londra` ripetute da una copia di `71e888a` estratta con `git archive`: 67 prove verdi su 3.13.18 e 3.9.25 (log `158_verde_py313.txt` e `158_verde_py39.txt`);
+  - controlli su GitHub di `71e888a`: suite su 3.13.18 e 3.9.25 verdi, 36 suite e 936 prove per versione, 0 rosse; `mutanti` saltato come previsto [CALCOLATO dai log dei lavori].
+- **Residui dichiarati:**
+  - l'insufficienza della storia impegnata (ultima frase del §1) resta a #163, passo 3 del lotto;
+  - il campo `storia` del contratto non distingue ancora la versione 2 dalla 1: passo aggiunto in `piano/LOTTO-CORREZIONI-GIRO1.md`, prima del congelamento;
+  - `studi/misura_lacune.py` conta ancora la propagazione della versione 1 (20 date). È uno studio che non decide nulla; la misura sullo sviluppo resta 0 lacune R+ su 754 sedute, quindi 0 non valutabili anche con la versione 2. Da allineare se si rimisura.
+- **Errori di Claude:**
+  - in `a5ed367` (#159) non avevo riallineato il mutante O44 di `mutazioni_orb.py`, che citava ancora `if t >= dalle and t in ask`: quel corridore si sarebbe fermato con «la sostituzione compare 0 volte». Trovato con un controllo di unicità su tutti i file dei mutanti; riallineato;
+  - un mio comando di controllo lanciato senza `-B` ha lasciato `brain/laboratorio/simulatori/__pycache__`. La prova d'ambiente di `test_esegui_h002` l'ha segnalato: KO su 3.13 nella prima corsa completa (log `158_suite_py313_prima_corsa_KO.txt`). Cartella tolta, suite rifatte da capo;
+  - il primo nome di LG13 («una seduta incerta non conta per la propria lacuna») non descriveva il mutante; corretto prima della corsa.
+- Log in `laboratorio/ricevute/2026-12-12-lotto-giro1/log/`.

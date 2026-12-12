@@ -1,0 +1,170 @@
+# Python 3.13.18 · codice di f72acf6 (git archive) + test_esegui_verifica.py definitivo del ramo (sha256 40e2f8cf7bbf3d48…)
+EEEEEEE.EFF
+======================================================================
+ERROR: test_19_20_21_osservazioni_intermedie_valide (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_19_20_21_osservazioni_intermedie_valide)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 1025, in test_19_20_21_osservazioni_intermedie_valide
+    self.assertEqual(self.nv([self.lac(10)]), list(range(10, 31)))
+                     ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 1020, in nv
+    out = EV.non_valutabili(lacune, self.tutte, self.tutte if verifica is None else verifica, 20, ammesse)
+TypeError: non_valutabili() takes 4 positional arguments but 5 were given
+
+======================================================================
+ERROR: test_ammesse_dell_esecutore_sono_quelle_di_prepara (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_ammesse_dell_esecutore_sono_quelle_di_prepara)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 1074, in test_ammesse_dell_esecutore_sono_quelle_di_prepara
+    ammesse = EV.ammesse_allo_storico(bid, EV.sedute(giorni[0], giorni[-1]), par)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'ammesse_allo_storico'
+
+======================================================================
+ERROR: test_confine_23_24_minuti_del_range (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_confine_23_24_minuti_del_range)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 1061, in test_confine_23_24_minuti_del_range
+    self.assertEqual([M.O.ammessa_allo_storico(g, self.minuti(g, n), par) for n in (23, 24, 30)],
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'ammessa_allo_storico'
+
+======================================================================
+ERROR: test_data_accessoria_e_bordo_della_finestra (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_data_accessoria_e_bordo_della_finestra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 1043, in test_data_accessoria_e_bordo_della_finestra
+    self.assertEqual(self.nv([self.lac(20)], fuori={22}, verifica=verifica), list(range(25, 42)))
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 1020, in nv
+    out = EV.non_valutabili(lacune, self.tutte, self.tutte if verifica is None else verifica, 20, ammesse)
+TypeError: non_valutabili() takes 4 positional arguments but 5 were given
+
+======================================================================
+ERROR: test_esclusione_prima_della_lacuna_o_dopo_il_recupero_non_conta (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_esclusione_prima_della_lacuna_o_dopo_il_recupero_non_conta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 1031, in test_esclusione_prima_della_lacuna_o_dopo_il_recupero_non_conta
+    self.assertEqual(self.nv([self.lac(10)], fuori={8, 31}), list(range(10, 31)))
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 1020, in nv
+    out = EV.non_valutabili(lacune, self.tutte, self.tutte if verifica is None else verifica, 20, ammesse)
+TypeError: non_valutabili() takes 4 positional arguments but 5 were given
+
+======================================================================
+ERROR: test_lacuna_che_non_tocca_lo_storico_e_osservazione_certa (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_lacuna_che_non_tocca_lo_storico_e_osservazione_certa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 1038, in test_lacuna_che_non_tocca_lo_storico_e_osservazione_certa
+    self.assertEqual(self.nv([self.lac(10), self.lac(12, tocca=False)]), list(range(10, 31)))
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 1020, in nv
+    out = EV.non_valutabili(lacune, self.tutte, self.tutte if verifica is None else verifica, 20, ammesse)
+TypeError: non_valutabili() takes 4 positional arguments but 5 were given
+
+======================================================================
+ERROR: test_lacune_sovrapposte_seduta_incerta_non_conta (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_lacune_sovrapposte_seduta_incerta_non_conta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 1034, in test_lacune_sovrapposte_seduta_incerta_non_conta
+    self.assertEqual(self.nv([self.lac(10), self.lac(12)]), list(range(10, 33)))
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 1020, in nv
+    out = EV.non_valutabili(lacune, self.tutte, self.tutte if verifica is None else verifica, 20, ammesse)
+TypeError: non_valutabili() takes 4 positional arguments but 5 were given
+
+======================================================================
+ERROR: test_storico_effettivo_e_primo_giorno_recuperato (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_storico_effettivo_e_primo_giorno_recuperato)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 1101, in test_storico_effettivo_e_primo_giorno_recuperato
+    ammesse = EV.ammesse_allo_storico(osservati[0], sedute, EV.VARIANTI["V-T"])
+              ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'ammesse_allo_storico'
+
+======================================================================
+FAIL: test_158_seduta_saltata_e_ammissione_incerta (brain.laboratorio.tests.test_esegui_verifica.TestLacuneNeiDati.test_158_seduta_saltata_e_ammissione_incerta) (caso='A: lacuna e seduta saltata')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 2271, in test_158_seduta_saltata_e_ammissione_incerta
+    self.assertEqual(rec["sedute_non_valutabili"], [x.isoformat() for x in self.verifica[300:fino]])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['201[240 chars]05-17', '2011-05-18', '2011-05-19', '2011-05-20'] != ['201[240 chars]05-17', '2011-05-18', '2011-05-19', '2011-05-20', '2011-05-23']
+
+Second list contains 1 additional elements.
+First extra element 21:
+'2011-05-23'
+
+  ['2011-04-18',
+   '2011-04-19',
+   '2011-04-20',
+   '2011-04-21',
+   '2011-04-26',
+   '2011-04-27',
+   '2011-04-28',
+   '2011-05-03',
+   '2011-05-04',
+   '2011-05-05',
+   '2011-05-06',
+   '2011-05-09',
+   '2011-05-10',
+   '2011-05-11',
+   '2011-05-12',
+   '2011-05-13',
+   '2011-05-16',
+   '2011-05-17',
+   '2011-05-18',
+   '2011-05-19',
+-  '2011-05-20']
+?              ^
+
++  '2011-05-20',
+?              ^
+
++  '2011-05-23']
+
+======================================================================
+FAIL: test_158_seduta_saltata_e_ammissione_incerta (brain.laboratorio.tests.test_esegui_verifica.TestLacuneNeiDati.test_158_seduta_saltata_e_ammissione_incerta) (caso='C: ammissione incerta e seduta saltata')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 2271, in test_158_seduta_saltata_e_ammissione_incerta
+    self.assertEqual(rec["sedute_non_valutabili"], [x.isoformat() for x in self.verifica[300:fino]])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['201[240 chars]05-17', '2011-05-18', '2011-05-19', '2011-05-20'] != ['201[240 chars]05-17', '2011-05-18', '2011-05-19', '2011-05-20', '2011-05-23']
+
+Second list contains 1 additional elements.
+First extra element 21:
+'2011-05-23'
+
+  ['2011-04-18',
+   '2011-04-19',
+   '2011-04-20',
+   '2011-04-21',
+   '2011-04-26',
+   '2011-04-27',
+   '2011-04-28',
+   '2011-05-03',
+   '2011-05-04',
+   '2011-05-05',
+   '2011-05-06',
+   '2011-05-09',
+   '2011-05-10',
+   '2011-05-11',
+   '2011-05-12',
+   '2011-05-13',
+   '2011-05-16',
+   '2011-05-17',
+   '2011-05-18',
+   '2011-05-19',
+-  '2011-05-20']
+?              ^
+
++  '2011-05-20',
+?              ^
+
++  '2011-05-23']
+
+----------------------------------------------------------------------
+Ran 10 tests in 54.009s
+
+FAILED (failures=2, errors=8)

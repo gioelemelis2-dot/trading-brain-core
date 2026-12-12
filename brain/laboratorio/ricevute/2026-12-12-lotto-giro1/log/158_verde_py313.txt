@@ -1,0 +1,112 @@
+# Python 3.13.18 · copia di 71e888a (git archive) · prove di #158 e test_orb_londra
+test_19_20_21_osservazioni_intermedie_valide (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_19_20_21_osservazioni_intermedie_valide) ... ok
+test_ammesse_dell_esecutore_sono_quelle_di_prepara (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_ammesse_dell_esecutore_sono_quelle_di_prepara) ... ok
+test_confine_23_24_minuti_del_range (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_confine_23_24_minuti_del_range) ... ok
+test_data_accessoria_e_bordo_della_finestra (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_data_accessoria_e_bordo_della_finestra) ... ok
+test_esclusione_prima_della_lacuna_o_dopo_il_recupero_non_conta (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_esclusione_prima_della_lacuna_o_dopo_il_recupero_non_conta) ... ok
+test_lacuna_che_non_tocca_lo_storico_e_osservazione_certa (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_lacuna_che_non_tocca_lo_storico_e_osservazione_certa) ... ok
+test_lacune_sovrapposte_seduta_incerta_non_conta (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_lacune_sovrapposte_seduta_incerta_non_conta) ... ok
+test_senza_elenco_delle_ammesse_tutte_contano (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_senza_elenco_delle_ammesse_tutte_contano) ... ok
+test_storico_effettivo_e_primo_giorno_recuperato (brain.laboratorio.tests.test_esegui_verifica.TestStoricoIncerto158.test_storico_effettivo_e_primo_giorno_recuperato) ... ok
+test_158_seduta_saltata_e_ammissione_incerta (brain.laboratorio.tests.test_esegui_verifica.TestLacuneNeiDati.test_158_seduta_saltata_e_ammissione_incerta) ... ok
+test_giorno_valido_con_segnale_di_acquisto (brain.laboratorio.tests.test_orb_londra.TestAcquistoConTarget.test_giorno_valido_con_segnale_di_acquisto) ... ok
+test_stress_peggiora (brain.laboratorio.tests.test_orb_londra.TestAcquistoConTarget.test_stress_peggiora) ... ok
+test_v_s (brain.laboratorio.tests.test_orb_londra.TestAcquistoConTarget.test_v_s) ... ok
+test_v_t (brain.laboratorio.tests.test_orb_londra.TestAcquistoConTarget.test_v_t) ... ok
+test_metriche (brain.laboratorio.tests.test_orb_londra.TestBenchmarkEMetriche.test_metriche) ... ok
+test_specchio_stessa_distanza_dalla_parte_giusta (brain.laboratorio.tests.test_orb_londra.TestBenchmarkEMetriche.test_specchio_stessa_distanza_dalla_parte_giusta) ... ok
+test_pasqua_e_giorni_esclusi (brain.laboratorio.tests.test_orb_londra.TestCalendario.test_pasqua_e_giorni_esclusi) ... ok
+test_prezzo_gia_oltre_lo_stop_e_target_nel_minuto_d_ingresso (brain.laboratorio.tests.test_orb_londra.TestCasiLimite.test_prezzo_gia_oltre_lo_stop_e_target_nel_minuto_d_ingresso) ... ok
+test_stop_e_target_nello_stesso_minuto_conta_lo_stop (brain.laboratorio.tests.test_orb_londra.TestCasiLimite.test_stop_e_target_nello_stesso_minuto_conta_lo_stop) ... ok
+test_24_minuti_su_30_bastano (brain.laboratorio.tests.test_orb_londra.TestCasiScopertiGemini.test_24_minuti_su_30_bastano)
+Il limite è 0,8 × 30 = 24: tolti 6 minuti il giorno è valido (con 7 no, già provato). ... ok
+test_ingresso_ritardato_dentro_i_15_minuti (brain.laboratorio.tests.test_orb_londra.TestCasiScopertiGemini.test_ingresso_ritardato_dentro_i_15_minuti)
+Mancano i minuti 08:45–08:58: si entra alle 08:59, BID 2003 + 14 × 0,1 = 2004,4, ASK 2004,7 + 0,10 = 2004,8. ... ok
+test_nessun_minuto_eseguibile_dopo_il_segnale (brain.laboratorio.tests.test_orb_londra.TestCasiScopertiGemini.test_nessun_minuto_eseguibile_dopo_il_segnale)
+Dopo le 08:45 non c'è più l'ASK: il segnale c'è ma non si può entrare. ... ok
+test_ora_legale_di_ottobre (brain.laboratorio.tests.test_orb_londra.TestCasiScopertiGemini.test_ora_legale_di_ottobre)
+Domenica 25/10/2026 finisce l'ora legale inglese. Venerdì 23/10 il range è 07:00–07:30 UTC, lunedì 26/10 ... ok
+test_stop_e_target_nel_minuto_d_ingresso (brain.laboratorio.tests.test_orb_londra.TestCasiScopertiGemini.test_stop_e_target_nel_minuto_d_ingresso)
+Acquisto: nel minuto d'ingresso il BID apre a 2003, scende a 1997,9 (sotto lo stop 1998) e sale a 2020 (oltre ... ok
+test_vendita_con_prezzo_gia_oltre_lo_stop (brain.laboratorio.tests.test_orb_londra.TestCasiScopertiGemini.test_vendita_con_prezzo_gia_oltre_lo_stop)
+Vendita con spread largo all'ingresso (BID 2000): ASK di apertura 2002,0 = RA alto, già allo stop: niente ... ok
+test_vendita_senza_quotazioni_alle_16_30 (brain.laboratorio.tests.test_orb_londra.TestCasiScopertiGemini.test_vendita_senza_quotazioni_alle_16_30)
+V-S. Entrata BID 1997 − 0,10 = 1996,9. Mancano 16:30–16:50: uscita alla chiusura ASK dell'ultimo minuto prima ... ok
+test_chiusura_della_candela_dall_ultimo_minuto (brain.laboratorio.tests.test_orb_londra.TestDopoLaMutazione.test_chiusura_della_candela_dall_ultimo_minuto)
+O06. Nella candela 08:30–08:45 il primo minuto chiude dentro (2000), l'ultimo sopra (2003): segnale. ... ok
+test_mediana_solo_delle_sessioni_precedenti (brain.laboratorio.tests.test_orb_londra.TestDopoLaMutazione.test_mediana_solo_delle_sessioni_precedenti)
+O01. Sessioni precedenti: 10 con A = 5 (le più vecchie) e 10 con A = 6, quindi mediana 5,5 e tetto 11. ... ok
+test_rischio_troppo_piccolo_niente_trade (brain.laboratorio.tests.test_orb_londra.TestDopoLaMutazione.test_rischio_troppo_piccolo_niente_trade)
+O16. Range 1998–2002 (A = 4, minimo 1). Dopo il segnale il prezzo d'ingresso è 1998,5 BID (ASK 1998,8 ... ok
+test_stress_valori_esatti (brain.laboratorio.tests.test_orb_londra.TestDopoLaMutazione.test_stress_valori_esatti)
+O18. Stress 0,2: ingresso 2003,3 + 0,1 + 0,2 = 2003,6; rischio 5,6; target 2012,0 (raggiunto). ... ok
+test_target_nel_minuto_d_ingresso_non_conta (brain.laboratorio.tests.test_orb_londra.TestDopoLaMutazione.test_target_nel_minuto_d_ingresso_non_conta)
+O10. Nel minuto d'ingresso il BID tocca 2020 (oltre il target 2011,5), poi scende sotto 1998: stop. ... ok
+test_ultima_candela_di_segnale_alle_15_15 (brain.laboratorio.tests.test_orb_londra.TestDopoLaMutazione.test_ultima_candela_di_segnale_alle_15_15)
+O07. La rottura arriva solo nella candela che apre alle 15:15: il trade si fa, ingresso alle 15:30. ... ok
+test_coincidono_con_gov_uk (brain.laboratorio.tests.test_orb_londra.TestFestiviUfficiali.test_coincidono_con_gov_uk) ... ok
+test_festivi_e_fine_settimana_esclusi (brain.laboratorio.tests.test_orb_londra.TestFiltriEGiorni.test_festivi_e_fine_settimana_esclusi) ... ok
+test_minuti_del_range_insufficienti (brain.laboratorio.tests.test_orb_londra.TestFiltriEGiorni.test_minuti_del_range_insufficienti) ... ok
+test_nessun_segnale_se_resta_dentro (brain.laboratorio.tests.test_orb_londra.TestFiltriEGiorni.test_nessun_segnale_se_resta_dentro) ... ok
+test_servono_20_sessioni_precedenti (brain.laboratorio.tests.test_orb_londra.TestFiltriEGiorni.test_servono_20_sessioni_precedenti) ... ok
+test_tetto_e_minimo (brain.laboratorio.tests.test_orb_londra.TestFiltriEGiorni.test_tetto_e_minimo) ... ok
+test_d1_spread_dalle_0830_anche_con_il_range_di_20_minuti (brain.laboratorio.tests.test_orb_londra.TestReplicaGemini.test_d1_spread_dalle_0830_anche_con_il_range_di_20_minuti)
+§3: spread del primo minuto eseguibile DALLE 08:30, qualunque sia la durata del range. ... ok
+test_d1_spread_dalle_0830_anche_con_il_range_di_45_minuti (brain.laboratorio.tests.test_orb_londra.TestReplicaGemini.test_d1_spread_dalle_0830_anche_con_il_range_di_45_minuti) ... ok
+test_d2_once_esatte_ai_bordi_interi (brain.laboratorio.tests.test_orb_londra.TestReplicaGemini.test_d2_once_esatte_ai_bordi_interi)
+§5: once = floor(500 / (perdita allo stop + commissione)) in aritmetica esatta. In float il ... ok
+test_due_rotture_un_solo_trade (brain.laboratorio.tests.test_orb_londra.TestRevisioneDeepSeek.test_due_rotture_un_solo_trade)
+C1. Rottura sopra alle 08:45, poi il prezzo rompe sotto: un solo trade, il primo. ... ok
+test_minuto_delle_16_30_esce_all_apertura (brain.laboratorio.tests.test_orb_londra.TestRevisioneDeepSeek.test_minuto_delle_16_30_esce_all_apertura)
+C1. Nel minuto delle 16:30 il BID tocca sia lo stop sia il target: si esce all'apertura (2012 − 0,2). ... ok
+test_once_meno_di_uno_niente_trade (brain.laboratorio.tests.test_orb_londra.TestRevisioneDeepSeek.test_once_meno_di_uno_niente_trade)
+C1. Perdita allo stop 5,6 + 0,07 USD per oncia: con un rischio di 5 USD le once sono 0, quindi niente trade. ... ok
+test_ora_legale_range_di_trenta_minuti (brain.laboratorio.tests.test_orb_londra.TestRevisioneDeepSeek.test_ora_legale_range_di_trenta_minuti)
+C1. Lunedì 30/3/2026, primo giorno feriale con l'ora legale inglese: il range va dalle 07:00 alle 07:30 UTC. ... ok
+test_resoconto_dei_giorni (brain.laboratorio.tests.test_orb_londra.TestRevisioneDeepSeek.test_resoconto_dei_giorni)
+B1.5/B1.11. Il resoconto conta i giorni esclusi per motivo (anche fine settimana e festivi) e i minuti con ... ok
+test_rischio_al_limite_del_quarto_di_a (brain.laboratorio.tests.test_orb_londra.TestRevisioneDeepSeek.test_rischio_al_limite_del_quarto_di_a)
+C1. A = 4, minimo 1: rischio 1,0 → trade; 0,9 → niente (già coperto). Ingresso ASK 1998,7 + 0,1 = 1998,8, ... ok
+test_sharpe_con_deviazione_campionaria (brain.laboratorio.tests.test_orb_londra.TestRevisioneDeepSeek.test_sharpe_con_deviazione_campionaria)
+B1.7. r = 1, −1, 1, −1, 2: media 0,4; scarti al quadrato 0,36 + 1,96 + 0,36 + 1,96 + 2,56 = 7,2; deviazione ... ok
+test_somme_per_anno_e_ultimi_anni (brain.laboratorio.tests.test_orb_londra.TestRevisioneDeepSeek.test_somme_per_anno_e_ultimi_anni)
+B1.6. per_anno riporta (trade, media, somma); somma degli ultimi 2 anni = 0 + 1 = 1. ... ok
+test_specchio_richiede_la_direzione (brain.laboratorio.tests.test_orb_londra.TestRevisioneDeepSeek.test_specchio_richiede_la_direzione)
+B1.14. Senza direzione fissa né direzioni per giorno: errore esplicito, non KeyError. ... ok
+test_spread_richiesto_in_almeno_15_sessioni_su_20 (brain.laboratorio.tests.test_orb_londra.TestRevisioneDeepSeek.test_spread_richiesto_in_almeno_15_sessioni_su_20)
+B1.8/B1.9. Con 6 sessioni precedenti senza ASK restano 14 spread: giorno non valido. Con 5: valido. ... ok
+test_target_della_vendita_sull_ask (brain.laboratorio.tests.test_orb_londra.TestRevisioneDeepSeek.test_target_della_vendita_sull_ask)
+C1. Vendita a 1996,9 (BID 1997 − 0,1), stop 2002, rischio 5,1, target 1996,9 − 7,65 = 1989,25. Il BID scende a ... ok
+test_108_estremi_ask_sotto_bid_minuto_non_eseguibile (brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini.test_108_estremi_ask_sotto_bid_minuto_non_eseguibile)
+#108, D-64 (2): con apertura e chiusura in regola, un minimo o un massimo ASK sotto quelli BID è comunque ... ok
+test_festivi_inglesi (brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini.test_festivi_inglesi) ... ok
+test_fine_sessione_senza_quotazioni_vicine (brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini.test_fine_sessione_senza_quotazioni_vicine)
+Mancano i minuti dalle 16:30 alle 16:50: il primo dopo è alle 16:51, oltre le 16:45. Si esce alla chiusura ... ok
+test_ingresso_solo_dentro_la_candela_successiva (brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini.test_ingresso_solo_dentro_la_candela_successiva)
+Il segnale finisce alle 08:45; se mancano tutti i minuti dalle 08:45 alle 08:59, l'ingresso alle 09:00 è ... ok
+test_minimo_dell_ampiezza_dai_costi_veri (brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini.test_minimo_dell_ampiezza_dai_costi_veri)
+Storia con spread 0,3: costo di riferimento 0,3 + 0,07 + 0,1 + 0,2 = 0,67, minimo 4,02 USD; oggi A = 4: ... ok
+test_spread_dello_storico_dal_minuto_delle_0830_compreso (brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini.test_spread_dello_storico_dal_minuto_delle_0830_compreso)
+§3, #156 (03/12, scritta DOPO il codice per il mutante O44 sopravvissuto: dichiarato): lo spread dello storico ... ok
+test_spread_negativo_minuto_non_eseguibile (brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini.test_spread_negativo_minuto_non_eseguibile)
+Un minuto con ASK sotto il BID è un dato errato: non si usa per eseguire (come se mancasse) e si conta. ... ok
+test_stop_in_salto_della_vendita (brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini.test_stop_in_salto_della_vendita)
+Vendita: l'ASK apre a 2003, sopra RA alto 2002: uscita 2003 + 0,2 = 2003,2. ... ok
+test_stop_in_salto_eseguito_all_apertura (brain.laboratorio.tests.test_orb_londra.TestRiletturaGemini.test_stop_in_salto_eseguito_all_apertura)
+Il minuto dopo l'ingresso apre a 1996, già sotto lo stop 1998: si esce a 1996 − 0,2 = 1995,8, non a ... ok
+test_fine_sessione_al_primo_minuto_disponibile (brain.laboratorio.tests.test_orb_londra.TestSecondoGiroDeepSeek.test_fine_sessione_al_primo_minuto_disponibile)
+Manca il minuto delle 16:30; quello delle 16:31 apre a 2010: uscita a 2010 − 0,2 = 2009,8. ... ok
+test_lo_stress_non_cambia_i_giorni_ammessi (brain.laboratorio.tests.test_orb_londra.TestSecondoGiroDeepSeek.test_lo_stress_non_cambia_i_giorni_ammessi)
+Il costo di riferimento non contiene lo stress: un giorno con A = 2,9 (minimo 2,82 con spread 0,1) resta ... ok
+test_minuto_senza_ask_non_conta_come_spread_negativo (brain.laboratorio.tests.test_orb_londra.TestSecondoGiroDeepSeek.test_minuto_senza_ask_non_conta_come_spread_negativo) ... ok
+test_nessuno_sguardo_al_futuro (brain.laboratorio.tests.test_orb_londra.TestStrutturali.test_nessuno_sguardo_al_futuro)
+Si tagliano i dati in un istante T. I giorni prima di T devono restare identici in tutto (giorni, minuti, ... ok
+test_simmetria_acquisti_e_vendite (brain.laboratorio.tests.test_orb_londra.TestStrutturali.test_simmetria_acquisti_e_vendite)
+Con spread zero, nel mercato specchio ogni acquisto diventa una vendita con lo stesso risultato e le ... ok
+test_stop_sull_ask (brain.laboratorio.tests.test_orb_londra.TestVenditaStopSullAsk.test_stop_sull_ask) ... ok
+
+----------------------------------------------------------------------
+Ran 67 tests in 74.551s
+
+OK
+rc=0

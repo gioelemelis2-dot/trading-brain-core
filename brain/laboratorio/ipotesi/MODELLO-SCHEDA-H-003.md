@@ -99,7 +99,7 @@ Se una risposta è «no», la scheda va nello stato «in attesa di banco».
     - sono non valutabili anche le sedute il cui storico può cambiare composizione o valore per un dato incerto; l'effetto finisce quando prima della seduta ci sono 20 osservazioni successive certamente ammesse e integre (§1);
     - lo spread si cerca solo in [08:30, 16:45); senza spread la seduta non è valutabile (§2);
     - un minuto contraddittorio prima dell'ingresso si tratta come una lacuna. A posizione aperta l'esito è indeterminato e il verdetto «non decidibile», salvo veto accertato indipendente (§3).
-    - Il campo `storia` del contratto e il codice si adeguano nel lotto di correzioni del giro 1.
+    - Il codice è adeguato per il §1 (`71e888a`) e il §2 (`a5ed367`); il campo `storia` del contratto si adegua prima del congelamento (passo in `piano/LOTTO-CORREZIONI-GIRO1.md`): oggi il codice nuovo accetta gli stessi valori della versione 1.
   - **Costo misurato sullo sviluppo** (`ricevute/2026-12-02-misura-lacune/`): 0 sedute su 754. Sulla riserva: [NON VERIFICATO].
   - Un'altra ipotesi con altri orari o altri ingressi dichiara la propria regola; il codice va adeguato e provato **prima** del sigillo.
 

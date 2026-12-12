@@ -1,0 +1,39 @@
+OK     2.5s  brain.dati.tests.test_controlla_cache  ·  15 test
+OK     0.1s  brain.dati.tests.test_costi_tick  ·  9 test
+OK     2.7s  brain.dati.tests.test_dukascopy  ·  25 test
+OK     0.1s  brain.dati.tests.test_partizione_date  ·  13 test
+OK     0.1s  brain.dati.tests.test_pipeline  ·  13 test
+OK     0.2s  brain.dati.tests.test_scarica_cache  ·  28 test
+OK     0.1s  brain.governance.censimento.test_riconta  ·  27 test
+OK     2.8s  brain.governance.test_esporta_redatto  ·  13 test
+OK     0.1s  brain.laboratorio.tests.test_anti_frode_statico  ·  3 test
+OK     0.3s  brain.laboratorio.tests.test_backtester  ·  16 test
+OK     0.1s  brain.laboratorio.tests.test_ci  ·  7 test
+OK     0.8s  brain.laboratorio.tests.test_collaudo_ia02  ·  13 test
+OK     0.0s  brain.laboratorio.tests.test_coppie_correlate  ·  5 test
+OK     0.6s  brain.laboratorio.tests.test_diagnosi_manifesto  ·  11 test
+OK     0.4s  brain.laboratorio.tests.test_disegno_prova_futuro  ·  18 test
+OK     0.1s  brain.laboratorio.tests.test_doppia_lettura  ·  10 test
+OK     0.1s  brain.laboratorio.tests.test_dsr_scala  ·  11 test
+OK     1.8s  brain.laboratorio.tests.test_esecuzione  ·  72 test
+OK    58.5s  brain.laboratorio.tests.test_esegui_h002  ·  83 test
+OK   815.9s  brain.laboratorio.tests.test_esegui_verifica  ·  113 test
+OK     0.6s  brain.laboratorio.tests.test_intersezione_bid_ask  ·  13 test
+OK     0.7s  brain.laboratorio.tests.test_manifesto  ·  19 test
+OK     9.7s  brain.laboratorio.tests.test_misura_lacune  ·  17 test
+OK     0.2s  brain.laboratorio.tests.test_momento_intraday  ·  23 test
+OK     2.9s  brain.laboratorio.tests.test_mutanti_applicabili  ·  1 test
+OK     7.2s  brain.laboratorio.tests.test_orb_londra  ·  57 test
+OK     1.8s  brain.laboratorio.tests.test_pilota_ia02  ·  24 test
+OK     0.3s  brain.laboratorio.tests.test_potenza_soglia  ·  9 test
+OK    66.9s  brain.laboratorio.tests.test_protocollo_ia02  ·  26 test
+OK     0.7s  brain.laboratorio.tests.test_prova_generale_dgs12  ·  17 test
+OK     1.5s  brain.laboratorio.tests.test_riserva  ·  45 test
+OK     1.5s  brain.laboratorio.tests.test_studio_range  ·  7 test
+OK     0.4s  brain.laboratorio.tests.test_studio_sessioni  ·  7 test
+OK     0.6s  brain.laboratorio.tests.test_taratura_completezza  ·  6 test
+OK     8.3s  brain.laboratorio.tests.test_verdetto_d31  ·  83 test
+OK     5.9s  brain/guardian (discover)  ·  77 test
+
+TUTTO VERDE (Python 3.13.18)
+rc=0

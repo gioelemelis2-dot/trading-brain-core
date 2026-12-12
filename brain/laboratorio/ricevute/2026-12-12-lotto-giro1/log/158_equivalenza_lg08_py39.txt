@@ -1,0 +1,5 @@
+# Python 3.9.25 · equivalenza di LG08 sul codice di #158
+esaustivo: 1679616 casi (8 sedute, storia 3), diversi 0
+controllo positivo sullo stesso spazio: LG07 (esclusioni certe contate) diverso in 238400 casi
+casuali: 20000 casi (fino a 80 sedute, storia 20), diversi 0
+rc=0

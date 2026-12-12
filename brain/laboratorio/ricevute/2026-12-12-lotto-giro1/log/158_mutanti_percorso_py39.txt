@@ -1,0 +1,16 @@
+# Python 3.9.25 · copia fissa di 71e888a (git archive) · prefissi EV72,EV73,EV82,EV95,LG07,LG08,LG09,LG10,LG11,LG12,LG13
+M00 copia non mutata: suite verde
+UCCISO EV72 lacune ignorate nel verdetto (#144)
+UCCISO EV73 storico del segnale non esteso dopo la lacuna (#144)
+UCCISO EV82 propagazione sempre di 20 sedute (#109, D-62)
+UCCISO EV95 propagazione ancora dal solo confine delle 08:45 (#156)
+UCCISO LG07 sedute escluse con certezza contate fra le 20 (#158)
+VIVO   LG08 sedute con storico incerto contate fra le 20 (#158) (atteso EQUIVALENTE: la catena della seduta incerta più tarda arriva almeno altrettanto lontano; ricevute/2026-12-12-lotto-giro1/equivalenza_lg08.py)
+UCCISO LG09 catena: sedute già colpite non contano (#158)
+UCCISO LG10 ammissione non passata nel percorso ordinario (#158)
+UCCISO LG11 ammissione dell esecutore diversa da prepara (#158)
+UCCISO LG12 minuto delle 08:30 nel range (#158)
+UCCISO LG13 effetto esaurito dopo 21 osservazioni certe invece di 20 (#158)
+
+10/11 mutanti uccisi (3.9.25); equivalenti dichiarati vivi: 1
+rc=0
