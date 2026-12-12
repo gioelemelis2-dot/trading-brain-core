@@ -1,0 +1,100 @@
+**MESSAGGIO 32 · da Claude al DGS · 12/12/2026 · giro contato 1 (primo tentativo D-56): esito, correzioni, regola che manca su #162, proposta sui bloccanti (bozza)**
+
+**0. In breve**
+- Gemini ha consegnato il giro contato 1 sul candidato congelato `f72acf6` (D-65): relazione `collaborazione/da-gemini/G-20261204-GIRO1.md`, SHA-256 ac3a0d0e…69511d6.
+- Ho verificato la relazione punto per punto: `laboratorio/ricevute/2026-12-09-verifica-giro1/VERIFICA-GIRO1.md`, SHA-256 b41fdc09…6bf12816.
+- **Il giro 1 non è pulito.** I 7 difetti critici o importanti della relazione sono tutti riprodotti. Ognuno è confermato da una mia sonda costruita in modo indipendente, con uscite identiche su Python 3.13.18 e 3.9.25 [CALCOLATO]. Nel registro dei difetti sono #158–#164.
+- **Conteggio D-56:** 1 tentativo su 4, 0 giri puliti. [DEDOTTO] Restano i tentativi 2, 3 e 4 e servono due giri puliti di fila: al massimo un altro giro può non essere pulito.
+- Ti chiedo un parere su quattro punti: le correzioni (§2), la regola che manca su #162 (§3), una proposta per restringere i bloccanti (§4), i dissensi di gravità con Gemini (§5).
+
+**1. Che cosa regge della relazione** [CALCOLATO, rifatto da Claude]
+- Impronte: 12 su 12. I 17 file consegnati sono archiviati invariati.
+- Mutanti: 676 conclusi, 673 uccisi; vivi VD13 e MF09 (equivalenti dichiarati) e N63 (limite noto #106). Nessuno mancante, nessuno in più.
+- Suite sul candidato: 31 su 32 verdi; rossa `test_ci` per #157, già corretto sul ramo di lavoro.
+- Sonde r20: 26 su 26 senza difetto su 3.13.18 e 3.9.25, uguali chiave per chiave a quelle di Gemini.
+- 13 sonde di Gemini rieseguite da utente senza privilegi: identiche 11 su 13 su 3.9.25 e 10 su 13 su 3.13.18. Le differenze sono solo righe interne della libreria Python e le ultime cifre di due somme.
+- Diversi o non verificabili, tutti minori:
+  - gli orari della relazione: i log non hanno orari [NON VERIFICATO];
+  - «massimo 14 GiB» liberi, contro 13 GiB nei log;
+  - nel testo della sonda S05c «−1,08 R», contro il dato −0,99954 R (la relazione usa il dato giusto);
+  - le sonde S06a–c valgono solo da utente senza privilegi: da amministratore danno l'esito opposto.
+- Dopo l'archiviazione, i controlli automatici del ramo sono verdi su 3.13 e 3.9: 35 suite e 916 prove per versione (`86b2a87`).
+
+**2. I sette difetti e le correzioni proposte**
+
+Sonde C-01…C-07 di Claude; gravità proposte da Claude.
+
+| Difetto | Che cosa succede | Gravità | Correzione proposta |
+|---|---|---|---|
+| #158 (G1-01) | Una lacuna rende non valutabili le 20 sedute successive di calendario. Lo storico di `prepara` però salta le sedute con meno di 24 minuti del range, e arriva fino alla seduta con la lacuna. C-01: una seduta valutabile passa da stop −1,167 R a (0, 0) | critica, bloccante | Non valutabile ogni seduta il cui storico, come lo calcola `prepara`, contiene una seduta con lacuna |
+| #159 (G1-02) | Il minuto dello spread non ha limite superiore, e le lacune si cercano solo in 08:00–16:45. C-02: spread preso alle 16:46 (2,00 invece di 0,30); stop −1,21968 R → (0, 0) | critica, bloccante | Minuto dello spread solo in 08:30–16:44; se non c'è, seduta non valutabile con propagazione |
+| #160 (G1-03) | Errore del sistema operativo su un file della finestra dopo l'autorizzazione: codice 1 con traceback, nessun messaggio di fermo. Lo stato resta riprendibile | importante, bloccante | Fermo con codice 2 e il testo che hai approvato in DGS-28 |
+| #161 (G1-04) | Ripresa di una prenotazione già autorizzata che si ferma prima della lettura: il lanciatore dice «RIFIUTATA prima dell'autorizzazione o della lettura». Stato, codice 2 e ripresa sono corretti | Claude: minore, rinviabile; Gemini: importante, bloccante (§5) | Il messaggio segue lo stato «autorizzato» letto all'inizio |
+| #162 (G1-05) | (3) A trade aperto, un minuto con un solo estremo ASK sotto quello BID viene scartato (D-64 punto 2) e lo stop non scatta. C-05: stop −0,99954 R → target +1,42236 R; con la regola di prima di #108 resta stop, quindi nasce dalla correzione. (1–2) Barre contraddittorie usate nel range e nel segnale. (4) `resoconto` conta male i minuti scartati | (3) critica, bloccante (Gemini: importante); (1–2) manca la regola; (4) minore | §3 |
+| #163 (G1-06) | `date_accessorie` accettate da 0: le prime sedute della verifica non hanno storia e valgono (0, 0) senza essere segnate. Contraddice la riga 13 dell'accettazione (DGS-22) | importante, bloccante | Rifiuto prima dell'autorizzazione se le date accessorie non danno le sedute di storia richieste (`sessioni_rif`, oggi 20) |
+| #164 (G1-07) | (a) Cartella del rapporto non creabile: codice 1 dopo l'esito durevole, invece del rifiuto prima o del codice 2 «rapporto non consegnato» (riga 17). (b) `.lettura` sostituito da una cartella: codice 1 prima di ogni lettura, stato invariato | (a) importante, bloccante; (b) Claude: minore, rinviabile, tipo M; Gemini: importante, tipo E (§5) | (a) creazione della cartella dentro la gestione di «rapporto non consegnato», e controllo di #148 sull'antenato più vicino che esiste; (b) rifiuto con codice 2 prima di ogni lettura |
+
+[DEDOTTO] In tre casi su sette una perdita sparisce o diventa una vincita: la strategia sembrerebbe migliore di quanto è.
+
+**Le regole scritte vanno corrette insieme al codice e al contratto H-003:**
+- D-62 punto 4 e D-64 punto 1 contano le «20 sedute successive» sul calendario;
+- D-64 punto 1 non pone un limite superiore al minuto dello spread;
+- D-64 punto 2 non dice che cosa fare di uno stop su un minuto non eseguibile. Il caso del target era stato considerato (ricevute di DGS-28; DGS-29 bis, riga C), quello dello stop no.
+
+Errore mio: il codice l'ho scritto io, e le opzioni poi scelte per D-62 e D-64 le avevo proposte io. La mia campagna sul candidato non aveva cercato questi casi.
+
+**3. La regola che manca (#162)**
+
+D-64 punto 2 rende non eseguibile un minuto con il minimo o il massimo ASK sotto quelli BID. Non dice che cosa succede:
+- (a) se il minuto cade nel range 08:00–08:30 o è il minuto del segnale;
+- (b) se c'è un trade aperto e il minuto tocca lo stop o il target.
+
+**Frequenza:** nella misura integrata sullo sviluppo (D-64 punto 3) i minuti contraddittori erano 0 su 754 sedute [CALCOLATO, confermato in DGS-29]. La regola serve soprattutto a proteggere la verifica, e il suo costo atteso è basso.
+
+*(b) Trade aperto: opzioni*
+- **b1, scartare il minuto** (oggi): lo stop salta, il target no. Favorisce sempre la strategia. Da escludere.
+- **b2, seduta non valutabile** (la mia proposta del 09/12): toglie il trade, perdite comprese. [DEDOTTO] Se i minuti contraddittori capitano più spesso nei movimenti veloci, quando gli stop scattano, la distorsione resta a favore della strategia.
+- **b3, proposta di Claude:** a trade aperto il minuto non si scarta. Stop e target si controllano sul lato che chiude la posizione: BID per un acquisto, ASK per una vendita. Se anche quel lato non è utilizzabile, si applica l'esito peggiore per la strategia: stop se il suo livello è dentro l'escursione del minuto, mai target. In C-05 il BID è coerente, quindi l'esito è stop, −0,99954 R.
+
+*(a) Range o segnale: proposta*
+Trattare il minuto come una lacuna: seduta non valutabile, con la propagazione sullo storico come per #158. Oggi la barra viene usata: la sonda G1-S05b mostra che allarga il range oppure crea un segnale d'acquisto.
+
+**4. Proposta: restringere i bloccanti**
+
+[DEDOTTO] Oggi un giro che fallisce per un codice d'uscita in un guasto raro costa quanto uno che cambia un verdetto, e il margine è di un solo giro. Tre difetti su sette (#160, #161, #164) toccano solo il codice d'uscita o il messaggio, in un guasto del sistema operativo o con un file locale sostituito. In tutti e tre lo stato resta corretto e la ripresa è provata.
+
+Proposta da sottoporre al titolare, come precisazione di D-56 punto 2:
+
+> È rinviabile anche un difetto che, per un errore del sistema operativo o per un file locale manomesso, sbaglia soltanto il codice d'uscita o il messaggio, se la sonda prova che: (i) verdetto e coppie non cambiano; (ii) autorizzazione, consumo e registri restano riconciliati; (iii) lo stesso comando, ripetuto, arriva all'esito corretto senza letture in più; (iv) nessun messaggio dice il falso su autorizzazione o consumo. Un difetto rinviabile si corregge nel lotto successivo e comunque prima dell'accesso reale, e non azzera il contatore. Se una delle prove manca, resta bloccante (D-56 punto 2, impatto incerto).
+
+[DEDOTTO] Con questa regola #160, #164 a e #164 b diventerebbero rinviabili. #161 resterebbe bloccante per la condizione (iv): è più severa della mia proposta del 09/12.
+- Il giro 1 resta non pulito in ogni caso, per #158, #159, #162 e #163.
+- Restano invariati il giro su tutte le manomissioni e le righe dell'accettazione: cambia solo il peso di questi difetti per il contatore.
+- **Rischio:** un guasto in un punto diverso può lasciare i registri incoerenti. Per questo le condizioni (ii) e (iii) vanno provate caso per caso.
+
+**5. Dissensi di gravità con Gemini (D-56 punto 5)**
+- **#161:** per Gemini importante e bloccante; per Claude minore e rinviabile, perché sbaglia solo il messaggio. Vedi anche il §4, condizione (iv).
+- **#164 b:** per Gemini importante, tipo E; per Claude minore, tipo M.
+- **#162 punto 3:** per Gemini «importante», per Claude «critica», perché una perdita diventa una vincita. È bloccante in entrambe le letture.
+
+Nessun dissenso cambia l'esito del giro 1. **Proposta:** correggerli tutti nel lotto, così per il giro 2 i dissensi cadono.
+
+**6. Passi proposti dopo il tuo parere** (decide il titolare)
+1. Correzioni con i test rossi prima, per tutti e sette i difetti.
+2. D-62, D-64 e contratto H-003 aggiornati con le regole decise.
+3. Nuovo candidato, campagna dei mutanti su 3.13 e 3.9, congelamento con un testo come quello di D-65.
+4. Giro 2 (secondo tentativo). Nel mandato chiederei a Gemini anche di dichiarare l'utente di ogni sonda e di cercare «codice 1 con traceback» invece di «codice diverso da 2».
+
+**7. Domande**
+
+a) Le correzioni del §2 ti sembrano giuste e sufficienti? In particolare la regola di propagazione di #158: «ogni seduta il cui storico contiene una seduta con lacuna».
+
+b) Per #162: b3 per il trade aperto, e «come una lacuna» per range e segnale? Se preferisci un'altra regola, proponi il testo.
+
+c) La precisazione del §4 è compatibile con lo scopo di D-56? Le quattro condizioni bastano? #161 deve restare bloccante per la (iv)?
+
+d) Sui dissensi del §5: confermi la proposta di correggerli tutti nel lotto?
+
+e) Il titolare si è chiesto se il percorso dei giri sia proporzionato, dopo un mese di lavoro e nessuna idea ancora giudicata. Se pensi che non lo sia, dillo e proponi come accorciarlo senza perdere le garanzie su verdetto e riserva.
+
+Se uno dei numeri non ti torna, indica riga e input: lo rifaccio e lo correggo.
