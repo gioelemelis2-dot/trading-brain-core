@@ -1,0 +1,169 @@
+revisione del codice: 4f5c461 (git archive), test: file nuovo di #163
+interprete: Python 3.13.18
+9871c14da0e188b07bacec4134dbf9a6b5010694bc2a8448da8a526a80637247  brain/laboratorio/esecuzione/esegui_verifica.py
+0a44dd736252229864d5b38574d06015de6e73962e13cfc2a04cdaa005963366  brain/laboratorio/tests/test_esegui_verifica.py
+prove: brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163 brain.laboratorio.tests.test_esegui_verifica.TestLacuneNeiDati.test_163_storia_insufficiente_scoperta_nei_dati brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_163_storia_impegnata_insufficiente_dal_processo_F
+test_c06_storia_impegnata_di_20_sedute_accettata (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_c06_storia_impegnata_di_20_sedute_accettata) ... 
+  test_c06_storia_impegnata_di_20_sedute_accettata (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_c06_storia_impegnata_di_20_sedute_accettata) (date_accessorie=26) ... ERROR
+  test_c06_storia_impegnata_di_20_sedute_accettata (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_c06_storia_impegnata_di_20_sedute_accettata) (date_accessorie=27) ... ERROR
+test_c06_storia_impegnata_insufficiente_e_F (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_c06_storia_impegnata_insufficiente_e_F) ... 
+  test_c06_storia_impegnata_insufficiente_e_F (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_c06_storia_impegnata_insufficiente_e_F) (date_accessorie=0, sedute=0) ... FAIL
+  test_c06_storia_impegnata_insufficiente_e_F (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_c06_storia_impegnata_insufficiente_e_F) (date_accessorie=10, sedute=8) ... FAIL
+  test_c06_storia_impegnata_insufficiente_e_F (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_c06_storia_impegnata_insufficiente_e_F) (date_accessorie=20, sedute=15) ... FAIL
+  test_c06_storia_impegnata_insufficiente_e_F (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_c06_storia_impegnata_insufficiente_e_F) (date_accessorie=25, sedute=19) ... FAIL
+test_oracolo_contato_senza_il_codice (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_oracolo_contato_senza_il_codice)
+L'oracolo, ricontato senza il calendario del codice: i feriali dal 04/01/2010, che in quel gennaio sono tutti ... ok
+test_sviluppo_con_storia_insufficiente_e_F (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_sviluppo_con_storia_insufficiente_e_F) ... FAIL
+test_163_storia_insufficiente_scoperta_nei_dati (brain.laboratorio.tests.test_esegui_verifica.TestLacuneNeiDati.test_163_storia_insufficiente_scoperta_nei_dati) ... 
+  test_163_storia_insufficiente_scoperta_nei_dati (brain.laboratorio.tests.test_esegui_verifica.TestLacuneNeiDati.test_163_storia_insufficiente_scoperta_nei_dati) (caso='20 sedute ammesse prima: controllo') ... ERROR
+  test_163_storia_insufficiente_scoperta_nei_dati (brain.laboratorio.tests.test_esegui_verifica.TestLacuneNeiDati.test_163_storia_insufficiente_scoperta_nei_dati) (caso='19 sedute ammesse prima') ... FAIL
+  test_163_storia_insufficiente_scoperta_nei_dati (brain.laboratorio.tests.test_esegui_verifica.TestLacuneNeiDati.test_163_storia_insufficiente_scoperta_nei_dati) (caso='19 sedute ammesse prima e veto accertato') ... ERROR
+test_163_storia_impegnata_insufficiente_dal_processo_F (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_163_storia_impegnata_insufficiente_dal_processo_F) ... FAIL
+
+======================================================================
+ERROR: test_c06_storia_impegnata_di_20_sedute_accettata (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_c06_storia_impegnata_di_20_sedute_accettata) (date_accessorie=26)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso163_4f5c461/brain/laboratorio/tests/test_esegui_verifica.py", line 2756, in test_c06_storia_impegnata_di_20_sedute_accettata
+    self.assertEqual(rec["sedute_senza_storia"], [])
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'sedute_senza_storia'
+
+======================================================================
+ERROR: test_c06_storia_impegnata_di_20_sedute_accettata (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_c06_storia_impegnata_di_20_sedute_accettata) (date_accessorie=27)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso163_4f5c461/brain/laboratorio/tests/test_esegui_verifica.py", line 2756, in test_c06_storia_impegnata_di_20_sedute_accettata
+    self.assertEqual(rec["sedute_senza_storia"], [])
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'sedute_senza_storia'
+
+======================================================================
+ERROR: test_163_storia_insufficiente_scoperta_nei_dati (brain.laboratorio.tests.test_esegui_verifica.TestLacuneNeiDati.test_163_storia_insufficiente_scoperta_nei_dati) (caso='20 sedute ammesse prima: controllo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso163_4f5c461/brain/laboratorio/tests/test_esegui_verifica.py", line 2319, in test_163_storia_insufficiente_scoperta_nei_dati
+    self.assertEqual(rec["sedute_senza_storia"], senza)
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'sedute_senza_storia'
+
+======================================================================
+ERROR: test_163_storia_insufficiente_scoperta_nei_dati (brain.laboratorio.tests.test_esegui_verifica.TestLacuneNeiDati.test_163_storia_insufficiente_scoperta_nei_dati) (caso='19 sedute ammesse prima e veto accertato')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso163_4f5c461/brain/laboratorio/tests/test_esegui_verifica.py", line 2319, in test_163_storia_insufficiente_scoperta_nei_dati
+    self.assertEqual(rec["sedute_senza_storia"], senza)
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'sedute_senza_storia'
+
+======================================================================
+FAIL: test_c06_storia_impegnata_insufficiente_e_F (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_c06_storia_impegnata_insufficiente_e_F) (date_accessorie=0, sedute=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso163_4f5c461/brain/laboratorio/tests/test_esegui_verifica.py", line 2738, in test_c06_storia_impegnata_insufficiente_e_F
+    with self.assertRaisesRegex(ValueError, rf"^storia impegnata insufficiente \(#163\): la finestra di "
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"lettura dà {n} sedute prima della prima seduta valutata "
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"\({LETTURA.isoformat()} incluso, "
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"{(LETTURA + timedelta(days=k)).isoformat()} escluso\), ne servono 20: "
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"richiesta strutturalmente insufficiente, nessuna scrittura né lettura$"):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_c06_storia_impegnata_insufficiente_e_F (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_c06_storia_impegnata_insufficiente_e_F) (date_accessorie=10, sedute=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso163_4f5c461/brain/laboratorio/tests/test_esegui_verifica.py", line 2738, in test_c06_storia_impegnata_insufficiente_e_F
+    with self.assertRaisesRegex(ValueError, rf"^storia impegnata insufficiente \(#163\): la finestra di "
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"lettura dà {n} sedute prima della prima seduta valutata "
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"\({LETTURA.isoformat()} incluso, "
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"{(LETTURA + timedelta(days=k)).isoformat()} escluso\), ne servono 20: "
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"richiesta strutturalmente insufficiente, nessuna scrittura né lettura$"):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_c06_storia_impegnata_insufficiente_e_F (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_c06_storia_impegnata_insufficiente_e_F) (date_accessorie=20, sedute=15)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso163_4f5c461/brain/laboratorio/tests/test_esegui_verifica.py", line 2738, in test_c06_storia_impegnata_insufficiente_e_F
+    with self.assertRaisesRegex(ValueError, rf"^storia impegnata insufficiente \(#163\): la finestra di "
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"lettura dà {n} sedute prima della prima seduta valutata "
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"\({LETTURA.isoformat()} incluso, "
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"{(LETTURA + timedelta(days=k)).isoformat()} escluso\), ne servono 20: "
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"richiesta strutturalmente insufficiente, nessuna scrittura né lettura$"):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_c06_storia_impegnata_insufficiente_e_F (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_c06_storia_impegnata_insufficiente_e_F) (date_accessorie=25, sedute=19)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso163_4f5c461/brain/laboratorio/tests/test_esegui_verifica.py", line 2738, in test_c06_storia_impegnata_insufficiente_e_F
+    with self.assertRaisesRegex(ValueError, rf"^storia impegnata insufficiente \(#163\): la finestra di "
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"lettura dà {n} sedute prima della prima seduta valutata "
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"\({LETTURA.isoformat()} incluso, "
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"{(LETTURA + timedelta(days=k)).isoformat()} escluso\), ne servono 20: "
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                rf"richiesta strutturalmente insufficiente, nessuna scrittura né lettura$"):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_sviluppo_con_storia_insufficiente_e_F (brain.laboratorio.tests.test_esegui_verifica.TestStoriaImpegnata163.test_sviluppo_con_storia_insufficiente_e_F)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso163_4f5c461/brain/laboratorio/tests/test_esegui_verifica.py", line 2766, in test_sviluppo_con_storia_insufficiente_e_F
+    with self.assertRaisesRegex(ValueError, r"^storia impegnata insufficiente \(#163\): il periodo di sviluppo dà "
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                            r"19 sedute prima della prima seduta valutata \(2024-01-01 incluso, "
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                            r"2024-01-27 escluso\), ne servono 20"):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_163_storia_insufficiente_scoperta_nei_dati (brain.laboratorio.tests.test_esegui_verifica.TestLacuneNeiDati.test_163_storia_insufficiente_scoperta_nei_dati) (caso='19 sedute ammesse prima')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso163_4f5c461/brain/laboratorio/tests/test_esegui_verifica.py", line 2317, in test_163_storia_insufficiente_scoperta_nei_dati
+    self.assertEqual((r["esito_tecnico"], r["esito"]), ("completata", esito))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('completata', 'promossa') != ('completata', 'non decidibile')
+
+First differing element 1:
+'promossa'
+'non decidibile'
+
+- ('completata', 'promossa')
++ ('completata', 'non decidibile')
+
+======================================================================
+FAIL: test_163_storia_impegnata_insufficiente_dal_processo_F (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_163_storia_impegnata_insufficiente_dal_processo_F)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso163_4f5c461/brain/laboratorio/tests/test_esegui_verifica.py", line 1495, in test_163_storia_impegnata_insufficiente_dal_processo_F
+    self.assertEqual(r.returncode, 2, r.stderr[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : 
+
+----------------------------------------------------------------------
+Ran 6 tests in 336.273s
+
+FAILED (failures=7, errors=4)
+rc=1

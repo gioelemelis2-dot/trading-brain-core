@@ -2285,3 +2285,55 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - nella prima stesura mancavano tre coperture: i rami «manca lo spread» e «sotto il minimo dei costi» (O63 e O64) e lo spread mancante con il primo minuto dalle 08:45 (LG16). Li ho trovati nell'analisi dei mutanti, prima delle corse;
   - avevo dimenticato il benchmark dello sviluppo (`specchio`), che si sarebbe fermato con un `TypeError`. L'ho trovato scrivendo questo registro. Le corse già partite (suite e mutanti) sono state interrotte e rifatte da capo sul codice definitivo. Anche le prime corse rosse sono state rifatte con i file di prova definitivi; le prime non sono nelle ricevute.
 - Log in `laboratorio/ricevute/2026-12-12-lotto-giro1/log/` (prefisso `162_`).
+
+## 2026-12-12 · v2.73 (lotto del giro 1: #163 corretto)
+
+- **#163** (D-71, `piano/REGOLE-V2-GIRO1.md` §4), commit `2003277`. Prima le date accessorie potevano dare meno di 20 sedute di storia: le prime sedute della verifica uscivano da `prepara` con «meno di 20 sessioni precedenti» e valevano (0, 0), come sedute valutabili senza segnali (sonde C-06 e G1-S04).
+  - `esegui_verifica`, controllo strutturale (lettera F):
+    - nuova `storia_impegnata`: conta le sedute del calendario impegnato prima della prima seduta valutata, con lo stesso calendario della verifica (`sedute`). Con meno di 20 la richiesta è strutturalmente insufficiente: `ValueError` con la causa, codice 2 dal lanciatore;
+    - il controllo è al passo 4, subito dopo il conteggio delle 1.000 sedute: prima della quota (che può scrivere un rifiuto), dello screening, dei manifesti, dell'autorizzazione e di ogni lettura;
+    - non è in `leggi_contratto`, che la tabella del lotto indicava: il contratto non conosce l'inizio della finestra, che viene dalla prenotazione;
+    - vale per la finestra di lettura, cioè [inizio della lettura, inizio della verifica), e per il periodo di sviluppo, cioè [inizio dello sviluppo, inizio dello sviluppo + date accessorie), che usa le stesse date accessorie;
+    - la soglia è `sessioni_rif` della variante (20): la stessa di `prepara` e del campo `storia.sedute` dei dati indispensabili, che `leggi_contratto` controlla già uguali;
+    - ordine e unicità del calendario vengono da `sedute`, che va avanti un giorno alla volta; la precedenza dalle date accessorie non negative (`leggi_contratto`); i confini dal conteggio delle 1.000 sedute della verifica [DERIVATO dal codice].
+  - `esegui_verifica`, insufficienza scoperta solo nei dati (riga 13):
+    - nuova `senza_storia_nei_dati`: le sedute della verifica con meno di 20 sedute ammesse allo storico prima di sé nei dati letti. Usa la regola di `prepara` (`ammesse_allo_storico`), con `bisect` sulle ammesse ordinate;
+    - passo 10: queste sedute sono fra le ignote, con somma e numero ignoti. La causa ha una parte nuova, «storia insufficiente nei dati: …»; il record ha il campo nuovo `sedute_senza_storia`; il rapporto ha la riga nuova «sedute senza la storia nei dati», anche con un veto accertato;
+    - nessuna lettura prima della finestra impegnata: lo storico mancante non si cerca a ritroso.
+  - Anomalia nel catalogo (lettera G): già coperta da #144, anche per una data accessoria (`test_seduta_attesa_senza_dati_nel_catalogo_e_G`). Invariata.
+- **Prove scritte prima** (6 nuove; nessuna attesa di prove esistenti cambiata):
+  - `TestStoriaImpegnata163`, 4 prove:
+    - `test_oracolo_contato_senza_il_codice`: l'oracolo indipendente della tabella del lotto. Conta a parte, senza il calendario del codice, le sedute del calendario impegnato (i feriali dal 04/01/2010) e quelle dello sviluppo;
+    - `test_c06_storia_impegnata_insufficiente_e_F`: C-06 con 0, 10, 20 e 25 date accessorie, che danno 0, 8, 15 e 19 sedute di storia. Fermo F, nessuna scrittura, nessuna lettura, nessun rapporto;
+    - `test_c06_storia_impegnata_di_20_sedute_accettata`: con 26 e 27 date accessorie (almeno 20 sedute) la verifica completa. Nessuna seduta senza storia, la prima seduta della verifica opera, le letture partono esattamente dalle date impegnate;
+    - `test_sviluppo_con_storia_insufficiente_e_F`: 26 date accessorie danno 20 sedute nella lettura ma 19 nello sviluppo. Fermo F, nessuna scrittura né lettura;
+  - `TestLacuneNeiDati.test_163_storia_insufficiente_scoperta_nei_dati`: con 19 sedute ammesse prima nei dati, «non decidibile» e consumo conservato (riga 13); con 20, controllo; con 19 e un veto accertato, il veto resta;
+  - `TestAvvioVerifica.test_163_storia_impegnata_insufficiente_dal_processo_F`: dal processo vero, codice 2 e testo del rifiuto, registri invariati;
+  - aiuti delle prove: le letture chieste al caricatore si registrano (`self.letture`), e `repository_git_con_prenotazione` riceve la fine della prenotazione;
+  - **corse rosse** con il file di prova definitivo, su 3.13.18 e 3.9.25, sul codice di prima (`4f5c461`) e sul candidato congelato (`f72acf6`), da copie estratte con `git archive`. Esito uguale nelle 4 corse: 6 prove; contando i sotto-casi, 7 fallimenti e 4 errori [CALCOLATO dai log]:
+    - errori, 4: manca il campo `sedute_senza_storia` del record (`KeyError`);
+    - fallimenti, 7: nessun fermo con 0, 10, 20 e 25 date accessorie e sullo sviluppo (5, «ValueError not raised»); con 19 sedute ammesse nei dati la verifica resta «promossa» invece di «non decidibile» (1); dal processo vero codice 0 invece di 2 (1);
+    - verde anche prima, come atteso: l'oracolo contato a mano;
+    - log `163_rosso_4f5c461_*.txt` e `163_rosso_f72acf6_*.txt`;
+  - **verdi dopo:** 6/6 sull'albero di lavoro, su 3.13.18 (log `163_prova_verde_lavoro.txt`); 6/6 da una copia di `2003277` estratta con `git archive`, su 3.13.18 e 3.9.25 (log `163_verde_py313.txt` e `163_verde_py39.txt`).
+- **Sonda G1-S04 di Gemini**, dal file consegnato (`collaborazione/da-gemini/giro1_sonde_indipendenti.py`), rilanciata senza modifiche con `sonda_163_s04.py`, su 3.13.18:
+  - sul codice di prima: con 0 date accessorie la verifica completa «promossa», consuma 1.454 giorni, nessuna seduta non valutabile, le prime 20 coppie sono tutte (0, 0);
+  - sul codice nuovo: fermo F, «storia impegnata insufficiente (#163): la finestra di lettura dà 0 sedute prima della prima seduta valutata (…), ne servono 20»;
+  - log `163_sonda_s04_prima_py313.txt` e `163_sonda_s04_dopo_py313.txt`.
+- **Mutanti** (`mutazioni_percorso.py`):
+  - EV72, LG10 e LG17 riallineati al passo 10 nuovo;
+  - nuovi LG26–LG38 (13): storia impegnata nella lettura e nello sviluppo, soglia, prima seduta valutata, controllo prima dello screening (LG26–LG30); sedute senza storia nei dati fra le ignote, conteggio e confine, ammesse invece del calendario, causa, record, rapporto, nessuna lettura a ritroso (LG31–LG38);
+  - corse da una copia fissa di `2003277`, sui due interpreti:
+    - la prima corsa (16 bersagli, 2 processi per interprete) è stata fermata dal limite di tempo dell'ambiente. Prima di essere fermata aveva fatto la copia non mutata verde e 4 mutanti uccisi (EV72, LG10, LG17, LG26). Log `163_mutanti_percorso_py*.txt`, senza la riga finale;
+    - la seconda corsa ha fatto i 12 restanti: copia non mutata verde, 12/12 uccisi su 3.13.18 e 3.9.25, nessun equivalente. Log `163_mutanti_percorso_resto_py*.txt`;
+    - in tutto 16/16 uccisi su entrambi gli interpreti.
+- **Suite complete:** da copie di `2003277` estratte con `git archive`, 36 suite e 968 prove per versione, 0 rosse, su 3.13.18 e 3.9.25 (log `163_suite_py313.txt` e `163_suite_py39.txt`).
+- **CI di `2003277`** [CALCOLATO dai log dei lavori]:
+  - su 3.9.25 verde: 36 suite e 968 prove (lavoro 150715440932; `test_esegui_verifica` in 996,0 s);
+  - su 3.13.18 annullata al tempo massimo di 30 minuti dopo 28 suite verdi e 700 prove, compresa `test_esegui_verifica` in 1637,3 s; le ultime 8 non sono partite (lavoro 150715440711).
+- **Da segnalare al DGS** (scelte di Claude dove le regole non dicono nulla):
+  1. Il controllo F è al passo 4, non in `leggi_contratto` come diceva la tabella del lotto: il contratto non conosce l'inizio della finestra, che viene dalla prenotazione.
+  2. Il controllo vale anche per il periodo di sviluppo, che usa le stesse date accessorie.
+  3. Insufficienza scoperta solo nei dati: la seduta resta fra le impegnate con somma e numero ignoti, come una lacuna. La storia mancante non si cerca a ritroso (§4: vietato estendere a ritroso la finestra senza impegno).
+- **Errori di Claude:** la catena dei mutanti è partita in background senza un tempo massimo adatto al limite dell'ambiente (2 ore) ed è stata fermata a metà. I 12 mutanti mancanti sono stati fatti in una seconda corsa.
+- Log in `laboratorio/ricevute/2026-12-12-lotto-giro1/log/` (prefisso `163_`).

@@ -1,0 +1,17 @@
+albero 2003277 084337874c5cab9b5c6408ebe3d099b190a8c2f1, Python 3.9.25, prefissi LG27,LG28,LG29,LG30,LG31,LG32,LG33,LG34,LG35,LG36,LG37,LG38, 2 processi
+M00 copia non mutata: suite verde
+UCCISO LG27 storia impegnata dello sviluppo non controllata (#163)
+UCCISO LG28 storia impegnata di 20 sedute rifiutata (#163)
+UCCISO LG29 storia impegnata con la prima seduta valutata (#163)
+UCCISO LG30 storia impegnata controllata dopo lo screening (#163)
+UCCISO LG31 sedute senza storia non fra le ignote (#163)
+UCCISO LG32 storia nei dati contata con la seduta stessa (#163)
+UCCISO LG33 storia nei dati con il confine <= (#163)
+UCCISO LG34 storia nei dati sul calendario invece che sulle ammesse (#163)
+UCCISO LG35 causa senza la storia insufficiente (#163)
+UCCISO LG36 record senza le sedute senza storia (#163)
+UCCISO LG37 rapporto senza la riga della storia (#163)
+UCCISO LG38 lettura della verifica estesa a ritroso (#163)
+
+12/12 mutanti uccisi (3.9.25); equivalenti dichiarati vivi: 0
+rc=0

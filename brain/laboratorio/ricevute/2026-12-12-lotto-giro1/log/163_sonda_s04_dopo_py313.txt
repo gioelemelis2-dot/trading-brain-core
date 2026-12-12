@@ -1,0 +1,3 @@
+interprete 3.13.18; esegui_verifica.py 9944743510d379f8; sonda 4307959169244729
+G1-S04: ValueError, fermo F: storia impegnata insufficiente (#163): la finestra di lettura dà 0 sedute prima della prima seduta valutata (2010-02-08 incluso, 2010-02-08 escluso), ne servono 20: richiesta strutturalmente insufficiente, nessuna scrittura né lettura
+rc=0

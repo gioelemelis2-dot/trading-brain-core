@@ -1,0 +1,6 @@
+albero 2003277 084337874c5cab9b5c6408ebe3d099b190a8c2f1, Python 3.13.18, prefissi EV72,LG10,LG17,LG26,LG27,LG28,LG29,LG30,LG31,LG32,LG33,LG34,LG35,LG36,LG37,LG38
+M00 copia non mutata: suite verde
+UCCISO EV72 lacune ignorate nel verdetto (#144)
+UCCISO LG10 ammissione non passata nel percorso ordinario (#158)
+UCCISO LG17 esito indeterminato non fra le sedute ignote (#162)
+UCCISO LG26 storia impegnata della lettura non controllata (#163)
