@@ -2127,4 +2127,5 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - il mantenimento di D-56;
   - la deroga del §4: il DGS la sconsiglia e propone un criterio prospettico più stretto;
   - la gravità di #161.
+- **Controlli:** in locale tutte le suite verdi su 3.13.18 e 3.9.25 (36 suite, 921 prove per versione). Su GitHub `4495b90`: suite su 3.13.18 e 3.9.25 verdi, 36 suite e 921 prove per versione, 0 rosse; `mutanti` saltato come previsto [CALCOLATO dai log dei lavori].
 - **Nota per il titolare:** DGS-36 non dà istruzioni di aprire altri laboratori né di anticipare la verifica. D-66 resta in vigore; la demo cTrader di D-70 resta all'iscrizione e alla prova D2.
