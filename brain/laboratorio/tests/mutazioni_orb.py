@@ -75,7 +75,7 @@ M = {
                                                "return all(x >= y for i, (x, y) in enumerate(zip(a, b)) if i != 2)")],
     "O43 massimo ASK non controllato (#108)": [(F, "return all(x >= y for x, y in zip(a, b))",
                                                 "return all(x >= y for i, (x, y) in enumerate(zip(a, b)) if i != 1)")],
-    "O44 spread cercato da dopo le 08:30 (#156)": [(F, "if t >= dalle and t in ask", "if t > dalle and t in ask")],
+    "O44 spread cercato da dopo le 08:30 (#156)": [(F, "if dalle <= t < fino and t in ask", "if dalle < t < fino and t in ask")],   # riallineato il 12/12 (#159)
 }
 
 

@@ -134,6 +134,20 @@ def minuto_dello_spread(g: date, minuti_bid: List[datetime], bid: Dict[datetime,
     return next((t for t in minuti_bid if dalle <= t < fino and t in ask and quote_eseguibili(bid[t], ask[t])), None)
 
 
+def minuti_del_range(g: date, minuti_bid: List[datetime], par: Parametri) -> List[datetime]:
+    """I minuti BID della seduta nel range di apertura, dalle 08:00 di Londra per `or_minuti` minuti."""
+    inizio = _utc(g, time(8, 0))
+    return [t for t in minuti_bid if inizio <= t < inizio + timedelta(minutes=par.or_minuti)]
+
+
+def ammessa_allo_storico(g: date, minuti_bid: List[datetime], par: Parametri = V_T) -> bool:
+    """§3 e D-71 (1), #158: la seduta entra nello storico (range e spread) se è feriale, non esclusa e ha almeno
+    `minuti_or_min` × `or_minuti` minuti BID nel range (24 su 30). Una sola regola per `prepara` e per le dipendenze
+    dell'esecutore: una seduta che non entra non conta fra le 20 osservazioni dello storico."""
+    or_t = minuti_del_range(g, minuti_bid, par)
+    return not (g.weekday() >= 5 or g in esclusi(g.year) or len(or_t) < par.minuti_or_min * par.or_minuti)
+
+
 @dataclass
 class Giorno:
     data: date
@@ -161,11 +175,11 @@ def prepara(bid: Dict[datetime, Quota], ask: Dict[datetime, Quota], par: Paramet
     def eseguibile(t):
         return t in ask_t and quote_eseguibili(bid[t], ask[t])
     for g in sorted(per_data):
-        inizio, fine_or = _utc(g, time(8, 0)), _utc(g, time(8, 0)) + timedelta(minutes=par.or_minuti)
-        fine = _utc(g, par.fine_sessione)
-        or_t = [t for t in per_data[g] if inizio <= t < fine_or]
-        if g.weekday() >= 5 or g in esclusi(g.year) or len(or_t) < par.minuti_or_min * par.or_minuti:
+        if not ammessa_allo_storico(g, per_data[g], par):         # #158: la stessa regola delle dipendenze
             continue
+        fine_or = _utc(g, time(8, 0)) + timedelta(minutes=par.or_minuti)
+        fine = _utc(g, par.fine_sessione)
+        or_t = minuti_del_range(g, per_data[g], par)
         alto, basso = max(bid[t][1] for t in or_t), min(bid[t][2] for t in or_t)
         a = alto - basso
         rif = median(storico_a[-par.sessioni_rif:]) if len(storico_a) >= par.sessioni_rif else None

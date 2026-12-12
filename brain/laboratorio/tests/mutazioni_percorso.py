@@ -135,8 +135,8 @@ M = {
     'MF22 osservazioni dei doppioni non conservate (DGS-25)': [(MF, '"osservazioni": [{k: r.get(k) or "" for k in ("esito", "ora_utc", "http", "tentativi")}\n                                              for r in righe]})', '"osservazioni": []})')],
     'EV70 seduta attesa senza dati non vista nel catalogo (#144)': [(EV, 'if stati.get((lato, g.isoformat())) == "nessun dato"]', 'if False]')],
     'EV71 catalogo e lacune solo sulla finestra di verifica (#144)': [(EV, '    tutte = sedute(*lettura)', '    tutte = sedute(*verifica)')],
-    'EV72 lacune ignorate nel verdetto (#144)': [(EV, '        ignote = set(non_valutabili(lacune, tutte, giorni_verifica, par.sessioni_rif))', '        ignote = set()')],
-    'EV73 storico del segnale non esteso dopo la lacuna (#144)': [(EV, '        colpite.update(tutte[i:i + storia + 1] if', '        colpite.update(tutte[i:i + 1] if')],   # riallineato il 02/12 (#109)
+    'EV72 lacune ignorate nel verdetto (#144)': [(EV, '        ignote = set(non_valutabili(lacune, tutte, giorni_verifica, par.sessioni_rif,\n                                    ammesse_allo_storico(bid, tutte, par)))', '        ignote = set()')],   # riallineato il 12/12 (#158)
+    'EV73 storico del segnale non esteso dopo la lacuna (#144)': [(EV, 'for g in tutte[i + 1:] if x["tocca_lo_storico"] else []:', 'for g in tutte[i + 1:i + 1] if x["tocca_lo_storico"] else []:')],   # riallineato il 02/12 (#109) e il 12/12 (#158)
     'EV74 lacune cercate solo sul BID (#144)': [(EV, 'for lato, altro in (("BID", "ASK"), ("ASK", "BID")):', 'for lato, altro in (("BID", "ASK"),):')],   # riallineato il 02/12 (#109)
     'EV75 seduta vuota non distinta (#144)': [(EV, '            if len(mancanti) == len(attesi):', '            if False:')],   # riallineato il 02/12 (#109): «incompleto» è ora «record mancante» (EV89)
     'EV76 causa non dichiarata per le sedute non valutabili (#144)': [(EV, '        if ignote and v["esito"] != "bocciata":', '        if False:')],
@@ -145,7 +145,7 @@ M = {
     'EV79 nessuna esclusiva di lettura (#154 residuo)': [(EV, '    with _esclusiva(riserva):', '    with contextlib.nullcontext():')],
     'EV80 esclusiva occupata non trasformata in rifiuto (#154 residuo)': [(EV, '        except BlockingIOError:', '        except ZeroDivisionError:')],
     'EV81 lacuna alle 08:45 contata come precedente (#109, D-62)': [(EV, '"prima_delle_0845": min(toccati) < confine', '"prima_delle_0845": min(toccati) <= confine')],
-    'EV82 propagazione sempre di 20 sedute (#109, D-62)': [(EV, 'if x["tocca_lo_storico"] else [tutte[i]]', 'if True else [tutte[i]]')],
+    'EV82 propagazione sempre di 20 sedute (#109, D-62)': [(EV, 'for g in tutte[i + 1:] if x["tocca_lo_storico"] else []:', 'for g in tutte[i + 1:] if True else []:')],   # riallineato il 12/12 (#158)
     'EV83 minuto fermo su un solo lato ignorato (#109, D-63)': [(EV, '            elif soli:', '            elif False:')],
     'EV84 minuto fermo su entrambi i lati contato come lacuna (#109, D-63)': [(EV, '\n                    and mezzanotte + timedelta(seconds=s) in scambi[altro]]', ']')],
     'EV85 regola dei dati indispensabili non confrontata (#109, D-63)': [(EV, '    if c["dati_indispensabili"] != DATI_INDISPENSABILI:', '    if False:')],
@@ -160,7 +160,7 @@ M = {
     'CR04 ASK identico al BID dopo l autorizzazione non convertito in I (#155)': [(C, "raise FileDifforme(str(e)) from None", "raise")],
     'EV93 lacuna fino al minuto dello spread non propagata (#156)': [(EV, 'min(toccati) < confine or spread is None or min(toccati) <= spread', 'min(toccati) < confine or spread is None')],
     'EV94 seduta senza minuto dello spread non propagata (#156)': [(EV, 'min(toccati) < confine or spread is None or min(toccati) <= spread', 'min(toccati) < confine or (spread is not None and min(toccati) <= spread)')],
-    'EV95 propagazione ancora dal solo confine delle 08:45 (#156)': [(EV, 'if x["tocca_lo_storico"] else [tutte[i]]', 'if x["prima_delle_0845"] else [tutte[i]]')],
+    'EV95 propagazione ancora dal solo confine delle 08:45 (#156)': [(EV, 'for g in tutte[i + 1:] if x["tocca_lo_storico"] else []:', 'for g in tutte[i + 1:] if x["prima_delle_0845"] else []:')],   # riallineato il 12/12 (#158)
     'EV90 fermata dopo l autorizzazione non segnata (#155)': [(EV, 'traccia["autorizzata"] = True ', 'pass ')],
     'EV91 fermata segnata anche prima dell autorizzazione (#155)': [(EV, 'traccia = {"autorizzata": False}', 'traccia = {"autorizzata": True}')],
     'EV92 fermata dopo l autorizzazione detta come rifiuto (#155)': [(EV, "    except FermataDopoAutorizzazione as e:                                                   # #155", "    except RapportoNonConsegnato as e:")],
@@ -193,6 +193,13 @@ M = {
     'LG04 spread indisponibile non registrato (#159)': [(EV, '        if spread is None and len(out) == prima:', '        if False:')],
     'LG05 spread indisponibile che non tocca lo storico (#159)': [(EV, '"prima_delle_0845": False, "tocca_lo_storico": True})', '"prima_delle_0845": False, "tocca_lo_storico": False})')],
     'LG06 spread indisponibile aggiunto anche con altre lacune (#159)': [(EV, 'if spread is None and len(out) == prima:', 'if spread is None:')],
+    'LG07 sedute escluse con certezza contate fra le 20 (#158)': [(EV, 'certe += (ammesse is None or g in ammesse) and g not in incerte', 'certe += g not in incerte')],
+    'LG08 sedute con storico incerto contate fra le 20 (#158) (atteso EQUIVALENTE: la catena della seduta incerta più tarda arriva almeno altrettanto lontano; ricevute/2026-12-12-lotto-giro1/equivalenza_lg08.py)': [(EV, 'certe += (ammesse is None or g in ammesse) and g not in incerte', 'certe += ammesse is None or g in ammesse')],
+    'LG09 catena: sedute già colpite non contano (#158)': [(EV, '            colpite.add(g)\n            certe += (ammesse is None or g in ammesse) and g not in incerte', '            certe += (ammesse is None or g in ammesse) and g not in incerte and g not in colpite\n            colpite.add(g)')],
+    'LG10 ammissione non passata nel percorso ordinario (#158)': [(EV, '                                    ammesse_allo_storico(bid, tutte, par)))', '                                    None))')],
+    'LG11 ammissione dell esecutore diversa da prepara (#158)': [(EV, 'return {g for g in tutte if O.ammessa_allo_storico(g, minuti_bid.get(g, []), par)}', 'return {g for g in tutte if minuti_bid.get(g)}')],
+    'LG12 minuto delle 08:30 nel range (#158)': [(O, 'return [t for t in minuti_bid if inizio <= t < inizio + timedelta(minutes=par.or_minuti)]', 'return [t for t in minuti_bid if inizio <= t <= inizio + timedelta(minutes=par.or_minuti)]')],
+    'LG13 effetto esaurito dopo 21 osservazioni certe invece di 20 (#158)': [(EV, '        if certe == storia:\n                break', '        if certe == storia + 1:\n                break')],
 }
 
 def copia(dest):

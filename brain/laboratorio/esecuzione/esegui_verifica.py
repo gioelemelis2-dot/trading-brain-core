@@ -217,16 +217,36 @@ def lacune_nei_dati(bid: dict, ask: dict, giorni: List[date], registrati: dict) 
     return out
 
 
-def non_valutabili(lacune: List[dict], tutte: List[date], giorni_verifica: List[date], storia: int) -> List[date]:
-    """#144 (DGS-22), D-62, D-64 (#156): una lacuna che tocca lo storico (prima delle 08:45, o fino al minuto da cui
-    viene lo spread, o in una seduta senza minuti eseguibili dalle 08:30) rende non valutabili la sua seduta e le
-    `storia` sedute successive, il cui segnale usa lo storico che la comprende; ogni altra lacuna tocca solo la sua
-    seduta. Si restituiscono quelle della finestra di verifica."""
+def ammesse_allo_storico(bid: dict, tutte: List[date], par: O.Parametri) -> set:
+    """#158, D-71 (1): le sedute di `tutte` che i dati letti ammettono allo storico, con la regola di `orb_londra.prepara`
+    (`ammessa_allo_storico`: feriale, non esclusa, almeno 24 dei 30 minuti BID del range), minuti per data di Londra."""
+    minuti_bid: Dict[date, List[datetime]] = {}
+    for t in sorted(bid):
+        minuti_bid.setdefault(t.astimezone(O.LONDRA).date(), []).append(t)
+    return {g for g in tutte if O.ammessa_allo_storico(g, minuti_bid.get(g, []), par)}
+
+
+def non_valutabili(lacune: List[dict], tutte: List[date], giorni_verifica: List[date], storia: int,
+                   ammesse: Optional[set] = None) -> List[date]:
+    """#144 (DGS-22), D-64 (#156) e D-71 (1) (#158, regole versione 2): una lacuna che tocca lo storico (prima delle
+    08:45, o fino al minuto dello spread, o spread indisponibile) rende non valutabili la sua seduta e le successive
+    finché, prima della seduta da valutare, non ci sono `storia` osservazioni successive certamente ammesse e integre:
+    nelle `ammesse` dai dati letti (None: tutte) e senza una lacuna che tocca lo storico. Una seduta esclusa con
+    certezza, o con ammissione o valori incerti, non conta. Le dipendenze si contano sui dati propri di ogni seduta: una
+    seduta colpita solo per lo storico ricevuto conta come osservazione certa (niente catena). Ogni altra lacuna tocca
+    solo la sua seduta. Si restituiscono quelle della finestra di verifica."""
     indice = {g: i for i, g in enumerate(tutte)}
+    incerte = {date.fromisoformat(x["giorno"]) for x in lacune if x["tocca_lo_storico"]}
     colpite = set()
     for x in lacune:
         i = indice[date.fromisoformat(x["giorno"])]
-        colpite.update(tutte[i:i + storia + 1] if x["tocca_lo_storico"] else [tutte[i]])
+        colpite.add(tutte[i])
+        certe = 0
+        for g in tutte[i + 1:] if x["tocca_lo_storico"] else []:
+            if certe == storia:
+                break
+            colpite.add(g)
+            certe += (ammesse is None or g in ammesse) and g not in incerte
     return [g for g in giorni_verifica if g in colpite]
 
 
@@ -520,7 +540,8 @@ def _esegui(scheda: Path, registro: Path, riserva: Path, id_: str, cache: Path, 
         tr = O.trade(O.prepara(bid, ask, par), par)                                        # 10
         dentro = [x for x in tr if verifica[0] <= x["data"] <= verifica[1]]
         lacune = lacune_nei_dati(bid, ask, tutte, info["registrati"])                     # #144, #109
-        ignote = set(non_valutabili(lacune, tutte, giorni_verifica, par.sessioni_rif))
+        ignote = set(non_valutabili(lacune, tutte, giorni_verifica, par.sessioni_rif,
+                                    ammesse_allo_storico(bid, tutte, par)))             # #158, D-71 (1)
         cp = [(None, None) if g in ignote else x for g, x in zip(giorni_verifica, coppie(dentro, giorni_verifica))]
         veto = V.veto_blocchi(cp, c["veto_blocchi"]["soglia"], c["veto_blocchi"]["minimo_trade"])
         v = V.verdetto(cp, c["seme"], [veto], contesto=ctx)

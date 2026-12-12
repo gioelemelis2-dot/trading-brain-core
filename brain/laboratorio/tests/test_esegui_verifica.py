@@ -997,6 +997,132 @@ class TestFinestraDelloSpread159(unittest.TestCase):
         self.assertEqual([x for x in g1 if x[0] == k][:1], [x for x in g0 if x[0] == k][:1])
 
 
+class TestStoricoIncerto158(unittest.TestCase):
+    """#158 (G1-01), D-71 (1), `piano/REGOLE-V2-GIRO1.md` §1: lo storico di una seduta sono le ultime 20 sedute AMMESSE
+    (feriali, non escluse, almeno 24 dei 30 minuti BID del range). Una lacuna che tocca lo storico rende non valutabili
+    la sua seduta e le successive finché, prima della seduta da valutare, non ci sono 20 osservazioni successive
+    certamente ammesse e integre: una seduta esclusa con certezza non conta, una seduta con un'altra lacuna che tocca lo
+    storico (ammissione o valori incerti) non conta. Le dipendenze si contano sui dati propri di ogni seduta: una seduta
+    colpita solo per lo storico ricevuto è un'osservazione certa (niente catena). Prima: sempre la seduta e le 20 date
+    successive del calendario, anche se fra esse c'erano sedute saltate. Gli indici attesi sono contati a mano."""
+
+    def setUp(self):
+        self.tutte = EV.sedute(date(2011, 1, 3), date(2011, 6, 30))
+        self.assertGreater(len(self.tutte), 100)
+
+    def lac(self, i, tocca=True):
+        return {"giorno": self.tutte[i].isoformat(), "lato": "BID", "causa": "record mancante",
+                "prima_delle_0845": tocca, "tocca_lo_storico": tocca}
+
+    def nv(self, lacune, fuori=(), verifica=None):
+        """Indici delle non valutabili; `fuori`: indici delle sedute escluse con certezza dallo storico."""
+        ammesse = {g for j, g in enumerate(self.tutte) if j not in fuori}
+        out = EV.non_valutabili(lacune, self.tutte, self.tutte if verifica is None else verifica, 20, ammesse)
+        return [self.tutte.index(g) for g in out]
+
+    def test_19_20_21_osservazioni_intermedie_valide(self):
+        # lacuna nella 10, nessuna esclusione: la 30 ne ha 19 (11…29), la 31 ne ha 20 ed è recuperata (niente catena)
+        self.assertEqual(self.nv([self.lac(10)]), list(range(10, 31)))
+        # la 15 esclusa con certezza: la 31 ha 20 date intermedie ma 19 valide, la 32 ne ha 20, la 33 ne ha 21
+        self.assertEqual(self.nv([self.lac(10)], fuori={15}), list(range(10, 32)))
+        self.assertEqual(self.nv([self.lac(10)], fuori={15, 16}), list(range(10, 33)))
+
+    def test_esclusione_prima_della_lacuna_o_dopo_il_recupero_non_conta(self):
+        self.assertEqual(self.nv([self.lac(10)], fuori={8, 31}), list(range(10, 31)))
+
+    def test_lacune_sovrapposte_seduta_incerta_non_conta(self):
+        self.assertEqual(self.nv([self.lac(10), self.lac(12)]), list(range(10, 33)))
+        self.assertEqual(self.nv([self.lac(12), self.lac(10)]), list(range(10, 33)))      # l'ordine non conta
+
+    def test_lacuna_che_non_tocca_lo_storico_e_osservazione_certa(self):
+        self.assertEqual(self.nv([self.lac(10), self.lac(12, tocca=False)]), list(range(10, 31)))
+        self.assertEqual(self.nv([self.lac(50, tocca=False)], fuori={50}), [50])
+
+    def test_data_accessoria_e_bordo_della_finestra(self):
+        verifica = self.tutte[25:]
+        self.assertEqual(self.nv([self.lac(20)], fuori={22}, verifica=verifica), list(range(25, 42)))
+        n = len(self.tutte)
+        self.assertEqual(self.nv([self.lac(n - 3)], fuori={n - 1}), [n - 3, n - 2, n - 1])
+
+    def test_senza_elenco_delle_ammesse_tutte_contano(self):
+        lac = [self.lac(10)]
+        self.assertEqual(EV.non_valutabili(lac, self.tutte, self.tutte, 20), self.tutte[10:31])
+
+    @staticmethod
+    def minuti(g, n, extra=("07:59", "08:30", "10:00")):
+        """`n` minuti BID del range dalle 08:00, più minuti fuori dal range che non devono contare."""
+        from datetime import time as ora_
+        inizio = M.O._utc(g, ora_(8, 0))
+        return [inizio + timedelta(minutes=m) for m in range(n)] + \
+            [M.O._utc(g, ora_(*map(int, x.split(":")))) for x in extra]
+
+    def test_confine_23_24_minuti_del_range(self):
+        par, g = EV.VARIANTI["V-T"], self.tutte[10]
+        self.assertEqual([M.O.ammessa_allo_storico(g, self.minuti(g, n), par) for n in (23, 24, 30)],
+                         [False, True, True])
+        self.assertFalse(M.O.ammessa_allo_storico(date(2011, 1, 8), self.minuti(date(2011, 1, 8), 30), par))  # sabato
+        self.assertFalse(M.O.ammessa_allo_storico(date(2011, 4, 22), self.minuti(date(2011, 4, 22), 30), par))  # festivo
+
+    def test_ammesse_dell_esecutore_sono_quelle_di_prepara(self):
+        from datetime import time as ora_
+        par = EV.VARIANTI["V-T"]
+        giorni = [date(2011, 1, 6), date(2011, 1, 7), date(2011, 1, 8), date(2011, 1, 10), date(2011, 4, 22)]
+        bid, ask = {}, {}
+        for g, n in zip(giorni, (23, 24, 30, 30, 30)):
+            for t in self.minuti(g, n) + [M.O._utc(g, ora_(23, 30))]:          # 23:30 di Londra: stessa data
+                bid[t], ask[t] = (1.0, 1.2, 0.9, 1.0), (1.3, 1.5, 1.2, 1.3)
+        ammesse = EV.ammesse_allo_storico(bid, EV.sedute(giorni[0], giorni[-1]), par)
+        self.assertEqual(ammesse, {date(2011, 1, 7), date(2011, 1, 10)})
+        self.assertEqual({x.data for x in M.O.prepara(bid, ask, par)}, ammesse)
+
+    def storici(self, bid, ask):
+        """Per ogni seduta con lo storico pieno, i range che `prepara` mette nella sua mediana; e il range di ognuna."""
+        import statistics
+        par = EV.VARIANTI["V-T"]
+        with mock.patch.object(EV.O, "median", wraps=statistics.median) as med:
+            giorni = EV.O.prepara(bid, ask, par)
+        range_ = [tuple(c.args[0]) for c in med.call_args_list if min(c.args[0]) > 1]      # gli spread sono 0,3
+        con_storia = [x.data for x in giorni if x.motivo != "meno di 20 sessioni precedenti"]
+        self.assertEqual(len(range_), len(con_storia))
+        return dict(zip(con_storia, range_)), {x.data: x.a for x in giorni}
+
+    def test_storico_effettivo_e_primo_giorno_recuperato(self):
+        # riferimento: lo storico che `prepara` usa davvero nei due mondi possibili del dato incerto
+        sedute = M.sedute(date(2011, 1, 3), M.fine_per_sedute(date(2011, 1, 3), 60))
+        k, x = sedute[25], sedute[30]
+        sei = [f"08:{m:02d}" for m in range(1, 7)]
+
+        def fermi(g, minuti):                                  # senza scambi su entrambi i lati: non è una lacuna
+            return [(lato, g, m) for m in minuti for lato in ("BID", "ASK")]
+        certa = fermi(x, sei + ["08:20"])                                       # 23 minuti: esclusa con certezza
+        osservati = TestDipendenzaDelloStorico.dati(self, sedute, certa + fermi(k, sei) + [("BID", k, "08:10")])
+        con = TestDipendenzaDelloStorico.dati(self, sedute, certa + fermi(k, sei))             # 24 minuti: ammessa
+        senza = TestDipendenzaDelloStorico.dati(self, sedute, certa + fermi(k, sei + ["08:10"]))   # 23: esclusa
+        ammesse = EV.ammesse_allo_storico(osservati[0], sedute, EV.VARIANTI["V-T"])
+        self.assertEqual(sorted(set(sedute) - ammesse), [k, x])
+        lacune = [{"giorno": k.isoformat(), "lato": "BID", "causa": "record mancante", "prima_delle_0845": True,
+                   "tocca_lo_storico": True}]
+        nv = EV.non_valutabili(lacune, sedute, sedute, 20, ammesse)
+        self.assertEqual(nv, sedute[25:47])                   # a mano: 26…29 e 31…46 sono le 20 osservazioni certe
+        (st_con, a_con), (st_senza, _), (st_oss, _) = self.storici(*con), self.storici(*senza), self.storici(*osservati)
+        ultima, prima = sedute[46], sedute[47]
+
+        def storico(date_):                                    # i range delle sedute, nell'ordine
+            return tuple(a_con[g] for g in date_)
+        # la 46, contata a mano: con il dato ha ancora k nello storico; senza, lo storico arretra fino alla 24 (22 date
+        # prima). Il dato incerto la cambia, quindi va esclusa
+        self.assertEqual(st_con[ultima], storico(sedute[25:30] + sedute[31:46]))
+        self.assertEqual(st_senza[ultima], storico(sedute[24:25] + sedute[26:30] + sedute[31:46]))
+        self.assertEqual(st_oss[ultima], st_senza[ultima])     # i dati letti sono il mondo «senza»
+        # la 47 è la prima recuperata: lo stesso storico, contato a mano, nei due mondi
+        self.assertEqual(st_con[prima], storico(sedute[26:30] + sedute[31:47]))
+        self.assertEqual(st_senza[prima], st_con[prima])
+        fuori = [g for g in sedute if g in st_con and g not in nv]
+        self.assertEqual(len(fuori), 18)                       # 20…24 e 47…59
+        for g in fuori:                                        # fuori dalle non valutabili lo storico è certo
+            self.assertEqual((st_con[g], st_senza[g]), (st_oss[g], st_oss[g]))
+
+
 class TestCostanti(unittest.TestCase):
     def test_ancora_accesa_nel_codice(self):                           # mutante EV23: solo i test la spengono
         self.assertIs(EV.ANCORA_GIT, True)
@@ -2124,6 +2250,25 @@ class TestLacuneNeiDati(Percorso):
         r, rec = self.esito_con([("BID", g, ["08:10"], ()), ("ASK", h, ["08:20"], ()), ("BID", u, ["08:00"], ())])
         attese = [x.isoformat() for x in self.verifica[300:326]] + [x.isoformat() for x in self.verifica[-2:]]
         self.assertEqual(rec["sedute_non_valutabili"], attese)            # 300…325 senza doppi; il bordo tronca
+
+    # #158 (G1-01), D-71 (1): una seduta esclusa con certezza (meno di 24 minuti BID del range per minuti senza scambi
+    # su entrambi i lati, che non sono lacune) non conta fra le 20 osservazioni che esauriscono l'effetto di una lacuna
+    # che tocca lo storico. Casi A, B e C di `piano/REGOLE-V2-GIRO1.md` §1, con la lacuna nella 300 e la 305 saltata
+    def test_158_seduta_saltata_e_ammissione_incerta(self):
+        g, h = self.verifica[300], self.verifica[305]
+        sette = [f"08:{m:02d}" for m in range(1, 8)]
+        saltata = [("BID", h, (), sette), ("ASK", h, (), sette)]                       # 23 minuti, nessuna lacuna
+        incerta = [("BID", g, ["08:10"], sette[:6]), ("ASK", g, (), sette[:6])]      # 23 osservati, 24 se c'era
+        casi = (("A: lacuna e seduta saltata", [("BID", g, ["08:10"], ())] + saltata, 322),
+                ("B: ammissione incerta 23/24 (controllo)", incerta, 321),
+                ("C: ammissione incerta e seduta saltata", incerta + saltata, 322))
+        for nome, modifiche, fino in casi:
+            with self.subTest(caso=nome):
+                r, rec = self.esito_con(modifiche)
+                self.assertEqual(r["esito"], "non decidibile")
+                self.assertEqual(rec["lacune"], [{"giorno": g.isoformat(), "lato": "BID", "causa": "record mancante",
+                                                  "prima_delle_0845": True, "tocca_lo_storico": True}])
+                self.assertEqual(rec["sedute_non_valutabili"], [x.isoformat() for x in self.verifica[300:fino]])
 
     def test_109_minuto_senza_scambi_su_un_lato_solo_e_lacuna(self):
         g = self.verifica[300]

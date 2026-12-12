@@ -31,6 +31,7 @@ Il candidato congelato `f72acf6` non si tocca: il lavoro è sul ramo `feat/esecu
 4. #160, #161, #164 a e b: fermi e riprese.
 5. **Prima del congelamento:**
    - #157 chiuso sul nuovo candidato;
+   - campo `storia` del contratto H-003 (`dati_indispensabili`) che distingue la versione 2 dalla 1: oggi il codice nuovo accetta gli stessi valori dichiarati dalla scheda della versione 1 (spread senza limite superiore, propagazione a 20 date). Scheda H-002 e codice insieme, con la prova che una scheda versione 1 è rifiutata;
    - N63 riconciliato (fatto il 12/12, `ricevute/2026-12-12-dgs35-36/log/n63_piattaforma.txt`);
    - suite, accettazione §5 e campagna completa dei mutanti su 3.13 e 3.9;
    - indice con impronte, privilegi e differenze dal candidato `f72acf6`.
@@ -40,4 +41,4 @@ Il candidato congelato `f72acf6` non si tocca: il lavoro è sul ramo `feat/esecu
 | Passo | Stato | Commit | Prove |
 |---|---|---|---|
 | Regole versione 2, D-71, accettazione §5, taratura v0.3 | fatto (12/12) | questo commit | — |
-| #159 spread in [08:30, 16:45) e «spread indisponibile» | fatto (12/12) | commit di v2.70 | `TestFinestraDelloSpread159`: rossa prima, verde dopo; suite 36/926 verdi; mutanti LG01–LG06 6/6 su 3.13.18 e 3.9.25 |
+| #159 spread in [08:30, 16:45) e «spread indisponibile» | fatto (12/12) | `a5ed367` (v2.70) | `TestFinestraDelloSpread159`: rossa prima, verde dopo; suite 36/926 verdi; mutanti LG01–LG06 6/6 su 3.13.18 e 3.9.25 |
