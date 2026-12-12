@@ -1,0 +1,10 @@
+Python 3.9.25
+M00 copia non mutata: suite verde
+UCCISO K01 per eccesso -> al piu' vicino
+UCCISO K02 per eccesso -> per difetto
+UCCISO K03 confine ignorato nel minimo
+UCCISO K04 confine ignorato nella potenza
+UCCISO K05 stampa col vecchio arrotondamento (rho)
+UCCISO K06 stampa col vecchio arrotondamento (R riscalata)
+UCCISO K07 n equivalente per eccesso nella parte B
+Totale: 7 mutanti, 7 uccisi, 0 vivi o non applicabili

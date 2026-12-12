@@ -1,0 +1,110 @@
+Python 3.13.18
+DGS-35 §A · minimi all'80% (per eccesso)
+  OK  gamba singola, n continuo: dichiarato 3139.552  ricalcolato 3139.551894
+  OK  gamba singola, minimo intero: dichiarato 3140  ricalcolato 3140.000000
+  OK  rho 0,7, n continuo: dichiarato 1601.171  ricalcolato 1601.171466
+  OK  rho 0,7, minimo intero: dichiarato 1602  ricalcolato 1602.000000
+  OK  rho 0,8, n continuo: dichiarato 1130.239  ricalcolato 1130.238682
+  OK  rho 0,8, minimo intero: dichiarato 1131  ricalcolato 1131.000000
+  OK  rho 0,9, n continuo: dichiarato 596.515  ricalcolato 596.514860
+  OK  rho 0,9, minimo intero: dichiarato 597  ricalcolato 597.000000
+  OK  R al 60%, c fermo 0,20, n continuo: dichiarato 167.195  ricalcolato 167.195071
+  OK  R al 60%, c fermo 0,20, minimo intero: dichiarato 168  ricalcolato 168.000000
+  OK  R al 60%, c economico, n continuo: dichiarato 1130.239  ricalcolato 1130.238682
+  OK  R al 60%, c economico, minimo intero: dichiarato 1131  ricalcolato 1131.000000
+  OK  potenza con 1601 (%): dichiarato 79.9958  ricalcolato 79.995800
+  OK  potenza con 1130 (%): dichiarato 79.9917  ricalcolato 79.991717
+DGS-35 §A · le dodici percentuali (n = 226,8 k/[1+(k-1)r], arrotondato una volta)
+  OK  sigma 0.6000 coppie 4 r 0.0: dichiarato 70.9  ricalcolato 70.875094
+  OK  sigma 0.6000 coppie 4 r 0.1: dichiarato 59.5  ricalcolato 59.548470
+  OK  sigma 0.6000 coppie 4 r 0.2: dichiarato 51.0  ricalcolato 50.971308
+  OK  sigma 0.6000 coppie 8 r 0.0: dichiarato 94.4  ricalcolato 94.400282
+  OK  sigma 0.6000 coppie 8 r 0.1: dichiarato 77.7  ricalcolato 77.700477
+  OK  sigma 0.6000 coppie 8 r 0.2: dichiarato 63.0  ricalcolato 62.980007
+  OK  sigma 0.7141 coppie 4 r 0.0: dichiarato 55.9  ricalcolato 55.906876
+  OK  sigma 0.7141 coppie 4 r 0.1: dichiarato 45.6  ricalcolato 45.611915
+  OK  sigma 0.7141 coppie 4 r 0.2: dichiarato 38.5  ricalcolato 38.483476
+  OK  sigma 0.7141 coppie 8 r 0.0: dichiarato 84.7  ricalcolato 84.661144
+  OK  sigma 0.7141 coppie 8 r 0.1: dichiarato 62.8  ricalcolato 62.818159
+  OK  sigma 0.7141 coppie 8 r 0.2: dichiarato 48.6  ricalcolato 48.608088
+DGS-35 §A · vantaggio che si puo' perdere (sigma 0,60)
+  (una coppia: n equivalente 227)
+  OK  una coppia, mu al 50%: dichiarato 0.2781  ricalcolato 0.278052
+  OK  una coppia, potenza a +0.25: dichiarato 24.06  ricalcolato 24.058540
+  OK  una coppia, potenza a +0.24: dichiarato 16.97  ricalcolato 16.965503
+  OK  una coppia, potenza a +0.23: dichiarato 11.38  ricalcolato 11.378579
+  (4 · 0,10: n equivalente 698)
+  OK  4 · 0,10, mu al 50%: dichiarato 0.2445  ricalcolato 0.244511
+  OK  4 · 0,10, potenza a +0.25: dichiarato 59.55  ricalcolato 59.548470
+  OK  4 · 0,10, potenza a +0.24: dichiarato 42.13  ricalcolato 42.126774
+  OK  4 · 0,10, potenza a +0.23: dichiarato 26.14  ricalcolato 26.141813
+  (4 · 0,20: n equivalente 567)
+  OK  4 · 0,20, mu al 50%: dichiarato 0.2494  ricalcolato 0.249386
+  OK  4 · 0,20, potenza a +0.25: dichiarato 50.97  ricalcolato 50.971308
+  OK  4 · 0,20, potenza a +0.24: dichiarato 35.48  ricalcolato 35.475539
+  OK  4 · 0,20, potenza a +0.23: dichiarato 22.08  ricalcolato 22.083510
+  (8 · 0,10: n equivalente 1067)
+  OK  8 · 0,10, mu al 50%: dichiarato 0.236  ricalcolato 0.236001
+  OK  8 · 0,10, potenza a +0.25: dichiarato 77.7  ricalcolato 77.700477
+  OK  8 · 0,10, potenza a +0.24: dichiarato 58.62  ricalcolato 58.616873
+  OK  8 · 0,10, potenza a +0.23: dichiarato 37.19  ricalcolato 37.194147
+  (8 · 0,20: n equivalente 756)
+  OK  8 · 0,20, mu al 50%: dichiarato 0.2428  ricalcolato 0.242770
+  OK  8 · 0,20, potenza a +0.25: dichiarato 62.98  ricalcolato 62.980007
+  OK  8 · 0,20, potenza a +0.24: dichiarato 44.95  ricalcolato 44.949643
+  OK  8 · 0,20, potenza a +0.23: dichiarato 27.92  ricalcolato 27.920956
+  OK  margine 4 coppie r 0,10 (R): dichiarato 0.00549  ricalcolato 0.005489
+  OK  quota 1,25%: potenza a +0,25 (%): dichiarato 48.41  ricalcolato 48.414147
+  OK  DGS-34 prudente, sigma con rho 0,8: dichiarato 0.75  ricalcolato 0.750000
+  OK  DGS-34 prudente, 4 coppie r 0,10 (%): dichiarato 34.22  ricalcolato 34.219744
+  OK  DGS-34 prudente, 8 coppie r 0,10 (%): dichiarato 48.43  ricalcolato 48.431925
+     (base usata: 0,7 x 252 = 176.4 trade per coppia; n = 543 e 830)
+  OK  |rho| per il 50% con una coppia e 227 trade: dichiarato 0.923  ricalcolato 0.923185
+  OK  errore standard per il 50%: dichiarato 0.02551  ricalcolato 0.025511
+  OK  mu/SE: dichiarato 9.8  ricalcolato 9.799820
+DGS-35 §B · errore sul rapporto di copertura (sigma_X = sigma_Y = 1, rho 0,8)
+  OK  errore 0.0: sigma: dichiarato 0.6  ricalcolato 0.600000
+  OK  errore 0.0: trade all'80%: dichiarato 1131  ricalcolato 1131.000000
+  OK  errore 0.1: sigma: dichiarato 0.6083  ricalcolato 0.608276
+  OK  errore 0.1: trade all'80%: dichiarato 1162  ricalcolato 1162.000000
+  OK  errore 0.2: sigma: dichiarato 0.6325  ricalcolato 0.632456
+  OK  errore 0.2: trade all'80%: dichiarato 1256  ricalcolato 1256.000000
+  OK  errore 0.4: sigma: dichiarato 0.7211  ricalcolato 0.721110
+  OK  errore 0.4: trade all'80%: dichiarato 1633  ricalcolato 1633.000000
+  OK  n0 20: sigma_res sqrt(1+1/(n0-3)): dichiarato 0.6174  ricalcolato 0.617395
+  OK  n0 60: sigma_res sqrt(1+1/(n0-3)): dichiarato 0.6052  ricalcolato 0.605240
+  OK  n0 252: sigma_res sqrt(1+1/(n0-3)): dichiarato 0.6012  ricalcolato 0.601204
+  OK  E[(h^-h*)^2] n0 20: formula 0.021176  simulato 0.021094 (40000 ripetizioni, scarto relativo 0.39%, tolleranza 5%)
+  OK  E[(h^-h*)^2] n0 60: formula 0.006316  simulato 0.006225 (20000 ripetizioni, scarto relativo 1.43%, tolleranza 5%)
+  OK  h 0,8 con rho sceso a 0,6: sigma: dichiarato 0.8246  ricalcolato 0.824621
+  OK  h 0,8 con rho sceso a 0,6: trade: dichiarato 2135  ricalcolato 2135.000000
+DGS-35 §C, §D, §E, §F
+  OK  C2 soglia di media netta: dichiarato 0.23  ricalcolato 0.230000
+  OK  C2 trade a +0,23 con sigma 0,6: dichiarato 3140  ricalcolato 3140.000000
+  OK  C6 dispersione a r -0,2 (multiplo di sigma): dichiarato 0.632  ricalcolato 0.632456
+  OK  C6 fabbisogno (%): dichiarato 40  ricalcolato 40.000000
+  OK  C7 varianza residua M = n (%): dichiarato 68  ricalcolato 68.000000
+  OK  C7 varianza residua M infinito (%): dichiarato 36  ricalcolato 36.000000
+  OK  D appaiato: varianza relativa (%): dichiarato 5  ricalcolato 5.000000
+  OK  E costo spread Oro/Argento: dichiarato 170  ricalcolato 170.000000
+  OK  E costo spread Crude/Brent: dichiarato 58  ricalcolato 58.000000
+  OK  E costo spread US500/US100: dichiarato 2.1  ricalcolato 2.100000
+  OK  E costo spread DAX/EuroStoxx: dichiarato 60  ricalcolato 60.000000
+  OK  F4 confine in R': dichiarato 0.3333  ricalcolato 0.333333
+  OK  F4 obiettivo in R': dichiarato 0.4167  ricalcolato 0.416667
+  OK  F4 0,20 R' in EUR: dichiarato 12  ricalcolato 12.000000
+  OK  F4 bocciatura 0,10 R in R': dichiarato 0.1667  ricalcolato 0.166667
+DGS-36 · aritmetica
+  OK  673 + 3: dichiarato 676  ricalcolato 676.000000
+  OK  31 + 1: dichiarato 32  ricalcolato 32.000000
+  OK  C-05: +1,42236 - (-0,99954): dichiarato 2.4219  ricalcolato 2.421900
+  OK  S05c: |-1,08 - (-0,99954)|: dichiarato 0.08046  ricalcolato 0.080460
+  OK  spread 0,30 -> 2,00: dichiarato 1.7  ricalcolato 1.700000
+  OK  754 x 525: dichiarato 395850  ricalcolato 395850.000000
+DGS-36 §5 · uscita da D-56 dopo un giro 1 non pulito (2 puliti consecutivi, tetto 4)
+  OK  giro 2 pulito      giro 3 pulito     -> uscita al 3 (DGS-36: uscita al 3)
+  OK  giro 2 pulito      giro 3 non pulito -> impossibile (DGS-36: impossibile)
+  OK  giro 2 non pulito  giro 3 pulito     -> serve il 4 pulito (DGS-36: serve il 4 pulito)
+  OK  giro 2 non pulito  giro 3 non pulito -> impossibile (DGS-36: impossibile)
+  OK  un altro giro non pulito (svolto prima dell'uscita) e' compatibile con l'uscita solo per i giri [2] (DGS-36: solo il 2)
+Totale: 95 controlli, 95 OK, 0 NO

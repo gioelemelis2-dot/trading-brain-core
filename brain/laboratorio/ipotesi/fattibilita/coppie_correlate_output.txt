@@ -1,8 +1,8 @@
 A. Rumore residuo e trade per l'80% (mu +0,25 R, unita' R invariata)
-  una gamba sola: sigma 1,000  trade80 3140
-  rho 0.7: sigma residua 0.714  trade80 1601
-  rho 0.8: sigma residua 0.600  trade80 1130
-  rho 0.9: sigma residua 0.436  trade80 597
+  una gamba sola: sigma 1,000  trade80 3140  (continuo 3139.552)
+  rho 0.7: sigma residua 0.714  trade80 1602  (continuo 1601.171)
+  rho 0.8: sigma residua 0.600  trade80 1131  (continuo 1130.239)
+  rho 0.9: sigma residua 0.436  trade80 597  (continuo 596.515)
 B. 12 mesi, piu' coppie correlate fra loro (rho_coppie)
   sigma 0.600 coppie 4 rho_coppie 0.0: effettive 4.00 n 907 potenza 70.9%
   sigma 0.600 coppie 4 rho_coppie 0.1: effettive 3.08 n 698 potenza 59.5%
@@ -17,6 +17,6 @@ B. 12 mesi, piu' coppie correlate fra loro (rho_coppie)
   sigma 0.714 coppie 8 rho_coppie 0.1: effettive 4.71 n 1067 potenza 62.8%
   sigma 0.714 coppie 8 rho_coppie 0.2: effettive 3.33 n 756 potenza 48.6%
 C. Unita' R della coppia (rho 0,8, sigma residua 0,6)
-  R invariata: mu 0,25  sigma 0,6  trade80 1130
-  R riscalata (sigma 1), confine +0,20 R: mu 0.4167  trade80 167  (confine in denaro = 60% di quello originale)
-  R riscalata, confine convertito in denaro 0.3333 R: trade80 1130
+  R invariata: mu 0,25  sigma 0,6  trade80 1131
+  R riscalata (sigma 1), confine +0,20 R: mu 0.4167  trade80 168  (confine in denaro = 60% di quello originale)
+  R riscalata, confine convertito in denaro 0.3333 R: trade80 1131

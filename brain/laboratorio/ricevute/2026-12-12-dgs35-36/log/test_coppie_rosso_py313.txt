@@ -1,0 +1,128 @@
+EEEEEE..FEEEEEE
+======================================================================
+ERROR: test_e_davvero_il_minimo (brain.laboratorio.tests.test_coppie_correlate.TestMinimoIntero.test_e_davvero_il_minimo) [gamba singola]
+Proprieta' che non dipende dai numeri di DGS-35: con n si arriva all'80%, con n-1 no.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_coppie_correlate.py", line 38, in test_e_davvero_il_minimo
+    n = C.trade_minimi(mu, s, c)
+        ^^^^^^^^^^^^^^
+AttributeError: module 'coppie_correlate' has no attribute 'trade_minimi'
+
+======================================================================
+ERROR: test_e_davvero_il_minimo (brain.laboratorio.tests.test_coppie_correlate.TestMinimoIntero.test_e_davvero_il_minimo) [rho 0,7]
+Proprieta' che non dipende dai numeri di DGS-35: con n si arriva all'80%, con n-1 no.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_coppie_correlate.py", line 38, in test_e_davvero_il_minimo
+    n = C.trade_minimi(mu, s, c)
+        ^^^^^^^^^^^^^^
+AttributeError: module 'coppie_correlate' has no attribute 'trade_minimi'
+
+======================================================================
+ERROR: test_e_davvero_il_minimo (brain.laboratorio.tests.test_coppie_correlate.TestMinimoIntero.test_e_davvero_il_minimo) [rho 0,8]
+Proprieta' che non dipende dai numeri di DGS-35: con n si arriva all'80%, con n-1 no.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_coppie_correlate.py", line 38, in test_e_davvero_il_minimo
+    n = C.trade_minimi(mu, s, c)
+        ^^^^^^^^^^^^^^
+AttributeError: module 'coppie_correlate' has no attribute 'trade_minimi'
+
+======================================================================
+ERROR: test_e_davvero_il_minimo (brain.laboratorio.tests.test_coppie_correlate.TestMinimoIntero.test_e_davvero_il_minimo) [rho 0,9]
+Proprieta' che non dipende dai numeri di DGS-35: con n si arriva all'80%, con n-1 no.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_coppie_correlate.py", line 38, in test_e_davvero_il_minimo
+    n = C.trade_minimi(mu, s, c)
+        ^^^^^^^^^^^^^^
+AttributeError: module 'coppie_correlate' has no attribute 'trade_minimi'
+
+======================================================================
+ERROR: test_e_davvero_il_minimo (brain.laboratorio.tests.test_coppie_correlate.TestMinimoIntero.test_e_davvero_il_minimo) [R al 60%, confine fermo a 0,20]
+Proprieta' che non dipende dai numeri di DGS-35: con n si arriva all'80%, con n-1 no.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_coppie_correlate.py", line 38, in test_e_davvero_il_minimo
+    n = C.trade_minimi(mu, s, c)
+        ^^^^^^^^^^^^^^
+AttributeError: module 'coppie_correlate' has no attribute 'trade_minimi'
+
+======================================================================
+ERROR: test_e_davvero_il_minimo (brain.laboratorio.tests.test_coppie_correlate.TestMinimoIntero.test_e_davvero_il_minimo) [R al 60%, confine economico invariato]
+Proprieta' che non dipende dai numeri di DGS-35: con n si arriva all'80%, con n-1 no.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_coppie_correlate.py", line 38, in test_e_davvero_il_minimo
+    n = C.trade_minimi(mu, s, c)
+        ^^^^^^^^^^^^^^
+AttributeError: module 'coppie_correlate' has no attribute 'trade_minimi'
+
+======================================================================
+ERROR: test_valori_di_dgs35 (brain.laboratorio.tests.test_coppie_correlate.TestMinimoIntero.test_valori_di_dgs35) [gamba singola]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_coppie_correlate.py", line 32, in test_valori_di_dgs35
+    self.assertEqual(C.trade_minimi(mu, s, c), atteso)
+                     ^^^^^^^^^^^^^^
+AttributeError: module 'coppie_correlate' has no attribute 'trade_minimi'
+
+======================================================================
+ERROR: test_valori_di_dgs35 (brain.laboratorio.tests.test_coppie_correlate.TestMinimoIntero.test_valori_di_dgs35) [rho 0,7]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_coppie_correlate.py", line 32, in test_valori_di_dgs35
+    self.assertEqual(C.trade_minimi(mu, s, c), atteso)
+                     ^^^^^^^^^^^^^^
+AttributeError: module 'coppie_correlate' has no attribute 'trade_minimi'
+
+======================================================================
+ERROR: test_valori_di_dgs35 (brain.laboratorio.tests.test_coppie_correlate.TestMinimoIntero.test_valori_di_dgs35) [rho 0,8]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_coppie_correlate.py", line 32, in test_valori_di_dgs35
+    self.assertEqual(C.trade_minimi(mu, s, c), atteso)
+                     ^^^^^^^^^^^^^^
+AttributeError: module 'coppie_correlate' has no attribute 'trade_minimi'
+
+======================================================================
+ERROR: test_valori_di_dgs35 (brain.laboratorio.tests.test_coppie_correlate.TestMinimoIntero.test_valori_di_dgs35) [rho 0,9]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_coppie_correlate.py", line 32, in test_valori_di_dgs35
+    self.assertEqual(C.trade_minimi(mu, s, c), atteso)
+                     ^^^^^^^^^^^^^^
+AttributeError: module 'coppie_correlate' has no attribute 'trade_minimi'
+
+======================================================================
+ERROR: test_valori_di_dgs35 (brain.laboratorio.tests.test_coppie_correlate.TestMinimoIntero.test_valori_di_dgs35) [R al 60%, confine fermo a 0,20]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_coppie_correlate.py", line 32, in test_valori_di_dgs35
+    self.assertEqual(C.trade_minimi(mu, s, c), atteso)
+                     ^^^^^^^^^^^^^^
+AttributeError: module 'coppie_correlate' has no attribute 'trade_minimi'
+
+======================================================================
+ERROR: test_valori_di_dgs35 (brain.laboratorio.tests.test_coppie_correlate.TestMinimoIntero.test_valori_di_dgs35) [R al 60%, confine economico invariato]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_coppie_correlate.py", line 32, in test_valori_di_dgs35
+    self.assertEqual(C.trade_minimi(mu, s, c), atteso)
+                     ^^^^^^^^^^^^^^
+AttributeError: module 'coppie_correlate' has no attribute 'trade_minimi'
+
+======================================================================
+FAIL: test_uscita_stampa_i_minimi_corretti (brain.laboratorio.tests.test_coppie_correlate.TestMinimoIntero.test_uscita_stampa_i_minimi_corretti)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_coppie_correlate.py", line 55, in test_uscita_stampa_i_minimi_corretti
+    self.assertIn(n, testo)
+    ~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: 'trade80 1602' not found in "A. Rumore residuo e trade per l'80% (mu +0,25 R, unita' R invariata)\n  una gamba sola: sigma 1,000  trade80 3140\n  rho 0.7: sigma residua 0.714  trade80 1601\n  rho 0.8: sigma residua 0.600  trade80 1130\n  rho 0.9: sigma residua 0.436  trade80 597\nB. 12 mesi, piu' coppie correlate fra loro (rho_coppie)\n  sigma 0.600 coppie 4 rho_coppie 0.0: effettive 4.00 n 907 potenza 70.9%\n  sigma 0.600 coppie 4 rho_coppie 0.1: effettive 3.08 n 698 potenza 59.5%\n  sigma 0.600 coppie 4 rho_coppie 0.2: effettive 2.50 n 567 potenza 51.0%\n  sigma 0.600 coppie 8 rho_coppie 0.0: effettive 8.00 n 1814 potenza 94.4%\n  sigma 0.600 coppie 8 rho_coppie 0.1: effettive 4.71 n 1067 potenza 77.7%\n  sigma 0.600 coppie 8 rho_coppie 0.2: effettive 3.33 n 756 potenza 63.0%\n  sigma 0.714 coppie 4 rho_coppie 0.0: effettive 4.00 n 907 potenza 55.9%\n  sigma 0.714 coppie 4 rho_coppie 0.1: effettive 3.08 n 698 potenza 45.6%\n  sigma 0.714 coppie 4 rho_coppie 0.2: effettive 2.50 n 567 potenza 38.5%\n  sigma 0.714 coppie 8 rho_coppie 0.0: effettive 8.00 n 1814 potenza 84.7%\n  sigma 0.714 coppie 8 rho_coppie 0.1: effettive 4.71 n 1067 potenza 62.8%\n  sigma 0.714 coppie 8 rho_coppie 0.2: effettive 3.33 n 756 potenza 48.6%\nC. Unita' R della coppia (rho 0,8, sigma residua 0,6)\n  R invariata: mu 0,25  sigma 0,6  trade80 1130\n  R riscalata (sigma 1), confine +0,20 R: mu 0.4167  trade80 167  (confine in denaro = 60% di quello originale)\n  R riscalata, confine convertito in denaro 0.3333 R: trade80 1130\n"
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=1, errors=12)

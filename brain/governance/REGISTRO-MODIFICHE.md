@@ -2102,3 +2102,29 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Incarico** `collaborazione/da-claude/MESSAGGIO-CLAUDE-CHAT-ISCRIZIONE-CTRADER-20261212.md` (SHA-256 `31983cf9…9e65347c`), salvato prima dell'invio, che è a cura del titolare. Obiettivi: conto demo cTrader di FP Markets con XAUUSD, cTrader ID, app cTrader per Mac, applicazione registrata sull'Open API.
 - **Protezioni scritte nell'incarico** (D-14, D-66 e la richiesta del titolare di essere protetto): password e codici di verifica solo dal titolare; nessuna apertura della casella di posta; stop a ogni richiesta di soldi o documenti; nessun conto reale; nessun ordine, nemmeno in demo; chiavi dell'Open API mai in chat né in file; solo siti ufficiali e solo l'app cTrader; il resto del computer non si tocca. Nel riepilogo finale: niente numeri di conto, password o chiavi; richieste le specifiche di XAUUSD per la prova D2.
 - **Formato `.md`** invece di `.txt`: il commit non fa ripartire i controlli automatici per un solo testo.
+
+## 2026-12-12 · v2.68 (DGS-35 e DGS-36 archiviati e verificati; minimi per eccesso; fonte I-03 rettificata)
+
+- **Archiviati** senza modifiche `collaborazione/da-chatgpt/DGS-20261212-35-Riscontro-al-Messaggio-31.md` (SHA-256 `7d209692…a6434c827`) e `DGS-20261212-36-Riscontro-al-Messaggio-32.md` (SHA-256 `bf11abef…481fc7e43`). Le impronte che citano (DGS-34 e messaggio 32) coincidono.
+- **Ricevuta** `laboratorio/ricevute/2026-12-12-dgs35-36/RICEVUTA-DGS35-36.md`: 95 controlli numerici su 95 tornano su 3.13.18 e 3.9.25 (`verifica_dgs35_36.py`), compresa una simulazione della formula dell'errore sul rapporto di copertura e l'enumerazione dell'uscita da D-56. I 34,22% e 48,43% di DGS-35 tornano con 0,7 × 252 = 176,4 trade per coppia.
+- **Correzione con prova scritta prima:** `ipotesi/fattibilita/coppie_correlate.py` arrotonda ora per eccesso il minimo di trade all'80% (1.602 / 1.131 / 168 invece di 1.601 / 1.130 / 167, che restavano sotto l'80%). Nuova suite `laboratorio/tests/test_coppie_correlate.py` (aggiunta a `suite_attese.txt`): rossa sul vecchio script (1 fallimento, 12 errori), verde dopo, su 3.13.18 e 3.9.25; mutanti 7 su 7 uccisi su entrambe. Le 12 potenze del messaggio 31 non cambiano.
+- **Fonte I-03:** in `VERIFICA-FONTE-I03-20261209.md` corretta la dicitura «tutti ×100»: ricontrollato sulla p. 23 dell'articolo che pendenza e R² sono moltiplicati per 100 (pendenza 0,0109; R² 0,25% e 0,08%) e la t 2,95 no. Il documento CME 25-467 resta non verificato da Claude: il sito ha rifiutato lo scaricamento automatico.
+- **Fatti del repository chiesti da DGS-36:** N63 riconciliato (ucciso su Linux in `9ca1d90`, vivo su Apple 3.9.6 in `f72acf6`, stessa mutazione e stesso `avvio.py`; su Linux `-I -S` lascia `dont_write_bytecode=0`, quindi la prova esegue il caso; su Apple, secondo #106, si salta). DGS-31 riporta Apple Python 3.9.6: confermato. Mappa delle impronte del giro 1: la relazione ne cita 14, 12 coincidono con 12 dei 17 file consegnati, 1 con `r20_sonde_chiusura.py` già archiviato, 1 riguarda `task-4518.log` non consegnato; 5 file non hanno impronta.
+- **Registro difetti:** aggiunti i pareri di DGS-36 alle righe #158–#164. Cambia il parere su #161: il DGS lo vuole bloccante come Gemini; decide il titolare.
+- **Errori di Claude segnalati dal DGS, accolti:**
+  - (a) minimi arrotondati all'intero più vicino nel messaggio 31;
+  - (b) «tutti ×100» nella ricevuta della fonte di I-03;
+  - (c) nel messaggio 32 §4, «resta bloccante (impatto incerto)», mentre D-56 dice che il giudizio resta **aperto**;
+  - (d) «b1 favorisce sempre»: saltare un minuto può nascondere anche un target;
+  - (e) «al massimo un altro giro non pulito»: dev'essere il giro 2;
+  - (f) mandato a Gemini: non basta cercare il traceback, vanno controllati codice, messaggio, stato e seguito, e cercati anche codice 1 ed eccezioni.
+- **Errori trovati da Claude:**
+  - nel messaggio 32, «Impronte: 12 su 12» senza dire che le impronte citate sono 14 e che 5 file non ne hanno;
+  - nel turno precedente un controllo rapido non riproduceva il 34,22% perché usava un'altra base di sedute;
+  - la prima versione dello script di verifica contava come compatibile con l'uscita anche un giro 4 non pulito, che non si svolge se l'uscita avviene al 3 (corretto prima del commit).
+- **Da decidere dal titolare** (DGS-36 §5, punto 1):
+  - un'unica decisione sui testi di #158, #159 e #162;
+  - il mantenimento di D-56;
+  - la deroga del §4: il DGS la sconsiglia e propone un criterio prospettico più stretto;
+  - la gravità di #161.
+- **Nota per il titolare:** DGS-36 non dà istruzioni di aprire altri laboratori né di anticipare la verifica. D-66 resta in vigore; la demo cTrader di D-70 resta all'iscrizione e alla prova D2.
