@@ -1,0 +1,10 @@
+M00 copia non mutata: suite verde
+UCCISO LG01 minuto dello spread senza limite superiore (#159)
+UCCISO LG02 minuto delle 16:45 ammesso (#159)
+UCCISO LG03 limite delle 16:45 in UTC invece che a Londra (#159)
+UCCISO LG04 spread indisponibile non registrato (#159)
+UCCISO LG05 spread indisponibile che non tocca lo storico (#159)
+UCCISO LG06 spread indisponibile aggiunto anche con altre lacune (#159)
+
+6/6 mutanti uccisi (3.13.18); equivalenti dichiarati vivi: 0
+rc=0

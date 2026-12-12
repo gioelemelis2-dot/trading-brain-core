@@ -906,6 +906,97 @@ class TestDipendenzaDelloStorico(unittest.TestCase):
         self.assertNotEqual(m1, m0)                                       # e le mediane delle successive cambiano
 
 
+class TestFinestraDelloSpread159(unittest.TestCase):
+    """#159 (G1-02), D-71 (2), `piano/REGOLE-V2-GIRO1.md` §2: lo spread dello storico viene solo da un minuto eseguibile
+    in [08:30, 16:45) ora di Londra (minuti etichettati all'inizio: primo 08:30, ultimo 16:44). Senza spread valido in
+    sessione la seduta non è valutabile («spread indisponibile») e la dipendenza dello storico è incerta. Prima: il
+    minuto non aveva limite superiore (sonda C-02: spread preso alle 16:46, 2,00 invece di 0,30)."""
+
+    @staticmethod
+    def quote(g, orari, eseguibili=True):
+        """BID e ASK costruiti a mano ai minuti `orari` («hh:mm» di Londra); ASK sotto il BID se non eseguibili."""
+        from datetime import time as ora_
+        bid, ask = {}, {}
+        for hhmm in orari:
+            t = M.O._utc(g, ora_(*map(int, hhmm.split(":"))))
+            bid[t] = (1.0, 1.0, 1.0, 1.0)
+            ask[t] = (1.3, 1.3, 1.3, 1.3) if eseguibili else (0.7, 0.7, 0.7, 0.7)
+        return bid, ask
+
+    def minuto(self, g, orari):
+        bid, ask = self.quote(g, orari)
+        t = M.O.minuto_dello_spread(g, sorted(bid), bid, ask)
+        return None if t is None else t.astimezone(M.O.LONDRA).strftime("%H:%M")
+
+    def test_confini_in_inverno_e_in_estate(self):
+        for g in (date(2011, 1, 12), date(2011, 7, 13)):                  # Londra = UTC; Londra = UTC+1
+            with self.subTest(g=g):
+                self.assertEqual(self.minuto(g, ["08:29", "16:45", "16:46"]), None)
+                self.assertEqual(self.minuto(g, ["08:29", "16:44", "16:46"]), "16:44")
+                self.assertEqual(self.minuto(g, ["08:30", "16:46"]), "08:30")
+                self.assertEqual(self.minuto(g, ["08:29"]), None)
+
+    def dati_senza_spread_in_sessione(self, fuori=None):
+        """Storico di TestDipendenzaDelloStorico; nella seduta k ogni minuto dalle 08:30 alle 16:44 ha l'ASK sotto il
+        BID. `fuori`: spread (in unità della serie) dei minuti eseguibili aggiunti alle 16:45 e 16:46, o None."""
+        from datetime import datetime, time as ora_, timezone
+        sedute = M.sedute(date(2011, 1, 3), M.fine_per_sedute(date(2011, 1, 3), 60))
+        k = sedute[30]
+        bid, ask = TestDipendenzaDelloStorico.dati(self, sedute)
+        dalle, fino = M.O._utc(k, ora_(8, 30)), M.O._utc(k, ora_(16, 45))
+        for t in [t for t in bid if dalle <= t < fino]:
+            ask[t] = tuple(x - 0.001 for x in bid[t])
+        if fuori is not None:
+            for m in (45, 46):
+                t = M.O._utc(k, ora_(16, m))
+                bid[t] = (M.P / 1000,) * 4
+                ask[t] = (M.P / 1000 + fuori,) * 4
+        registrati = {"BID": {}, "ASK": {}}
+        for lato, d in (("BID", bid), ("ASK", ask)):
+            for g in sedute:
+                a, b = EV._secondi(g, EV.C.SESSIONE[0]), EV._secondi(g, EV.C.SESSIONE[1])
+                mezz = datetime(g.year, g.month, g.day, tzinfo=timezone.utc)
+                registrati[lato][g] = frozenset(int((t - mezz).total_seconds()) for t in d
+                                                if t.date() == g and a <= int((t - mezz).total_seconds()) < b)
+        return sedute, k, bid, ask, registrati
+
+    def test_senza_spread_in_sessione_seduta_non_valutabile(self):
+        sedute, k, bid, ask, reg = self.dati_senza_spread_in_sessione(fuori=0.002)
+        lac = EV.lacune_nei_dati(bid, ask, sedute, reg)
+        self.assertEqual([(x["giorno"], x["causa"], x["tocca_lo_storico"]) for x in lac],
+                         [(k.isoformat(), "spread indisponibile", True)])
+        self.assertEqual(EV.non_valutabili(lac, sedute, sedute, 20), sedute[30:51])
+
+    def test_controllo_seduta_integra_nessuna_lacuna(self):
+        sedute = M.sedute(date(2011, 1, 3), M.fine_per_sedute(date(2011, 1, 3), 60))
+        bid, ask = TestDipendenzaDelloStorico.dati(self, sedute)
+        reg = {lato: {g: frozenset(s for s, *_ in M._minuti(g, True)) for g in sedute} for lato in ("BID", "ASK")}
+        self.assertEqual(EV.lacune_nei_dati(bid, ask, sedute, reg), [])
+
+    def test_quotazioni_fuori_sessione_non_cambiano_lo_storico(self):
+        base = TestDipendenzaDelloStorico.calcolo(self, *self.dati_senza_spread_in_sessione()[2:4])
+        for fuori in (0.0003, 0.002):                                     # 0,30 e 2,00 USD
+            with self.subTest(fuori=fuori):
+                altro = TestDipendenzaDelloStorico.calcolo(self, *self.dati_senza_spread_in_sessione(fuori)[2:4])
+                self.assertEqual(altro[2], base[2])                       # stesse mediane, stessi ingressi
+                self.assertEqual(altro[0], base[0])
+                self.assertEqual(altro[1], base[1])
+
+    def test_dati_successivi_alla_decisione_non_cambiano_la_decisione(self):
+        """Lo spread di una seduta entra solo nello storico delle successive: cambiare i minuti dalle 09:00 della
+        seduta k non cambia la decisione di k (controllo positivo: gia' vero prima della correzione)."""
+        from datetime import time as ora_
+        sedute = M.sedute(date(2011, 1, 3), M.fine_per_sedute(date(2011, 1, 3), 60))
+        k = sedute[30]
+        bid, ask = TestDipendenzaDelloStorico.dati(self, sedute)
+        g0 = TestDipendenzaDelloStorico.calcolo(self, bid, ask)[0]
+        dalle = M.O._utc(k, ora_(9, 0))
+        for t in [t for t in ask if t.date() == k and t >= dalle]:
+            ask[t] = tuple(x + 0.003 for x in ask[t])
+        g1 = TestDipendenzaDelloStorico.calcolo(self, bid, ask)[0]
+        self.assertEqual([x for x in g1 if x[0] == k][:1], [x for x in g0 if x[0] == k][:1])
+
+
 class TestCostanti(unittest.TestCase):
     def test_ancora_accesa_nel_codice(self):                           # mutante EV23: solo i test la spengono
         self.assertIs(EV.ANCORA_GIT, True)

@@ -122,12 +122,16 @@ def quote_eseguibili(b: Quota, a: Quota) -> bool:
     return all(x >= y for x, y in zip(a, b))
 
 
+FINE_SPREAD = time(16, 45)                                     # D-71 (2), #159: spread solo in [08:30, 16:45)
+
+
 def minuto_dello_spread(g: date, minuti_bid: List[datetime], bid: Dict[datetime, Quota],
                         ask: Dict[datetime, Quota]) -> Optional[datetime]:
-    """§3: il minuto da cui viene lo spread dello storico, il primo eseguibile dalle 08:30 fra i minuti BID della
-    seduta (in ordine), senza limite superiore. Una sola fonte per il simulatore e per l'esecutore (#156, D-64 (1))."""
-    dalle = _utc(g, time(8, 30))
-    return next((t for t in minuti_bid if t >= dalle and t in ask and quote_eseguibili(bid[t], ask[t])), None)
+    """§3 e D-71 (2): il minuto da cui viene lo spread dello storico, il primo eseguibile fra i minuti BID della seduta
+    (in ordine) in [08:30, 16:45) ora di Londra, minuti etichettati all'inizio (primo 08:30, ultimo 16:44). None se
+    non c'è: «spread indisponibile». Una sola fonte per il simulatore e per l'esecutore (#156, #159)."""
+    dalle, fino = _utc(g, time(8, 30)), _utc(g, FINE_SPREAD)
+    return next((t for t in minuti_bid if dalle <= t < fino and t in ask and quote_eseguibili(bid[t], ask[t])), None)
 
 
 @dataclass

@@ -22,6 +22,7 @@ RV = "laboratorio/esecuzione/riserva.py"
 MF = "laboratorio/esecuzione/manifesto.py"
 C = "laboratorio/esecuzione/caricatore.py"
 EV = "laboratorio/esecuzione/esegui_verifica.py"
+O = "laboratorio/simulatori/orb_londra.py"
 M = {
     # riserva/2
     "PR01 rifiuto che non libera le date": [(RV, "            for g in _giorni(a, b):\n                del self.giorni[g]\n            p[\"stato\"], p[\"rifiuto\"]", "            p[\"stato\"], p[\"rifiuto\"]")],
@@ -185,6 +186,13 @@ M = {
     "EV14 screening non bloccante": [(EV, "    if not scr[\"ammessa\"]:", "    if False:")],
     "EV15 rifiuto non scritto al ricontrollo": [(EV, "        RV.rifiuta(riserva, id_, c[\"m\"], V.QUOTA, f\"quota {q2!r}", "        (lambda *a: None)(riserva, id_, c[\"m\"], V.QUOTA, f\"quota {q2!r}")],
     "EV16 file difforme non registrato": [(EV, "    except C.FileDifforme as e:", "    except ZeroDivisionError as e:")],
+    # --- lotto del giro 1 (D-71, 12/12/2026) · #159: spread solo in [08:30, 16:45) di Londra ---
+    'LG01 minuto dello spread senza limite superiore (#159)': [(O, 'if dalle <= t < fino and t in ask', 'if dalle <= t and t in ask')],
+    'LG02 minuto delle 16:45 ammesso (#159)': [(O, 'if dalle <= t < fino and t in ask', 'if dalle <= t <= fino and t in ask')],
+    'LG03 limite delle 16:45 in UTC invece che a Londra (#159)': [(O, 'dalle, fino = _utc(g, time(8, 30)), _utc(g, FINE_SPREAD)', 'dalle, fino = _utc(g, time(8, 30)), datetime(g.year, g.month, g.day, 16, 45, tzinfo=timezone.utc)')],
+    'LG04 spread indisponibile non registrato (#159)': [(EV, '        if spread is None and len(out) == prima:', '        if False:')],
+    'LG05 spread indisponibile che non tocca lo storico (#159)': [(EV, '"prima_delle_0845": False, "tocca_lo_storico": True})', '"prima_delle_0845": False, "tocca_lo_storico": False})')],
+    'LG06 spread indisponibile aggiunto anche con altre lacune (#159)': [(EV, 'if spread is None and len(out) == prima:', 'if spread is None:')],
 }
 
 def copia(dest):

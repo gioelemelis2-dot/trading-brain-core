@@ -176,7 +176,9 @@ def lacune_nei_dati(bid: dict, ask: dict, giorni: List[date], registrati: dict) 
     Un minuto senza scambi su entrambi i lati non è una lacuna. `prima_delle_0845`: un minuto toccato prima delle 08:45.
     `tocca_lo_storico` (#156, D-64): un minuto toccato prima delle 08:45, oppure fino al minuto da cui viene lo spread
     dello storico (il primo eseguibile dalle 08:30, che può essere dopo le 08:45), oppure qualunque minuto se la seduta
-    non ha minuti eseguibili dalle 08:30. Scoperte solo leggendo i dati: il catalogo le dava come «dati»."""
+    non ha minuti eseguibili dalle 08:30. Scoperte solo leggendo i dati: il catalogo le dava come «dati».
+    #159, D-71 (2): una seduta senza minuto dello spread in [08:30, 16:45) e senza altre lacune ha la voce
+    «spread indisponibile» (lato «BID e ASK»): non è valutabile e tocca lo storico, anche senza record R+ mancanti."""
     scambi = {"BID": set(), "ASK": set()}
     for lato, minuti in (("BID", bid), ("ASK", ask)):
         for t in minuti:
@@ -190,6 +192,9 @@ def lacune_nei_dati(bid: dict, ask: dict, giorni: List[date], registrati: dict) 
         a, b = _secondi(g, C.SESSIONE[0]), _secondi(g, C.SESSIONE[1])
         confine = _secondi(g, CONFINE_STORIA)
         attesi = range(a, b, 60)
+        t_spread = O.minuto_dello_spread(g, minuti_bid.get(g, []), bid, ask)
+        spread = None if t_spread is None else int((t_spread - mezzanotte).total_seconds())
+        prima = len(out)
         for lato, altro in (("BID", "ASK"), ("ASK", "BID")):
             reg = registrati[lato].get(g, frozenset())
             mancanti = [s for s in attesi if s not in reg]
@@ -203,11 +208,12 @@ def lacune_nei_dati(bid: dict, ask: dict, giorni: List[date], registrati: dict) 
                 causa, toccati = "senza scambi su un solo lato", soli
             else:
                 continue
-            t_spread = O.minuto_dello_spread(g, minuti_bid.get(g, []), bid, ask)
-            spread = None if t_spread is None else int((t_spread - mezzanotte).total_seconds())
             out.append({"giorno": g.isoformat(), "lato": lato, "causa": causa,
                         "prima_delle_0845": min(toccati) < confine,
                         "tocca_lo_storico": min(toccati) < confine or spread is None or min(toccati) <= spread})
+        if spread is None and len(out) == prima:
+            out.append({"giorno": g.isoformat(), "lato": "BID e ASK", "causa": "spread indisponibile",
+                        "prima_delle_0845": False, "tocca_lo_storico": True})
     return out
 
 

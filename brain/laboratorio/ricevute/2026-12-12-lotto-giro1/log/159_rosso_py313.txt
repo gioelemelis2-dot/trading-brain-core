@@ -1,0 +1,71 @@
+FF..FFF
+======================================================================
+FAIL: test_confini_in_inverno_e_in_estate (brain.laboratorio.tests.test_esegui_verifica.TestFinestraDelloSpread159.test_confini_in_inverno_e_in_estate) (g=datetime.date(2011, 1, 12))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_esegui_verifica.py", line 934, in test_confini_in_inverno_e_in_estate
+    self.assertEqual(self.minuto(g, ["08:29", "16:45", "16:46"]), None)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '16:45' != None
+
+======================================================================
+FAIL: test_confini_in_inverno_e_in_estate (brain.laboratorio.tests.test_esegui_verifica.TestFinestraDelloSpread159.test_confini_in_inverno_e_in_estate) (g=datetime.date(2011, 7, 13))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_esegui_verifica.py", line 934, in test_confini_in_inverno_e_in_estate
+    self.assertEqual(self.minuto(g, ["08:29", "16:45", "16:46"]), None)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '16:45' != None
+
+======================================================================
+FAIL: test_quotazioni_fuori_sessione_non_cambiano_lo_storico (brain.laboratorio.tests.test_esegui_verifica.TestFinestraDelloSpread159.test_quotazioni_fuori_sessione_non_cambiano_lo_storico) (fuori=0.0003)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_esegui_verifica.py", line 981, in test_quotazioni_fuori_sessione_non_cambiano_lo_storico
+    self.assertEqual(altro[2], base[2])                       # stesse mediane, stessi ingressi
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(4.0[9272 chars]99545, 0.00029999999992469384), (4.36000000000[21654 chars]545)] != [(4.0[9272 chars]99545), (4.360000000000127, 4.389999999999873,[21174 chars]545)]
+
+First differing element 23:
+(0.29[336 chars]0.2999999999999545, 0.2999999999999545, 0.00029999999992469384)
+(0.29[336 chars]0.2999999999999545, 0.2999999999999545)
+
+Diff is 37388 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_quotazioni_fuori_sessione_non_cambiano_lo_storico (brain.laboratorio.tests.test_esegui_verifica.TestFinestraDelloSpread159.test_quotazioni_fuori_sessione_non_cambiano_lo_storico) (fuori=0.002)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_esegui_verifica.py", line 981, in test_quotazioni_fuori_sessione_non_cambiano_lo_storico
+    self.assertEqual(altro[2], base[2])                       # stesse mediane, stessi ingressi
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(4.0[9272 chars]99545, 0.0019999999999527063), (4.360000000000[21634 chars]545)] != [(4.0[9272 chars]99545), (4.360000000000127, 4.389999999999873,[21174 chars]545)]
+
+First differing element 23:
+(0.29[335 chars] 0.2999999999999545, 0.2999999999999545, 0.0019999999999527063)
+(0.29[335 chars] 0.2999999999999545, 0.2999999999999545)
+
+Diff is 37368 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_senza_spread_in_sessione_seduta_non_valutabile (brain.laboratorio.tests.test_esegui_verifica.TestFinestraDelloSpread159.test_senza_spread_in_sessione_seduta_non_valutabile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_esegui_verifica.py", line 966, in test_senza_spread_in_sessione_seduta_non_valutabile
+    self.assertEqual([(x["giorno"], x["causa"], x["tocca_lo_storico"]) for x in lac],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [(k.isoformat(), "spread indisponibile", True)])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [('2011-02-15', 'spread indisponibile', True)]
+
+Second list contains 1 additional elements.
+First extra element 0:
+('2011-02-15', 'spread indisponibile', True)
+
+- []
++ [('2011-02-15', 'spread indisponibile', True)]
+
+----------------------------------------------------------------------
+Ran 5 tests in 12.943s
+
+FAILED (failures=5)

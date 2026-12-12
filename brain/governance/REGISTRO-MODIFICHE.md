@@ -2145,3 +2145,21 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - `laboratorio/REGISTRO-DIFETTI.md`: gravità di #161 e #164 secondo D-71, conferma per le altre righe.
 - **Lotto aperto:** `piano/LOTTO-CORREZIONI-GIRO1.md`, con una tabella per difetto (ingresso, evento, oracolo, uscita, registri, letture, ripresa) e l'ordine di lavoro. Il codice non è ancora cambiato.
 - **Solo documenti:** nessun controllo automatico previsto (`paths-ignore`).
+
+## 2026-12-12 · v2.70 (lotto del giro 1: #159 corretto)
+
+- **#159** (D-71 (2)):
+  - `orb_londra.minuto_dello_spread` cerca ora il minuto dello spread solo in [08:30, 16:45) ora di Londra (costante `FINE_SPREAD`);
+  - `esegui_verifica.lacune_nei_dati` registra «spread indisponibile» (lato «BID e ASK», tocca lo storico) per una seduta senza spread in sessione e senza altre lacune;
+  - la seduta non è valutabile e propaga allo storico.
+- **Prove scritte prima** (`test_esegui_verifica.TestFinestraDelloSpread159`, 5 prove):
+  - confini 08:29 / 08:30 / 16:44 / 16:45 / 16:46, in inverno e in estate;
+  - seduta senza spread in sessione;
+  - quotazioni fuori sessione che non cambiano lo storico (ingressi delle mediane);
+  - controllo integro;
+  - dati successivi alla decisione.
+  - Rosse sul codice di prima: 5 fallimenti su 3.13.18 e su 3.9.25. Verdi dopo.
+- **Mio errore nella prova, corretto prima della correzione del codice:** calcolavo la mezzanotte UTC partendo dall'ora di Londra, sbagliando nei giorni con l'ora legale. La prova dava lacune «vuoto» inesistenti al 28/03/2011.
+- **Suite complete** su 3.13.18 e 3.9.25: 36 suite, 926 prove, 0 rosse.
+- **Mutanti** LG01–LG06 aggiunti a `mutazioni_percorso.py`: 6/6 uccisi su entrambe le versioni.
+- Log in `laboratorio/ricevute/2026-12-12-lotto-giro1/log/`.

@@ -40,3 +40,4 @@ Il candidato congelato `f72acf6` non si tocca: il lavoro è sul ramo `feat/esecu
 | Passo | Stato | Commit | Prove |
 |---|---|---|---|
 | Regole versione 2, D-71, accettazione §5, taratura v0.3 | fatto (12/12) | questo commit | — |
+| #159 spread in [08:30, 16:45) e «spread indisponibile» | fatto (12/12) | commit di v2.70 | `TestFinestraDelloSpread159`: rossa prima, verde dopo; suite 36/926 verdi; mutanti LG01–LG06 6/6 su 3.13.18 e 3.9.25 |

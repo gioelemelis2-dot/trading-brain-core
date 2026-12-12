@@ -1,0 +1,11 @@
+test_confini_in_inverno_e_in_estate (brain.laboratorio.tests.test_esegui_verifica.TestFinestraDelloSpread159) ... ok
+test_controllo_seduta_integra_nessuna_lacuna (brain.laboratorio.tests.test_esegui_verifica.TestFinestraDelloSpread159) ... ok
+test_dati_successivi_alla_decisione_non_cambiano_la_decisione (brain.laboratorio.tests.test_esegui_verifica.TestFinestraDelloSpread159)
+Lo spread di una seduta entra solo nello storico delle successive: cambiare i minuti dalle 09:00 della ... ok
+test_quotazioni_fuori_sessione_non_cambiano_lo_storico (brain.laboratorio.tests.test_esegui_verifica.TestFinestraDelloSpread159) ... ok
+test_senza_spread_in_sessione_seduta_non_valutabile (brain.laboratorio.tests.test_esegui_verifica.TestFinestraDelloSpread159) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 23.793s
+
+OK
