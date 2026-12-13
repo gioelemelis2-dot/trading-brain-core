@@ -1,0 +1,18 @@
+albero 42843c3d35ae952b9e4e0af1308e6d32aa371c2d a8027911895ec838608cc3f8f76020f9f6fffd18, Python 3.13.18, prefissi EV79,EV80,EV90,EV91,EV92,LG39,LG40,LG41,LG42,LG43,LG44,LG45,LG46, 2 processi
+M00 copia non mutata: suite verde
+UCCISO EV79 nessuna esclusiva di lettura (#154 residuo)
+UCCISO EV80 esclusiva occupata non trasformata in rifiuto (#154 residuo)
+UCCISO EV90 fermata dopo l autorizzazione non segnata (#155)
+UCCISO EV91 fermata segnata anche prima dell autorizzazione (#155)
+UCCISO EV92 fermata dopo l autorizzazione detta come rifiuto (#155)
+UCCISO LG39 guasto del sistema operativo non gestito dal main (#160)
+UCCISO LG40 guasto del sistema operativo riletto dopo il rilascio (#160)
+UCCISO LG41 stato al fermo non riletto: sempre rifiuto (#161)
+UCCISO LG42 lettura della finestra non segnata (#160)
+UCCISO LG43 stato iniziale non segnato (#161)
+UCCISO LG44 esclusiva presa non segnata (#161)
+UCCISO LG45 ancora fallita non segnata (#161)
+UCCISO LG46 registro illeggibile detto rifiuto (#161)
+
+13/13 mutanti uccisi (3.13.18); equivalenti dichiarati vivi: 0
+rc=0

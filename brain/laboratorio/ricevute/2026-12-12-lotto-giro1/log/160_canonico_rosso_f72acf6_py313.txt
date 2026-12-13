@@ -1,0 +1,153 @@
+revisione del codice: f72acf6 (git archive), test: file con la correzione del registro non canonico
+interprete: Python 3.13.18
+f7cf694335d64885f8b583ca4abb4d7ab395824a46c2bd366ea28a221c6bd69a  brain/laboratorio/esecuzione/esegui_verifica.py
+09df55e7116dbb2b228b95f998fba6c12a67466af53fa251d74bf59e4e57eaf9  brain/laboratorio/tests/test_esegui_verifica.py
+prove: brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_con_i_controlli_superati_passa_all_esecutore brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_forma_con_uguale_accettata
+test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto) ... 
+  test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto) (riserva='assente.json') ... FAIL
+  test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto) (riserva='copia_vecchia.json') ... FAIL
+  test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto) (riserva='registro_riserva.json') ... FAIL
+test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto) ... ERROR
+test_con_i_controlli_superati_passa_all_esecutore (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_con_i_controlli_superati_passa_all_esecutore) ... FAIL
+test_forma_con_uguale_accettata (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_forma_con_uguale_accettata) ... FAIL
+
+======================================================================
+ERROR: test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso161c_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 3355, in test_161_riserva_non_canonica_non_prova_il_rifiuto
+    self.assertEqual([EV.stato_al_fermo(Path(r), "P1", traccia) for r in
+                      ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+FAIL: test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto) (riserva='assente.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso161c_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 3347, in test_161_riserva_non_canonica_non_prova_il_rifiuto
+    self.assertEqual((rc, uscita.getvalue(), errore.getvalue()), (2, "", attesa + causa))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, '', "RIFIUTATA prima dell'autorizzazione o del[68 chars]Z\n") != (2, '', "Stato dell'autorizzazione non verificabil[129 chars]Z\n")
+
+First differing element 2:
+"RIFIUTATA prima dell'autorizzazione o del[67 chars]sZ\n"
+"Stato dell'autorizzazione non verificabil[128 chars]sZ\n"
+
+  (2,
+   '',
+-  "RIFIUTATA prima dell'autorizzazione o della lettura: --ora 'ora-errata' non "
++  "Stato dell'autorizzazione non verificabile. Verifica sospesa. Riconciliare i "
++  "registri prima di riprendere. Causa: --ora 'ora-errata' non è nel formato "
+-  'è nel formato AAAA-MM-GGThh:mm:ssZ\n')
+?   --------------
+
++  'AAAA-MM-GGThh:mm:ssZ\n')
+
+======================================================================
+FAIL: test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto) (riserva='copia_vecchia.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso161c_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 3347, in test_161_riserva_non_canonica_non_prova_il_rifiuto
+    self.assertEqual((rc, uscita.getvalue(), errore.getvalue()), (2, "", attesa + causa))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, '', "RIFIUTATA prima dell'autorizzazione o del[68 chars]Z\n") != (2, '', "Stato dell'autorizzazione non verificabil[129 chars]Z\n")
+
+First differing element 2:
+"RIFIUTATA prima dell'autorizzazione o del[67 chars]sZ\n"
+"Stato dell'autorizzazione non verificabil[128 chars]sZ\n"
+
+  (2,
+   '',
+-  "RIFIUTATA prima dell'autorizzazione o della lettura: --ora 'ora-errata' non "
++  "Stato dell'autorizzazione non verificabile. Verifica sospesa. Riconciliare i "
++  "registri prima di riprendere. Causa: --ora 'ora-errata' non è nel formato "
+-  'è nel formato AAAA-MM-GGThh:mm:ssZ\n')
+?   --------------
+
++  'AAAA-MM-GGThh:mm:ssZ\n')
+
+======================================================================
+FAIL: test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto) (riserva='registro_riserva.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso161c_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 3347, in test_161_riserva_non_canonica_non_prova_il_rifiuto
+    self.assertEqual((rc, uscita.getvalue(), errore.getvalue()), (2, "", attesa + causa))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, '', "RIFIUTATA prima dell'autorizzazione o dell[67 chars]Z\n") != (2, '', "Ripresa interrotta. La prenotazione era gi[236 chars]Z\n")
+
+First differing element 2:
+"RIFIUTATA prima dell'autorizzazione o dell[66 chars]sZ\n"
+"Ripresa interrotta. La prenotazione era gi[235 chars]sZ\n"
+
+  (2,
+   '',
+-  "RIFIUTATA prima dell'autorizzazione o della lettura: --ora 'ora-errata' non "
++  'Ripresa interrotta. La prenotazione era già autorizzata. Questa esecuzione '
++  'si è fermata prima della lettura. Una lettura precedente resta possibile. '
++  'Conservare la ricevuta e verificare lo stato prima di riprendere. Causa: '
+-  'è nel formato AAAA-MM-GGThh:mm:ssZ\n')
+?                                       ^
+
++  "--ora 'ora-errata' non è nel formato AAAA-MM-GGThh:mm:ssZ\n")
+? +++++++  ++++++++++++++++                                    ^
+
+
+======================================================================
+FAIL: test_con_i_controlli_superati_passa_all_esecutore (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_con_i_controlli_superati_passa_all_esecutore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso161c_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 1951, in test_con_i_controlli_superati_passa_all_esecutore
+    self.assertEqual((r.returncode, r.stderr), (2, f"{NON_VERIFICABILE}il registro deve essere quello canonico del "
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                   f"repository ({EV.REL_REGISTRO_PROVE}), non x\n"))
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, "RIFIUTATA prima dell'autorizzazione o del[112 chars]x\n") != (2, "Stato dell'autorizzazione non verificabil[173 chars]x\n")
+
+First differing element 1:
+"RIFIUTATA prima dell'autorizzazione o del[111 chars] x\n"
+"Stato dell'autorizzazione non verificabil[172 chars] x\n"
+
+  (2,
+-  "RIFIUTATA prima dell'autorizzazione o della lettura: il registro deve essere "
++  "Stato dell'autorizzazione non verificabile. Verifica sospesa. Riconciliare i "
++  'registri prima di riprendere. Causa: il registro deve essere quello canonico '
+-  'quello canonico del repository (brain/laboratorio/registro_prove.json), non '
+?   ----------------
+
++  'del repository (brain/laboratorio/registro_prove.json), non x\n')
+?                                                               +++ +
+
+-  'x\n')
+
+======================================================================
+FAIL: test_forma_con_uguale_accettata (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_forma_con_uguale_accettata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso161c_f72acf6/brain/laboratorio/tests/test_esegui_verifica.py", line 1933, in test_forma_con_uguale_accettata
+    self.assertEqual((r.returncode, r.stderr), (2, f"{NON_VERIFICABILE}il registro deve essere quello canonico del "
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                   f"repository ({EV.REL_REGISTRO_PROVE}), non x\n"))
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, "RIFIUTATA prima dell'autorizzazione o del[112 chars]x\n") != (2, "Stato dell'autorizzazione non verificabil[173 chars]x\n")
+
+First differing element 1:
+"RIFIUTATA prima dell'autorizzazione o del[111 chars] x\n"
+"Stato dell'autorizzazione non verificabil[172 chars] x\n"
+
+  (2,
+-  "RIFIUTATA prima dell'autorizzazione o della lettura: il registro deve essere "
++  "Stato dell'autorizzazione non verificabile. Verifica sospesa. Riconciliare i "
++  'registri prima di riprendere. Causa: il registro deve essere quello canonico '
+-  'quello canonico del repository (brain/laboratorio/registro_prove.json), non '
+?   ----------------
+
++  'del repository (brain/laboratorio/registro_prove.json), non x\n')
+?                                                               +++ +
+
+-  'x\n')
+
+----------------------------------------------------------------------
+Ran 3 tests in 11.943s
+
+FAILED (failures=5, errors=1)
+rc=1

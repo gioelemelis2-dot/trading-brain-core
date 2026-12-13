@@ -1,0 +1,27 @@
+# commit de46999, Python 3.13.18, 2026-12-12T20:56:15Z
+test_con_i_controlli_superati_passa_all_esecutore (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_con_i_controlli_superati_passa_all_esecutore) ... FAIL
+test_forma_con_uguale_accettata (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_forma_con_uguale_accettata) ... FAIL
+
+======================================================================
+FAIL: test_con_i_controlli_superati_passa_all_esecutore (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_con_i_controlli_superati_passa_all_esecutore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_esegui_verifica.py", line 1946, in test_con_i_controlli_superati_passa_all_esecutore
+    self.assertIn("RIFIUTATA", r.stderr)                            # poi si ferma sui registri finti
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RIFIUTATA' not found in "Stato dell'autorizzazione non verificabile. Verifica sospesa. Riconciliare i registri prima di riprendere. Causa: il registro deve essere quello canonico del repository (brain/laboratorio/registro_prove.json), non x\n"
+
+======================================================================
+FAIL: test_forma_con_uguale_accettata (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_forma_con_uguale_accettata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/trading-brain-core/brain/laboratorio/tests/test_esegui_verifica.py", line 1931, in test_forma_con_uguale_accettata
+    self.assertIn("RIFIUTATA", r.stderr)                            # arriva all'esecutore (registri finti)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'RIFIUTATA' not found in "Stato dell'autorizzazione non verificabile. Verifica sospesa. Riconciliare i registri prima di riprendere. Causa: il registro deve essere quello canonico del repository (brain/laboratorio/registro_prove.json), non x\n"
+
+----------------------------------------------------------------------
+Ran 2 tests in 12.086s
+
+FAILED (failures=2)
+rc=1

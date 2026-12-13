@@ -1,0 +1,894 @@
+revisione del codice: 2003277 (git archive), test: file definitivo di #160, #161, #164
+interprete: Python 3.13.18
+9944743510d379f88bb575ed213e236673e62eae60a05a2fb4e6f676c4142c5a  brain/laboratorio/esecuzione/esegui_verifica.py
+d294a7453453e9997546e40c7bd524db7e2fea6d6ca077798de1ac2cac42280c  brain/laboratorio/tests/test_esegui_verifica.py
+prove: brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_160_guasto_all_apertura_poi_ripresa_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_160_guasto_durante_la_lettura_anche_persistente_poi_ripresa_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_arresto_prima_di_acquisire_lo_stato_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_avvio_concorrente_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_registro_della_riserva_illeggibile_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_164a_antenato_del_rapporto_che_e_un_file_F_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_164b_lettura_che_e_una_cartella_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161 brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164 brain.laboratorio.tests.test_esegui_verifica.TestRegressioniR1906.test_155_fermo_dopo_l_autorizzazione_detto_dal_main brain.laboratorio.tests.test_esegui_verifica.TestConsegnaTardivaDelRapporto.test_errore_tardivo_codice_2_senza_orfani_poi_ripresa 
+test_160_guasto_all_apertura_poi_ripresa_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_160_guasto_all_apertura_poi_ripresa_dal_processo) ... FAIL
+test_160_guasto_durante_la_lettura_anche_persistente_poi_ripresa_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_160_guasto_durante_la_lettura_anche_persistente_poi_ripresa_dal_processo) ... FAIL
+test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_processo) ... FAIL
+test_161_arresto_prima_di_acquisire_lo_stato_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_arresto_prima_di_acquisire_lo_stato_dal_processo) ... FAIL
+test_161_avvio_concorrente_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_avvio_concorrente_dal_processo) ... FAIL
+test_161_registro_della_riserva_illeggibile_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_registro_della_riserva_illeggibile_dal_processo) ... FAIL
+test_164a_antenato_del_rapporto_che_e_un_file_F_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_164a_antenato_del_rapporto_che_e_un_file_F_dal_processo) ... FAIL
+test_164b_lettura_che_e_una_cartella_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_164b_lettura_che_e_una_cartella_dal_processo) ... FAIL
+test_160_guasto_all_apertura_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_160_guasto_all_apertura_dal_main) ... ERROR
+test_160_guasto_dopo_l_autorizzazione_prima_della_lettura_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_160_guasto_dopo_l_autorizzazione_prima_della_lettura_dal_main) ... ERROR
+test_160_guasto_durante_la_lettura_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_160_guasto_durante_la_lettura_dal_main) ... ERROR
+test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) ... 
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=0, durevole='illeggibile', traccia={}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=1, durevole='illeggibile', traccia={'stato': 'autorizzato', 'autorizzata': True, 'letture': 1}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=2, durevole='assente', traccia={}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=3, durevole='sconosciuta', traccia={}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=4, durevole='prenotato', traccia={}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=5, durevole='prenotato', traccia={'stato': 'prenotato'}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=6, durevole='prenotato', traccia={'esclusiva': False}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=7, durevole='prenotato', traccia={'ancora_fallita': True}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=8, durevole='prenotato', traccia={'stato': 'autorizzato'}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=9, durevole='prenotato', traccia={'stato': 'prenotato', 'autorizzata': True, 'letture': 1}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=10, durevole='rifiutato', traccia={'esclusiva': False}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=11, durevole='rifiutato', traccia={'ancora_fallita': True}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=12, durevole='rilasciato', traccia={}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=13, durevole='autorizzato', traccia={}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=14, durevole='autorizzato', traccia={'esclusiva': False}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=15, durevole='autorizzato', traccia={'ancora_fallita': True}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=16, durevole='autorizzato', traccia={'stato': 'autorizzato'}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=17, durevole='autorizzato', traccia={'stato': 'autorizzato', 'autorizzata': True}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=18, durevole='autorizzato', traccia={'stato': 'autorizzato', 'autorizzata': True, 'letture': 1}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=19, durevole='autorizzato', traccia={'stato': 'prenotato', 'autorizzata': True}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=20, durevole='autorizzato', traccia={'stato': 'prenotato'}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=21, durevole='autorizzato', traccia={'stato': 'prenotato', 'autorizzata': True, 'letture': 1}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=22, durevole='con esito', traccia={}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=23, durevole='con esito', traccia={'stato': 'autorizzato'}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=24, durevole='con esito', traccia={'stato': 'prenotato'}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=25, durevole='con esito', traccia={'stato': 'prenotato', 'autorizzata': True, 'letture': 1}) ... ERROR
+  test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=26, durevole='con esito', traccia={'stato': 'autorizzato', 'autorizzata': True, 'letture': 1}) ... ERROR
+test_161_esito_registrato_poi_rigenerazione_senza_letture_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_esito_registrato_poi_rigenerazione_senza_letture_dal_main) ... ERROR
+test_161_registro_della_riserva_sostituito_durante_la_lettura (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_registro_della_riserva_sostituito_durante_la_lettura) ... ERROR
+test_161_rifiuto_preliminare_resta_rifiuto_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_rifiuto_preliminare_resta_rifiuto_dal_main) ... ERROR
+test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_main) ... ERROR
+test_161_stato_riletto_prima_di_rilasciare_l_esclusiva (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_stato_riletto_prima_di_rilasciare_l_esclusiva) ... ERROR
+test_164a_cartella_in_sola_lettura_F (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164.test_164a_cartella_in_sola_lettura_F) ... FAIL
+test_164a_consegna_che_cade_dopo_l_esito_poi_R (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164.test_164a_consegna_che_cade_dopo_l_esito_poi_R) ... 
+  test_164a_consegna_che_cade_dopo_l_esito_poi_R (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164.test_164a_consegna_che_cade_dopo_l_esito_poi_R) (fase='creazione') ... ERROR
+  test_164a_consegna_che_cade_dopo_l_esito_poi_R (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164.test_164a_consegna_che_cade_dopo_l_esito_poi_R) (fase='file temporaneo') ... FAIL
+  test_164a_consegna_che_cade_dopo_l_esito_poi_R (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164.test_164a_consegna_che_cade_dopo_l_esito_poi_R) (fase='scrittura temporanea') ... FAIL
+  test_164a_consegna_che_cade_dopo_l_esito_poi_R (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164.test_164a_consegna_che_cade_dopo_l_esito_poi_R) (fase='sostituzione finale') ... FAIL
+test_164b_lettura_che_e_una_cartella (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164.test_164b_lettura_che_e_una_cartella) ... ERROR
+test_155_fermo_dopo_l_autorizzazione_detto_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestRegressioniR1906.test_155_fermo_dopo_l_autorizzazione_detto_dal_main) ... FAIL
+test_errore_tardivo_codice_2_senza_orfani_poi_ripresa (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaTardivaDelRapporto.test_errore_tardivo_codice_2_senza_orfani_poi_ripresa) ... FAIL
+
+======================================================================
+ERROR: test_160_guasto_all_apertura_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_160_guasto_all_apertura_dal_main)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3125, in test_160_guasto_all_apertura_dal_main
+    self.guasto_poi_ripresa(0)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3114, in guasto_poi_ripresa
+    rc, err, out = self.main(scheda)
+                   ~~~~~~~~~^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3060, in main
+    rc = EV.main(argomenti)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 716, in main
+    r = esegui(x.scheda, x.registro, x.riserva, x.prenotazione, x.cache, x.cache_sviluppo, x.rapporto, x.ora)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 490, in esegui
+    return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora, traccia)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 637, in _esegui
+    bid, ask, info = leggi(cache, lettura[0], lettura[1], "verifica", MF.attese(man))
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 503, in leggi
+    return C.carica(Path(cartella) / c["mercato"], Path(cartella) / f"{c['mercato']}_ASK", inizio, fine, modalita,
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    registro, c["ipotesi"], scheda, attese=attese)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1240, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3081, in carica
+    return conta(*a, **k)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 147, in conta
+    return vero(*a, **k)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/caricatore.py", line 180, in carica
+    bid, mb, vb, ib = _leggi_cache(cartella_bid, inizio, fine, simbolo, impronta, "BID", attese, registrati["BID"])
+                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/caricatore.py", line 111, in _leggi_cache
+    dati = f.read_bytes()                                    # gli STESSI byte: impronta, poi decodifica
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3073, in legge
+    raise PermissionError(13, "Permission denied (simulato)")
+PermissionError: [Errno 13] Permission denied (simulato)
+
+======================================================================
+ERROR: test_160_guasto_dopo_l_autorizzazione_prima_della_lettura_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_160_guasto_dopo_l_autorizzazione_prima_della_lettura_dal_main)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3137, in test_160_guasto_dopo_l_autorizzazione_prima_della_lettura_dal_main
+    rc, err, out = self.main(scheda)
+                   ~~~~~~~~~^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3060, in main
+    rc = EV.main(argomenti)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 716, in main
+    r = esegui(x.scheda, x.registro, x.riserva, x.prenotazione, x.cache, x.cache_sviluppo, x.rapporto, x.ora)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 490, in esegui
+    return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora, traccia)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 632, in _esegui
+    _registra_una_volta(registro, c["ipotesi"], {"ruolo": "verifica", "variante": c["variante"],
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                "impronta_impegno": h, "prenotazione": id_}, ora)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 411, in _registra_una_volta
+    S.registra_esecuzioni(registro, ipotesi, [voce], ora)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1240, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3090, in registra
+    raise OSError(28, "No space left on device (simulato)")
+OSError: [Errno 28] No space left on device (simulato)
+
+======================================================================
+ERROR: test_160_guasto_durante_la_lettura_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_160_guasto_durante_la_lettura_dal_main)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3129, in test_160_guasto_durante_la_lettura_dal_main
+    self.guasto_poi_ripresa(10)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3114, in guasto_poi_ripresa
+    rc, err, out = self.main(scheda)
+                   ~~~~~~~~~^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3060, in main
+    rc = EV.main(argomenti)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 716, in main
+    r = esegui(x.scheda, x.registro, x.riserva, x.prenotazione, x.cache, x.cache_sviluppo, x.rapporto, x.ora)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 490, in esegui
+    return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora, traccia)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 637, in _esegui
+    bid, ask, info = leggi(cache, lettura[0], lettura[1], "verifica", MF.attese(man))
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 503, in leggi
+    return C.carica(Path(cartella) / c["mercato"], Path(cartella) / f"{c['mercato']}_ASK", inizio, fine, modalita,
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    registro, c["ipotesi"], scheda, attese=attese)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1240, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3081, in carica
+    return conta(*a, **k)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 147, in conta
+    return vero(*a, **k)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/caricatore.py", line 180, in carica
+    bid, mb, vb, ib = _leggi_cache(cartella_bid, inizio, fine, simbolo, impronta, "BID", attese, registrati["BID"])
+                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/caricatore.py", line 111, in _leggi_cache
+    dati = f.read_bytes()                                    # gli STESSI byte: impronta, poi decodifica
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3073, in legge
+    raise PermissionError(13, "Permission denied (simulato)")
+PermissionError: [Errno 13] Permission denied (simulato)
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=0, durevole='illeggibile', traccia={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=1, durevole='illeggibile', traccia={'stato': 'autorizzato', 'autorizzata': True, 'letture': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=2, durevole='assente', traccia={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=3, durevole='sconosciuta', traccia={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=4, durevole='prenotato', traccia={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=5, durevole='prenotato', traccia={'stato': 'prenotato'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=6, durevole='prenotato', traccia={'esclusiva': False})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=7, durevole='prenotato', traccia={'ancora_fallita': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=8, durevole='prenotato', traccia={'stato': 'autorizzato'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=9, durevole='prenotato', traccia={'stato': 'prenotato', 'autorizzata': True, 'letture': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=10, durevole='rifiutato', traccia={'esclusiva': False})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=11, durevole='rifiutato', traccia={'ancora_fallita': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=12, durevole='rilasciato', traccia={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=13, durevole='autorizzato', traccia={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=14, durevole='autorizzato', traccia={'esclusiva': False})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=15, durevole='autorizzato', traccia={'ancora_fallita': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=16, durevole='autorizzato', traccia={'stato': 'autorizzato'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=17, durevole='autorizzato', traccia={'stato': 'autorizzato', 'autorizzata': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=18, durevole='autorizzato', traccia={'stato': 'autorizzato', 'autorizzata': True, 'letture': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=19, durevole='autorizzato', traccia={'stato': 'prenotato', 'autorizzata': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=20, durevole='autorizzato', traccia={'stato': 'prenotato'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=21, durevole='autorizzato', traccia={'stato': 'prenotato', 'autorizzata': True, 'letture': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=22, durevole='con esito', traccia={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=23, durevole='con esito', traccia={'stato': 'autorizzato'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=24, durevole='con esito', traccia={'stato': 'prenotato'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=25, durevole='con esito', traccia={'stato': 'prenotato', 'autorizzata': True, 'letture': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_classificazione_contata_a_mano) (i=26, durevole='con esito', traccia={'stato': 'autorizzato', 'autorizzata': True, 'letture': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3309, in test_161_classificazione_contata_a_mano
+    self.assertEqual(EV.stato_al_fermo(r, "P1", dict(base, **traccia)), atteso)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.esecuzione.esegui_verifica' has no attribute 'stato_al_fermo'
+
+======================================================================
+ERROR: test_161_esito_registrato_poi_rigenerazione_senza_letture_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_esito_registrato_poi_rigenerazione_senza_letture_dal_main)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3179, in test_161_esito_registrato_poi_rigenerazione_senza_letture_dal_main
+    rc, err, out = self.main(scheda)
+                   ~~~~~~~~~^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3060, in main
+    rc = EV.main(argomenti)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 716, in main
+    r = esegui(x.scheda, x.registro, x.riserva, x.prenotazione, x.cache, x.cache_sviluppo, x.rapporto, x.ora)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 490, in esegui
+    return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora, traccia)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 689, in _esegui
+    _registra_una_volta(registro, c["ipotesi"], {"ruolo": "esito", "variante": c["variante"], "esito": rec["esito"],
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                "impronta_impegno": h}, ora)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 411, in _registra_una_volta
+    S.registra_esecuzioni(registro, ipotesi, [voce], ora)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1240, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3090, in registra
+    raise OSError(28, "No space left on device (simulato)")
+OSError: [Errno 28] No space left on device (simulato)
+
+======================================================================
+ERROR: test_161_registro_della_riserva_sostituito_durante_la_lettura (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_registro_della_riserva_sostituito_durante_la_lettura)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3256, in test_161_registro_della_riserva_sostituito_durante_la_lettura
+    rc, err, out = self.main(scheda)
+                   ~~~~~~~~~^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3060, in main
+    rc = EV.main(argomenti)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 716, in main
+    r = esegui(x.scheda, x.registro, x.riserva, x.prenotazione, x.cache, x.cache_sviluppo, x.rapporto, x.ora)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 490, in esegui
+    return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora, traccia)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 637, in _esegui
+    bid, ask, info = leggi(cache, lettura[0], lettura[1], "verifica", MF.attese(man))
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 503, in leggi
+    return C.carica(Path(cartella) / c["mercato"], Path(cartella) / f"{c['mercato']}_ASK", inizio, fine, modalita,
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    registro, c["ipotesi"], scheda, attese=attese)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1240, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3253, in carica
+    raise OSError(5, "Input/output error (simulato)")
+OSError: [Errno 5] Input/output error (simulato)
+
+======================================================================
+ERROR: test_161_rifiuto_preliminare_resta_rifiuto_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_rifiuto_preliminare_resta_rifiuto_dal_main)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3205, in test_161_rifiuto_preliminare_resta_rifiuto_dal_main
+    rc, err, out = self.main(scheda)
+                   ~~~~~~~~~^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3060, in main
+    rc = EV.main(argomenti)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 716, in main
+    r = esegui(x.scheda, x.registro, x.riserva, x.prenotazione, x.cache, x.cache_sviluppo, x.rapporto, x.ora)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 490, in esegui
+    return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora, traccia)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 586, in _esegui
+    bid, ask, _ = leggi(cache_sviluppo, sv[0], sv[1], "sviluppo", MF.attese(man_sv))   # byte verificati
+                  ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 503, in leggi
+    return C.carica(Path(cartella) / c["mercato"], Path(cartella) / f"{c['mercato']}_ASK", inizio, fine, modalita,
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    registro, c["ipotesi"], scheda, attese=attese)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1240, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3201, in carica
+    raise PermissionError(13, "Permission denied (simulato)")
+PermissionError: [Errno 13] Permission denied (simulato)
+
+======================================================================
+ERROR: test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_main)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3151, in test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_main
+    self.assertEqual(self.main(scheda)[0], 2)
+                     ~~~~~~~~~^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3060, in main
+    rc = EV.main(argomenti)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 716, in main
+    r = esegui(x.scheda, x.registro, x.riserva, x.prenotazione, x.cache, x.cache_sviluppo, x.rapporto, x.ora)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 490, in esegui
+    return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora, traccia)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 637, in _esegui
+    bid, ask, info = leggi(cache, lettura[0], lettura[1], "verifica", MF.attese(man))
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 503, in leggi
+    return C.carica(Path(cartella) / c["mercato"], Path(cartella) / f"{c['mercato']}_ASK", inizio, fine, modalita,
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    registro, c["ipotesi"], scheda, attese=attese)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1240, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3081, in carica
+    return conta(*a, **k)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 147, in conta
+    return vero(*a, **k)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/caricatore.py", line 180, in carica
+    bid, mb, vb, ib = _leggi_cache(cartella_bid, inizio, fine, simbolo, impronta, "BID", attese, registrati["BID"])
+                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/caricatore.py", line 111, in _leggi_cache
+    dati = f.read_bytes()                                    # gli STESSI byte: impronta, poi decodifica
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3073, in legge
+    raise PermissionError(13, "Permission denied (simulato)")
+PermissionError: [Errno 13] Permission denied (simulato)
+
+======================================================================
+ERROR: test_161_stato_riletto_prima_di_rilasciare_l_esclusiva (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_stato_riletto_prima_di_rilasciare_l_esclusiva)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3235, in test_161_stato_riletto_prima_di_rilasciare_l_esclusiva
+    rc, err, out = self.main(scheda)
+                   ~~~~~~~~~^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3060, in main
+    rc = EV.main(argomenti)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 716, in main
+    r = esegui(x.scheda, x.registro, x.riserva, x.prenotazione, x.cache, x.cache_sviluppo, x.rapporto, x.ora)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 490, in esegui
+    return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora, traccia)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 586, in _esegui
+    bid, ask, _ = leggi(cache_sviluppo, sv[0], sv[1], "sviluppo", MF.attese(man_sv))   # byte verificati
+                  ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 503, in leggi
+    return C.carica(Path(cartella) / c["mercato"], Path(cartella) / f"{c['mercato']}_ASK", inizio, fine, modalita,
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    registro, c["ipotesi"], scheda, attese=attese)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1240, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3227, in carica
+    raise PermissionError(13, "Permission denied (simulato)")
+PermissionError: [Errno 13] Permission denied (simulato)
+
+======================================================================
+ERROR: test_164a_consegna_che_cade_dopo_l_esito_poi_R (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164.test_164a_consegna_che_cade_dopo_l_esito_poi_R) (fase='creazione')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3397, in test_164a_consegna_che_cade_dopo_l_esito_poi_R
+    rc, err, out = self.main(scheda, rapporto, finto)
+                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3330, in main
+    rc = EV.main(argomenti)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 716, in main
+    r = esegui(x.scheda, x.registro, x.riserva, x.prenotazione, x.cache, x.cache_sviluppo, x.rapporto, x.ora)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 490, in esegui
+    return _esegui(scheda, registro, riserva, id_, cache, cache_sviluppo, rapporto, ora, traccia)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 691, in _esegui
+    _scrivi_rapporto(rapporto, rapporto_da_record(rec))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 340, in _scrivi_rapporto
+    percorso.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+NotADirectoryError: [Errno 20] Not a directory: '/tmp/tmpbnqtq92w/creazione/uscita/sotto'
+
+======================================================================
+ERROR: test_164b_lettura_che_e_una_cartella (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164.test_164b_lettura_che_e_una_cartella)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3434, in test_164b_lettura_che_e_una_cartella
+    rc, err, out = self.main(scheda, self.d / "r.txt")
+                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3330, in main
+    rc = EV.main(argomenti)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 716, in main
+    r = esegui(x.scheda, x.registro, x.riserva, x.prenotazione, x.cache, x.cache_sviluppo, x.rapporto, x.ora)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 487, in esegui
+    with _esclusiva(riserva):                                                            # #154, prima del passo 2
+         ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/esecuzione/esegui_verifica.py", line 472, in _esclusiva
+    with open(riserva.with_name(riserva.name + ".lettura"), "a") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/tmplapidbnr/riserva.json.lettura'
+
+======================================================================
+FAIL: test_160_guasto_all_apertura_poi_ripresa_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_160_guasto_all_apertura_poi_ripresa_dal_processo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 1599, in test_160_guasto_all_apertura_poi_ripresa_dal_processo
+    self.assertEqual((r.returncode, r.stdout), (2, ""), r.stderr[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, '') != (2, '')
+
+First differing element 0:
+1
+2
+
+- (1, '')
+?  ^
+
++ (2, '')
+?  ^
+ : aricatore.py", line 111, in _leggi_cache
+    dati = f.read_bytes()                                    # gli STESSI byte: impronta, poi decodifica
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/tmpsi1pja5x-cache-apertura/XAUUSD/2010-01-04.bi5'
+
+
+======================================================================
+FAIL: test_160_guasto_durante_la_lettura_anche_persistente_poi_ripresa_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_160_guasto_durante_la_lettura_anche_persistente_poi_ripresa_dal_processo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 1615, in test_160_guasto_durante_la_lettura_anche_persistente_poi_ripresa_dal_processo
+    self.assertEqual((r.returncode, r.stdout), (2, ""), (volta, r.stderr[-600:]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, '') != (2, '')
+
+First differing element 0:
+1
+2
+
+- (1, '')
+?  ^
+
++ (2, '')
+?  ^
+ : ('prima', 'catore.py", line 111, in _leggi_cache\n    dati = f.read_bytes()                                    # gli STESSI byte: impronta, poi decodifica\n  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes\n    with self.open(mode=\'rb\') as f:\n         ~~~~~~~~~^^^^^^^^^^^\n  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nIsADirectoryError: [Errno 21] Is a directory: \'/tmp/tmpn3oblu_5-cache-lettura/XAUUSD_ASK/2010-02-22.bi5\'\n')
+
+======================================================================
+FAIL: test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_processo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 1630, in test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_processo
+    self.assertEqual(self.avvia(*self.argomenti_validi(rapporto, cache)).returncode, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_161_arresto_prima_di_acquisire_lo_stato_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_arresto_prima_di_acquisire_lo_stato_dal_processo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 1657, in test_161_arresto_prima_di_acquisire_lo_stato_dal_processo
+    self.assertEqual(r.stderr, NON_VERIFICABILE + "il ramo non ha una versione remota (GitHub): spingerlo prima "
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                  "con git push -u\n")
+                                                  ^^^^^^^^^^^^^^^^^^^^
+AssertionError: "RIFIUTATA prima dell'autorizzazione o del[86 chars]-u\n" != "Stato dell'autorizzazione non verificabil[147 chars]-u\n"
+- RIFIUTATA prima dell'autorizzazione o della lettura: il ramo non ha una versione remota (GitHub): spingerlo prima con git push -u
++ Stato dell'autorizzazione non verificabile. Verifica sospesa. Riconciliare i registri prima di riprendere. Causa: il ramo non ha una versione remota (GitHub): spingerlo prima con git push -u
+
+
+======================================================================
+FAIL: test_161_avvio_concorrente_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_avvio_concorrente_dal_processo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 1699, in test_161_avvio_concorrente_dal_processo
+    self.assertEqual((r.returncode, r.stdout, r.stderr), (2, "", attesa + occupata))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, '', "RIFIUTATA prima dell'autorizzazione o del[178 chars])\n") != (2, '', "Stato dell'autorizzazione non verificabil[239 chars])\n")
+
+First differing element 2:
+"RIFIUTATA prima dell'autorizzazione o del[177 chars]o)\n"
+"Stato dell'autorizzazione non verificabil[238 chars]o)\n"
+
+Diff is 675 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_161_registro_della_riserva_illeggibile_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_registro_della_riserva_illeggibile_dal_processo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 1715, in test_161_registro_della_riserva_illeggibile_dal_processo
+    self.assertTrue(r.stderr.startswith(NON_VERIFICABILE), r.stderr[-600:])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : RIFIUTATA prima dell'autorizzazione o della lettura: Expecting property name enclosed in double quotes: line 14 column 3 (char 249)
+
+
+======================================================================
+FAIL: test_164a_antenato_del_rapporto_che_e_un_file_F_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_164a_antenato_del_rapporto_che_e_un_file_F_dal_processo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 1734, in test_164a_antenato_del_rapporto_che_e_un_file_F_dal_processo
+    self.assertEqual((r.returncode, r.stdout), (2, ""), r.stderr[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, '') != (2, '')
+
+First differing element 0:
+1
+2
+
+- (1, '')
+?  ^
+
++ (2, '')
+?  ^
+ : ain/laboratorio/esecuzione/esegui_verifica.py", line 691, in _esegui
+    _scrivi_rapporto(rapporto, rapporto_da_record(rec))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmpf1nmv8p0/brain/laboratorio/esecuzione/esegui_verifica.py", line 340, in _scrivi_rapporto
+    percorso.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+NotADirectoryError: [Errno 20] Not a directory: '/tmp/tmpf1nmv8p0-un-file/sotto'
+
+
+======================================================================
+FAIL: test_164b_lettura_che_e_una_cartella_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_164b_lettura_che_e_una_cartella_dal_processo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 1761, in test_164b_lettura_che_e_una_cartella_dal_processo
+    self.assertEqual((r.returncode, r.stdout), (2, ""), r.stderr[-600:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, '') != (2, '')
+
+First differing element 0:
+1
+2
+
+- (1, '')
+?  ^
+
++ (2, '')
+?  ^
+ : .py", line 487, in esegui
+    with _esclusiva(riserva):                                                            # #154, prima del passo 2
+         ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/tmp/tmpya3wulbb/brain/laboratorio/esecuzione/esegui_verifica.py", line 472, in _esclusiva
+    with open(riserva.with_name(riserva.name + ".lettura"), "a") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: 'brain/laboratorio/registro_riserva.json.lettura'
+
+
+======================================================================
+FAIL: test_164a_cartella_in_sola_lettura_F (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164.test_164a_cartella_in_sola_lettura_F)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3353, in test_164a_cartella_in_sola_lettura_F
+    self.assertEqual((rc, out), (2, ""))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, '{"esito_tecnico": "completata", "esit[244 chars]}\n') != (2, '')
+
+First differing element 0:
+0
+2
+
++ (2, '')
+- (0,
+-  '{"esito_tecnico": "completata", "esito": "promossa", "chiamate_caricatore": '
+-  '{"sviluppo": 1, "verifica": 1}, "prenotazione": "P1", "impronta_impegno": '
+-  '"0e222f0659d1e47f162f250d8cccc466a65f00ecb42033bc09cc60c53ab5204d", '
+-  '"rapporto": "/tmp/tmph33h2wpv/chiusa/sotto/r.txt", "motivo": ""}\n')
+
+======================================================================
+FAIL: test_164a_consegna_che_cade_dopo_l_esito_poi_R (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164.test_164a_consegna_che_cade_dopo_l_esito_poi_R) (fase='file temporaneo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3412, in test_164a_consegna_che_cade_dopo_l_esito_poi_R
+    self.assertEqual(sorted(x.name for x in base.iterdir()), [])   # nemmeno le cartelle create
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['uscita'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'uscita'
+
+- ['uscita']
++ []
+
+======================================================================
+FAIL: test_164a_consegna_che_cade_dopo_l_esito_poi_R (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164.test_164a_consegna_che_cade_dopo_l_esito_poi_R) (fase='scrittura temporanea')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3412, in test_164a_consegna_che_cade_dopo_l_esito_poi_R
+    self.assertEqual(sorted(x.name for x in base.iterdir()), [])   # nemmeno le cartelle create
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['uscita'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'uscita'
+
+- ['uscita']
++ []
+
+======================================================================
+FAIL: test_164a_consegna_che_cade_dopo_l_esito_poi_R (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164.test_164a_consegna_che_cade_dopo_l_esito_poi_R) (fase='sostituzione finale')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 3412, in test_164a_consegna_che_cade_dopo_l_esito_poi_R
+    self.assertEqual(sorted(x.name for x in base.iterdir()), [])   # nemmeno le cartelle create
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['uscita'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'uscita'
+
+- ['uscita']
++ []
+
+======================================================================
+FAIL: test_155_fermo_dopo_l_autorizzazione_detto_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestRegressioniR1906.test_155_fermo_dopo_l_autorizzazione_detto_dal_main)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 2256, in test_155_fermo_dopo_l_autorizzazione_detto_dal_main
+    self.assertEqual(errore.getvalue(), DGS28 + "ambiente non pulito dopo la lettura (simulato)\n")   # #160: DGS-28
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "FERMATA DOPO L'AUTORIZZAZIONE (la finestr[204 chars]ne\n" != "Verifica interrotta dopo l'autorizzazione[206 chars]o)\n"
+- FERMATA DOPO L'AUTORIZZAZIONE (la finestra può essere già stata letta), nessun nuovo esito: ambiente non pulito dopo la lettura (simulato). La prenotazione resta autorizzata: rimossa la causa, lo stesso comando riprende dalla stessa autorizzazione
++ Verifica interrotta dopo l'autorizzazione. La finestra potrebbe essere già stata letta. Nessun nuovo tentativo è stato avviato. Conservare la ricevuta e identificare la causa prima di rilanciare. Causa: ambiente non pulito dopo la lettura (simulato)
+
+
+======================================================================
+FAIL: test_errore_tardivo_codice_2_senza_orfani_poi_ripresa (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaTardivaDelRapporto.test_errore_tardivo_codice_2_senza_orfani_poi_ripresa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso160_2003277/brain/laboratorio/tests/test_esegui_verifica.py", line 2051, in test_errore_tardivo_codice_2_senza_orfani_poi_ripresa
+    self.assertFalse(rap.parent.exists())        # niente orfani né parziali, né la cartella creata (#164a, D-71)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 22 tests in 478.184s
+
+FAILED (failures=14, errors=37)
+rc=1

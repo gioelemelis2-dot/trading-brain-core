@@ -1,0 +1,89 @@
+revisione del codice: de46999 (git archive), test: file con la correzione del registro non canonico
+interprete: Python 3.13.18
+ec535855439e0b64c806084a1448c611d6bc1efa0f705ddd1c98e21e1ed112f2  brain/laboratorio/esecuzione/esegui_verifica.py
+09df55e7116dbb2b228b95f998fba6c12a67466af53fa251d74bf59e4e57eaf9  brain/laboratorio/tests/test_esegui_verifica.py
+prove: brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_con_i_controlli_superati_passa_all_esecutore brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_forma_con_uguale_accettata
+test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto) ... 
+  test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto) (riserva='assente.json') ... FAIL
+  test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto) (riserva='copia_vecchia.json') ... FAIL
+test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto) ... FAIL
+test_con_i_controlli_superati_passa_all_esecutore (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_con_i_controlli_superati_passa_all_esecutore) ... ok
+test_forma_con_uguale_accettata (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_forma_con_uguale_accettata) ... ok
+
+======================================================================
+FAIL: test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto) (riserva='assente.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso161c_de46999/brain/laboratorio/tests/test_esegui_verifica.py", line 3347, in test_161_riserva_non_canonica_non_prova_il_rifiuto
+    self.assertEqual((rc, uscita.getvalue(), errore.getvalue()), (2, "", attesa + causa))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, '', "RIFIUTATA prima dell'autorizzazione o del[68 chars]Z\n") != (2, '', "Stato dell'autorizzazione non verificabil[129 chars]Z\n")
+
+First differing element 2:
+"RIFIUTATA prima dell'autorizzazione o del[67 chars]sZ\n"
+"Stato dell'autorizzazione non verificabil[128 chars]sZ\n"
+
+  (2,
+   '',
+-  "RIFIUTATA prima dell'autorizzazione o della lettura: --ora 'ora-errata' non "
++  "Stato dell'autorizzazione non verificabile. Verifica sospesa. Riconciliare i "
++  "registri prima di riprendere. Causa: --ora 'ora-errata' non è nel formato "
+-  'è nel formato AAAA-MM-GGThh:mm:ssZ\n')
+?   --------------
+
++  'AAAA-MM-GGThh:mm:ssZ\n')
+
+======================================================================
+FAIL: test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto) (riserva='copia_vecchia.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso161c_de46999/brain/laboratorio/tests/test_esegui_verifica.py", line 3347, in test_161_riserva_non_canonica_non_prova_il_rifiuto
+    self.assertEqual((rc, uscita.getvalue(), errore.getvalue()), (2, "", attesa + causa))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, '', "RIFIUTATA prima dell'autorizzazione o del[68 chars]Z\n") != (2, '', "Stato dell'autorizzazione non verificabil[129 chars]Z\n")
+
+First differing element 2:
+"RIFIUTATA prima dell'autorizzazione o del[67 chars]sZ\n"
+"Stato dell'autorizzazione non verificabil[128 chars]sZ\n"
+
+  (2,
+   '',
+-  "RIFIUTATA prima dell'autorizzazione o della lettura: --ora 'ora-errata' non "
++  "Stato dell'autorizzazione non verificabile. Verifica sospesa. Riconciliare i "
++  "registri prima di riprendere. Causa: --ora 'ora-errata' non è nel formato "
+-  'è nel formato AAAA-MM-GGThh:mm:ssZ\n')
+?   --------------
+
++  'AAAA-MM-GGThh:mm:ssZ\n')
+
+======================================================================
+FAIL: test_161_riserva_non_canonica_non_prova_il_rifiuto (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/rosso161c_de46999/brain/laboratorio/tests/test_esegui_verifica.py", line 3355, in test_161_riserva_non_canonica_non_prova_il_rifiuto
+    self.assertEqual([EV.stato_al_fermo(Path(r), "P1", traccia) for r in
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      (assente, vecchia, self.riserva, canonica, os.path.relpath(canonica))],
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ["non verificabile"] * 3 + ["ripresa interrotta"] * 2)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['rifiuto', 'rifiuto', 'ripresa interrotta'[40 chars]tta'] != ['non verificabile', 'non verificabile', 'n[56 chars]tta']
+
+First differing element 0:
+'rifiuto'
+'non verificabile'
+
+- ['rifiuto',
+-  'rifiuto',
+-  'ripresa interrotta',
++ ['non verificabile',
++  'non verificabile',
++  'non verificabile',
+   'ripresa interrotta',
+   'ripresa interrotta']
+
+----------------------------------------------------------------------
+Ran 3 tests in 11.960s
+
+FAILED (failures=3)
+rc=1

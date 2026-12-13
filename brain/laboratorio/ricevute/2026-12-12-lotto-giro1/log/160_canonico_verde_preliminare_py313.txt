@@ -1,0 +1,9 @@
+albero di lavoro (de46999 + correzione del registro non canonico), Python 3.13.18, 2026-12-12T21:01:21Z
+48cebe70bff6e36be5915cc2ac721b20e455b2319e1725f909c1b9ed146a6ec5  brain/laboratorio/esecuzione/esegui_verifica.py
+09df55e7116dbb2b228b95f998fba6c12a67466af53fa251d74bf59e4e57eaf9  brain/laboratorio/tests/test_esegui_verifica.py
+.........................
+----------------------------------------------------------------------
+Ran 25 tests in 372.449s
+
+OK
+rc=0

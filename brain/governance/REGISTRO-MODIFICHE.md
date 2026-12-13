@@ -2337,3 +2337,112 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   3. Insufficienza scoperta solo nei dati: la seduta resta fra le impegnate con somma e numero ignoti, come una lacuna. La storia mancante non si cerca a ritroso (§4: vietato estendere a ritroso la finestra senza impegno).
 - **Errori di Claude:** la catena dei mutanti è partita in background senza un tempo massimo adatto al limite dell'ambiente (2 ore) ed è stata fermata a metà. I 12 mutanti mancanti sono stati fatti in una seconda corsa.
 - Log in `laboratorio/ricevute/2026-12-12-lotto-giro1/log/` (prefisso `163_`).
+
+## 2026-12-13 · v2.74 (lotto del giro 1: #160, #161 e #164 corretti)
+
+- **#160 e #161** (D-71, `piano/REGOLE-V2-GIRO1.md` §4, DGS-36 §2, testo di DGS-28 Q2), commit `de46999`, completato in `42843c3` dopo la CI (sotto). Prima un guasto del sistema operativo dopo l'autorizzazione usciva con codice 1 e traceback (sonde C-03 e G1-S06b); una ripresa già autorizzata che si fermava prima della lettura diceva «RIFIUTATA prima dell'autorizzazione o della lettura» (sonde C-04 e G1-S06a).
+  - `esegui_verifica.esegui` e `main`: un fermo per `ValueError`, `OSError` o `NonSigillata` esce con codice 2 e un testo scelto dallo stato provato. Prima `OSError` non era intercettato. Un'eccezione di altro tipo esce ancora con codice 1 (vedi le segnalazioni).
+  - nuova `stato_al_fermo`: rilegge senza scrivere lo stato durevole della prenotazione e lo confronta con la traccia dell'esecuzione:
+    - stato visto all'inizio (passo 2);
+    - autorizzazione fatta da questa esecuzione;
+    - letture della finestra di verifica;
+    - esclusiva presa (#154);
+    - ancora git fallita (registri sul disco non canonici).
+  - Regole, nell'ordine [DERIVATO dal codice; oracolo a mano in `test_161_classificazione_contata_a_mano` per le regole 2–4, prova `test_161_riserva_non_canonica_non_prova_il_rifiuto` per la 1]:
+    1. con l'ancoraggio acceso (come dal lanciatore), un `--riserva` che non è il registro canonico: «non verificabile», senza leggerlo (`42843c3`);
+    2. registro illeggibile o incoerente: «non verificabile»;
+    3. prenotazione non autorizzata:
+       - se all'inizio era autorizzata, se l'ha autorizzata questa esecuzione o se l'ancora è fallita: «non verificabile» (il registro smentisce l'esecuzione, o non è quello canonico);
+       - se è prenotata e l'esclusiva non è stata presa: «non verificabile» (un altro processo può autorizzarla in ogni momento);
+       - altrimenti «rifiuto»;
+    4. prenotazione autorizzata:
+       - esito durevole e finestra letta da questa esecuzione: «esito registrato»;
+       - finestra letta: «dopo l'autorizzazione», testo di DGS-28;
+       - prenotata all'inizio (autorizzata da questa esecuzione, finestra non letta): «autorizzata, non letta»;
+       - altrimenti «ripresa interrotta», testo di DGS-36.
+  - Un'autorizzazione non si nega mai: se il registro la mostra, il testo la dice. «Rifiuto» solo con l'esclusiva presa e i registri canonici.
+  - Con l'esclusiva presa lo stato si rilegge **prima di rilasciarla**: dopo il rilascio un altro processo può già cambiare la prenotazione. Un fermo all'ingresso dell'esclusiva (altro processo, `.lettura` non regolare, apertura che non riesce) si classifica senza esclusiva.
+  - Nessun nuovo tentativo automatico; gli eventi già registrati restano. La difformità accertata dei dati (caso I, `FileDifforme`) resta codice 3 con esito durevole (`test_file_difforme_dal_processo_codice_3`, invariata).
+  - Tolta la classe `FermataDopoAutorizzazione` di #155: il suo testo «FERMATA DOPO L'AUTORIZZAZIONE (la finestra può essere già stata letta)…» è sostituito dal testo di DGS-28.
+  - Testi (`TESTI_DEL_FERMO`, seguiti dalla causa):
+    - rifiuto: «RIFIUTATA prima dell'autorizzazione o della lettura: …» (invariato);
+    - non verificabile e ripresa interrotta: testi di DGS-36 §2;
+    - dopo l'autorizzazione: testo di DGS-28 Q2;
+    - **autorizzata, non letta** (nuovo, proposta): «Verifica interrotta dopo l'autorizzazione. Questa esecuzione si è fermata prima della lettura. Nessun nuovo tentativo è stato avviato. Conservare la ricevuta e identificare la causa prima di rilanciare. Causa: …». Frasi di DGS-28 e DGS-36: qui la frase di DGS-28 «potrebbe essere già stata letta» non è provata;
+    - **esito registrato** (nuovo, proposta): «ESITO REGISTRATO, rapporto non consegnato: {causa}. Riparare la causa e rilanciare lo stesso comando: i registri si riconciliano e il rapporto si rigenera dal record, senza leggere i dati». Caso: l'esito è durevole, poi cade la scrittura della voce «esito» nel registro delle prove.
+- **#164 a** (D-71, DGS-36 §2), stesso commit. Prima, con un file come antenato del rapporto (C-07) o una cartella in sola lettura (G1-S06c), autorizzazione ed esito erano registrati e poi il processo usciva con codice 1.
+  - Impedimento già rilevabile, lettera F: prima dell'ancora, di ogni scrittura e di ogni lettura, `_esegui` cerca l'antenato esistente più vicino della cartella del rapporto. Se non è una cartella: «la cartella del rapporto … non si può creare: … è un file, non una cartella». Se non è scrivibile (`os.access`, scrittura e attraversamento): «… non è scrivibile». Codice 2, testo del rifiuto.
+  - Impedimento sopravvenuto dopo l'esito durevole: `_scrivi_rapporto` porta dentro la consegna controllata anche la creazione delle cartelle e del file temporaneo. Creazione, file temporaneo, scrittura e sostituzione finale danno codice 2 «rapporto non consegnato» (testo di #152, invariato). Esito e consumo restano; si tolgono il file temporaneo e le cartelle create dalla consegna (solo se vuote); riparata la destinazione, R rigenera il rapporto identico senza letture.
+- **#164 b** (D-71: importante in via prudenziale, origine M), stesso commit. Prima `<riserva>.lettura` sostituito da una cartella dava codice 1 con traceback prima di ogni lettura.
+  - `_esclusiva`: se `.lettura` esiste e non è un file regolare (cartella, coda, collegamento), fermo controllato con codice 2 prima di aprirlo: «esclusiva di lettura non utilizzabile: … non è un file regolare: nessuna lettura né scrittura, nessuna cancellazione. Verificare che nessun'altra verifica sia in corso, ripristinare il file e rilanciare».
+  - Nessuna cancellazione automatica e nessuna esclusiva nuova al suo posto. Con una coda (FIFO) non si apre nulla, quindi nessuna attesa infinita.
+  - Il testo che precede la causa viene da `stato_al_fermo`: «non verificabile» con la prenotazione da autorizzare (l'esclusiva non è presa), «ripresa interrotta» con quella già autorizzata.
+- **CI rossa di `de46999` e completamento di #161 (`42843c3`).**
+  - Su GitHub le suite di `de46999` sono rosse su 3.13 e 3.9 (lavori 150734654983 e 150734655374): in `test_esegui_verifica`, 149 prove, 2 fallimenti uguali sui due interpreti; le altre 35 suite verdi [CALCOLATO dai log dei lavori]. Le prove del lanciatore `TestAvvioVerifica.test_con_i_controlli_superati_passa_all_esecutore` e `test_forma_con_uguale_accettata`, con registri finti («x»), aspettavano «RIFIUTATA». Il codice nuovo dice «Stato dell'autorizzazione non verificabile…», perché l'ancora è fallita con la prenotazione da autorizzare (regola 3). Riprodotto in locale sui due interpreti, rc=1, «failures=2» (log `160_ci_riproduzione_de46999_*.txt`).
+  - Le due prove ora confrontano il messaggio intero: codice 2, testo «non verificabile», causa «il registro deve essere quello canonico del repository (…), non x». Verdi su `de46999` e dopo, rosse su `f72acf6`.
+  - Analizzando il fallimento ho trovato un buco nella mia prima stesura. Con l'ancoraggio acceso, un fermo PRIMA dell'ancoraggio (per esempio `--ora` errata) con un `--riserva` non canonico diceva «RIFIUTATA prima dell'autorizzazione o della lettura» anche con P1 autorizzata nel registro canonico. Il file indicato poteva essere assente o una copia vecchia in cui P1 era ancora «prenotata». Così nascondeva un'autorizzazione precedente: proprio il difetto di #161. Sonda fuori dal repository (script `sonda_161_canonico.py`) sui tre casi, con P1 autorizzata nel registro canonico e `--ora` errata:
+    - su `de46999`: registro assente e copia vecchia «RIFIUTATA prima dell'autorizzazione o della lettura»; registro canonico «Ripresa interrotta…», già giusto;
+    - su `42843c3`: registro assente e copia vecchia «Stato dell'autorizzazione non verificabile…»; registro canonico «Ripresa interrotta…»;
+    - sempre codice 2, P1 resta autorizzata, nessuna lettura;
+    - la prima corsa, quella che ha trovato il buco, era dall'albero di lavoro a `de46999`, prima di ogni modifica. Le ricevute sono le corse rifatte da copie di `de46999` e `42843c3` estratte con `git archive`, su 3.13.18 e 3.9.25 (log `160_canonico_sonda_de46999_*.txt` e `160_canonico_sonda_42843c3_*.txt`).
+  - Correzione: `stato_al_fermo` risponde «non verificabile» senza leggere il file se il percorso, risolto, non è il registro canonico. È lo stesso confronto di `_ancora`, che resta il controllo che ferma.
+  - Prova nuova `TestFermi160e161.test_161_riserva_non_canonica_non_prova_il_rifiuto`: tre lanci dal `main` (assente, copia vecchia, canonico), nessuna scrittura né lettura della finestra, e il classificatore su cinque percorsi (anche una copia autorizzata e il percorso relativo del canonico).
+  - Corse rosse con il file di prova definitivo, su 3.13.18 e 3.9.25, da copie estratte con `git archive` [CALCOLATO dai log `160_canonico_rosso_*.txt`]:
+    - su `de46999`: «failures=3», la prova nuova (assente e copia vecchia «RIFIUTATA…»; il classificatore dice «rifiuto» e «ripresa interrotta» fuori dal canonico). Le due prove del lanciatore sono verdi;
+    - su `f72acf6`: «failures=5, errors=1». Manca `stato_al_fermo`; i testi sono quelli vecchi anche per il canonico e per le due prove del lanciatore.
+  - Verdi dopo: 25/25 sull'albero di lavoro poi committato come `42843c3`, su 3.13.18 e 3.9.25. Sono le 22 prove di prima, la nuova e le due del lanciatore (log `160_canonico_verde_preliminare_*.txt`).
+- **Prove scritte prima** (20 nuove e 2 riviste in `de46999`; 1 nuova e 2 riviste in `42843c3`):
+  - dal processo vero (`TestAvvioVerifica`, 8):
+    - `test_160_guasto_all_apertura_poi_ripresa_dal_processo`;
+    - `test_160_guasto_durante_la_lettura_anche_persistente_poi_ripresa_dal_processo`: guasto all'ASK dell'undicesima seduta, come C-03; con il guasto ancora presente il secondo lancio si ferma allo stesso modo, senza seconda autorizzazione (DGS-36 §4);
+    - `test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_processo` (C-04, G1-S06a);
+    - `test_161_arresto_prima_di_acquisire_lo_stato_dal_processo`: ancora git mancante e `--rapporto` cartella, prima e dopo un'autorizzazione;
+    - `test_161_avvio_concorrente_dal_processo`: un altro processo tiene l'esclusiva;
+    - `test_161_registro_della_riserva_illeggibile_dal_processo`;
+    - `test_164a_antenato_del_rapporto_che_e_un_file_F_dal_processo` (C-07);
+    - `test_164b_lettura_che_e_una_cartella_dal_processo` (G1-S08): la cartella compare mentre un altro processo tiene ancora l'esclusiva sul file di prima;
+  - `TestFermi160e161`, 9 prove dal `main`: guasto all'apertura, a metà lettura e dopo l'autorizzazione prima della lettura; ripresa fermata per N cresciuto e per anomalia del manifesto; esito registrato e poi rigenerazione senza letture; rifiuto preliminare; registro della riserva sostituito durante la lettura; oracolo della classificazione scritto a mano (27 righe); stato riletto prima di rilasciare l'esclusiva (al rilascio il registro diventa illeggibile: il fermo dice ancora «RIFIUTATA», non «non verificabile»);
+  - `TestConsegnaDelRapporto164`, 3 prove: cartella in sola lettura (con `os.access` simulato: da root ogni cartella è scrivibile); consegna che cade dopo l'esito in creazione della cartella, del file temporaneo, scrittura temporanea e sostituzione finale, con due livelli di cartelle create; `.lettura` cartella, coda e apertura che non riesce (con la prenotazione già autorizzata: ripresa interrotta, nessuna lettura);
+  - riviste: `TestRegressioniR1906.test_155_fermo_dopo_l_autorizzazione_detto_dal_main` (testo di DGS-28 al posto di «FERMATA DOPO L'AUTORIZZAZIONE…») e `TestConsegnaTardivaDelRapporto.test_errore_tardivo_codice_2_senza_orfani_poi_ripresa` (dopo la caduta non resta nemmeno la cartella creata: rafforzata);
+  - **corse rosse** con i file di prova definitivi, su 3.13.18 e 3.9.25, sul codice di prima (`2003277`) e sul candidato congelato (`f72acf6`), da copie estratte con `git archive`. Esito: 22 prove, tutte rosse; contando i sotto-casi, 14 fallimenti e 37 errori, cioè 51 esiti rossi uguali nelle 4 corse [CALCOLATO dai log]:
+    - errori, 37: eccezioni fuori dal `main` (5 `PermissionError`, 3 `OSError`, 1 `IsADirectoryError`, 1 `NotADirectoryError`) e 27 `AttributeError` (manca `stato_al_fermo`: le righe dell'oracolo);
+    - fallimenti, 14: dal processo vero codice 1 con traceback (guasto all'apertura, `.lettura` cartella, antenato file: 3) o codice 1 invece di 2 (guasto persistente: 1); testi vecchi (5: «FERMATA DOPO L'AUTORIZZAZIONE…» invece di DGS-28; «RIFIUTATA…» invece di ripresa interrotta o non verificabile, nell'arresto prima dello stato, nell'avvio concorrente, con il registro illeggibile e nella ripresa fermata); cartella non scrivibile accettata, verifica completata (1); cartella creata rimasta dopo la caduta della consegna (4, con la prova di #152);
+    - log `160_rosso_2003277_*.txt` e `160_rosso_f72acf6_*.txt`;
+  - rilettura dopo il rilascio: la prova nuova, sulla stesura di prima della correzione dell'ordine, è rossa («Stato dell'autorizzazione non verificabile…» invece di «RIFIUTATA…»); la prova di `.lettura` con l'apertura che non riesce è verde anche lì, come atteso (log `160_rosso_rilascio_py313.txt`);
+  - **verdi dopo:** 22/22 sull'albero di lavoro poi committato, su 3.13.18 (log `160_verde_preliminare_py313.txt`); 22/22 da una copia di `de46999` estratta con `git archive`, su 3.13.18 e 3.9.25 (log `160_verde_py313.txt` e `160_verde_py39.txt`).
+- **Mutanti** (`mutazioni_percorso.py`):
+  - EV91 ed EV92 riallineati: «autorizzata» ora parte nel dizionario della traccia, e la classe del #155 è ora una delle chiavi di `stato_al_fermo`;
+  - nuovi LG39–LG67 (29): rami di `stato_al_fermo` e della traccia (LG39–LG54), controllo F di #164a e consegna senza residui (LG55–LG62), controllo di `.lettura` (LG63, LG64), rilettura prima del rilascio e fermo all'ingresso dell'esclusiva (LG65–LG67);
+  - nuovi in `42843c3` LG68–LG72 (5): controllo del registro canonico tolto, acceso anche senza ancoraggio, senza risolvere il percorso, rovesciato, con «rifiuto» al posto di «non verificabile»;
+  - controllo di unicità su tutti i file dei mutanti: ogni bersaglio compare una volta («problemi: 0»); i 39 bersagli di questo lotto (con EV79, EV80, EV90–EV92) compilano;
+  - corse da una copia fissa di `42843c3` estratta con `git archive`, sui due interpreti, 2 processi per interprete, in tre fasi sotto il limite di 2 ore dell'ambiente. Ogni fase rifà prima la copia non mutata:
+    - fase a, EV79, EV80, EV90–EV92 e LG39–LG46 (13): copia non mutata verde, 13/13 uccisi su 3.13.18 e 3.9.25 (log `160_mutanti_percorso_a_py*.txt`);
+    - fase b, LG47–LG59 (13): copia non mutata verde, 13/13 uccisi su 3.13.18 e 3.9.25 (log `160_mutanti_percorso_b_py*.txt`);
+    - fase c, LG60–LG72 (13): copia non mutata verde, 13/13 uccisi su 3.13.18 e 3.9.25 (log `160_mutanti_percorso_c_py*.txt`);
+    - in tutto 39/39 uccisi su entrambi gli interpreti, nessun equivalente.
+- **Suite complete:** da copie di `42843c3` estratte con `git archive`, 36 suite e 989 prove per versione, 0 rosse, su 3.13.18 e 3.9.25; `test_esegui_verifica` 150 prove (log `160_suite_py313.txt` e `160_suite_py39.txt`). Su `de46999` la suite completa non era stata fatta prima della spinta (errore di Claude, sotto).
+- **CI** [CALCOLATO dai log dei lavori]:
+  - `de46999`: rossa su 3.13 e 3.9, 2 fallimenti (sopra; lavori 150734654983 e 150734655374);
+  - `0653789` (con `42843c3` e i registri di #162): **annullata al tempo massimo di 30 minuti su entrambi gli interpreti**, nessun fallimento in ciò che è girato (lavori 150808551249 e 150808551642). Su 3.9.25: 26 suite su 36 verdi, 688 prove, compresa `test_esegui_verifica` con 150 prove in 1690,0 s (le due prove del lanciatore corrette e la prova nuova passano anche su GitHub). Su 3.13.18: 19 suite verdi, 392 prove, poi l'annullamento dentro `test_esegui_verifica`, dopo 1695 s;
+  - `9ed0d02` (registri di #163; nessun file di codice cambiato da `42843c3`, solo `.md` e ricevute): su 3.9.25 **verde**, 36 suite e 989 prove, `test_esegui_verifica` con 150 prove in 1368,2 s (lavoro 150833995494). Su 3.13.18 annullata al tempo massimo di 30 minuti dopo 19 suite verdi e 392 prove, dentro `test_esegui_verifica` dopo circa 1720 s (lavoro 150833995714);
+  - su GitHub il codice di `42843c3` è quindi provato per intero su 3.9.25; su 3.13.18 solo in locale (suite complete sopra). Proposta al titolare, non applicata: tempo massimo della suite da 30 a 60 minuti (`.github/workflows/test.yml`, riga 19).
+- **Da segnalare al DGS** (scelte di Claude dove le regole non dicono nulla):
+  1. Testo nuovo «autorizzata, non letta», composto da frasi di DGS-28 e DGS-36, per l'autorizzazione di questa esecuzione senza lettura della finestra.
+  2. Testo nuovo «esito registrato» per un fermo dopo l'esito durevole che non è la consegna del rapporto.
+  3. «Non verificabile» anche per un avvio concorrente, per un'ancora git fallita con la prenotazione ancora da autorizzare e per un `--riserva` non canonico: lo stato «prenotato» non è provato senza l'esclusiva e senza i registri canonici. Conseguenza: un errore di battitura nel percorso di un registro dà «Verifica sospesa. Riconciliare i registri prima di riprendere», con la causa. È prudente, ma può allarmare. Il DGS può preferire un testo dedicato.
+  4. Apostrofo ASCII nei testi, come negli altri messaggi del lanciatore.
+  5. Un'eccezione inattesa di altro tipo (per esempio `KeyError`) dopo l'autorizzazione esce ancora con codice 1. DGS-28 Q2 parla di eccezione inattesa: estendere?
+  6. Limite noto di #164b, non corretto: se `.lettura` viene cancellato e ricreato come file regolare mentre un processo tiene il blocco, un secondo processo prende un blocco nuovo (l'esclusiva si aggira). Anche un collegamento simbolico al posto del file ora ferma.
+  7. `os.access` non vede i permessi da root; la prova lo simula. Su GitHub (utente senza privilegi) il controllo è vero.
+  8. Comportamento di #152 cambiato: se la consegna cade, si tolgono anche le cartelle create dalla consegna.
+- **Errori di Claude:**
+  - nella prima stesura due prove dal processo creavano cartelle con un nome importabile dentro la cartella di lancio, e il lanciatore rifiutava (#95) prima di arrivare al caso. Viste dalla prima corsa rossa; spostate fuori;
+  - la prima stesura di `_esclusiva` diceva «non è un file regolare» anche per un'apertura fallita per altri motivi (per esempio un disco in sola lettura). Corretta prima delle corse: il controllo ferma solo ciò che non è un file regolare; un errore d'apertura passa dal fermo di #160 con la sua causa;
+  - nella prima stesura della prova di #164b dal processo attendevo il percorso assoluto di `.lettura`, ma il messaggio usa il percorso come è dato sulla riga di comando. Il codice era giusto; ho corretto l'attesa (vista dalla verde preliminare);
+  - la prima stesura rileggeva lo stato al fermo dopo aver rilasciato l'esclusiva: in quell'intervallo un altro processo può cambiare la prenotazione, e il testo poteva dire una cosa non vera. Trovato rileggendo il codice prima del commit; la prova nuova è rossa su quella stesura («non verificabile» invece di «RIFIUTATA», `160_rosso_rilascio_py313.txt`) e verde dopo;
+  - le prime corse rosse sono state fatte con file di prova intermedi; rifatte con quello definitivo. Le prime non sono nelle ricevute;
+  - **ho spinto `de46999` dopo le sole 22 prove mirate, senza la suite completa.** La CI ha trovato 2 prove esistenti con l'attesa di prima, rosse su 3.13 e 3.9. Da ora la suite completa sui due interpreti si fa prima di spingere il codice: fatto per `42843c3`;
+  - il buco del registro non canonico era nella mia prima stesura di `stato_al_fermo`. Il commento diceva «rifiuto solo con i registri canonici», ma prima dell'ancoraggio nulla controllava che il file letto fosse quello canonico;
+  - due catene in background (#163 e questa) sono state fermate dal limite di tempo dell'ambiente. Le suite di #163 erano finite (36/36 su entrambi gli interpreti), i mutanti no. Ho rifatto i mutanti in fasi più corte;
+  - nella sonda ho sbagliato due volte il lancio (modulo `brain` non trovato; cache del modulo di prova non preparate). Nessun effetto sul codice. Il log della prima corsa riuscita non diceva su quale codice girava: l'ho rifatta da copie estratte, con l'albero in testa al log; nelle ricevute ci sono solo queste corse.
+- Log in `laboratorio/ricevute/2026-12-12-lotto-giro1/log/` (prefisso `160_`).

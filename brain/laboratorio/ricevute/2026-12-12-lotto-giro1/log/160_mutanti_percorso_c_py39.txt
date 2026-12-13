@@ -1,0 +1,18 @@
+albero 42843c3d35ae952b9e4e0af1308e6d32aa371c2d a8027911895ec838608cc3f8f76020f9f6fffd18, Python 3.9.25, prefissi LG60,LG61,LG62,LG63,LG64,LG65,LG66,LG67,LG68,LG69,LG70,LG71,LG72, 2 processi
+M00 copia non mutata: suite verde
+UCCISO LG60 cartelle lasciate se il file temporaneo non si crea (#164a)
+UCCISO LG61 cartelle lasciate se scrittura o sostituzione cadono (#164a)
+UCCISO LG62 creazione della cartella fuori dalla consegna (#164a)
+UCCISO LG63 lettura che non è un file aperta lo stesso (#164b)
+UCCISO LG64 lettura fermata solo se cartella (#164b)
+UCCISO LG65 stato al fermo riletto di nuovo dopo il rilascio (#161)
+UCCISO LG66 fermo all ingresso dell esclusiva senza stato (#161)
+UCCISO LG67 guasto all apertura dell esclusiva senza stato al fermo (#160)
+UCCISO LG68 riserva non canonica letta come quella vera (#161)
+UCCISO LG69 riserva non canonica anche senza ancoraggio (#161)
+UCCISO LG70 riserva canonica confrontata senza risolvere il percorso (#161)
+UCCISO LG71 riserva canonica scambiata con quella non canonica (#161)
+UCCISO LG72 riserva non canonica detta rifiuto (#161)
+
+13/13 mutanti uccisi (3.9.25); equivalenti dichiarati vivi: 0
+rc=0

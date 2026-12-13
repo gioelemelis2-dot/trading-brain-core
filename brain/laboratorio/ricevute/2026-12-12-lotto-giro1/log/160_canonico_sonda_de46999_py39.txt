@@ -1,0 +1,21 @@
+albero de469995da0cb48fd63c40b886b93db1283f0e86 50bac123119f52e19a47631f4dde2f9004997b57, Python 3.9.25 (copia con git archive)
+ec535855439e0b64c806084a1448c611d6bc1efa0f705ddd1c98e21e1ed112f2  brain/laboratorio/esecuzione/esegui_verifica.py
+f624bebb950ba17c9136483089bbc73f5b8e3f1aa6fc0ec90757eed27f459924  sonda_161_canonico.py
+test_1_riserva_canonica (__main__.Sonda) ... 
+[canonica] rc=2 stato canonico di P1=autorizzato chiamate=[]
+  Ripresa interrotta. La prenotazione era già autorizzata. Questa esecuzione si è fermata prima della lettura. Una lettura precedente resta possibile. Conservare la ricevuta e verificare lo stato prima di riprendere. Causa: --ora 'ora-errata' non è nel formato AAAA-MM-GGThh:mm:ssZ
+ok
+test_2_riserva_inesistente (__main__.Sonda) ... 
+[inesistente] rc=2 stato canonico di P1=autorizzato chiamate=[]
+  RIFIUTATA prima dell'autorizzazione o della lettura: --ora 'ora-errata' non è nel formato AAAA-MM-GGThh:mm:ssZ
+ok
+test_3_copia_non_canonica_prenotata (__main__.Sonda) ... 
+[copia prenotata] rc=2 stato canonico di P1=autorizzato chiamate=[]
+  RIFIUTATA prima dell'autorizzazione o della lettura: --ora 'ora-errata' non è nel formato AAAA-MM-GGThh:mm:ssZ
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 33.994s
+
+OK
+rc=0

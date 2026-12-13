@@ -1,0 +1,18 @@
+albero 42843c3d35ae952b9e4e0af1308e6d32aa371c2d a8027911895ec838608cc3f8f76020f9f6fffd18, Python 3.9.25, prefissi LG47,LG48,LG49,LG50,LG51,LG52,LG53,LG54,LG55,LG56,LG57,LG58,LG59, 2 processi
+M00 copia non mutata: suite verde
+UCCISO LG47 registro che smentisce l esecuzione ignorato (#161)
+UCCISO LG48 registri non canonici ignorati (#161)
+UCCISO LG49 prenotata senza esclusiva detta rifiuto (#161)
+UCCISO LG50 esito registrato non detto (#161)
+UCCISO LG51 esito di un altro detto di questa esecuzione (#161)
+UCCISO LG52 lettura cominciata ignorata: niente DGS-28 (#160)
+UCCISO LG53 autorizzata da questa esecuzione detta ripresa (#160)
+UCCISO LG54 ripresa detta autorizzata da questa esecuzione (#161)
+UCCISO LG55 antenato esistente non cercato (#164a)
+UCCISO LG56 antenato che è un file non fermato in F (#164a)
+UCCISO LG57 antenato non scrivibile non fermato in F (#164a)
+UCCISO LG58 causa in F senza l antenato (#164a)
+UCCISO LG59 cartelle create lasciate se la consegna cade (#164a)
+
+13/13 mutanti uccisi (3.9.25); equivalenti dichiarati vivi: 0
+rc=0

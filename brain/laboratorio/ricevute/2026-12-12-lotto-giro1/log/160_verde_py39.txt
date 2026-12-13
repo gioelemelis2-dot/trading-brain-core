@@ -1,0 +1,33 @@
+codice e test: de469995da0cb48fd63c40b886b93db1283f0e86 50bac123119f52e19a47631f4dde2f9004997b57 (commit e albero; copia con git archive)
+interprete: Python 3.9.25
+ec535855439e0b64c806084a1448c611d6bc1efa0f705ddd1c98e21e1ed112f2  brain/laboratorio/esecuzione/esegui_verifica.py
+d294a7453453e9997546e40c7bd524db7e2fea6d6ca077798de1ac2cac42280c  brain/laboratorio/tests/test_esegui_verifica.py
+prove: brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_160_guasto_all_apertura_poi_ripresa_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_160_guasto_durante_la_lettura_anche_persistente_poi_ripresa_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_arresto_prima_di_acquisire_lo_stato_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_avvio_concorrente_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_161_registro_della_riserva_illeggibile_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_164a_antenato_del_rapporto_che_e_un_file_F_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica.test_164b_lettura_che_e_una_cartella_dal_processo brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161 brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164 brain.laboratorio.tests.test_esegui_verifica.TestRegressioniR1906.test_155_fermo_dopo_l_autorizzazione_detto_dal_main brain.laboratorio.tests.test_esegui_verifica.TestConsegnaTardivaDelRapporto.test_errore_tardivo_codice_2_senza_orfani_poi_ripresa 
+test_160_guasto_all_apertura_poi_ripresa_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_160_guasto_durante_la_lettura_anche_persistente_poi_ripresa_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_161_arresto_prima_di_acquisire_lo_stato_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_161_avvio_concorrente_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_161_registro_della_riserva_illeggibile_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_164a_antenato_del_rapporto_che_e_un_file_F_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_164b_lettura_che_e_una_cartella_dal_processo (brain.laboratorio.tests.test_esegui_verifica.TestAvvioVerifica) ... ok
+test_160_guasto_all_apertura_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161) ... ok
+test_160_guasto_dopo_l_autorizzazione_prima_della_lettura_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161) ... ok
+test_160_guasto_durante_la_lettura_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161) ... ok
+test_161_classificazione_contata_a_mano (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161) ... ok
+test_161_esito_registrato_poi_rigenerazione_senza_letture_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161) ... ok
+test_161_registro_della_riserva_sostituito_durante_la_lettura (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161) ... ok
+test_161_rifiuto_preliminare_resta_rifiuto_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161) ... ok
+test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161) ... ok
+test_161_stato_riletto_prima_di_rilasciare_l_esclusiva (brain.laboratorio.tests.test_esegui_verifica.TestFermi160e161) ... ok
+test_164a_cartella_in_sola_lettura_F (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164) ... ok
+test_164a_consegna_che_cade_dopo_l_esito_poi_R (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164) ... ok
+test_164b_lettura_che_e_una_cartella (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaDelRapporto164) ... ok
+test_155_fermo_dopo_l_autorizzazione_detto_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestRegressioniR1906) ... ok
+test_errore_tardivo_codice_2_senza_orfani_poi_ripresa (brain.laboratorio.tests.test_esegui_verifica.TestConsegnaTardivaDelRapporto) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 444.402s
+
+OK
+rc=0

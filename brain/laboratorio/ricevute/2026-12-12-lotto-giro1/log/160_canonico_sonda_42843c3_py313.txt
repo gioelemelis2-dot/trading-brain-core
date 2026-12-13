@@ -1,0 +1,21 @@
+albero 42843c3d35ae952b9e4e0af1308e6d32aa371c2d a8027911895ec838608cc3f8f76020f9f6fffd18, Python 3.13.18 (copia con git archive)
+48cebe70bff6e36be5915cc2ac721b20e455b2319e1725f909c1b9ed146a6ec5  brain/laboratorio/esecuzione/esegui_verifica.py
+f624bebb950ba17c9136483089bbc73f5b8e3f1aa6fc0ec90757eed27f459924  sonda_161_canonico.py
+test_1_riserva_canonica (__main__.Sonda.test_1_riserva_canonica) ... 
+[canonica] rc=2 stato canonico di P1=autorizzato chiamate=[]
+  Ripresa interrotta. La prenotazione era già autorizzata. Questa esecuzione si è fermata prima della lettura. Una lettura precedente resta possibile. Conservare la ricevuta e verificare lo stato prima di riprendere. Causa: --ora 'ora-errata' non è nel formato AAAA-MM-GGThh:mm:ssZ
+ok
+test_2_riserva_inesistente (__main__.Sonda.test_2_riserva_inesistente) ... 
+[inesistente] rc=2 stato canonico di P1=autorizzato chiamate=[]
+  Stato dell'autorizzazione non verificabile. Verifica sospesa. Riconciliare i registri prima di riprendere. Causa: --ora 'ora-errata' non è nel formato AAAA-MM-GGThh:mm:ssZ
+ok
+test_3_copia_non_canonica_prenotata (__main__.Sonda.test_3_copia_non_canonica_prenotata) ... 
+[copia prenotata] rc=2 stato canonico di P1=autorizzato chiamate=[]
+  Stato dell'autorizzazione non verificabile. Verifica sospesa. Riconciliare i registri prima di riprendere. Causa: --ora 'ora-errata' non è nel formato AAAA-MM-GGThh:mm:ssZ
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 23.093s
+
+OK
+rc=0
