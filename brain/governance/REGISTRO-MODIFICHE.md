@@ -2457,3 +2457,31 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - repository pubblico: i runner standard sono gratuiti; limite di GitHub 6 ore per lavoro (documentazione ufficiale, repository `github/docs`: `billing/concepts/product-billing/github-actions.md`, `actions/reference/limits.md`). Il commento del workflow «minuti gratuiti limitati» vale per i repository privati: lasciato com'è, non toccato da D-72.
 - **Modifica:** `.github/workflows/test.yml`, riga 19: `timeout-minutes: 60`. YAML riletto con `yaml.safe_load`.
 - **CI di questo commit:** la prima a girare con il nuovo limite; esito nella voce successiva.
+
+## 2026-12-14 · v2.76 (D-72: contratto H-003 versione 2)
+
+- **CI di `a03339e`** (v2.75, la prima con il limite a 60 minuti) [CALCOLATO dai log dei lavori]: **verde su entrambi gli interpreti**, 36 suite e 989 prove per versione, nessuna rossa; 3.13.18 in 1450 s (lavoro 151511935272), 3.9.25 in 1536 s (lavoro 151511935740); `test_esegui_verifica` 150 prove in 1308,5 s e 1343,7 s. Il codice di `42843c3` è ora provato per intero su GitHub anche su 3.13.
+- **Contratto versione 2** (D-72; passo 5 di `piano/LOTTO-CORREZIONI-GIRO1.md`), commit `1ead557`:
+  - `esegui_verifica.DATI_INDISPENSABILI`: `"versione_regole": 2`; in `storia`, `"sedute": 20` diventa `"osservazioni_certe": 20` (§1) e si aggiunge `"finestra_dello_spread": ["08:30", "16:45"]` (§2). `versione_regole` copre anche il §3, che non ha un valore da dichiarare;
+  - `leggi_contratto` controlla anche che `osservazioni_certe` sia lo storico della variante (`sessioni_rif`) e che la finestra dichiarata sia quella del simulatore;
+  - `orb_londra.INIZIO_SPREAD = time(8, 30)`: le due righe che avevano l'ora scritta a mano (minuto dello spread e finestra dei minuti contraddittori) ora usano la costante; comportamento invariato (68/68 mutanti del simulatore e suite verdi, sotto);
+  - una scheda della versione 1 si rifiuta prima dell'autorizzazione e di ogni lettura: codice 2, «RIFIUTATA prima dell'autorizzazione o della lettura: contratto H-003 non valido: dati indispensabili diversi dalla regola applicata dal codice (D-63)», registri invariati, nessuna chiamata, nessun rapporto;
+  - `ipotesi/MODELLO-SCHEDA-H-003.md`: blocco della versione 2, i controlli e il rifiuto della versione 1.
+- **Prove** (`test_esegui_verifica.py`):
+  - costante della prova alla versione 2, scritta per esteso (non presa dal codice), e costante della versione 1;
+  - `test_regola_diversa_da_quella_del_codice`: 4 sotto-casi nuovi (`versione_regole` 1, `storia` della versione 1, finestra fino alle 16:30, 19 osservazioni);
+  - `test_regola_incoerente_con_il_simulatore`: 3 sotto-casi nuovi (inizio del simulatore alle 08:31 e alle 08:00, fine alle 16:30);
+  - nuove: `test_scheda_della_versione_1_rifiutata`, `test_finestra_dichiarata_uguale_a_quella_del_simulatore` (oracolo a mano: 08:30 e 16:45), `TestContrattoVersione2` con 2 prove dal `main` (versione 1 rifiutata come sopra; versione 2 completata, «promossa»);
+  - **corse rosse** sul codice di prima (`a03339e`) e sul candidato congelato (`f72acf6`), da copie estratte con `git archive` alle quali è stato aggiunto il solo file di prova di `1ead557` (dimostrato con `diff -r`: nessun'altra differenza), su 3.13.18 e 3.9.25: 9 esiti rossi uguali nelle 4 corse (6 fallimenti, 3 errori) [CALCOLATO dai log]. Il codice di prima accetta la scheda della versione 1 (dal `main` codice 0, «completata») e rifiuta quella della versione 2; manca `INIZIO_SPREAD`. Log `d72_rosso_*.txt`;
+  - limite delle corse rosse: in `test_regola_incoerente_con_il_simulatore` il controllo sul confine delle 08:45, fuori dai sotto-casi, fallisce prima, e i 3 sotto-casi nuovi sulla finestra non arrivano a girare. Che servano lo dimostrano EV98 ed EV99 (sotto): una sonda con la sola classe del contratto mostra che EV98 è ucciso dai 2 sotto-casi su `INIZIO_SPREAD` ed EV99 da quello su `FINE_SPREAD`, e da nessun'altra prova della classe (log `d72_sonda_ev98_ev99_py313.txt`);
+  - **verdi dopo:** le due classi sull'albero poi committato, su 3.13.18 e 3.9.25 (log `d72_verde_preliminare_*.txt`).
+- **Suite complete** da copie di `1ead557` estratte con `git archive`: 36 suite e **993 prove** per versione (989 + 4), 0 rosse, su 3.13.18 e 3.9.25; `test_esegui_verifica` 154 prove (log `d72_suite_*.txt`).
+- **Mutanti**, da una copia fissa di `1ead557`:
+  - simulatore (`mutazioni_orb.py`, campagna intera): O60 riallineato alla costante; nuovi O67 (inizio della finestra alle 08:31) e O68 (fine alle 16:44). **68/68 uccisi** su 3.13.18 e 3.9.25 (log `d72_mutanti_orb_*.txt`);
+  - percorso (`mutazioni_percorso.py`): EV86 e LG03 riallineati; EV85 ed EV88 rifatti perché vicini alle righe cambiate; nuovi EV97 (finestra non confrontata), EV98 (inizio non confrontato), EV99 (fine non confrontata), EV100 (versione delle regole tolta dal codice), LG73 (inizio dello spread alle 08:31 nel simulatore). Copia non mutata verde, **9/9 uccisi** su 3.13.18 e 3.9.25, 2 processi per interprete (log `d72_mutanti_percorso_*.txt`);
+  - controllo di unicità di tutti i bersagli: «problemi: 0». Totale dei mutanti dei runner: 770 + 7 = 777.
+- **Non fatto in questo passo:** il testo della scheda H-002 (righe 24–25, 61, 79–80, §3 delle regole versione 2). La proposta va al titolare prima di scriverla nella scheda.
+- **Errori di Claude:**
+  - i nuovi mutanti avevano all'inizio i numeri EV93–EV96, già usati da mutanti di #156 e #158. Visti con il controllo dei duplicati prima di ogni corsa; rinumerati EV97–EV100;
+  - un comando con `rm -rf` su un percorso fatto di variabili è stato fermato dal controllo di sicurezza dell'ambiente prima di girare (nemmeno il commit nello stesso comando). Le cartelle non esistevano: rifatto senza `rm`.
+- Log in `laboratorio/ricevute/2026-12-12-lotto-giro1/log/` (prefisso `d72_`); `SHA256SUMS` 96 righe, tutte OK.

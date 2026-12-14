@@ -1,0 +1,14 @@
+albero 1ead557500c502a9da0fefb86ef17c8ca73daf9b 5d48a74dea95e98fdb61ce8a2978d07cbc7a075f, Python 3.9.25, prefissi EV85,EV86,EV88,EV97,EV98,EV99,EV100,LG03,LG73, 2 processi
+M00 copia non mutata: suite verde
+UCCISO EV85 regola dei dati indispensabili non confrontata (#109, D-63)
+UCCISO EV86 storia della variante non confrontata (#109, DGS-26)
+UCCISO EV88 confine delle 08:45 non confrontato (#109, DGS-26)
+UCCISO LG03 limite delle 16:45 in UTC invece che a Londra (#159)
+UCCISO EV97 finestra dello spread non confrontata (D-72)
+UCCISO EV98 inizio della finestra dello spread non confrontato (D-72)
+UCCISO EV99 fine della finestra dello spread non confrontata (D-72)
+UCCISO EV100 versione delle regole tolta dal codice (D-72)
+UCCISO LG73 inizio dello spread alle 08:31 nel simulatore (D-72)
+
+9/9 mutanti uccisi (3.9.25); equivalenti dichiarati vivi: 0
+rc=0

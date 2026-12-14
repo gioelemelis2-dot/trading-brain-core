@@ -1,0 +1,6 @@
+albero: albero di lavoro poi committato in 1ead557 (dopo questa corsa cambiati solo mutazioni_*.py e MODELLO-SCHEDA-H-003.md); Python 3.9.25
+........
+----------------------------------------------------------------------
+Ran 8 tests in 37.390s
+
+OK

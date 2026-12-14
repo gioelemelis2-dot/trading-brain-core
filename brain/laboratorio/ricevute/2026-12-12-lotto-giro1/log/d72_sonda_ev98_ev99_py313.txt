@@ -1,0 +1,41 @@
+== EV98: copia di 1ead557 (git archive) con la sostituzione di EV98 in esegui_verifica.py; Python 3.13.18
+....FF.
+======================================================================
+FAIL: test_regola_incoerente_con_il_simulatore (brain.laboratorio.tests.test_esegui_verifica.TestDatiIndispensabiliNelContratto.test_regola_incoerente_con_il_simulatore) (costante='INIZIO_SPREAD', ora=datetime.time(8, 31))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/sonda_EV98/brain/laboratorio/tests/test_esegui_verifica.py", line 827, in test_regola_incoerente_con_il_simulatore
+    with self.assertRaisesRegex(EV.SchedaNonConforme, "incoerenti con il simulatore"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SchedaNonConforme not raised
+
+======================================================================
+FAIL: test_regola_incoerente_con_il_simulatore (brain.laboratorio.tests.test_esegui_verifica.TestDatiIndispensabiliNelContratto.test_regola_incoerente_con_il_simulatore) (costante='INIZIO_SPREAD', ora=datetime.time(8, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/sonda_EV98/brain/laboratorio/tests/test_esegui_verifica.py", line 827, in test_regola_incoerente_con_il_simulatore
+    with self.assertRaisesRegex(EV.SchedaNonConforme, "incoerenti con il simulatore"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SchedaNonConforme not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 11.308s
+
+FAILED (failures=2)
+rc=1
+== EV99: copia di 1ead557 (git archive) con la sostituzione di EV99 in esegui_verifica.py; Python 3.13.18
+....F.
+======================================================================
+FAIL: test_regola_incoerente_con_il_simulatore (brain.laboratorio.tests.test_esegui_verifica.TestDatiIndispensabiliNelContratto.test_regola_incoerente_con_il_simulatore) (costante='FINE_SPREAD', ora=datetime.time(16, 30))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/sonda_EV99/brain/laboratorio/tests/test_esegui_verifica.py", line 827, in test_regola_incoerente_con_il_simulatore
+    with self.assertRaisesRegex(EV.SchedaNonConforme, "incoerenti con il simulatore"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SchedaNonConforme not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 11.089s
+
+FAILED (failures=1)
+rc=1

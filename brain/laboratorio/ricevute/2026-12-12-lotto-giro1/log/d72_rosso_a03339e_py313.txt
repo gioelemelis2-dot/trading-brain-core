@@ -1,0 +1,138 @@
+albero: archivio di a03339e (git archive) con il solo file di prova di 1ead557 (test_esegui_verifica.py, sha256 fc4bbe88c6ff8f33fcb2b00bd68e1f61bc45ac8d86bdb40e635279ae00f919db); Python 3.13.18
+comando: -B -s -W error -m unittest ...TestDatiIndispensabiliNelContratto ...TestContrattoVersione2
+.EE.FFFFFFE
+======================================================================
+ERROR: test_finestra_dichiarata_uguale_a_quella_del_simulatore (brain.laboratorio.tests.test_esegui_verifica.TestDatiIndispensabiliNelContratto.test_finestra_dichiarata_uguale_a_quella_del_simulatore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/v2rosso_a/brain/laboratorio/tests/test_esegui_verifica.py", line 840, in test_finestra_dichiarata_uguale_a_quella_del_simulatore
+    self.assertEqual((EV.O.INIZIO_SPREAD, EV.O.FINE_SPREAD), (time(8, 30), time(16, 45)))
+                      ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'brain.laboratorio.simulatori.orb_londra' has no attribute 'INIZIO_SPREAD'
+
+======================================================================
+ERROR: test_regola_dichiarata_accettata (brain.laboratorio.tests.test_esegui_verifica.TestDatiIndispensabiliNelContratto.test_regola_dichiarata_accettata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/v2rosso_a/brain/laboratorio/tests/test_esegui_verifica.py", line 785, in test_regola_dichiarata_accettata
+    self.assertEqual(EV.leggi_contratto(self.scrivi(contratto("H-X")))["dati_indispensabili"], DATI_INDISPENSABILI)
+                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/344282799600/scratchpad/v2rosso_a/brain/laboratorio/esecuzione/esegui_verifica.py", line 206, in leggi_contratto
+    raise SchedaNonConforme(f"contratto H-003 non valido: {', '.join(problemi)}")
+brain.laboratorio.esecuzione.esegui_verifica.SchedaNonConforme: contratto H-003 non valido: dati indispensabili diversi dalla regola applicata dal codice (D-63)
+
+======================================================================
+ERROR: test_scheda_della_versione_2_completa_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestContrattoVersione2.test_scheda_della_versione_2_completa_dal_main)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/v2rosso_a/brain/laboratorio/tests/test_esegui_verifica.py", line 3575, in test_scheda_della_versione_2_completa_dal_main
+    self.assertEqual((rc, err, json.loads(out)["esito"]), (0, "", "promossa"))
+                               ~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_regola_incoerente_con_il_simulatore (brain.laboratorio.tests.test_esegui_verifica.TestDatiIndispensabiliNelContratto.test_regola_incoerente_con_il_simulatore) (caso='storia')
+----------------------------------------------------------------------
+brain.laboratorio.esecuzione.esegui_verifica.SchedaNonConforme: contratto H-003 non valido: dati indispensabili diversi dalla regola applicata dal codice (D-63)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/v2rosso_a/brain/laboratorio/tests/test_esegui_verifica.py", line 819, in test_regola_incoerente_con_il_simulatore
+    with self.assertRaisesRegex(EV.SchedaNonConforme, "incoerenti con il simulatore"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "incoerenti con il simulatore" does not match "contratto H-003 non valido: dati indispensabili diversi dalla regola applicata dal codice (D-63)"
+
+======================================================================
+FAIL: test_regola_incoerente_con_il_simulatore (brain.laboratorio.tests.test_esegui_verifica.TestDatiIndispensabiliNelContratto.test_regola_incoerente_con_il_simulatore) (caso='uscita')
+----------------------------------------------------------------------
+brain.laboratorio.esecuzione.esegui_verifica.SchedaNonConforme: contratto H-003 non valido: dati indispensabili diversi dalla regola applicata dal codice (D-63)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/v2rosso_a/brain/laboratorio/tests/test_esegui_verifica.py", line 819, in test_regola_incoerente_con_il_simulatore
+    with self.assertRaisesRegex(EV.SchedaNonConforme, "incoerenti con il simulatore"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "incoerenti con il simulatore" does not match "contratto H-003 non valido: dati indispensabili diversi dalla regola applicata dal codice (D-63)"
+
+======================================================================
+FAIL: test_regola_incoerente_con_il_simulatore (brain.laboratorio.tests.test_esegui_verifica.TestDatiIndispensabiliNelContratto.test_regola_incoerente_con_il_simulatore) (caso='ultimo segnale')
+----------------------------------------------------------------------
+brain.laboratorio.esecuzione.esegui_verifica.SchedaNonConforme: contratto H-003 non valido: dati indispensabili diversi dalla regola applicata dal codice (D-63)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/v2rosso_a/brain/laboratorio/tests/test_esegui_verifica.py", line 819, in test_regola_incoerente_con_il_simulatore
+    with self.assertRaisesRegex(EV.SchedaNonConforme, "incoerenti con il simulatore"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "incoerenti con il simulatore" does not match "contratto H-003 non valido: dati indispensabili diversi dalla regola applicata dal codice (D-63)"
+
+======================================================================
+FAIL: test_regola_incoerente_con_il_simulatore (brain.laboratorio.tests.test_esegui_verifica.TestDatiIndispensabiliNelContratto.test_regola_incoerente_con_il_simulatore)
+----------------------------------------------------------------------
+brain.laboratorio.esecuzione.esegui_verifica.SchedaNonConforme: contratto H-003 non valido: dati indispensabili diversi dalla regola applicata dal codice (D-63)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/v2rosso_a/brain/laboratorio/tests/test_esegui_verifica.py", line 822, in test_regola_incoerente_con_il_simulatore
+    with self.assertRaisesRegex(EV.SchedaNonConforme, "incoerenti con il simulatore"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "incoerenti con il simulatore" does not match "contratto H-003 non valido: dati indispensabili diversi dalla regola applicata dal codice (D-63)"
+
+======================================================================
+FAIL: test_scheda_della_versione_1_rifiutata (brain.laboratorio.tests.test_esegui_verifica.TestDatiIndispensabiliNelContratto.test_scheda_della_versione_1_rifiutata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/v2rosso_a/brain/laboratorio/tests/test_esegui_verifica.py", line 833, in test_scheda_della_versione_1_rifiutata
+    with self.assertRaisesRegex(EV.SchedaNonConforme, r"^contratto H-003 non valido: dati indispensabili diversi "
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                      r"dalla regola applicata dal codice \(D-63\)$"):
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SchedaNonConforme not raised
+
+======================================================================
+FAIL: test_scheda_della_versione_1_rifiutata_dal_main (brain.laboratorio.tests.test_esegui_verifica.TestContrattoVersione2.test_scheda_della_versione_1_rifiutata_dal_main)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/v2rosso_a/brain/laboratorio/tests/test_esegui_verifica.py", line 3567, in test_scheda_della_versione_1_rifiutata_dal_main
+    self.assertEqual((rc, out, err), (2, "", RIFIUTO + "contratto H-003 non valido: dati indispensabili diversi "
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                       "dalla regola applicata dal codice (D-63)\n"))
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, '{"esito_tecnico": "completata", "esit[235 chars], '') != (2, '', "RIFIUTATA prima dell'autorizzazio[115 chars])\n")
+
+First differing element 0:
+0
+2
+
++ (2,
+- (0,
+-  '{"esito_tecnico": "completata", "esito": "promossa", "chiamate_caricatore": '
+-  '{"sviluppo": 1, "verifica": 1}, "prenotazione": "P1", "impronta_impegno": '
+-  '"12a81f3311e0823489b17a8bee907d358de0e4dab224152941859ca4d2efe016", '
+-  '"rapporto": "/tmp/tmp5zbyp8zm/r.txt", "motivo": ""}\n',
+-  '')
+?    ^
+
++  '',
+?    ^
+
++  "RIFIUTATA prima dell'autorizzazione o della lettura: contratto H-003 non "
++  'valido: dati indispensabili diversi dalla regola applicata dal codice '
++  '(D-63)\n')
+
+----------------------------------------------------------------------
+Ran 8 tests in 26.084s
+
+FAILED (failures=6, errors=3)
