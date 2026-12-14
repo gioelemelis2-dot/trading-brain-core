@@ -149,7 +149,7 @@ M = {
     'EV83 minuto fermo su un solo lato ignorato (#109, D-63)': [(EV, '            elif soli:', '            elif False:')],
     'EV84 minuto fermo su entrambi i lati contato come lacuna (#109, D-63)': [(EV, '\n                    and mezzanotte + timedelta(seconds=s) in scambi[altro]]', ']')],
     'EV85 regola dei dati indispensabili non confrontata (#109, D-63)': [(EV, '    if c["dati_indispensabili"] != DATI_INDISPENSABILI:', '    if False:')],
-    'EV86 storia della variante non confrontata (#109, DGS-26)': [(EV, ' or par.sessioni_rif != di["storia"]["sedute"]', '')],
+    'EV86 storia della variante non confrontata (#109, DGS-26)': [(EV, ' or par.sessioni_rif != di["storia"]["osservazioni_certe"]', '')],   # riallineato il 14/12 (D-72)
     'EV87 uscita del simulatore non confrontata (#109, DGS-26)': [(EV, '                or not C.SESSIONE[0] <= par.fine_sessione < C.SESSIONE[1] \\\n', '')],
     'EV88 confine delle 08:45 non confrontato (#109, DGS-26)': [(EV, '                or CONFINE_STORIA.strftime("%H:%M") != di["storia"]["lacune_prima_delle"]:', '                or False:')],
     'EV89 record mancante non visto (#109, D-63)': [(EV, '            elif mancanti:', '            elif False:')],
@@ -189,7 +189,7 @@ M = {
     # --- lotto del giro 1 (D-71, 12/12/2026) · #159: spread solo in [08:30, 16:45) di Londra ---
     'LG01 minuto dello spread senza limite superiore (#159)': [(O, 'if dalle <= t < fino and t in ask', 'if dalle <= t and t in ask')],
     'LG02 minuto delle 16:45 ammesso (#159)': [(O, 'if dalle <= t < fino and t in ask', 'if dalle <= t <= fino and t in ask')],
-    'LG03 limite delle 16:45 in UTC invece che a Londra (#159)': [(O, 'dalle, fino = _utc(g, time(8, 30)), _utc(g, FINE_SPREAD)', 'dalle, fino = _utc(g, time(8, 30)), datetime(g.year, g.month, g.day, 16, 45, tzinfo=timezone.utc)')],
+    'LG03 limite delle 16:45 in UTC invece che a Londra (#159)': [(O, 'dalle, fino = _utc(g, INIZIO_SPREAD), _utc(g, FINE_SPREAD)', 'dalle, fino = _utc(g, INIZIO_SPREAD), datetime(g.year, g.month, g.day, 16, 45, tzinfo=timezone.utc)')],   # riallineato il 14/12 (D-72)
     'LG04 spread indisponibile non registrato (#159)': [(EV, '        if spread is None and len(out) == prima:', '        if False:')],
     'LG05 spread indisponibile che non tocca lo storico (#159)': [(EV, '"prima_delle_0845": False, "tocca_lo_storico": True})', '"prima_delle_0845": False, "tocca_lo_storico": False})')],
     'LG06 spread indisponibile aggiunto anche con altre lacune (#159)': [(EV, 'if spread is None and len(out) == prima:', 'if spread is None:')],
@@ -261,6 +261,12 @@ M = {
     'LG70 riserva canonica confrontata senza risolvere il percorso (#161)': [(EV, '        if ANCORA_GIT and Path(riserva).resolve() != (Path(RADICE) / REL_RISERVA).resolve():', '        if ANCORA_GIT and Path(riserva) != Path(RADICE) / REL_RISERVA:')],
     'LG71 riserva canonica scambiata con quella non canonica (#161)': [(EV, '        if ANCORA_GIT and Path(riserva).resolve() != (Path(RADICE) / REL_RISERVA).resolve():', '        if ANCORA_GIT and Path(riserva).resolve() == (Path(RADICE) / REL_RISERVA).resolve():')],
     'LG72 riserva non canonica detta rifiuto (#161)': [(EV, '            return "non verificabile"               # #161: --riserva non canonico, la prenotazione vera non è letta', '            return "rifiuto"')],
+    # D-72 (14/12/2026): contratto della versione 2, la finestra dello spread dichiarata è quella del simulatore
+    'EV97 finestra dello spread non confrontata (D-72)': [(EV, '                != di["storia"]["finestra_dello_spread"] \\', '                != [x.strftime("%H:%M") for x in (O.INIZIO_SPREAD, O.FINE_SPREAD)] \\')],
+    'EV98 inizio della finestra dello spread non confrontato (D-72)': [(EV, 'for x in (O.INIZIO_SPREAD, O.FINE_SPREAD)] \\', 'for x in (time(8, 30), O.FINE_SPREAD)] \\')],
+    'EV99 fine della finestra dello spread non confrontata (D-72)': [(EV, 'for x in (O.INIZIO_SPREAD, O.FINE_SPREAD)] \\', 'for x in (O.INIZIO_SPREAD, time(16, 45))] \\')],
+    'EV100 versione delle regole tolta dal codice (D-72)': [(EV, 'DATI_INDISPENSABILI = {"versione_regole": 2, "fuso"', 'DATI_INDISPENSABILI = {"fuso"')],
+    'LG73 inizio dello spread alle 08:31 nel simulatore (D-72)': [(O, 'INIZIO_SPREAD = time(8, 30)  ', 'INIZIO_SPREAD = time(8, 31)  ')],
 }
 
 def copia(dest):

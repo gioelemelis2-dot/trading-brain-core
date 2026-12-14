@@ -104,7 +104,7 @@ M = {
     "O59 minuti contraddittori cercati dalle 08:30 (#162)": [
         (F, "inizio_c, fine_c = _utc(g, time(8, 0)), fine + par.attesa_max", "inizio_c, fine_c = _utc(g, time(8, 30)), fine + par.attesa_max")],
     "O60 finestra dello spread dalle 08:00 per i minuti contraddittori (#162)": [
-        (F, "inizio_s, fine_s = _utc(g, time(8, 30)), _utc(g, FINE_SPREAD)", "inizio_s, fine_s = _utc(g, time(8, 0)), _utc(g, FINE_SPREAD)")],
+        (F, "inizio_s, fine_s = _utc(g, INIZIO_SPREAD), _utc(g, FINE_SPREAD)", "inizio_s, fine_s = _utc(g, time(8, 0)), _utc(g, FINE_SPREAD)")],   # riallineato il 14/12 (D-72)
     "O61 meno di 20 sessioni: minuti contraddittori ignorati (#162)": [
         (F, 'out.append(chiudi(Giorno(g, a, alto, basso, False, "meno di 20 sessioni precedenti"), funzioni))',
          'out.append(Giorno(g, a, alto, basso, False, "meno di 20 sessioni precedenti"))')],
@@ -119,6 +119,8 @@ M = {
          'out.append(Giorno(g, a, alto, basso, False, "range sotto il minimo dei costi"))')],
     "O65 giorno valido: minuti contraddittori ignorati (#162)": [(F, "        out.append(chiudi(giorno, funzioni))", "        out.append(giorno)")],
     "O66 benchmark sui soli esiti noti (#162)": [(F, "    if any(x[\"r\"] is None for x in out):", "    if False:")],
+    "O67 inizio della finestra dello spread alle 08:31 (D-72)": [(F, "INIZIO_SPREAD = time(8, 30)  ", "INIZIO_SPREAD = time(8, 31)  ")],
+    "O68 fine della finestra dello spread alle 16:44 (D-72)": [(F, "FINE_SPREAD = time(16, 45)  ", "FINE_SPREAD = time(16, 44)  ")],
 }
 
 

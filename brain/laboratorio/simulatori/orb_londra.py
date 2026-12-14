@@ -135,7 +135,8 @@ def componenti_contraddittorie(b: Quota, a: Quota) -> List[str]:
     return [n for n, x, y in zip(COMPONENTI, a, b) if x < y]
 
 
-FINE_SPREAD = time(16, 45)                                     # D-71 (2), #159: spread solo in [08:30, 16:45)
+INIZIO_SPREAD = time(8, 30)                                    # D-71 (2), #159: spread solo in [08:30, 16:45);
+FINE_SPREAD = time(16, 45)                                     # D-72: la scheda (v2) dichiara questa finestra
 
 
 def minuto_dello_spread(g: date, minuti_bid: List[datetime], bid: Dict[datetime, Quota],
@@ -143,7 +144,7 @@ def minuto_dello_spread(g: date, minuti_bid: List[datetime], bid: Dict[datetime,
     """§3 e D-71 (2): il minuto da cui viene lo spread dello storico, il primo eseguibile fra i minuti BID della seduta
     (in ordine) in [08:30, 16:45) ora di Londra, minuti etichettati all'inizio (primo 08:30, ultimo 16:44). None se
     non c'è: «spread indisponibile». Una sola fonte per il simulatore e per l'esecutore (#156, #159)."""
-    dalle, fino = _utc(g, time(8, 30)), _utc(g, FINE_SPREAD)
+    dalle, fino = _utc(g, INIZIO_SPREAD), _utc(g, FINE_SPREAD)
     return next((t for t in minuti_bid if dalle <= t < fino and t in ask and quote_eseguibili(bid[t], ask[t])), None)
 
 
@@ -215,7 +216,7 @@ def prepara(bid: Dict[datetime, Quota], ask: Dict[datetime, Quota], par: Paramet
         inizio_c, fine_c = _utc(g, time(8, 0)), fine + par.attesa_max     # #162: i minuti contraddittori
         funzioni = {t: [] for t in per_data[g] if inizio_c <= t < fine_c and t in ask_t
                     and not quote_eseguibili(bid[t], ask[t])}
-        inizio_s, fine_s = _utc(g, time(8, 30)), _utc(g, FINE_SPREAD)      # la finestra dello spread (#159)
+        inizio_s, fine_s = _utc(g, INIZIO_SPREAD), _utc(g, FINE_SPREAD)    # la finestra dello spread (#159)
         for t, f in funzioni.items():
             if t in or_t:
                 f.append("range")

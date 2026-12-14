@@ -58,11 +58,14 @@ from .esegui_h002 import AVVIO, RADICE, VARIANTI, controlla_ambiente, controlla_
 
 PARTENZA = "brain.laboratorio.esecuzione.esegui_verifica"
 ALFA_TOTALE = 0.05                                                     # D-38; #145: un registro con un altro α si rifiuta
-# D-62, D-63 (#109): la regola di valutabilità di una seduta che questo codice applica; la scheda la dichiara uguale
-DATI_INDISPENSABILI = {"fuso": "Europe/London", "sessione": ["08:00", "16:45"], "lati": ["BID", "ASK"],
-                       "barre": "un record per minuto, orario all'inizio del minuto", "regola": "R+",
-                       "tolleranza_minuti": 0, "storia": {"lacune_prima_delle": "08:45", "sedute": 20,
-                                                          "fino_al_minuto_dello_spread": True}}
+# D-62, D-63 (#109): la regola di valutabilità di una seduta che questo codice applica; la scheda la dichiara uguale.
+# D-72: versione 2 delle regole (`piano/REGOLE-V2-GIRO1.md` §1-§3): lo storico è esaurito da 20 osservazioni successive
+# certamente ammesse; lo spread si cerca solo in [08:30, 16:45). Una scheda della versione 1 si rifiuta
+DATI_INDISPENSABILI = {"versione_regole": 2, "fuso": "Europe/London", "sessione": ["08:00", "16:45"],
+                       "lati": ["BID", "ASK"], "barre": "un record per minuto, orario all'inizio del minuto",
+                       "regola": "R+", "tolleranza_minuti": 0,
+                       "storia": {"lacune_prima_delle": "08:45", "fino_al_minuto_dello_spread": True,
+                                  "finestra_dello_spread": ["08:30", "16:45"], "osservazioni_certe": 20}}
 BLOCCO = re.compile(r"```json contratto-h003\n(.*?)\n```", re.S)
 DESTINAZIONI = ("test", "verifica")
 ESITI_TECNICI = ("completata", "rapporto rigenerato", "rifiutata per quota", "file difforme")
@@ -174,7 +177,9 @@ def leggi_contratto(scheda: Path) -> dict:
         if [x.strftime("%H:%M") for x in C.SESSIONE] != di["sessione"] \
                 or not C.SESSIONE[0] <= par.fine_sessione < C.SESSIONE[1] \
                 or not C.SESSIONE[0] <= par.ultimo_segnale < C.SESSIONE[1] \
-                or par.sessioni_rif != di["storia"]["sedute"] \
+                or par.sessioni_rif != di["storia"]["osservazioni_certe"] \
+                or [x.strftime("%H:%M") for x in (O.INIZIO_SPREAD, O.FINE_SPREAD)] \
+                != di["storia"]["finestra_dello_spread"] \
                 or CONFINE_STORIA.strftime("%H:%M") != di["storia"]["lacune_prima_delle"]:
             problemi.append("dati indispensabili incoerenti con il simulatore o con il caricatore")
     if c["destinazione"] not in DESTINAZIONI:

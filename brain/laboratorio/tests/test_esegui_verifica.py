@@ -39,11 +39,19 @@ SVILUPPO = (date(2024, 1, 1), date(2024, 12, 31))
 
 
 # D-62, D-63 (#109): la regola di valutabilità di una seduta, dichiarata nella scheda sigillata. Scritta qui per esteso,
-# non presa dal codice: un codice che applicasse un'altra regola deve far fallire i test
-DATI_INDISPENSABILI = {"fuso": "Europe/London", "sessione": ["08:00", "16:45"], "lati": ["BID", "ASK"],
-                       "barre": "un record per minuto, orario all'inizio del minuto", "regola": "R+",
-                       "tolleranza_minuti": 0, "storia": {"lacune_prima_delle": "08:45", "sedute": 20,
-                                                                  "fino_al_minuto_dello_spread": True}}
+# non presa dal codice: un codice che applicasse un'altra regola deve far fallire i test.
+# D-72 (14/12/2026): versione 2 delle regole (`piano/REGOLE-V2-GIRO1.md`): storico esaurito da 20 osservazioni
+# successive certamente ammesse (§1), spread solo in [08:30, 16:45) (§2), minuto contraddittorio (§3)
+DATI_INDISPENSABILI = {"versione_regole": 2, "fuso": "Europe/London", "sessione": ["08:00", "16:45"],
+                       "lati": ["BID", "ASK"], "barre": "un record per minuto, orario all'inizio del minuto",
+                       "regola": "R+", "tolleranza_minuti": 0,
+                       "storia": {"lacune_prima_delle": "08:45", "fino_al_minuto_dello_spread": True,
+                                  "finestra_dello_spread": ["08:30", "16:45"], "osservazioni_certe": 20}}
+# La versione 1 (D-62, D-64; candidato `f72acf6`, giro 1): una scheda che la dichiara va rifiutata (D-72)
+DATI_INDISPENSABILI_V1 = {"fuso": "Europe/London", "sessione": ["08:00", "16:45"], "lati": ["BID", "ASK"],
+                          "barre": "un record per minuto, orario all'inizio del minuto", "regola": "R+",
+                          "tolleranza_minuti": 0, "storia": {"lacune_prima_delle": "08:45", "sedute": 20,
+                                                             "fino_al_minuto_dello_spread": True}}
 
 
 def contratto(ipotesi, **k):
@@ -787,8 +795,11 @@ class TestDatiIndispensabiliNelContratto(unittest.TestCase):
         for chiave, valore in (("regola", "S"), ("tolleranza_minuti", 1), ("sessione", ["08:00", "16:30"]),
                                ("lati", ["BID"]), ("fuso", "UTC"), ("storia", {"lacune_prima_delle": "08:45",
                                                                               "sedute": 19}),
-                               ("barre", "orario alla fine del minuto")):
-            with self.subTest(campo=chiave):
+                               ("barre", "orario alla fine del minuto"), ("versione_regole", 1),
+                               ("storia", DATI_INDISPENSABILI_V1["storia"]),           # D-72: storia della versione 1
+                               ("storia", dict(DATI_INDISPENSABILI["storia"], finestra_dello_spread=["08:30", "16:30"])),
+                               ("storia", dict(DATI_INDISPENSABILI["storia"], osservazioni_certe=19))):
+            with self.subTest(campo=chiave, valore=valore):
                 di = copy.deepcopy(DATI_INDISPENSABILI)
                 di[chiave] = valore
                 with self.assertRaisesRegex(EV.SchedaNonConforme, "dati indispensabili"):
@@ -810,6 +821,24 @@ class TestDatiIndispensabiliNelContratto(unittest.TestCase):
         with mock.patch.object(EV, "CONFINE_STORIA", time(8, 30)):
             with self.assertRaisesRegex(EV.SchedaNonConforme, "incoerenti con il simulatore"):
                 EV.leggi_contratto(self.scrivi(contratto("H-X")))
+        # D-72: la finestra dello spread dichiarata è quella che il simulatore usa (inizio e fine)
+        for nome, ora in (("INIZIO_SPREAD", time(8, 31)), ("INIZIO_SPREAD", time(8, 0)), ("FINE_SPREAD", time(16, 30))):
+            with self.subTest(costante=nome, ora=ora), mock.patch.object(EV.O, nome, ora, create=True):
+                with self.assertRaisesRegex(EV.SchedaNonConforme, "incoerenti con il simulatore"):
+                    EV.leggi_contratto(self.scrivi(contratto("H-X")))
+
+    def test_scheda_della_versione_1_rifiutata(self):
+        # D-72: il codice applica le regole della versione 2; una scheda che dichiara la versione 1 (quella del giro 1,
+        # accettata da `f72acf6`) si rifiuta. Prima del 14/12 il codice nuovo la accettava
+        with self.assertRaisesRegex(EV.SchedaNonConforme, r"^contratto H-003 non valido: dati indispensabili diversi "
+                                                          r"dalla regola applicata dal codice \(D-63\)$"):
+            EV.leggi_contratto(self.scrivi(contratto("H-X", dati_indispensabili=DATI_INDISPENSABILI_V1)))
+
+    def test_finestra_dichiarata_uguale_a_quella_del_simulatore(self):
+        # D-72: oracolo scritto a mano, non preso dal codice: il simulatore cerca lo spread in [08:30, 16:45)
+        from datetime import time
+        self.assertEqual((EV.O.INIZIO_SPREAD, EV.O.FINE_SPREAD), (time(8, 30), time(16, 45)))
+        self.assertEqual(EV.DATI_INDISPENSABILI, DATI_INDISPENSABILI)
 
 
 class TestConfineDelloStorico(unittest.TestCase):
@@ -3513,6 +3542,36 @@ class TestConsegnaDelRapporto164(Percorso):
         self.assertEqual((rc, out, err), (2, "", RIPRESA + "[Errno 13] Permission denied (simulato)\n"))  # lettura
         self.assertEqual((self.registro.read_bytes(), self.riserva.read_bytes(), self.chiamate), prima + ([],))
         rc, err, out = self.main(scheda, self.d / "r.txt")
+        self.assertEqual((rc, err, json.loads(out)["esito"]), (0, "", "promossa"))
+
+
+class TestContrattoVersione2(Percorso):
+    """D-72: dal processo, una scheda sigillata e prenotata che dichiara le regole della versione 1 si rifiuta prima
+    dell'autorizzazione e di ogni lettura: codice 2, registri invariati. Prima del 14/12 il codice la accettava."""
+
+    def main(self, scheda):
+        import contextlib
+        import io
+        argomenti = ["--scheda", str(scheda), "--registro", str(self.registro), "--riserva", str(self.riserva),
+                     "--prenotazione", "P1", "--cache", str(self.cache), "--cache-sviluppo", str(self.cache_sv),
+                     "--rapporto", str(self.d / "r.txt"), "--ora", ORA]
+        errore, uscita = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stderr(errore), contextlib.redirect_stdout(uscita):
+            rc = EV.main(argomenti)
+        return rc, errore.getvalue(), uscita.getvalue()
+
+    def test_scheda_della_versione_1_rifiutata_dal_main(self):
+        scheda = self.prepara(dati_indispensabili=DATI_INDISPENSABILI_V1)
+        prima = (self.riserva.read_bytes(), self.registro.read_bytes())
+        rc, err, out = self.main(scheda)
+        self.assertEqual((rc, out, err), (2, "", RIFIUTO + "contratto H-003 non valido: dati indispensabili diversi "
+                                                           "dalla regola applicata dal codice (D-63)\n"))
+        self.assertEqual((self.riserva.read_bytes(), self.registro.read_bytes()), prima)
+        self.assertEqual(self.chiamate, [])
+        self.assertFalse((self.d / "r.txt").exists())
+
+    def test_scheda_della_versione_2_completa_dal_main(self):
+        rc, err, out = self.main(self.prepara())
         self.assertEqual((rc, err, json.loads(out)["esito"]), (0, "", "promossa"))
 
 
