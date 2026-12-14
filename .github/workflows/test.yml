@@ -16,7 +16,7 @@ permissions:
 jobs:
   suite:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 60           # D-72 (14/12/2026): a 30 minuti la suite su 3.13 veniva annullata
     strategy:
       fail-fast: false
       matrix:

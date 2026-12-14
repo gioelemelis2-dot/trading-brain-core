@@ -2446,3 +2446,14 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - due catene in background (#163 e questa) sono state fermate dal limite di tempo dell'ambiente. Le suite di #163 erano finite (36/36 su entrambi gli interpreti), i mutanti no. Ho rifatto i mutanti in fasi più corte;
   - nella sonda ho sbagliato due volte il lancio (modulo `brain` non trovato; cache del modulo di prova non preparate). Nessun effetto sul codice. Il log della prima corsa riuscita non diceva su quale codice girava: l'ho rifatta da copie estratte, con l'albero in testa al log; nelle ricevute ci sono solo queste corse.
 - Log in `laboratorio/ricevute/2026-12-12-lotto-giro1/log/` (prefisso `160_`).
+
+## 2026-12-14 · v2.75 (D-72: CI a 60 minuti; percorso del passo 5)
+
+- **D-72** (titolare, 14/12): tempo massimo del lavoro «suite» su GitHub da 30 a 60 minuti; passo 5 del lotto con la lettura (a) e il contratto versione 2 con i valori dichiarati e controllati.
+- **Perché** [CALCOLATO con le API di GitHub, `check-runs` dei commit]:
+  - su 3.13 la suite durava 22–26 minuti fino a `4f5c461`; poi annullata a 30 minuti in 4 degli ultimi 5 commit (`2003277`, `0653789`, `9ed0d02`, `d7dc3c7`; `de46999` finita in 25:58, rossa);
+  - su 3.9 annullata in 2 degli ultimi 5 (`0653789`, `d7dc3c7`); lo stesso codice di `9ed0d02` aveva finito in 25:56;
+  - nessuna prova legge il workflow (`test_ci` controlla solo `.github/scripts/esegui_test.py`);
+  - repository pubblico: i runner standard sono gratuiti; limite di GitHub 6 ore per lavoro (documentazione ufficiale, repository `github/docs`: `billing/concepts/product-billing/github-actions.md`, `actions/reference/limits.md`). Il commento del workflow «minuti gratuiti limitati» vale per i repository privati: lasciato com'è, non toccato da D-72.
+- **Modifica:** `.github/workflows/test.yml`, riga 19: `timeout-minutes: 60`. YAML riletto con `yaml.safe_load`.
+- **CI di questo commit:** la prima a girare con il nuovo limite; esito nella voce successiva.
