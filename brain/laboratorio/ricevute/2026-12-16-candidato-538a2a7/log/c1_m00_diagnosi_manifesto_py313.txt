@@ -1,0 +1,6 @@
+M00 a posteriori: copia lasciata da mutazioni_diagnosi_manifesto.py (py313), identica a camp538 (diff -r), Python 3.13.18, brain.laboratorio.tests.test_diagnosi_manifesto, rete bloccata, 15:24:33
+----------------------------------------------------------------------
+Ran 11 tests in 0.468s
+
+OK
+rc=0
