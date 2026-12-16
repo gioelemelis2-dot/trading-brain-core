@@ -13,19 +13,19 @@ window.NUMERI = {
     },
     schede_sigillate: {
       valore: "0", testo: "schede di strategia sigillate",
-      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, versione del 16/12 nella richiesta 1 (non ancora unita), «Contatori» («nessuna oltre la scheda») e «Cosa manca», punto 4",
+      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, «Contatori» («nessuna oltre la scheda») e «Cosa manca», punto 4",
       data: "16/12/2026", commit: "a38415e",
       controllo: "la scheda della prima candidata è in bozza; il sigillo è fra i passi che mancano"
     },
     strategie_promosse: {
       valore: "0", testo: "strategie che hanno superato lo screening",
-      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, versione del 16/12 nella richiesta 1 (non ancora unita), «Dove siamo»",
+      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, «Dove siamo»",
       data: "16/12/2026", commit: "a38415e",
       controllo: "letto nella scheda di stato del 16/12"
     },
     riserva_letture: {
       valore: "0", testo: "letture della riserva di verifica",
-      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, versione del 16/12 nella richiesta 1 (non ancora unita), «Contatori»; decisioni D-38 e D-65",
+      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, «Contatori»; decisioni D-38 e D-65",
       data: "16/12/2026", commit: "a38415e",
       controllo: "letto nella scheda di stato del 16/12"
     },
@@ -43,7 +43,7 @@ window.NUMERI = {
     },
     giri_puliti: {
       valore: "0 su 2", testo: "giri di verifica indipendenti puliti, sui due richiesti",
-      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, versione del 16/12 nella richiesta 1 (non ancora unita), «Contatori»; decisione D-56",
+      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, «Contatori»; decisione D-56",
       data: "16/12/2026", commit: "a38415e",
       controllo: "letto nella scheda di stato del 16/12"
     },

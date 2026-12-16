@@ -20,7 +20,7 @@
   <p><span class="bozza">Bozza · 16/12/2026</span></p>
   <h1>Trading Brain: una macchina di ricerca che impedisce di ingannarsi</h1>
   <p class="frase">Il progetto non vende una strategia: costruisce il modo di sapere se una strategia vale, prima di rischiare denaro. Oggi il valore è il metodo con la sua infrastruttura, non un rendimento.</p>
-  <p>Dossier per chi deve decidere in pochi minuti se il progetto è serio, e per chi cerca il punto debole. Ogni numero apre la sua fonte (classe di contenuto, file, data, commit); in stampa le fonti sono in fondo. Le classi: <span class="classe">VERIFICATO</span> letto nel documento citato; <span class="classe">CALCOLATO</span> contato o ricalcolato; <span class="classe">IN VERIFICA</span> fonte non ancora letta per intero; <span class="classe">DEDOTTO</span> ragionamento dai documenti; <span class="classe">OPINIONE</span> giudizio della Regia; <span class="classe">REGOLA</span> ciò che una regola prescrive, non un fatto controllato. I 16 punti di una verifica preliminare, con quello che manca, sono nell'<a href="verifica-esterna.html">indice per la verifica esterna</a>; alcune fonti (STATO-PROGETTO aggiornato, LINE-UP, COORDINAMENTO) stanno in richieste di unione non ancora approvate.</p>
+  <p>Dossier per chi deve decidere in pochi minuti se il progetto è serio, e per chi cerca il punto debole. Ogni numero apre la sua fonte (classe di contenuto, file, data, commit); in stampa le fonti sono in fondo. Le classi: <span class="classe">VERIFICATO</span> letto nel documento citato; <span class="classe">CALCOLATO</span> contato o ricalcolato; <span class="classe">IN VERIFICA</span> fonte non ancora letta per intero; <span class="classe">DEDOTTO</span> ragionamento dai documenti; <span class="classe">OPINIONE</span> giudizio della Regia; <span class="classe">REGOLA</span> ciò che una regola prescrive, non un fatto controllato. I 16 punti di una verifica preliminare, con quello che manca, sono nell'<a href="verifica-esterna.html">indice per la verifica esterna</a>; alcune fonti (LINE-UP, COORDINAMENTO, schede di decisione) stanno nella richiesta 4, non ancora approvata.</p>
 
   <nav aria-label="Indice"><ol>
     <li><a href="#sintesi">Sintesi</a></li><li><a href="#problema">Il problema</a></li><li><a href="#metodo">Il metodo</a></li>
@@ -31,7 +31,7 @@
 
   <h2 id="sintesi" class="nuova-pagina">1. Sintesi</h2>
   <ul>
-    <li><b>Che cosa.</b> Un ecosistema di dieci macchine per trovare e giudicare strategie di trading senza ingannarsi; la prima, la macchina che giudica, si mette alla prova oggi sull'oro ed è la base delle altre. <span class="classe">VERIFICATO · tavola dell'ecosistema, dati/macchine.js</span></li>
+    <li><b>Che cosa.</b> Un ecosistema di dieci macchine (così la vetrina raggruppa i sette cantieri del progetto), nessuna ancora collaudata, per trovare e giudicare strategie di trading senza ingannarsi; la prima, la macchina che giudica, si mette alla prova oggi sull'oro ed è la base delle altre. <span class="classe">DEDOTTO · organizzazione della vetrina, dati/macchine.js; cantieri in brain/README.md</span></li>
     <li><b>Perché è credibile.</b> Le idee si scrivono e si sigillano prima di vedere i dati; il giudizio usa regole fissate prima; su una parte della storia, la riserva, ogni strategia si giudica una volta sola; ogni tentativo si conta; il lavoro è controllato da revisori separati da chi scrive il codice (IA) e lascia una prova.</li>
     <li><b>A che punto è.</b> <span data-numero="strategie_promosse"></span> strategie hanno superato lo screening; la riserva ha avuto <span data-numero="riserva_letture"></span> letture; la macchina ha fatto <span data-numero="giri_puliti"></span> giri di verifica puliti; <span data-numero="difetti"></span> difetti sono stati trovati e registrati in chiaro.</li>
     <li><b>Che cosa serve.</b> <em>In attesa della decisione del titolare</em> (scheda SD-03).</li>
@@ -66,7 +66,7 @@
     <tr><td>Giri di verifica indipendenti puliti, sui due richiesti</td><td><span data-numero="giri_puliti"></span></td></tr>
     <tr><td>Codice di esecuzione in demo</td><td>nessuno, per regola, prima della prima strategia <span class="classe">VERIFICATO · D-66</span></td></tr>
   </tbody></table>
-  <p><b>Il limite più importante.</b> La prova sul futuro è lenta: per la prima candidata, sul solo oro, la proposta del banco di prova stima che servano circa 81 mesi per avere il 50% di probabilità di promuoverla se il suo vantaggio fosse quello minimo pianificato. La proposta elenca più vie d'uscita, fra cui la fabbrica multi-mercato; seguire più strategie insieme divide però il budget d'errore (D-69). <span class="classe">VERIFICATO · letto in BANCO-PROVA-FUTURO-PROPOSTA.md (richiesta 2, non ancora unita); calcolo non rifatto dalla Regia</span></p>
+  <p><b>Il limite più importante.</b> La prova sul futuro è lenta: per la prima candidata, sul solo oro, la proposta del banco di prova stima che servano circa 81 mesi per avere il 50% di probabilità di promuoverla se il suo vantaggio fosse quello minimo pianificato. La proposta elenca più vie d'uscita, fra cui la fabbrica multi-mercato; seguire più strategie insieme divide però il budget d'errore (D-69). <span class="classe">VERIFICATO · letto in BANCO-PROVA-FUTURO-PROPOSTA.md (unita il 16/12); calcolo non rifatto dalla Regia</span></p>
   <p><b>Anche la verifica sulla riserva è debole.</b> Con le regole di oggi riconosce il vantaggio minimo pianificato solo nel 22–32% dei casi, sotto il 50% che lo screening chiede; la prima candidata è al 32%, quindi con la regola di oggi (D-36) non è ammissibile, e la sua probabilità a priori stimata dal DGS è del 4%. Ogni cambio di D-36 sarebbe una decisione del titolare, presa prima dei dati e valida per tutte le candidate. <span class="classe">VERIFICATO · registro delle modifiche, voci v2.77 e v2.78; D-36; PROVENIENZA-IDEE.md</span></p>
   <p><b>L'obiettivo economico.</b> Il metodo è dimensionato su +0,25 R a operazione (D-42, D-69): una soglia di progettazione, non una previsione. Una decisione del 13/11 registra il desiderio del titolare di essere in positivo, con l'1–2% al mese su un futuro conto di una società di trading proprietario, che «va benissimo», solo dopo più strategie provate (D-30); la scheda della prima candidata tiene già conto delle regole di quella società (v2.77). Il titolare ha scelto di presentarlo così il 16/12 (scheda SD-11). <span class="classe">VERIFICATO · D-30, D-42, D-69</span></p>
 
@@ -83,7 +83,7 @@
     <li><span data-numero="prove_automatiche"></span> prove automatiche per versione di Python, su due versioni, a ogni modifica del codice (la CI); i sabotaggi controllati si lanciano a mano.</li>
     <li><span data-numero="mutanti"></span> sabotaggi controllati del codice preparati per la campagna in corso, esiti non ancora pubblicati: se una prova non se ne accorge, la prova è debole. I sabotaggi non girano a ogni modifica.</li>
     <li>Ogni esito importante deve avere una <b>ricevuta</b> con log e impronte, che non si modifica più. <span class="classe">REGOLA · CONTINUITA.md, ciclo di ogni modifica al codice; AGENTS.md §3 punto 6</span></li>
-    <li><b>Errori dichiarati.</b> <span data-numero="difetti"></span> difetti registrati, quasi tutti trovati dai revisori; il primo giro di verifica non è stato pulito (7 difetti, tutti corretti e da riverificare). Gli errori della Regia stessa si correggono in chiaro, con la data. <span class="classe">VERIFICATO · STATO-PROGETTO.md</span></li>
+    <li><b>Errori dichiarati.</b> <span data-numero="difetti"></span> difetti registrati, circa due su tre trovati da revisori di altri modelli di IA; il primo giro di verifica non è stato pulito (7 difetti, tutti corretti e da riverificare). Gli errori della Regia stessa si correggono in chiaro, con la data. <span class="classe">VERIFICATO · STATO-PROGETTO.md</span></li>
   </ul>
 
   <h2 id="persone">8. Persone e ruoli</h2>
@@ -124,7 +124,7 @@
   <h2 id="limiti">11. Conformità e limiti</h2>
   <ul>
     <li>Strumento di ricerca. <b>Non è consulenza finanziaria</b>, fiscale o legale, e non offre servizi d'investimento. <span class="classe">VERIFICATO · brain/README.md</span></li>
-    <li><b>Solo demo, oggi:</b> il denaro reale è escluso senza una nuova autorizzazione esplicita del titolare; D-14 prevede che l'accesso al capitale reale richieda l'approvazione umana, e D-30 registra un obiettivo su un futuro conto di trading proprietario. <span class="classe">VERIFICATO · D-14, D-30</span></li>
+    <li><b>Solo demo, oggi:</b> il passo a un conto di trading proprietario, che comporta quote e pagamenti reali, è fuori dal perimetro di oggi e richiede la nuova decisione prevista da D-14 e D-66; il denaro reale è escluso senza una nuova autorizzazione esplicita del titolare; D-14 prevede che l'accesso al capitale reale richieda l'approvazione umana, e D-30 registra un obiettivo su un futuro conto di trading proprietario. <span class="classe">VERIFICATO · D-14, D-30</span></li>
     <li><b>Dati:</b> i dati di prezzo non stanno nel repository e restano sul computer del titolare. <span class="classe">VERIFICATO · AGENTS.md §3</span></li>
     <li><b>Privacy:</b> nei documenti vivi non si scrivono nomi di persone, con le eccezioni che la regola elenca (storia git, autori dei commit, vecchi manifest). <span class="classe">REGOLA · D-58</span></li>
     <li><b>Proprietà e licenza:</b> il repository non ha ancora una licenza; la regola sui contributi esterni è una decisione aperta. <span class="classe">VERIFICATO · scheda SD-06</span></li>
@@ -133,7 +133,7 @@
 
   <h2 id="glossario">12. Glossario essenziale</h2>
   <dl>
-    <dt><b>Riserva di verifica</b></dt><dd>Una finestra di storia mai usata per una verifica e senza letture registrate, su cui ogni strategia si giudica una volta sola; in tutto basta per circa quattro verifiche.</dd>
+    <dt><b>Riserva di verifica</b></dt><dd>Una finestra di storia mai usata per una verifica e senza letture registrate, su cui ogni strategia si giudica una volta sola; in tutto basta per circa quattro verifiche (stima della motivazione di D-36); le sue date esatte si fissano prima del sigillo (D-38).</dd>
     <dt><b>Sigillo</b></dt><dd>L'impronta che congela una scheda prima di vedere i dati.</dd>
     <dt><b>Screening</b></dt><dd>La prima prova sui dati di sviluppo, con soglia e potenza fissate prima.</dd>
     <dt><b>R</b></dt><dd>Il risultato di un'operazione diviso per il rischio iniziale: una misura, non una promessa.</dd>
