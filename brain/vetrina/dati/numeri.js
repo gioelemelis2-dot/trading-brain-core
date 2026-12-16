@@ -19,9 +19,9 @@ window.NUMERI = {
     },
     priori_candidata: {
       valore: "4%", testo: "probabilità a priori della prima candidata, stimata dal DGS",
-      classe: "VERIFICATO", fonte: "brain/laboratorio/ipotesi/PROVENIENZA-IDEE.md, riga I-03",
+      classe: "VERIFICATO", fonte: "brain/governance/REGISTRO-MODIFICHE.md, voce v2.39 (riscontro del DGS sulla bozza della scheda I-03)",
       data: "16/12/2026", commit: "5dc7957",
-      controllo: "letto nella riga I-03; è una stima, non una misura"
+      controllo: "letto nella voce v2.39; è una stima del DGS, non una misura"
     },
     mesi_futuro: {
       valore: "81", testo: "mesi di prova sul futuro per il 50% di probabilità di promuovere la prima candidata, se il suo vantaggio vero fosse +0,25 R",
