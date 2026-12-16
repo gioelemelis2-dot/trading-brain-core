@@ -5,6 +5,12 @@
 window.NUMERI = {
   aggiornati: "16/12/2026",
   voci: {
+    schede_sigillate: {
+      valore: "0", testo: "schede di strategia sigillate",
+      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, «Contatori» («nessuna oltre la scheda») e «Cosa manca», punto 4",
+      data: "16/12/2026", commit: "a38415e",
+      controllo: "la scheda della prima candidata è in bozza; il sigillo è fra i passi che mancano"
+    },
     strategie_promosse: {
       valore: "0", testo: "strategie che hanno superato lo screening",
       classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, «Dove siamo»",
