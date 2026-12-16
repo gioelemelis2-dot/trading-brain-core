@@ -245,6 +245,8 @@ Nove alternative lungo dimensioni diverse, valutate con gli stessi criteri. Le p
 
 ---
 
+**Aggiornamento del 16/12 (SD-14 decisa: prova sul futuro di 12 mesi).** Il titolare ha scelto 12 mesi, non 24. I numeri del punto 6 a 24 mesi restano come confronto; quelli che contano diventano [CALCOLATO, σ = 1 R, 18,9 trade al mese per mercato]: 8 mercati a ρ = 0,1 danno il 37,2% sul futuro; per il 50% servono circa 6,8 mercati effettivi, cioè circa 10 mercati con ρ = 0,05 o circa 19 con ρ = 0,1. Quindi nel piano B il paniere va scelto fra famiglie davvero poco legate (materie prime, indici, titoli di Stato, valute, come suggerisce DGS-34), e la riserva resta il primo filtro, dove 4,7 mercati effettivi danno il 90,2%. SP-9 si calcola così: l'ultima data utile per avviare la prova è l'inizio della demo stesso, perché la prova coincide con l'orizzonte.
+
 ## 7 · Piano C · Salvare il metodo
 
 1. **Scopo.** Conservare il valore costruito (metodo, ricevute, registro degli errori, vetrina) quando la macchina su misura non si riesce a certificare o capita un problema che non si può risolvere; sostituire solo il pezzo che non regge; se serve, mettere in pausa in modo ordinato.

@@ -138,6 +138,8 @@ Fonte: piano B e piano C, §0, §6, §9 (SA-1 acceso). Il piano B (paniere di me
 
 ## SD-14 · Orizzonte del progetto e della prova sul futuro
 
+**Decisa il 16/12: opzione B, 12 mesi** (scelta del titolare sulla scheda in chat, contro la raccomandazione A), in linea con l'orizzonte indicato il 14/12: un anno dall'inizio delle esecuzioni in demo. Resta da sentire il DGS (messaggio 35, domanda 7) prima della riga D-nn. Conseguenza per il piano B: servono circa 6,8 mercati effettivi, per esempio 10 mercati con correlazione 0,05 o 19 con correlazione 0,1 [CALCOLATO].
+
 Fonte: D-69 punto 2 (le regole della prova sul futuro si fissano prima del via); SD-10 (il 14/12 il titolare ha indicato un anno dall'inizio delle esecuzioni in demo, non ancora registrato); piano B e piano C §8 e §10. Un anno di prova basta per un verdetto solo con circa 7 mercati effettivi; 24 mesi con circa 3,4.
 
 | Opzione | Conseguenze |
