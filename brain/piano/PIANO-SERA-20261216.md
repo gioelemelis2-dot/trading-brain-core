@@ -4,7 +4,7 @@ Modello: [`MODELLO-PIANO-SERA.md`](MODELLO-PIANO-SERA.md). Scritto dalla Regia a
 
 ## Domani, al massimo tre priorità
 1. **Officina:** chiudere la campagna dei sabotaggi controllati sul nuovo candidato (compito CT-11).
-2. **Regia:** quarta prova del risk manager sulla vetrina, poi stato «candidata» (le richieste 3, 1 e 2 sono unite, voci v2.83 e v2.84 nella richiesta 4).
+2. **Regia e titolare:** incollare al DGS il messaggio 34 (parere sulla vetrina «candidata», pacchetto con impronte) e archiviarne la risposta.
 3. **Ingresso dei collaboratori:** protezioni dei rami e delle etichette (CT-8), poi l'invito; prima lettura del collaboratore A sulla vetrina (CT-9).
 
 ## La tua prima azione domattina
@@ -18,5 +18,5 @@ Già decise oggi: ordine di unione 3-1-2 (SD-01, richieste unite), direzione vis
 
 ## Oggi, in tre righe
 - Nasce la Regia: line-up, corsie, chi scrive dove, regole di coordinamento, legenda delle sigle (richiesta 4).
-- La vetrina ha tutte le pagine in bozza: sintesi, presentazione, dossier, tavola, cammino, sala macchine, verifica esterna, domande scomode (richiesta 5).
-- Tre prove del lettore e una revisione a freddo: un rilievo bloccante (obiettivo economico taciuto) e diciotto importanti, corretti nello stesso giorno.
+- La vetrina è «candidata»: sintesi, presentazione, dossier, tavola, cammino, sala macchine, verifica esterna, domande scomode (richiesta 5). Messaggio 34 al DGS pronto.
+- Sette letture del risk manager, una del dirigente, una del nuovo membro e due revisioni a freddo: tutti i rilievi bloccanti e importanti corretti nello stesso giorno; l'ultima lettura non ne ha trovati.
