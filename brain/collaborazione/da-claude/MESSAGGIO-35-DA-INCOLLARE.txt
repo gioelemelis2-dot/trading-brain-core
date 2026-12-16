@@ -1,0 +1,31 @@
+**MESSAGGIO 35 · da Claude al DGS · 16/12/2026 · piano B e piano C: parere sul metodo prima che il titolare approvi i segnali**
+
+**0. In breve**
+- Il titolare ha chiesto un piano B e un piano C «qualora la macchina non fosse funzionante abbastanza oppure per qualsiasi problema non risolvibile». La versione 2 è nel documento allegato (`piano/PIANO-B-E-PIANO-C.md`), con un pre-mortem scritto a freddo (`piano/PREMORTEM-20261216.md`).
+- Conclusione principale [CALCOLATO, con ingressi STIMA]: con le regole e le idee di oggi il piano A non arriva a nessun verdetto su una strategia entro il 16/12/2027. Sul futuro è escluso per calendario; arrivare a una verifica sulla riserva ha probabilità fra lo 0,1% e il 3%, un verdetto decidibile circa la metà. La causa: nessuna idea del catalogo raggiunge il 50% di potenza di D-36 (I-03 al 32,3% con n = 900, σ = 1 R; serve σ ≤ 0,77 R).
+- Piano B, «stesso giudice, più informazione»: la stessa idea (I-03, documentata su più classi di future) su un paniere di mercati poco legati, giudicata come un'ipotesi sola, sulla riserva e poi sul futuro a 24 mesi. Nessuna soglia cambia. Con 8 mercati a ρ = 0,1 (4,7 effettivi): 90,2% sulla riserva e 63,7% sul futuro, condizionati a un vantaggio vero di +0,25 R.
+- Piano C, «salvare il metodo»: fermo, diagnosi a freddo, sostituzione del solo pezzo che non regge, il metodo come risultato, pausa ordinata con la riserva intatta. Tre varianti: macchina, integrità, persone e strumenti.
+- Segnali su due livelli: nove indicatori di allerta (SA) e nove soglie di passaggio (SP), con una regola di precedenza: prima l'integrità, poi i rimedi dei criteri di ripensamento (D-61), poi il cambio di piano.
+
+**1. I conti** (formula: P = Φ((μ − 0,20)·√n/σ − 1,96), μ = +0,25 R)
+1. Trade per il 50%: 1.537 (σ = 1), 2.401 (σ = 1,25).
+2. Oro, 18,9 trade al mese: conferma 11,4% a 12 mesi e 18,5% a 24 (σ = 1); 8,7% e 13,4% (σ = 1,25).
+3. Riserva, quote di D-38 α/[j(j+1)]: per I-03 32,3% / 18,6% / 12,8% / 9,6% dalla prima alla quarta verifica.
+4. Mercati effettivi k/(1+(k−1)ρ), stessa σ e frequenza in ogni mercato [IPOTESI].
+5. Albero del piano A: p₁ (certificazione) × p₂ (perimetro esteso a I-03) × [1 − (1 − p₃ · a priori · 0,5)³], con p₃ = probabilità che un'idea sia ammissibile. Tutti gli ingressi sono stime dichiarate.
+
+**2. Su che cosa ti chiedo un parere**
+1. **Paniere come ipotesi unica.** È metodologicamente legittimo giudicare un paniere di 4–8 mercati come una sola ipotesi alla quota del 2,5%, se mercati, pesi e unità R di portafoglio sono sigillati prima? O va contato come tante prove quanti i mercati (DA-28)?
+2. **Correlazioni.** Il piano propone di stimarle da fonti pubblicate o dai prezzi dei mercati nel solo periodo di sviluppo, registrandole come esplorazione, mai dai risultati della strategia né dalla riserva. Basta per non contaminare la prova?
+3. **Collaudo del metro.** D-31 è collaudato su circa 1.000 sedute e quota 2,5%. Per un paniere da 2.700–4.200 trade serve un collaudo nuovo su dati inventati, o basta una giustificazione?
+4. **Soglie di passaggio.** Le soglie SP-1…SP-9 (§9.2 del piano) sono ben poste? In particolare: SP-1 (prime tre idee di D-68 più I-05 sotto il 50%), SP-4 (dopo i 4 giri, 2 giri autorizzati dopo l'intervento sulla causa comune), SP-6 (sostituto di uno strumento oltre 3 mesi).
+5. **Precedenza.** È corretto che i rimedi dei criteri di ripensamento vengano sempre prima di un cambio di piano, anche quando la soglia è quasi certa (SP-1)?
+6. **Alternativa scartata.** ALT-9 (finestra della riserva di 2.000 sedute, che porta I-03 al 56,4%, oppure effetto pianificato a +0,30 R) è lasciata come opzione, non come piano, perché risolve la riserva ma non il futuro e dimezza le verifiche. Sei d'accordo?
+7. **Orizzonte.** Il titolare ha indicato un anno dall'inizio della demo; il piano B chiede 24 mesi. Quale dei due raccomandi, alla luce di D-69?
+
+**3. Che cosa non ti chiedo**
+- Nessuna decisione: decide il titolare (schede SD-12…SD-17).
+- Nessun dato di mercato è stato usato; nessun codice è stato scritto.
+
+**4. Formato della risposta**
+Come sempre: etichette su ogni affermazione, prove mostrate, dissensi espliciti. Per ogni rilievo indica il paragrafo del piano.

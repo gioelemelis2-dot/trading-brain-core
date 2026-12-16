@@ -108,6 +108,82 @@ La vetrina diceva «nessun obiettivo di rendimento»: la prova del lettore del r
 - **C:** nominare anche la società: richiede prima SD-10 e un parere legale.
 **Si torna indietro:** sì. **Se non risponde:** A.
 
+## SD-12 · Gerarchia degli obiettivi del progetto
+
+Fonte: [`piano/PIANO-B-E-PIANO-C.md`](../piano/PIANO-B-E-PIANO-C.md) §2. Sei obiettivi: OB-1 una strategia confermata sul futuro; OB-2 esecuzione automatica in demo; OB-3 sfida con una prop firm; OB-4 ecosistema e metodo; OB-5 presentazione alle aziende; OB-6 formazione. Con le regole di oggi OB-1 non arriva prima del 2028 (§3). L'ordine decide che cosa si sacrifica quando un piano non può tenerli tutti.
+
+| Opzione | Ordine | Conseguenze |
+|---|---|---|
+| A. Prima la prova | OB-1, OB-4, OB-2, OB-5, OB-3, OB-6 | Il metodo serve a trovare una strategia vera; la vetrina e la prop firm vengono dopo |
+| B. Prima il metodo | OB-4, OB-1, OB-5, OB-2, OB-6, OB-3 | Il progetto vale anche senza strategia; più spazio alla vetrina |
+| C. Prima il conto | OB-1, OB-2, OB-3, OB-4, OB-5, OB-6 | Tutto punta alla sfida con la prop firm; più rischio di scorciatoie sotto pressione |
+
+**Raccomandazione:** A. *Perché:* è l'ordine dei documenti del progetto (D-14, D-46) e tiene il metodo al secondo posto, così nessun obiettivo economico può spingere a indebolirlo. **Si torna indietro?** Sì. **Se non risponde:** A, perché è l'ordine già implicito nelle decisioni.
+
+## SD-13 · Anticipare la parte di carta del piano B
+
+Fonte: piano B e piano C, §0, §6, §9 (SA-1 acceso). Il piano B (paniere di mercati poco legati, giudicato come un'ipotesi sola) scatterà quasi certamente quando la procedura di potenza esisterà, perché nessuna idea del catalogo arriva al 50% richiesto da D-36. La parte di carta (decisioni e scheda del paniere, nessun codice, nessun dato) costa qualche settimana di Claude e del DGS.
+
+| Opzione | Conseguenze |
+|---|---|
+| A. Anticipare la carta dopo il 05/01/2027 | Decisioni del passo 1 e scheda del paniere pronte quando la macchina è certificata; supera la proposta DA-27 «un mercato alla volta» |
+| B. Aspettare che SP-1 scatti | Nessun lavoro in più ora; 2–3 mesi persi dopo la certificazione |
+| C. Anticipare anche il motore generico | Più veloce, ma toglie l'Officina alla certificazione, che serve a tutti i piani |
+
+**Raccomandazione:** A. *Perché:* costa poco, non tocca dati né codice, e accorcia di mesi il piano B se scatta. **Si torna indietro?** Sì, fino al sigillo della scheda del paniere. **Se non risponde:** B, la più prudente.
+
+## SD-14 · Orizzonte del progetto e della prova sul futuro
+
+Fonte: D-69 punto 2 (le regole della prova sul futuro si fissano prima del via); SD-10 (il 14/12 il titolare ha indicato un anno dall'inizio delle esecuzioni in demo, non ancora registrato); piano B e piano C §8 e §10. Un anno di prova basta per un verdetto solo con circa 7 mercati effettivi; 24 mesi con circa 3,4.
+
+| Opzione | Conseguenze |
+|---|---|
+| A. Prova di 24 mesi e orizzonte del progetto allungato di conseguenza | Il piano B diventa fattibile con 4–8 mercati; primo verdetto sul futuro dal 2029 |
+| B. Prova di 12 mesi, orizzonte di un anno dalla demo | Serve un paniere di circa 7 mercati effettivi; con l'oro da solo la probabilità è l'11% |
+| C. Rinviare la scelta alla prima candidata ammessa | Nessun impegno ora; il rischio è decidere dopo aver visto qualcosa |
+
+**Raccomandazione:** A, da confermare con il DGS. *Perché:* è l'unica scelta in cui una strategia vera da +0,25 R ha più del 50% di probabilità di essere riconosciuta con un paniere realistico. **Si torna indietro?** Sì, fino al via della prima prova. **Se non risponde:** nessuna prova sul futuro parte (D-69 punto 2).
+
+## SD-15 · Approvare i segnali dei piani B e C
+
+Fonte: piano B e piano C §9: nove indicatori di allerta (SA-1…SA-9) e nove soglie di passaggio (SP-1…SP-9), con la regola di precedenza: prima l'integrità, poi i rimedi dei criteri di ripensamento, poi il cambio di piano.
+
+| Opzione | Conseguenze |
+|---|---|
+| A. Approvarli così, prima di qualsiasi risultato | Diventano una riga D-nn; si pubblicano nella sala macchine; il DGS dà il parere dopo |
+| B. Approvarli dopo il parere del DGS (messaggio 35) | Una settimana in più; nessun rischio, perché oggi nessuna soglia è scattata |
+| C. Tenerli come bozza | Restano un'indicazione, non un impegno scritto prima |
+
+**Raccomandazione:** B. *Perché:* nessuna soglia scatterà prima del parere, e il DGS può correggere soglie che poi non si potranno cambiare senza una nuova versione. **Si torna indietro?** Sì, solo prima dei dati e con una nuova versione. **Se non risponde:** C.
+
+## SD-16 · Natura della soglia di spesa e budget mensile
+
+Fonte: criteri di ripensamento, riga 9 (soglia provvisoria di 120, valuta da confermare); parere DGS-25 (tetto di spesa o indicatore di valore, da non mescolare); D-21 (dati a costo zero). Il piano B richiede dati per più mercati, oggi non quantificati.
+
+| Opzione | Conseguenze |
+|---|---|
+| A. Tetto di spesa, con valuta e cifra decise dal titolare | Superato in un mese, si ferma la voce che lo supera (SP-8); i dati del piano B richiedono una decisione separata su D-21 |
+| B. Indicatore di valore | Si guarda la spesa contro le prove concluse ogni 3 mesi; nessun blocco automatico |
+| C. Tutti e due: un tetto e un indicatore | Più controllo, più conti da tenere |
+
+**Raccomandazione:** A. *Perché:* è il più semplice da controllare e protegge dalle spese che crescono senza che nessuno decida. La cifra la scrive il titolare, fuori dal repository se preferisce. **Si torna indietro?** Sì. **Se non risponde:** la soglia resta provvisoria e nessuna spesa nuova parte.
+
+## SD-17 · La prop firm nei piani
+
+Fonte: D-30 (sfida solo dopo più strategie testate; arresto «quando la probabilità non è a nostro favore», da tradurre in numeri); D-14 (niente denaro reale senza autorizzazione); piano B e piano C §14. La quota d'iscrizione a una sfida è denaro reale.
+
+| Opzione | Conseguenze |
+|---|---|
+| A. Sfida solo dopo due strategie confermate sul futuro; arresto in numeri: si parte se la probabilità stimata di superarla è sopra il 50%, ci si ferma se scende sotto | Non prima del 2029; ogni tentativo è una decisione separata su D-14 |
+| B. Sfida dopo una sola strategia confermata | Prima, ma contro la lettura di «più strategie» di D-30 |
+| C. Rinviare la questione al primo verdetto favorevole | Nessun impegno ora |
+
+**Raccomandazione:** A. *Perché:* è la lettura più fedele di D-30 e mette un numero all'arresto. **Si torna indietro?** Sì. **Se non risponde:** C.
+
+## PRO-02 · Proposta: collegare i criteri di ripensamento ai piani B e C (`governance/CRITERI-DI-RIPENSAMENTO-BOZZA.md`)
+
+Oggi D-61 ha deciso solo le righe 6 e 7 dei criteri; le righe 1–5 e 8 sono in bozza con i pareri di DGS-25. Proposta: (1) approvare le righe 1, 2, 5 e 8 con i pareri di DGS-25, perché le soglie SP-1, SP-4 e SP-5 si appoggiano a loro; (2) aggiungere alla tabella una colonna «se il rimedio non basta», che rimanda alla soglia di passaggio del piano B o del piano C; (3) definire «pronta» per la riga 7 come proposto da Claude nella bozza e contare come esito anche uno screening negativo. **Perché:** senza le righe approvate, i segnali dei piani poggiano su regole in bozza. **Se non risponde:** la Regia tratta le righe in bozza come indicazioni, e SP-1, SP-4 e SP-5 restano proposte.
+
 ## PRO-01 · Proposta: chi riscrive lo stato del progetto (`STANDARD.md` §11 punto 1)
 
 Testo attuale: «si riscrive per intero a fine sessione». Proposta: «si riscrive per intero dalla Regia, alla fine di ogni sua sessione; le altre sessioni scrivono il loro stato nella richiesta di unione». **Perché:** con più sessioni in parallelo, una pagina riscritta da tutte è una pagina che si contraddice. **Se non risponde:** la Regia applica già questa lettura senza cambiare `STANDARD.md`.
