@@ -452,6 +452,8 @@ Ogni soglia dice **prima** che cosa si aggiusta secondo i criteri di ripensament
 
 ## 14 · La prop firm in ogni piano
 
+**Decisa il 16/12 (SD-17, opzione C):** il posto della prop firm si decide al primo verdetto favorevole. Quanto segue resta come proposta da riprendere allora.
+
 - **Che cosa dice D-30:** obiettivo «essere in positivo», l'1–2% al mese su un futuro conto della prop firm; sfida solo dopo più strategie testate; arresto «quando la probabilità non è a nostro favore», da tradurre in numeri [VERIFICATO].
 - **Piano A:** la sfida richiede almeno due strategie confermate sul futuro [PROPOSTA di lettura di «più strategie testate»]. Con i tempi del §3.1, non prima del 2029 [DEDOTTO].
 - **Piano B:** un paniere conta come **una** strategia; servono comunque due conferme. Al più presto 2029–2030.

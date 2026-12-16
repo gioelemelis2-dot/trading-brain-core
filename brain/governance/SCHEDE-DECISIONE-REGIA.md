@@ -180,6 +180,8 @@ Fonte: criteri di ripensamento, riga 9 (soglia provvisoria di 120, valuta da con
 
 ## SD-17 · La prop firm nei piani
 
+**Decisa il 16/12: opzione C** (scelta del titolare sulla scheda in chat): la questione si riprende al primo verdetto favorevole; vale D-30 così com'è.
+
 Fonte: D-30 (sfida solo dopo più strategie testate; arresto «quando la probabilità non è a nostro favore», da tradurre in numeri); D-14 (niente denaro reale senza autorizzazione); piano B e piano C §14. La quota d'iscrizione a una sfida è denaro reale.
 
 | Opzione | Conseguenze |
