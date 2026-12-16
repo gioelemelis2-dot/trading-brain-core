@@ -1,4 +1,4 @@
-> **Copia d'archivio** di `brain/governance/STATO-PROGETTO.md` al commit `1756c56` (16/12/2026), prima della riscrittura (registro delle modifiche v2.78). Non è la fonte di verità: vedi `ARCHIVIO.md`.
+> **Copia d'archivio** di `brain/governance/STATO-PROGETTO.md` al commit `1756c56` (16/12/2026), prima della riscrittura (registro delle modifiche v2.79). Non è la fonte di verità: vedi `ARCHIVIO.md`.
 
 # Scheda di stato del progetto
 

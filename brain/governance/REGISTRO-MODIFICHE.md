@@ -2497,7 +2497,23 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - **decisioni aperte del titolare** elencate nella scheda: stato di I-03 (proposta del DGS «in osservazione»), scelte del §3 e del §5, seconda assegnazione cieca della famiglia.
 - **Campagna completa dei mutanti sul candidato** avviata da una copia fissa di `538a2a7` (codice uguale a `1ead557`), sui due interpreti, in fasi sotto il limite di 2 ore dell'ambiente: 777 mutanti nel perimetro (misura 19, diagnosi 17, simulatore 68, verdetto 136, esecuzione 302, percorso 235). Esiti nella voce che chiude la campagna.
 
-## 2026-12-16 · v2.78 (struttura a sette cantieri: solo documenti)
+## 2026-12-16 · v2.78 (potenza al 50% o all'80% su due anni; campagna, fase 1 di 9)
+
+- **Analisi «50% o 80% su due anni»**, chiesta dal titolare il 16/12 senza il DGS: `laboratorio/studi/risultati/potenza_50_80_due_anni.md` (commit `a29ae11`), con script, uscite e impronte. Nessun dato di mercato usato. Risultati [CALCOLATO, approssimazione normale]:
+  - con le regole di oggi (1.000 sedute, D-37) la verifica arriva al 22–32% a +0,25 R, e la soglia del 50% (D-36) blocca le strategie con σ sopra circa 0,77 R;
+  - in due anni una verifica dimensionata per l'80% supera quella per il 50% di 5–13 punti se il vantaggio vero è +0,25 R, e pareggia (da −4 a +1 punto) a +0,30 R;
+  - con σ = 1,25 R l'80% non ci sta nella riserva dell'oro;
+  - promozioni false 0,00% in tutti i disegni.
+
+  La proposta di Claude è da decidere dal titolare.
+- **Campagna dei mutanti:** finita la fase 1 di 9 (misura, diagnosi, simulatore, verdetto) su entrambi gli interpreti; avviata la fase 2 (esecuzione, prima metà). Esiti nella voce che chiude la campagna.
+- **Errori di Claude:**
+  - nella tabella mandata al titolare il 16/12 c'erano 384 trade per il 50% a +0,30 R invece di 385. Era un arrotondamento per difetto: con 384 la potenza è 49,985%;
+  - la prima bozza della simulazione usava la finestra sbagliata (1.537 trade invece delle 1.000 sedute di D-37). L'errore è emerso prima di rispondere e la bozza non è mai stata mostrata;
+  - il 16/12 un comando `cat >` senza heredoc è rimasto in attesa dell'input. Ho fermato l'attività in background con TaskStop, cancellato il file vuoto creato fuori dalla cartella di lavoro e riscritto lo script con lo strumento di scrittura;
+  - il commit `a29ae11` porta il titolo v2.78 ma contiene solo la nota, senza questa voce. Lo script che la aggiungeva si è fermato su un controllo sbagliato: cercava un file senza «a capo» finale, ma l'a capo c'era, letto male nell'uscita di `cat -A`. I comandi dopo sono andati avanti perché non erano legati all'esito dello script. La voce entra con il commit successivo; da ora i comandi di commit si legano all'esito dei passi prima (`set -e`).
+
+## 2026-12-16 · v2.79 (struttura a sette cantieri: solo documenti)
 
 - **Richiesta del titolare (16/12):** organizzare il progetto con una struttura logica, definita e verificata; carta bianca con tre limiti: **non toccare il codice, non guardare lo storico, non invalidare le regole**. Lavoro di Claude in una sessione di progetto, su un ramo a parte (`docs/struttura-cantieri`), da unire a `feat/esecutore-h002` con la revisione del titolare.
 - **Che cosa cambia (solo Markdown; nessun file `.py`, `.yml`, `.json` o dato toccato; la CI ignora i Markdown):**
