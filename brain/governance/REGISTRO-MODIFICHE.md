@@ -2526,3 +2526,30 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - **candidate in parallelo con la quota divisa** (8 mercati effettivi, 10% di idee vere): la probabilità di almeno una promozione vera va dall'8,54% (1 candidata) al 45,05% (10).
 
   La proposta di Claude è da decidere dal titolare. Le frontiere vanno validate con il bootstrap prima dell'uso (D-69). Aggiunto un rimando nella bozza delle regole del 09/12.
+
+## 2026-12-16 · v2.80 (come si valida sul futuro; inventario degli strumenti)
+
+- **Domanda del titolare del 16/12:** come si lavora sui dati del futuro, come si valida una strategia e se sono già considerati tutti gli strumenti «psicometrici». Nota: `laboratorio/studi/risultati/come_si_valida_sul_futuro.md`, con script, uscite e impronte. Nessun dato di mercato. Risultati [CALCOLATO, σ = 1 R, 8 mercati effettivi]:
+  - **tabellone d'esempio delle letture ogni 3 mesi:** promozione sopra +0,269 R a 12 mesi e sopra +0,234 R a 24; fermo sotto +0,114 R a 6 mesi e sotto +0,224 R a 21;
+  - **decidere spesso con la soglia di una lettura sola** (z > 1,96), strategia al confine: 2,50% di promozioni false con una lettura, 8,83% ogni 3 mesi, 13,19% ogni mese, 19,06% ogni settimana, 25,42% ogni giorno. Calcolo esatto su griglia, confermato da due simulazioni di 40.000 percorsi con semi diversi;
+  - **intervallo valido in ogni momento, guardato ogni giorno,** contro il tabellone ogni 3 mesi: false 0,80–0,86% contro 2,40–2,56%; a +0,25 R 61,6% contro 84,2%; a +0,30 R promozione a 6,8 mesi contro 10,1;
+  - **proposta d5 di Claude in chat** (09/12): REGGE IN PARTE. Il guadagno di tempo c'è per i vantaggi grandi (33% a +0,30 R). Vicino alla soglia c'è una perdita di 22,6 punti di potenza, non «nessun guadagno».
+- **Inventario degli strumenti, con i file.** «Psicometrici» non compariva prima; letto in due modi: strumenti statistici, oppure strumenti che misurano il giudizio umano.
+  - **Già nel progetto:** il journal del Guardian (D-16, D-20, D-23) ha previsioni con Brier score per autore, diario delle decisioni con deroghe e motivo, stato di sonno ed emotivo (facoltativo).
+  - **Già nel progetto anche lo Sharpe deflazionato (DSR)** di d4: `laboratorio/backtester/dsr.py`, usato in `laboratorio/esecuzione/criteri.py`.
+  - **Mai valutati con un conto:** la parte nuova di d4 (false scoperte lungo il flusso e Holm), d5 (ora misurato), d6 e g1 di Claude in chat.
+  - **Assenti dal repository:** pre-mortem e stima «cattura-ricattura» dei difetti residui.
+- **Proposta di Claude** (da decidere dal titolare):
+  - letture ogni 3 mesi come regola principale;
+  - analisi cieca (g1) nelle regole della prova sul futuro;
+  - previsioni del journal prima di ogni sigillo;
+  - cattura-ricattura nel prossimo giro di revisione;
+  - la parte nuova di d4 e d6 sul banco di taratura.
+
+  Aggiunto un rimando nella bozza delle regole del 09/12.
+- **Errori miei, presi prima della pubblicazione e mai mostrati:**
+  - nella prima composizione della nota la prova a mano del mese 12 era arrotondata male (0,2689 invece di 0,2688);
+  - la durata media di 17,50 mesi era descritta come tempo medio della promozione, ma è la durata media della prova su tutti gli esiti;
+  - l'inventario indicava d4 come mai valutata per intero, ma lo Sharpe deflazionato è già nel codice (`laboratorio/backtester/dsr.py`, con vettori indipendenti di Gemini in G-20261113-02).
+
+  Corretti prima del commit.
