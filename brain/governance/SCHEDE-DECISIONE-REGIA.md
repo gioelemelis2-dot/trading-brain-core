@@ -166,6 +166,8 @@ Fonte: piano B e piano C §9: nove indicatori di allerta (SA-1…SA-9) e nove so
 
 ## SD-16 · Natura della soglia di spesa e budget mensile
 
+**Risposta del titolare del 16/12:** «quei soldi sono per gli abbonamenti». Lettura della Regia, correggibile con una parola: la soglia di 120 al mese è un **tetto per gli abbonamenti** (strumenti di IA e simili, opzione A). Le spese di dati del piano B ne restano fuori e richiedono una decisione separata su D-21. Valuta da confermare.
+
 Fonte: criteri di ripensamento, riga 9 (soglia provvisoria di 120, valuta da confermare); parere DGS-25 (tetto di spesa o indicatore di valore, da non mescolare); D-21 (dati a costo zero). Il piano B richiede dati per più mercati, oggi non quantificati.
 
 | Opzione | Conseguenze |
