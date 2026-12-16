@@ -77,7 +77,7 @@ Per ognuno: che cosa fa, che cosa esiste già nel repository, che cosa manca.
 
 ### B6 · Metro e regole di lettura (G5, G6)
 - **Fa:** alle sole date fissate applica il metro D-31 (promossa se il limite inferiore supera +0,20 R, bocciata se il superiore è sotto +0,10 R). A metà percorso può solo fermare per futilità.
-- **Esiste:** `verdetto/verdetto_d31.py` (bootstrap circolare a blocchi, collaudato a 1.000 sedute e quota 2,5%); `prova_futuro/disegno.py` (18 prove, mutanti 24/24) con le tabelle della bozza.
+- **Esiste:** `verdetto/verdetto_d31.py` (bootstrap circolare a blocchi, collaudato a 1.000 sedute e quota 2,5%); `prova_futuro/disegno.py` (18 prove, mutanti 24/24) con le tabelle della bozza; lo Sharpe deflazionato (`backtester/dsr.py`). La nota v2.80 propone letture ogni 3 mesi con un tabellone di soglie (esempio a 8 mercati effettivi: promozione sopra +0,269 R a 12 mesi e sopra +0,234 R a 24).
 - **Manca:** il collaudo del metro con le letture sequenziali e con un numero di trade diverso da quello delle 1.000 sedute. Oggi il codice rifiuta le altre finestre (`D_COLLAUDATO = 1000`). Manca anche la taratura con il bootstrap vero (bozza, §4 punto 3).
 
 ### B7 · Budget d'errore e molteplicità (G5)
@@ -103,7 +103,7 @@ Per ognuno: che cosa fa, che cosa esiste già nel repository, che cosa manca.
 ### B11 · Rapporto quotidiano e allarmi (G10, G5)
 - **Fa:** ogni giorno dice se tutto ha funzionato (dati, simulazione, registro, demo, Guardian) e avvisa sul telefono se qualcosa si è rotto.
 - **Esiste:** il progetto delle notifiche (`PROGETTO-COLLEGAMENTI` §2.b), con il principio «i collegamenti di trading non dipendono da nessuna chat di IA».
-- **Manca:** il rapporto. **[PROPOSTA] Il rapporto è «cieco» sui risultati:** mostra lo stato operativo e il numero di trade, ma non il guadagno accumulato, fino alle letture fissate. È il rimedio più forte contro M-27.
+- **Manca:** il rapporto. **[PROPOSTA] Il rapporto è «cieco» sui risultati** (è anche la proposta g1 rivalutata nella nota v2.80): mostra lo stato operativo e il numero di trade, ma non il guadagno accumulato, fino alle letture fissate. È il rimedio più forte contro M-27.
 
 ### B12 · Infrastruttura e custodia (G10, G11)
 - **Fa:** una macchina sempre accesa esegue i pezzi B2–B5 e B11, in un ambiente riproducibile, con copie dei registri fuori sede.
@@ -219,7 +219,7 @@ Colonne: **effetto** se succede; **come si scopre**; **rimedio** (P = prevenzion
 |---|---|---|---|---|---|---|
 | M-25 | Potenza insufficiente | M | Anni di prova senza conclusione | Calcolo prima del via | §3: criterio d'ammissione al 50% (DGS-33) e vie V1–V7 | ◐ |
 | M-26 | Molte candidate insieme | A | Falsi positivi oltre il budget | Conteggio N | Scelta del budget (B7) | ○ |
-| M-27 | Si guardano i risultati di continuo e ci si ferma quando conviene | A | La quota d'errore reale è molto più alta del 2,5% | Registro delle letture: chi ha guardato che cosa e quando | P: letture solo alle date fissate; **rapporto cieco** (B11) | ○ |
+| M-27 | Si guardano i risultati di continuo e ci si ferma quando conviene | A | La quota d'errore reale è molto più alta del 2,5%: con la soglia di una lettura sola, 8,83% guardando ogni 3 mesi e 25,42% ogni giorno (`come_si_valida_sul_futuro.md`, v2.80) | Registro delle letture: chi ha guardato che cosa e quando | P: letture solo alle date fissate; **rapporto cieco** (B11) | ○ |
 | M-28 | Trade dipendenti fra loro (giorni agitati di fila) | M | Intervallo troppo stretto | Collaudo del metro con dipendenza | P: bootstrap a blocchi (D-31); collaudo sul futuro (B6) | ◐ |
 | M-29 | Code: una perdita rarissima e grande non capita in 12 mesi | A | Promozione di una strategia fragile | Esposizione massima in R dichiarata (D-43) | P: stop obbligatorio; stress del Guardian | ◐ |
 | M-30 | Le letture sequenziali sono calcolate con l'approssimazione normale, non con il metro vero | M | Errori diversi da quelli dichiarati | Taratura con il bootstrap (bozza §4.3) | P: frontiere validate prima del via (D-69) | ○ |
@@ -308,6 +308,7 @@ Il titolare ha chiesto di lavorare «in loop». Ogni giro rilegge il documento c
 - **Giro 7 · dal lato del conto.** Ho riletto i modi di fallire con gli occhi del broker e di FTMO: che cosa succede fra il segnale e l'ordine. Trovati quattro buchi: il Guardian che blocca un trade che la simulazione prende (M-50), il lotto minimo che cambia il rischio vero (M-51), i divieti su notizie e orari (M-52), il fornitore dei dati che cambia condizioni (M-49).
 - **Giro 8 · regole.** Ho controllato che nessun rimedio tocchi D-14, D-29, D-31, D-33, D-42, D-66, D-69 o D-70. Le vie V1–V7 sono scelte nuove o modi di applicare regole esistenti. Ho tolto una frase che proponeva di combinare riserva e futuro in un solo budget: sarebbe un disegno nuovo, da lasciare al DGS (§3.3).
 - **Giro 9 · confronto con il lavoro parallelo.** Mentre scrivevo, l'altra sessione ha pubblicato l'analisi della prova su due anni (v2.79). Ho confrontato i numeri: concordano con il §3.1 (stessa formula, stesse ipotesi). Li ho aggiunti al §3.1 e alla via V5.
+- **Giro 10 · secondo confronto.** L'altra sessione ha pubblicato anche la nota su come si valida sul futuro (v2.80): letture ogni 3 mesi, misura dell'effetto delle «sbirciate», inventario degli strumenti. È complementare a questo documento: lei misura le regole di lettura (B6), qui c'è l'impianto intorno. Ho aggiunto i suoi numeri a M-27, B6 e B11. Nessun contrasto trovato.
 
 **Limiti dichiarati.** I numeri del §3 usano l'approssimazione normale con trade indipendenti: sono un ordine di grandezza, non il metro vero. Non ho letto il testo integrale di DGS-33, solo i paragrafi citati. Le parti su cTrader non sono verificate, perché il sito non era raggiungibile dall'ambiente di Claude il 12/12. [DA VERIFICARE]
 
@@ -318,7 +319,7 @@ Il titolare ha chiesto di lavorare «in loop». Ogni giro rilegge il documento c
 Ramo `feat/esecutore-h002` al commit `bec394a` (16/12/2026):
 - `piano/REGOLE-PROVA-FUTURO-BOZZA-20261209.md`;
 - `piano/VISIONE-FABBRICA-MULTIMERCATO.md`, `piano/PIANO-DOPO-D56.md`, `piano/PROGETTO-COLLEGAMENTI-20261208.md`, `piano/PROGETTO-GENERALE-20261123.md`;
-- `laboratorio/studi/risultati/potenza_50_80_due_anni.md`, `laboratorio/studi/risultati/prova_futuro_due_anni.md` (commit `5b93d72`), `laboratorio/PROPOSTA-TARATURA-COMPLETA.md`, `laboratorio/ipotesi/MODELLO-SCHEDA-H-003.md`, `laboratorio/ipotesi/H-003-I03-MOMENTO-INTRADAY-BOZZA.md`;
+- `laboratorio/studi/risultati/potenza_50_80_due_anni.md`, `laboratorio/studi/risultati/prova_futuro_due_anni.md` (commit `5b93d72`), `laboratorio/studi/risultati/come_si_valida_sul_futuro.md` (commit `a6f63b9`), `laboratorio/PROPOSTA-TARATURA-COMPLETA.md`, `laboratorio/ipotesi/MODELLO-SCHEDA-H-003.md`, `laboratorio/ipotesi/H-003-I03-MOMENTO-INTRADAY-BOZZA.md`;
 - `guardian/LEGGIMI.md`, `guardian/d2/OSSERVAZIONI-D2-20261127.md`;
 - `governance/DECISIONI.md` (D-14, D-29, D-31, D-33, D-37, D-38, D-42, D-43, D-54, D-55, D-59, D-60, D-61, D-66, D-67, D-68, D-69, D-70), `governance/DECISIONI-APERTE.md` (DA-28, DA-33);
 - `collaborazione/da-chatgpt/DGS-20261208-33-Riscontro-al-Messaggio-29.md`.

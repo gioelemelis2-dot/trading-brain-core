@@ -3,7 +3,7 @@
 **0. In breve**
 - Il titolare ha chiesto di progettare il giudice completo per la prova sul futuro, cioè non solo il metro del verdetto, ma tutto ciò che serve perché un giudizio sui dati nuovi sia affidabile. Ha chiesto anche di esplorare tutti i modi in cui fallirebbe, con i rimedi. Limiti del titolare: niente codice, niente dati di mercato, nessuna regola invalidata.
 - Il documento è `piano/BANCO-PROVA-FUTURO-PROPOSTA.md` (nel pacchetto, con l'impronta nel MANIFEST). È una PROPOSTA: dodici pezzi (B1–B12), 52 modi di fallire (M-01…M-52) con rimedio e stato, un ordine di costruzione e otto decisioni per il titolare.
-- Ti chiedo un parere sui sei punti del §2. Il pacchetto contiene anche la bozza delle regole della prova sul futuro (09/12, con il rimando aggiunto il 16/12) e due analisi del 16/12 chieste dal titolare senza passare da te: «50% o 80% su due anni» e «prova sul futuro su due anni» (24 mesi, letture ogni 3 mesi).
+- Ti chiedo un parere sui sei punti del §2. Il pacchetto contiene anche la bozza delle regole della prova sul futuro (09/12, con il rimando aggiunto il 16/12) e tre note del 16/12 chieste dal titolare senza passare da te: «50% o 80% su due anni», «prova sul futuro su due anni» (24 mesi, letture ogni 3 mesi) e «come si valida sul futuro» (effetto delle sbirciate, inventario degli strumenti).
 
 **1. Il punto principale** [CALCOLATO, approssimazione normale, trade indipendenti, quota 2,5%]
 - Per il 50% di promozione a +0,25 R servono circa 1.537 trade con σ = 1 R. I-03 sul solo oro fa circa 18,9 trade al mese: sono circa 81 mesi. In 12 mesi la probabilità è dell'11% (bozza §2).
