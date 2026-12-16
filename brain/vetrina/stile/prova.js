@@ -10,10 +10,11 @@
     var n = visti[id];
     var b = document.createElement("button");
     b.className = "numero"; b.type = "button"; b.setAttribute("aria-expanded", "false"); b.setAttribute("data-nota", n);
-    b.innerHTML = v.valore + '<span class="provenienza" role="note"><b>[' + v.classe + ']</b> ' + v.testo +
+    var pid = "prov-" + id + "-" + Math.random().toString(36).slice(2, 7);
+    b.innerHTML = v.valore + '<span class="provenienza" role="note" id="' + pid + '"><b>[' + v.classe + ']</b> ' + v.testo +
       '.<br>Fonte: ' + v.fonte + '.<br>Data ' + v.data + ', commit <span class="impronta">' + v.commit +
       '</span>.<br>Controllo: ' + v.controllo + '.</span>';
-    b.setAttribute("aria-label", v.valore + " " + v.testo + ". Premi per la provenienza.");
+    b.setAttribute("aria-describedby", pid);
     b.addEventListener("click", function () { b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") === "true" ? "false" : "true"); });
     b.addEventListener("keydown", function (e) { if (e.key === "Escape") b.setAttribute("aria-expanded", "false"); });
     el.replaceWith(b);

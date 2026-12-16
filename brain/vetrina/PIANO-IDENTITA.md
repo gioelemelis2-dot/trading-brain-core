@@ -90,3 +90,13 @@ Schermate in [`schermate/`](schermate/) a 1.280 px e 390 px, più un'esportazion
 - Tolto prima di consegnare: la linea tratteggiata grigia che attraversava la tavola del seme B all'altezza delle stazioni; era decorativa e confondeva le frecce.
 
 Non ancora fatto: prova da tastiera e lettore di schermo completa, esportazione PDF controllata nell'ordine di lettura, misura 16:9.
+
+## 8. Revisione indipendente a freddo (16/12)
+
+Un sotto-agente che non aveva visto il lavoro ha letto materiali, brief e controlli di uscita. Rilievi corretti:
+- l'etichetta dei 164 difetti diceva «trovati dalla macchina su sé stessa»: il registro indica soprattutto Gemini, il DGS e altri revisori; corretta;
+- scheda e sigillo portavano il marchio «collaudata» senza fonte (giri puliti 0 su 2): ora «in costruzione», come la macchina;
+- «ogni 3 mesi una lettura» era una proposta del banco, non un fatto: ora «letture periodiche (proposta)»;
+- frasi che facevano attendere una curva dei guadagni: ora «solo se un verdetto la giustifica»;
+- colori scritti in esadecimale nel disegno: ora leggono i token; zone del foglio portate a 14 px;
+- provenienza collegata al numero con `aria-describedby`; avviso per chi apre la pagina senza script; legenda con ruolo di gruppo.

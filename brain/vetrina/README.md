@@ -30,8 +30,10 @@ Da fare, in ordine: VET-2 tavola dell'ecosistema, VET-3 cammino di un'idea, VET-
 
 - Seme A come direzione principale: i certificati affiancati diventano una fila di schede uguali (vedi `PIANO-IDENTITA.md` §7).
 - Una linea guida tratteggiata attraverso la tavola: decorativa, confondeva le frecce.
+- Il marchio «collaudata» su scheda e sigillo: non ha fonte finché i giri di verifica non sono puliti.
 - Leggere i numeri da un file JSON con `fetch`: non funziona aprendo la pagina dal disco; il file dei numeri è uno script.
 
 ## Versioni
 
 - 16/12/2026 · prima bozza: piano, token, caratteri, numeri, due pagine di prova.
+- 16/12/2026 · correzioni della revisione a freddo (`PIANO-IDENTITA.md` §8).

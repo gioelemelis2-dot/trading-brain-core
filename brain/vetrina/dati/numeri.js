@@ -24,10 +24,10 @@ window.NUMERI = {
       controllo: "contate le righe che iniziano con D-nn: 72, l'ultima D-72 del 14/12"
     },
     difetti: {
-      valore: "164", testo: "difetti registrati dalla macchina su sé stessa",
+      valore: "164", testo: "difetti trovati nella macchina e registrati, quasi tutti dai revisori",
       classe: "CALCOLATO", fonte: "brain/laboratorio/REGISTRO-DIFETTI.md",
       data: "16/12/2026", commit: "1091510",
-      controllo: "numero più alto del registro: #164"
+      controllo: "righe da #1 a #164 senza buchi; la colonna «Trovato da» indica soprattutto Gemini, il DGS e altri revisori"
     },
     giri_puliti: {
       valore: "0 su 2", testo: "giri di verifica indipendenti puliti, sui due richiesti",
