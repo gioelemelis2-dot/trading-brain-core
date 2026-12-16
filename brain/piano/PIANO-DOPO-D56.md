@@ -44,7 +44,7 @@ Fuori dal giro per D-65, e bloccanti per l'accesso reale. Ognuno in TDD, con rev
 - almeno 100 trade e 3 mesi (progetto generale, gate 5);
 - risultato medio e intervallo;
 - perdita massima;
-- aderenza di costi ed esecuzione al backtest;
+- aderenza di costi ed esecuzione al backtest (proposta del 16/12, non decisa: misurarla segnale per segnale, `laboratorio/studi/risultati/disegni_sperimentali.md`);
 - arresto di Wald.
 
 **Denaro reale:** escluso (D-14). Passare all'automatico sul reale è una decisione separata del titolare, dopo la demo, sui criteri scritti prima. Prima della sfida si controllano le regole di FTMO e del broker sui sistemi automatici.

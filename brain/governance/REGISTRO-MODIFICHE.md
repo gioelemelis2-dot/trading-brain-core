@@ -2554,17 +2554,22 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 
   Corretti prima del commit.
 
-## 2026-12-16 · v2.81 (struttura a sette cantieri: solo documenti)
+## 2026-12-16 · v2.81 (disegni sperimentali: tra i soggetti, entro i soggetti e altri)
 
-- **Richiesta del titolare (16/12):** organizzare il progetto con una struttura logica, definita e verificata; carta bianca con tre limiti: **non toccare il codice, non guardare lo storico, non invalidare le regole**. Lavoro di Claude in una sessione di progetto, su un ramo a parte (`docs/struttura-cantieri`), da unire a `feat/esecutore-h002` con la revisione del titolare.
-- **Che cosa cambia (solo Markdown; nessun file `.py`, `.yml`, `.json` o dato toccato; la CI ignora i Markdown):**
-  - `README.md`: mappa dei sette cantieri (0 Ingresso, 1 Governo, 2 Formazione, 3 Ricerca, 4 Macchina, 5 Demo e Guardian, 6 Revisioni) più l'Archivio, con documenti vivi, cartelle e la tabella «dove nasce ogni file nuovo». Struttura logica: nessuna cartella spostata;
-  - `governance/STATO-PROGETTO.md`: riscritta al 16/12 (prima ferma al 26/11, D-59);
-  - `CONTINUITA.md`: ridotta alle regole fisse e ai vincoli; le sezioni di stato dall'11/11 all'08/12 sono copiate intatte in `archivio/CONTINUITA-FINO-AL-20261216.md`;
-  - `PROMPT-RIPRESA.md`: mandava ancora a `l-Altro`, ramo `claude/vibrant-cannon-5uunho` (superato da D-19); ora `trading-brain-core`, ramo `feat/esecutore-h002`;
-  - nuovo `ARCHIVIO.md`: documenti superati («superato da»), fotografie di lavoro e documenti vivi nonostante il nome;
-  - `governance/STANDARD.md` §11: sei regole sull'ordine dei documenti;
-  - nuova cartella `archivio/` con le copie integrali di `CONTINUITA.md` e `governance/STATO-PROGETTO.md` prima della riscrittura.
-- **Scelte su delega** (in STATO-PROGETTO; nessuna D-nn cambiata, ratificabili come D-73): struttura come risposta a DA-05; un solo registro per conteggio, con verifiche sulla riserva e prove in demo come conteggi distinti; Formazione ferma fino al primo verdetto.
-- **Verifiche** [CALCOLATO]: inventario dei 1.254 file di `brain/` al commit `1756c56`, ognuno con un cantiere e un ruolo, nessun doppione; 68 file Python e la CI citano percorsi di `brain/`, quindi niente spostamenti (STANDARD §11 punto 6); link Markdown relativi controllati prima e dopo; `TestAudit7Continuita` (che legge `CONTINUITA.md`) verde su questo ramo. Inventario e script fuori dal repository, nei file del progetto del titolare.
-- **Non fatto:** nessuno spostamento di file (fase 2, dopo l'unione in `main`); nessun ramo cancellato; `DECISIONI.md` e `DECISIONI-APERTE.md` non toccati.
+- **Precisazione del titolare del 16/12** («intendo i disegno tra i soggetti etc.»): per «strumenti psicometrici» intendeva il disegno sperimentale. Nota: `laboratorio/studi/risultati/disegni_sperimentali.md`, con script, uscita e impronte. Nessun dato di mercato. Uscita identica su 3.13.18 e 3.9.25. Risultati [CALCOLATO, σ = 1 R]:
+  - **dimensione dell'effetto:** contro il confine +0,20 R, a +0,25 R, d = 0,05, cioè un quarto di un effetto «piccolo» della psicologia. Servono 3.140 trade per l'80%, contro 197 soggetti per d = 0,2;
+  - **entro contro tra i soggetti, per due varianti a 0,05 R di distanza:** 6.280 trade per variante con trade diversi, 628 coppie sugli stessi segnali a correlazione 0,9. Simulazione: 79,55% di potenza con l'analisi appaiata, 0,06% analizzando gli stessi dati come gruppi separati;
+  - **demo contro simulazione, 100 trade:** lo scarto d'esecuzione minimo rilevabile scende da 0,280 R a 0,014–0,084 R con il confronto segnale per segnale. Con code grasse uno scarto di 0,05 R si scopre nel 71,12% dei casi, contro l'8,04%;
+  - **covariata (ANCOVA):** per una strategia lunga o corta le covariate ovvie hanno correlazione +0,001 e +0,066, quindi non servono;
+  - **scelta fra 9 varianti:** con attendibilità 0,29 la migliore vera è scelta nel 32,9% dei casi e il vantaggio visto è 3,5 volte quello vero.
+- **Mappa:** già nel progetto sotto altri nomi la potenza, l'effetto del disegno a grappoli (mercati effettivi), i confronti appaiati fra metodi (pilota IA-02) e i valutatori in cieco. Il placebo con ingressi casuali è previsto (regola 6 del progetto generale) ma nessun codice lo esegue.
+- **Proposta di Claude** (da decidere dal titolare):
+  - aderenza dell'esecuzione in demo misurata segnale per segnale;
+  - confronti appaiati per varianti e modifiche;
+  - attendibilità a metà contro metà prima di scegliere fra varianti;
+  - placebo sugli stessi giorni.
+- **Errori miei, presi prima della pubblicazione:**
+  - la prima composizione della nota dava l'assegnazione cieca come «usata», ma per I-03 non è ancora fatta;
+  - dava il registro ordine-segnale come esistente, ma è deciso (D-66) e non ancora costruito.
+
+  Corretti prima del commit.
