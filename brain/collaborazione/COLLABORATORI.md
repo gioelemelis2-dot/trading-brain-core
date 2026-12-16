@@ -65,7 +65,7 @@ il titolare approva e unisce in  feat/esecutore-h002
 | La Regia (sessione Claude del titolare) | Coordina, tiene i documenti di governo, controlla le richieste di unione | Tramite il titolare o nei commenti delle richieste |
 | L'Officina (sessione Claude del titolare) | Costruisce le macchine | Tramite il titolare o nei commenti delle richieste |
 | Gemini | Revisore indipendente, consegna sui rami `rev/gemini-*` | Solo tramite il titolare |
-| Il direttore generale della sicurezza (DGS, ChatGPT) | Revisione di metodo e statistica, non vede il repository | Solo tramite il titolare: i messaggi sono numerati e preparati da Claude |
+| Il direttore generale della sicurezza (DGS, ChatGPT) | Revisione di metodo e statistica, non vede il repository | Solo tramite il titolare: i messaggi sono numerati e preparati dalla Regia |
 | Tu e la tua IA | Collaboratore | Rami `collab/…` e richieste di unione |
 
 ## 6. Le prove in demo

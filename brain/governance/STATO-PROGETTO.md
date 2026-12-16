@@ -1,6 +1,6 @@
 # Scheda di stato del progetto
 
-**Aggiornata:** 16/12/2026 · **a cura di:** Claude. Una pagina, **riscritta per intero** a ogni sessione e mai allungata (STANDARD §11). La versione precedente, del 26/11, è in [`archivio/STATO-PROGETTO-20261126.md`](../archivio/STATO-PROGETTO-20261126.md); la storia completa è nel [registro delle modifiche](REGISTRO-MODIFICHE.md) e in git.
+**Aggiornata:** 16/12/2026, fine della prima sessione della Regia · **a cura di:** la Regia, che sola la riscrive ([`collaborazione/LINE-UP.md`](../collaborazione/LINE-UP.md) §4). Una pagina, **riscritta per intero** e mai allungata (STANDARD §11). La versione precedente, del 26/11, è in [`archivio/STATO-PROGETTO-20261126.md`](../archivio/STATO-PROGETTO-20261126.md); la storia completa è nel [registro delle modifiche](REGISTRO-MODIFICHE.md) e in git.
 
 ## Dove siamo, in tre frasi
 - La **macchina che giudica una strategia** ha chiuso il lotto di correzioni del giro contato 1 (#158–#164) e ha il contratto H-003 versione 2 (D-72). Sta preparando il **nuovo candidato** per il giro contato 2: campagna dei mutanti avviata il 16/12.
@@ -15,6 +15,8 @@
 | 3 · Ricerca | Catalogo D-67 v0.1, 10 idee; ordine D-68: I-03, poi I-04 e I-02. Scheda I-03 aggiornata il 16/12 con le regole FTMO | Scelte del titolare elencate nella scheda I-03 (stato, §3, §5, seconda assegnazione cieca) | `laboratorio/ipotesi/` |
 | 4 · Macchina | Giro contato 1 su `f72acf6` **non pulito** (09/12, 7 difetti #158–#164), tutti corretti sul ramo (v2.71–v2.74), da riverificare al giro 2. CI verde su `538a2a7`: 36 suite, 993 prove per versione. Campagna di 777 mutanti in corso | Chiudere la campagna, congelare il nuovo candidato, giro contato 2 | `REGISTRO-MODIFICHE.md` v2.77; `laboratorio/REGISTRO-DIFETTI.md` |
 | 5 · Demo e Guardian | Guardian G0 consultivo; D2 da fare sul profilo cTrader (D-70); automazione in demo decisa (D-66) | Iscrizione alla demo cTrader e all'Open API (incarico del 12/12) | `guardian/`; `DECISIONI.md` D-66, D-70 |
+| 6 · Revisioni e coordinamento | Line-up, corsie e regole di coordinamento scritte (richiesta 4, in bozza); arretrato nelle issue CT-6…CT-10 | Il titolare incolla il prompt all'Officina e unisce le richieste 3, 1, 2 (scheda S-01) | `collaborazione/LINE-UP.md`, `COORDINAMENTO.md` |
+| 7 · Vetrina | Identità visiva in bozza: due semi, pagine di prova (richiesta 5) | Scelta della direzione (scheda S-05), poi tavola dell'ecosistema | `vetrina/README.md` |
 | 6 · Revisioni | Gemini: giro contato 1 consegnato e verificato (09/12). DGS: DGS-35 e DGS-36 archiviati (12/12) | Mandato del giro contato 2 a Gemini, dopo il congelamento | `collaborazione/` |
 
 ## Contatori
@@ -31,6 +33,9 @@ Il 16/12 il titolare ha dato a Claude carta bianca sull'organizzazione, con tre 
 1. **Struttura a sette cantieri** (risposta a DA-05): logica, senza spostare file; descritta nel [README](../README.md).
 2. **Un solo registro per conteggio:** le verifiche sulla riserva (N del metro D-31) si contano solo nel **registro delle prove della macchina**; le prove sul futuro in demo solo nel **registro delle prove in demo** del titolare, finché non ne esiste uno nel repository. Sono due conteggi distinti; la ripartizione del budget d'errore fra i due spetta alle regole della prova sul futuro (D-69 punto 2).
 3. **Formazione** ferma fino al primo verdetto, per non disperdere il lavoro.
+4. **Rami propri per tutti** e **registro delle modifiche scritto solo dalla Regia**, con la voce nella descrizione di ogni richiesta (`collaborazione/COORDINAMENTO.md` §5–§6).
+
+Le decisioni che aspettano il titolare sono in [`SCHEDE-DECISIONE-REGIA.md`](SCHEDE-DECISIONE-REGIA.md).
 
 Nessuna di queste scelte cambia una decisione D-nn. Il titolare può ratificarle come D-73 o cambiarle.
 

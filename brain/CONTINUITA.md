@@ -25,7 +25,7 @@ Le sezioni di stato scritte fino al 16/12 («LEGGERE PER PRIMO», dall'11/11 all
 
 ## Vincoli che non cambiano
 - **Denaro reale escluso** senza autorizzazione esplicita del titolare (D-14). Guardian solo consultivo fuori dalla demo (G0; per la demo vale D-66).
-- **Nessuno analizza i dati storici prima che le ipotesi siano scritte e sigillate** (`collaborazione/LOCK.md`). TradingView: si guarda solo dal 15/11/2023; vietato lo Strategy Tester per provare idee.
+- **Nessuno analizza i dati storici prima che le ipotesi siano scritte e sigillate** (`AGENTS.md` §3). TradingView: si guarda solo dal 15/11/2023; vietato lo Strategy Tester per provare idee.
 - **La riserva di verifica non si legge** senza il percorso completo e l'autorizzazione (D-38, D-55, D-65).
 - **Nessun codice di esecuzione in demo** prima della fine dei giri D-56 e della prima strategia (D-66, D-70).
 - Lingua e rigore: mai segnare una fonte come V senza averla letta; mai una padronanza senza cancello superato dichiarato dal titolare; mai dati simulati presentati come reali.

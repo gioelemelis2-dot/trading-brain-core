@@ -24,7 +24,7 @@ Le schede sono in ordine di urgenza. Il titolare ne riceve una per volta.
 
 ## S-02 · Visibilità del repository e protezioni (DA-39)
 
-**Contesto.** Il repository è pubblico, mentre D-19 lo voleva privato e DA-39 sconsigliava di renderlo pubblico. Finché resta pubblico, anche le bozze della vetrina e le issue sono visibili a tutti. Le regole di protezione dei rami sono gratuite solo sui repository pubblici; su quelli privati servono GitHub Pro (DA-39). Oggi nessuna protezione è attiva [VERIFICATO: elenco delle regole del repository vuoto il 16/12].
+**Contesto.** Il repository è pubblico, mentre D-19 lo voleva privato e DA-39 sconsigliava di renderlo pubblico. Finché resta pubblico, anche le bozze della vetrina e le issue sono visibili a tutti. Le regole di protezione dei rami sono gratuite solo sui repository pubblici; su quelli privati servono GitHub Pro (DA-39). Oggi nessuna protezione è attiva [VERIFICATO: la richiesta `GET repos/<account-titolare>/trading-brain-core/rulesets` restituisce un elenco vuoto il 16/12].
 
 | Opzione | Conseguenze |
 |---|---|
@@ -32,7 +32,7 @@ Le schede sono in ordine di urgenza. Il titolare ne riceve una per volta.
 | B. Privato con GitHub Pro | Riservatezza e protezioni; costo mensile, da autorizzare |
 | C. Privato senza Pro | Riservatezza, ma un collaboratore può scrivere su ogni ramo senza protezioni |
 
-**Perché A:** il controllo del 16/12 non ha trovato dati di prezzo né segreti nella cronologia; le protezioni contano più della riservatezza finché il repository contiene solo metodo e codice. **Si torna indietro?** Sì, la visibilità si cambia in ogni momento (ciò che è stato visto resta visto). **Se non risponde:** la Regia prepara comunque i passi delle protezioni (S-02 bis) e non pubblica nulla della vetrina fuori dal repository.
+**Perché A:** il controllo del 16/12 (voce v2.82 del registro, fatto dalla sessione dell'ingresso dei collaboratori, non ripetuto dalla Regia) non ha trovato dati di prezzo né segreti nella cronologia; le protezioni contano più della riservatezza finché il repository contiene solo metodo e codice. **Si torna indietro?** Sì, la visibilità si cambia in ogni momento (ciò che è stato visto resta visto). **Se non risponde:** la Regia prepara comunque i passi delle protezioni (S-02 bis) e non pubblica nulla della vetrina fuori dal repository.
 
 ---
 
@@ -90,7 +90,7 @@ Si decide guardando le due pagine di prova (ufficio del saggio, tavola d'impiant
 
 ## S-10 · Fatti da registrare: piattaforma della demo e orizzonte
 
-Il titolare ha indicato il 15/12 il passaggio a un altro broker con MetaTrader 5 e il 14/12 un orizzonte di un anno dall'inizio delle esecuzioni in demo. Nel repository vale ancora D-70 (cTrader) e l'orizzonte non è scritto [VERIFICATO: ricerca in `DECISIONI.md` del 16/12]. **Raccomandazione:** confermare entrambi, così la Regia scrive le righe D-nn. **Se non risponde:** la vetrina non nomina broker né piattaforme e non mette una data di fine.
+Il titolare ha indicato il 15/12 il passaggio a un altro broker con MetaTrader 5 [NON VERIFICATO: fatto riferito dal mandato] e il 14/12 un orizzonte di un anno dall'inizio delle esecuzioni in demo. Nel repository vale ancora D-70 (cTrader) e l'orizzonte non è scritto [VERIFICATO: in `DECISIONI.md` del 16/12 nessuna riga contiene «IC Markets», «MetaTrader 5», «MT5» o «un anno»; D-70 dice cTrader]. **Raccomandazione:** confermare entrambi, così la Regia scrive le righe D-nn. **Se non risponde:** la vetrina non nomina broker né piattaforme e non mette una data di fine.
 
 ## P-01 · Proposta: chi riscrive lo stato del progetto (`STANDARD.md` §11 punto 1)
 

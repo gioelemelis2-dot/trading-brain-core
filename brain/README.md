@@ -9,7 +9,7 @@ Nasce dal **Manuale del Brain v1** (artifact del 23/09/2026), conservato intatto
 
 ## Da dove partire
 
-1. **Dove siamo oggi:** [`governance/STATO-PROGETTO.md`](governance/STATO-PROGETTO.md), una pagina, riscritta a ogni sessione.
+1. **Dove siamo oggi:** [`governance/STATO-PROGETTO.md`](governance/STATO-PROGETTO.md), una pagina, riscritta dalla Regia a ogni sua sessione.
 2. **Regole fisse e ripresa del lavoro:** [`CONTINUITA.md`](CONTINUITA.md) e [`PROMPT-RIPRESA.md`](PROMPT-RIPRESA.md).
 3. **Che cosa è deciso:** [`governance/DECISIONI.md`](governance/DECISIONI.md). Che cosa è aperto: [`governance/DECISIONI-APERTE.md`](governance/DECISIONI-APERTE.md).
 4. **Che cosa è superato:** [`ARCHIVIO.md`](ARCHIVIO.md). Un documento con una data nel nome è una fotografia, non la fonte di verità.

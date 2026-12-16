@@ -17,7 +17,7 @@ Ogni lavoro è un **compito** con:
 
 I compiti non ancora presi sono le **issue aperte** del repository: una issue = un compito; assegnarsela = prenotarlo. Etichette: `corsia-0` … `corsia-7`, `piccolo`, `medio`, `grande`, `in-attesa-del-titolare`.
 
-*Motivazione:* le issue sono già attive, si leggono dal telefono, un collaboratore se le assegna da solo e il numero diventa il codice del compito; un file tenuto dalla Regia avrebbe avuto un solo scrittore e un aggiornamento in ritardo.
+*Motivazione:* le issue sono già attive (impostazione del repository `has_issues: true` il 16/12), si leggono dal telefono, un collaboratore se le assegna da solo e il numero diventa il codice del compito; un file tenuto dalla Regia avrebbe avuto un solo scrittore e un aggiornamento in ritardo.
 
 Le issue sono pubbliche come il repository: niente nomi, segreti o dati personali (D-58).
 

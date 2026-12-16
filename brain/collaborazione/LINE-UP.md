@@ -4,6 +4,14 @@
 
 Qui si dice **chi** lavora sul progetto, **in quale corsia** e **in quali file scrive**. Una persona o una IA che entra trova qui il suo posto; chi cambia corsia lo fa prendendo un compito (`COORDINAMENTO.md` §4).
 
+## Oggi (16/12/2026)
+
+- **Officina:** campagna dei sabotaggi controllati (mutanti) sul nuovo candidato della macchina che giudica.
+- **Regia:** questa line-up e le regole di coordinamento (richiesta 4); identità visiva della vetrina (richiesta 5).
+- **Titolare:** ordine di unione delle richieste 1, 2 e 3; direzione visiva della vetrina. I collaboratori non sono ancora entrati.
+
+Chi lavora a che cosa, giorno per giorno, si legge nelle richieste di unione aperte.
+
 ## 1. I ruoli
 
 | Chi | Ruolo | Fa | Non fa | Scrive in | Strumento e modello |
