@@ -295,6 +295,8 @@ Nove alternative lungo dimensioni diverse, valutate con gli stessi criteri. Le p
 
 ## 9 · I segnali
 
+**Stato dei segnali (SD-15, decisa il 16/12, opzione C):** restano una bozza. Valgono come indicazione per la Regia, non come impegno scritto prima; non si pubblicano nella sala macchine.
+
 ### 9.1 Indicatori di allerta (fanno preparare)
 
 Si vedono nella sala macchine (appendice A), dopo l'approvazione.

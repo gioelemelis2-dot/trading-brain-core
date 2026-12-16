@@ -152,6 +152,8 @@ Fonte: D-69 punto 2 (le regole della prova sul futuro si fissano prima del via);
 
 ## SD-15 · Approvare i segnali dei piani B e C
 
+**Decisa il 16/12: opzione C** (scelta del titolare sulla scheda in chat): i segnali restano una bozza, un'indicazione e non un impegno. Non si pubblicano nella sala macchine. La Regia li tiene aggiornati e può riproporre l'approvazione dopo il parere del DGS.
+
 Fonte: piano B e piano C §9: nove indicatori di allerta (SA-1…SA-9) e nove soglie di passaggio (SP-1…SP-9), con la regola di precedenza: prima l'integrità, poi i rimedi dei criteri di ripensamento, poi il cambio di piano.
 
 | Opzione | Conseguenze |
