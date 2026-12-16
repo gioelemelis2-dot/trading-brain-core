@@ -1,27 +1,41 @@
 # Scheda di stato del progetto
 
-**Aggiornata:** 26/11/2026 · **a cura di:** Claude · richiesta dal DGS (DGS-04 §8).
-Una pagina: dove siamo, i contatori, cosa manca. La versione precedente, del 17–18/11, è nella storia git (`a55953f`).
+**Aggiornata:** 16/12/2026 · **a cura di:** Claude. Una pagina, **riscritta per intero** a ogni sessione e mai allungata (STANDARD §11). La versione precedente, del 26/11, è in [`archivio/STATO-PROGETTO-20261126.md`](../archivio/STATO-PROGETTO-20261126.md); la storia completa è nel [registro delle modifiche](REGISTRO-MODIFICHE.md) e in git.
 
 ## Dove siamo, in tre frasi
-- La **macchina che giudica una strategia** fa la corsa intera dal lanciatore sui dati sintetici (candidato `7191156`), ma **non è certificata**. R19 ha trovato un critico aperto (#143) e sei altri difetti; restano 15 dei 18 requisiti dell'ultimo lotto.
-- **Nessuna verifica di strategia sulla riserva** è documentata, e nessuna strategia è candidata. H-002 ha prodotto solo osservazioni sullo sviluppo. Copie, inventario e consuntivo dei dati della riserva sono operazioni distinte dalla verifica (DGS-20).
-- Guardian, diario e formazione esistono, ma **il titolare non li ha ancora potuti usare per decidere**.
+- La **macchina che giudica una strategia** ha chiuso il lotto di correzioni del giro contato 1 (#158–#164) e ha il contratto H-003 versione 2 (D-72). Sta preparando il **nuovo candidato** per il giro contato 2: campagna dei mutanti avviata il 16/12.
+- **Nessuna idea ha superato lo screening** e la riserva di verifica non è mai stata letta. La prima candidata è I-03 (momento intraday), con la scheda in bozza.
+- La **demo automatica su cTrader** è decisa (D-66, D-70) ma non si scrive codice di esecuzione prima della fine dei giri D-56 e della prima strategia.
+
+## I cantieri
+| Cantiere | Stato al 16/12 | Prossimo passo | Fonte |
+|---|---|---|---|
+| 1 · Governo | Decisioni D-01…D-72 (ultima il 14/12) | Ratificare le scelte su delega del 16/12 (sotto) | `DECISIONI.md` |
+| 2 · Formazione | Modulo 2, unità 2.1 (L2.1–L2.6) in verifica; ferma dal 18/11 | Riparte dopo il primo verdetto (scelta su delega) | `moduli/m02-macro/` |
+| 3 · Ricerca | Catalogo D-67 v0.1, 10 idee; ordine D-68: I-03, poi I-04 e I-02. Scheda I-03 aggiornata il 16/12 con le regole FTMO | Scelte del titolare elencate nella scheda I-03 (stato, §3, §5, seconda assegnazione cieca) | `laboratorio/ipotesi/` |
+| 4 · Macchina | Giro contato 1 su `f72acf6` **non pulito** (09/12, 7 difetti #158–#164), tutti corretti sul ramo (v2.71–v2.74), da riverificare al giro 2. CI verde su `538a2a7`: 36 suite, 993 prove per versione. Campagna di 777 mutanti in corso | Chiudere la campagna, congelare il nuovo candidato, giro contato 2 | `REGISTRO-MODIFICHE.md` v2.77; `laboratorio/REGISTRO-DIFETTI.md` |
+| 5 · Demo e Guardian | Guardian G0 consultivo; D2 da fare sul profilo cTrader (D-70); automazione in demo decisa (D-66) | Iscrizione alla demo cTrader e all'Open API (incarico del 12/12) | `guardian/`; `DECISIONI.md` D-66, D-70 |
+| 6 · Revisioni | Gemini: giro contato 1 consegnato e verificato (09/12). DGS: DGS-35 e DGS-36 archiviati (12/12) | Mandato del giro contato 2 a Gemini, dopo il congelamento | `collaborazione/` |
 
 ## Contatori
-| Cosa | Stato | Evidenza |
+| Cosa | Valore | Fonte |
 |---|---|---|
-| Difetti | **149** registrati. **Aperti nel perimetro: #143 (critico), #144–#148 (importanti), #149 (minore)**, tutti da R19 e verificati da Claude il 26/11. #142 riclassificato critico | `laboratorio/REGISTRO-DIFETTI.md`; `governance/CONVERGENZA-REVISIONI-20261123.md` |
-| Candidato | **`7191156`, non valido per #143–#148** (R19). Le sue prove restano: suite 759 verdi su 3.13 e 3.9; perimetro 299/299; percorso 62/63; verdetto 131/132 (MF09 e VD13 equivalenti); prova positiva completa dal lanciatore superata | `laboratorio/ricevute/2026-11-23-candidato-7191156/` (26/11) |
-| Codice dopo il candidato | punti 4, 8 e 9 dell'ultimo lotto (`7ca55ae`, `23eab88`), non ancora in un candidato | `piano/REQUISITI-ULTIMO-LOTTO.md` |
-| Criterio d'uscita dal Gate 2½ | **D-56** (26/11): scheda per difetto, bloccanti contro rinviabili, percorso valido completo, 2 giri puliti su un perimetro congelato, stop dopo 4 giri | `governance/DECISIONI.md` |
-| Giri di revisione | R18 (21/11) e **R19 (26/11) non puliti**. Il prossimo giro sarà sul candidato congelato dopo il lotto, il primo dei due che contano per D-56 | `da-gemini/G-20261126-R19.md`; `ricevute/2026-11-26-verifica-r19/` |
-| Riserva di verifica | 2005 → 31/10/2023, **mai letta**. Regole di spesa D-38 (α 5%). Una sola quota collaudata (2,5%, prima apertura). Date esatte, embargo e quarantena da fissare | D-38; DGS-19 Q2 |
-| Dati | BID e ASK completi; copia finale su due cloud con impronta verificata (D-39, 23/11). **Registri dello scaricamento incompleti:** BID fino al 07/06/2009 e tutto lo sviluppo senza riga; 236 doppioni identici. Oggi lo screening si fermerebbe | `ricevute/2026-11-23-diagnosi-manifesto/` |
-| Decisioni | D-01…D-59 (D-59 = A1, 27/11); aperte: B1 (registri), DA-39 (GitHub Pro), D-38 (parametri), DA-25, DA-32, DA-33 | `DECISIONI.md`, `DECISIONI-APERTE.md` |
+| Decisioni prese | 72 (D-01…D-72) | `DECISIONI.md` |
+| Difetti registrati | 164; alcuni minori o di contorno restano aperti (per esempio #92, #116, #121) | `laboratorio/REGISTRO-DIFETTI.md` |
+| Giri contati puliti (D-56) | 0 su 2 richiesti; stop dopo 4 giri | D-56; giro 1 del 09/12 |
+| Riserva di verifica | mai letta (D-65) | D-38, D-65 |
+| Idee nel catalogo | 10 (6 studiabili, 4 in attesa di banco); nessuna oltre la scheda | `CATALOGO-IDEE-D67.md` |
 
-## Cosa manca per il primo accesso reale, in ordine
-1. Ultimo lotto (`piano/REQUISITI-ULTIMO-LOTTO.md`, 18 requisiti, fatti 4, 8, 9): prima #143 (critico), poi #144–#149 da R19; D-55, D-54, procedura di potenza, A1, stati dei file, B1 (decisione del titolare).
-2. Congelamento del perimetro e i due giri secondo D-56.
-3. DA-39 (protezione del ramo), poi l'unione in `main`.
-4. Date della riserva (D-38) e una scheda H-003 del titolare, con la potenza calcolata.
+## Scelte prese su delega del titolare (16/12)
+Il 16/12 il titolare ha dato a Claude carta bianca sull'organizzazione, con tre limiti: **non toccare il codice, non guardare lo storico, non invalidare le regole**. Su questa delega:
+1. **Struttura a sette cantieri** (risposta a DA-05): logica, senza spostare file; descritta nel [README](../README.md).
+2. **Un solo registro per conteggio:** le verifiche sulla riserva (N del metro D-31) si contano solo nel **registro delle prove della macchina**; le prove sul futuro in demo solo nel **registro delle prove in demo** del titolare, finché non ne esiste uno nel repository. Sono due conteggi distinti; la ripartizione del budget d'errore fra i due spetta alle regole della prova sul futuro (D-69 punto 2).
+3. **Formazione** ferma fino al primo verdetto, per non disperdere il lavoro.
+
+Nessuna di queste scelte cambia una decisione D-nn. Il titolare può ratificarle come D-73 o cambiarle.
+
+## Cosa manca per il primo accesso reale alla riserva, in ordine
+1. Campagna dei mutanti sul candidato, poi congelamento (D-65 per il precedente).
+2. Due giri contati puliti secondo D-56.
+3. DA-39 (protezione del ramo), poi l'unione in `main`: oggi tutto il lavoro è sul ramo `feat/esecutore-h002`.
+4. Scheda H-003 di I-03 sigillata, con la potenza calcolata, e le date della riserva (D-38).

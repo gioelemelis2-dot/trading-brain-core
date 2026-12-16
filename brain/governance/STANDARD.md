@@ -114,3 +114,14 @@ bozza ──► in_verifica ──► verificata ──► (da_aggiornare) ─�
 ## 10. Sorgente e versione generata
 
 I file Markdown in `brain/` sono la **fonte primaria** della conoscenza. Il manuale HTML (stile v1) sarà **generato** da questi file con uno script e non si modificherà mai a mano (decisione D-03). Il v1 originale resta in `originale/` come documento storico.
+
+## 11. Ordine dei documenti (16/12/2026)
+
+Aggiunto su delega del titolare del 16/12 (struttura a sette cantieri, risposta a DA-05). Non cambia nessuna regola precedente: dice dove stanno i documenti e come restano leggibili. La mappa dei cantieri è nel [`README.md`](../README.md).
+
+1. **Una pagina di stato, riscritta e mai allungata.** `governance/STATO-PROGETTO.md` si riscrive per intero a fine sessione, al massimo una pagina. La storia resta nel registro delle modifiche e in git, non in sezioni di stato impilate (in `CONTINUITA.md` stanno solo le regole fisse).
+2. **Vivo o archivio, mai a metà.** Un documento con una data nel nome è una fotografia e non è mai la fonte di verità. Quando un documento vivo ne supera un altro, [`ARCHIVIO.md`](../ARCHIVIO.md) lo scrive in una riga con «superato da».
+3. **Le regole in vigore stanno nel Governo.** Una regola decisa nasce in `governance/`; quelle già scritte altrove e citate dal codice (per esempio `piano/REGOLE-V2-GIRO1.md`) restano dove sono e il README le elenca nel Governo.
+4. **Un solo registro per ogni conteggio.** Decisioni, difetti e prove hanno ciascuno un solo registro canonico; ogni altra vista dice da dove copia. Le prove sono due conteggi distinti: le verifiche sulla riserva (N per il metro D-31) stanno nel registro delle prove della macchina; le prove sul futuro in demo stanno nel registro delle prove in demo del titolare, finché non ne esiste uno nel repository. Come si ripartisce fra i due il budget d'errore lo fissano le regole della prova sul futuro (D-69 punto 2).
+5. **Ogni file nuovo nasce nel suo posto**, secondo la tabella «Dove nasce ogni file nuovo» del README.
+6. **I percorsi esistenti non si spostano** finché il lavoro non è unito in `main` e fuori da un perimetro congelato (D-65): il codice, la CI e le impronte delle ricevute li citano.
