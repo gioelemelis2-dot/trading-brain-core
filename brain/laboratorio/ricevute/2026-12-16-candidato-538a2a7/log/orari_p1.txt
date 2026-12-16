@@ -1,0 +1,6 @@
+inizio p1 15:33:14
+mutazioni_percorso py313 finito 17:23:15
+mutazioni_percorso py39 finito 17:23:15
+fine p1 17:23:15
+
+[exited with code 0]

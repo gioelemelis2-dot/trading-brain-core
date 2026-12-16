@@ -1,0 +1,25 @@
+albero 538a2a7a6e82cc753200816de3617428faf698f6 38415a9061ae41ee9aa4c4f2d0633141b76d401f, Python 3.9.25, brain/laboratorio/tests/mutazioni_percorso.py 2 AV0,CB0,CR0,EV0,EV1
+M00 copia non mutata: suite verde
+UCCISO CB01 byte non confrontati
+UCCISO CB02 giorno fuori dal manifesto letto
+UCCISO CB03 file sparito contato come mancante
+UCCISO CB04 lato scambiato nel controllo
+UCCISO EV01 contratto senza modello H-003
+UCCISO EV02 metro non controllato
+UCCISO EV03 prenotazione di un'altra scheda
+UCCISO EV04 ripresa senza controllo d'identità
+UCCISO EV05 sigillo non controllato
+UCCISO EV17 variante non controllata prima di leggere
+UCCISO EV18 sedute fuori dall'impegno
+UCCISO CR01 record senza scambi trattati come mancanti (#109, D-63)
+UCCISO CR02 file non decodificabile non convertito in I (#155)
+UCCISO CR03 testo libero dell eccezione nella causa (#155, DGS-27)
+UCCISO CR05 categoria sempre di riserva (#155, DGS-27)
+UCCISO CR04 ASK identico al BID dopo l autorizzazione non convertito in I (#155)
+UCCISO AV01 verifica senza leggere il contratto
+UCCISO AV02 codice sigillato di H-002 per ogni verifica
+UCCISO AV03 doppia --scheda accettata (#143)
+UCCISO AV04 sigillo senza esegui_verifica.py accettato (#143)
+UCCISO AV05 forma --scheda=X ignorata (#143)
+UCCISO AV06 nessuna scheda controllata registrata (#143)
+rc=124
