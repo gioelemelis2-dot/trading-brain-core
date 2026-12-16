@@ -13,19 +13,19 @@ window.NUMERI = {
     },
     schede_sigillate: {
       valore: "0", testo: "schede di strategia sigillate",
-      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, «Contatori» («nessuna oltre la scheda») e «Cosa manca», punto 4",
+      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, versione del 16/12 nella richiesta 1 (non ancora unita), «Contatori» («nessuna oltre la scheda») e «Cosa manca», punto 4",
       data: "16/12/2026", commit: "a38415e",
       controllo: "la scheda della prima candidata è in bozza; il sigillo è fra i passi che mancano"
     },
     strategie_promosse: {
       valore: "0", testo: "strategie che hanno superato lo screening",
-      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, «Dove siamo»",
+      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, versione del 16/12 nella richiesta 1 (non ancora unita), «Dove siamo»",
       data: "16/12/2026", commit: "a38415e",
       controllo: "letto nella scheda di stato del 16/12"
     },
     riserva_letture: {
       valore: "0", testo: "letture della riserva di verifica",
-      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, «Contatori»; decisioni D-38 e D-65",
+      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, versione del 16/12 nella richiesta 1 (non ancora unita), «Contatori»; decisioni D-38 e D-65",
       data: "16/12/2026", commit: "a38415e",
       controllo: "letto nella scheda di stato del 16/12"
     },
@@ -36,19 +36,19 @@ window.NUMERI = {
       controllo: "contate le righe che iniziano con D-nn: 72, l'ultima D-72 del 14/12"
     },
     difetti: {
-      valore: "164", testo: "difetti trovati nella macchina e registrati, quasi tutti dai revisori",
+      valore: "164", testo: "difetti trovati nella macchina e registrati, circa 5 su 6 da revisori diversi da chi scrive il codice",
       classe: "CALCOLATO", fonte: "brain/laboratorio/REGISTRO-DIFETTI.md",
       data: "16/12/2026", commit: "1091510",
-      controllo: "righe da #1 a #164 senza buchi; la colonna «Trovato da» indica soprattutto Gemini, il DGS e altri revisori"
+      controllo: "righe da #1 a #164 senza buchi; nella colonna «Trovato da» il primo nome è Claude, che scrive il codice, in 28 righe su 164 (CALCOLATO, 16/12); circa 28 righe hanno gravità critica; alcuni difetti restano aperti, fra cui il #92"
     },
     giri_puliti: {
       valore: "0 su 2", testo: "giri di verifica indipendenti puliti, sui due richiesti",
-      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, «Contatori»; decisione D-56",
+      classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, versione del 16/12 nella richiesta 1 (non ancora unita), «Contatori»; decisione D-56",
       data: "16/12/2026", commit: "a38415e",
       controllo: "letto nella scheda di stato del 16/12"
     },
     idee: {
-      valore: "10", testo: "idee scritte nel catalogo, nessuna provata sui dati",
+      valore: "10", testo: "idee scritte nel catalogo; nessuna giudicata come scheda, due famiglie con esplorazioni già registrate",
       classe: "CALCOLATO", fonte: "brain/laboratorio/ipotesi/CATALOGO-IDEE-D67.md",
       data: "16/12/2026", commit: "1091510",
       controllo: "contati i codici I-nn distinti del catalogo: 10"
@@ -60,7 +60,7 @@ window.NUMERI = {
       controllo: "letto nella voce v2.77, che li ricava dai log della CI; la Regia non ha rieseguito i test"
     },
     mutanti: {
-      valore: "777", testo: "sabotaggi controllati del codice nella campagna in corso",
+      valore: "777", testo: "sabotaggi controllati preparati nella campagna in corso, esiti non ancora pubblicati",
       classe: "VERIFICATO", fonte: "brain/governance/REGISTRO-MODIFICHE.md, voce v2.77",
       data: "16/12/2026", commit: "1091510",
       controllo: "letto nella voce v2.77; esiti non ancora pubblicati"

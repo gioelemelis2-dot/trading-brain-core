@@ -21,7 +21,7 @@ window.MACCHINE = {
       fonte: "piano/IDEA-OSSERVATORIO-RAGIONAMENTO.md, §4", data: "16/11/2026", commit: "79e8be5"
     },
     ricerca: {
-      adesso: "La scheda della prima candidata (momento intraday) è in bozza", aspetta: "Le scelte del titolare elencate nella scheda", chi: "Regia e titolare",
+      adesso: "La scheda della prima candidata (momento intraday) è in bozza", aspetta: "Le scelte del titolare elencate nella scheda", chi: "Claude propone le idee (D-67), il titolare sceglie",
       nome: "Ricerca delle idee", cosa: "Scrive ogni idea come scheda verificabile, con le regole fissate prima di vedere i dati",
       stato: "costruzione", nota: "10 idee scritte; la prima scheda candidata è in bozza",
       fonte: "governance/STATO-PROGETTO.md, cantiere 3; laboratorio/ipotesi/CATALOGO-IDEE-D67.md", data: "16/12/2026", commit: "a38415e"
@@ -39,13 +39,13 @@ window.MACCHINE = {
       fonte: "governance/STATO-PROGETTO.md, cantiere 4", data: "16/12/2026", commit: "a38415e"
     },
     riserva: {
-      adesso: "È chiusa e resta chiusa", aspetta: "Due giri di verifica puliti, una scheda sigillata e l'autorizzazione del titolare", chi: "nessuno: è piombata",
-      nome: "Riserva di verifica", cosa: "Una parte della storia che nessuno ha visto, aperta una volta sola per il giudizio finale",
+      adesso: "È chiusa e resta chiusa", aspetta: "Due giri di verifica puliti, una scheda sigillata e l'autorizzazione del titolare", chi: "nessuno: è chiusa (protezioni contro gli errori, difetto #92 aperto)",
+      nome: "Riserva di verifica", cosa: "Una parte della storia non ancora usata per nessuna verifica; ogni strategia vi si giudica una volta sola, e in tutto basta per circa quattro verifiche",
       stato: "costruzione", nota: "mai letta",
       fonte: "governance/STATO-PROGETTO.md, contatori; decisioni D-38 e D-65", data: "16/12/2026", commit: "a38415e"
     },
     futuro: {
-      adesso: "Il progetto del giudice completo aspetta le decisioni del titolare e il parere del DGS", aspetta: "Le decisioni del titolare sul banco di prova", chi: "Regia (progetto); DGS",
+      adesso: "Il progetto del giudice completo aspetta le decisioni del titolare e il parere del DGS", aspetta: "Le decisioni del titolare sul banco di prova", chi: "proposta nella richiesta 2; decide il titolare, parere del DGS",
       nome: "Prova sul futuro", cosa: "Giudica una strategia sui dati che arrivano domani, in demo, senza consumare la storia",
       stato: "progetto", nota: "proposta del giudice completo, in attesa di decisioni",
       fonte: "piano/BANCO-PROVA-FUTURO-PROPOSTA.md; piano/REGOLE-PROVA-FUTURO-BOZZA-20261209.md", data: "16/12/2026", commit: "8b6c1ce"

@@ -19,47 +19,47 @@
   <p><span class="bozza">Bozza · 16/12/2026</span></p>
   <h1>Domande scomode</h1>
   <p class="frase">Le domande che farebbe un esperto scettico, con la risposta onesta e la fonte. Prima la risposta breve, poi il perché.</p>
-  <p>Classi delle affermazioni: <span class="classe">VERIFICATO</span> letto nel documento citato; <span class="classe">CALCOLATO</span> contato o ricalcolato; <span class="classe">DEDOTTO</span> ragionamento dai documenti; <span class="classe">OPINIONE</span> giudizio della Regia. Ogni numero apre la sua fonte.</p>
+  <p>Classi delle affermazioni: <span class="classe">VERIFICATO</span> letto nel documento citato; <span class="classe">CALCOLATO</span> contato o ricalcolato; <span class="classe">DEDOTTO</span> ragionamento dai documenti; <span class="classe">OPINIONE</span> giudizio della Regia; <span class="classe">REGOLA</span> ciò che una regola prescrive, non un fatto controllato. Ogni numero apre la sua fonte.</p>
 
-  <section class="domanda"><h2><span class="n">01</span>Avete una strategia che guadagna?</h2>
+  <section class="domanda"><h2><span class="n">1</span>Avete una strategia che guadagna?</h2>
     <p class="corta">No. Oggi <span data-numero="strategie_promosse"></span> strategie hanno superato lo screening e <span data-numero="schede_sigillate"></span> schede sono sigillate.</p>
     <p>Il progetto, per ora, ha costruito il modo di giudicare una strategia, non una strategia. Non mostriamo rendimenti né curve perché nessuna strategia ha passato il giudizio, e una curva sui dati di sviluppo sarebbe proprio l'inganno che il metodo vuole evitare.</p></section>
 
-  <section class="domanda"><h2><span class="n">02</span>Allora che cosa c'è di valore?</h2>
+  <section class="domanda"><h2><span class="n">2</span>Allora che cosa c'è di valore?</h2>
     <p class="corta">Un metodo scritto prima dei dati, e una macchina che lo applica e lascia prove.</p>
-    <p>Idee scritte e sigillate prima di vedere i prezzi, ogni tentativo contato, una parte della storia aperta una sola volta, regole di verdetto fissate prima, prove automatiche e revisori che controllano. Il valore si misura dalla qualità delle regole e dalle prove che la macchina le rispetta, non da un guadagno. <span class="classe">VERIFICATO · AGENTS.md §1; D-38, D-67, D-68</span></p></section>
+    <p>Idee scritte e sigillate prima di vedere i prezzi, ogni tentativo contato, una parte della storia, la riserva, su cui ogni strategia si giudica una volta sola, regole di verdetto fissate prima, prove automatiche e revisori che controllano. Il valore si misura dalla qualità delle regole e dalle prove che la macchina le rispetta, non da un guadagno. <span class="classe">VERIFICATO · AGENTS.md §1; D-38, D-67, D-68</span></p></section>
 
-  <section class="domanda"><h2><span class="n">03</span>Quanto ci vorrà per sapere se una strategia funziona?</h2>
+  <section class="domanda"><h2><span class="n">3</span>Quanto ci vorrà per sapere se una strategia funziona?</h2>
     <p class="corta">Molto, se si resta su un solo mercato.</p>
-    <p>Per la prima candidata, sul solo oro, la proposta del banco di prova stima circa 81 mesi per avere il 50% di probabilità di promuoverla, se il suo vantaggio fosse quello minimo pianificato. È il limite più serio del progetto. La risposta prevista è seguire più strategie e più mercati insieme (la fabbrica), che oggi è solo un'idea. <span class="classe">CALCOLATO · piano/BANCO-PROVA-FUTURO-PROPOSTA.md (richiesta 2), approssimazione normale; ripreso dalla Regia, non ricalcolato</span></p></section>
+    <p>Per la prima candidata, sul solo oro, la proposta del banco di prova stima circa 81 mesi per avere il 50% di probabilità di promuoverla, se il suo vantaggio fosse quello minimo pianificato. È il limite più serio del progetto. La proposta elenca più vie d'uscita (più mercati, idee più frequenti, letture pianificate); seguire più strategie insieme però divide il budget d'errore fra loro (D-69). <span class="classe">VERIFICATO · letto in piano/BANCO-PROVA-FUTURO-PROPOSTA.md (richiesta 2, proposta non ancora unita); calcolo non rifatto dalla Regia</span> Anche la verifica sulla riserva è debole: con le regole di oggi arriva al 22–32% di probabilità di riconoscere il vantaggio minimo pianificato, sotto il 50% che lo screening chiede. <span class="classe">VERIFICATO · registro delle modifiche, voce v2.78; D-36</span></p></section>
 
-  <section class="domanda"><h2><span class="n">04</span>La macchina che giudica funziona?</h2>
+  <section class="domanda"><h2><span class="n">4</span>La macchina che giudica funziona?</h2>
     <p class="corta">Non è ancora dimostrato: <span data-numero="giri_puliti"></span> giri di verifica puliti.</p>
     <p>I giri di verifica sono revisioni indipendenti della macchina: finché due giri consecutivi non passano senza difetti bloccanti, la macchina non esce dal collaudo; dopo quattro giri senza uscita decide il titolare. Oggi la macchina è «in costruzione», e la vetrina la mostra così. <span class="classe">VERIFICATO · dati/macchine.js; D-56</span></p></section>
 
-  <section class="domanda"><h2><span class="n">05</span><span data-numero="difetti"></span> difetti non sono tanti?</h2>
+  <section class="domanda"><h2><span class="n">5</span><span data-numero="difetti"></span> difetti non sono tanti?</h2>
     <p class="corta">Sono tanti, e sono scritti uno per uno.</p>
-    <p>Quasi tutti sono stati trovati dai revisori: è il lavoro che i revisori devono fare. Un registro dei difetti vuoto, in un progetto di questa misura, sarebbe più preoccupante di uno pieno. Resta vero che una macchina con molti difetti trovati ne ha probabilmente altri non ancora trovati. <span class="classe">VERIFICATO · laboratorio/REGISTRO-DIFETTI.md</span> <span class="classe">OPINIONE · l'ultima frase</span></p></section>
+    <p>Circa cinque su sei sono stati trovati da revisori diversi da chi ha scritto il codice: è il lavoro che i revisori devono fare. Alcuni restano aperti, fra cui il #92 sulle protezioni della riserva (domanda 7). Un registro dei difetti vuoto, in un progetto di questa misura, sarebbe più preoccupante di uno pieno. Resta vero che una macchina con molti difetti trovati ne ha probabilmente altri non ancora trovati. <span class="classe">CALCOLATO · laboratorio/REGISTRO-DIFETTI.md, colonna «Trovato da»</span> <span class="classe">OPINIONE · l'ultima frase</span></p></section>
 
-  <section class="domanda"><h2><span class="n">06</span>Il codice lo scrivono delle IA. Chi garantisce che sia giusto?</h2>
+  <section class="domanda"><h2><span class="n">6</span>Il codice lo scrivono delle IA. Chi garantisce che sia giusto?</h2>
     <p class="corta">Nessuno da solo: la garanzia viene da controlli incrociati, e ha dei limiti.</p>
-    <p>Ogni modifica passa da prove che falliscono prima e passano dopo, da <span data-numero="prove_automatiche"></span> prove automatiche su due versioni di Python, da <span data-numero="mutanti"></span> sabotaggi controllati e da una ricevuta con log e impronte; revisori di altre IA controllano a freddo. Il limite: i revisori registrati sono soprattutto IA (Gemini e una revisione di metodo con ChatGPT), e non risulta ancora la lettura di un esperto finanziario umano indipendente; è prevista prima di presentare questa vetrina. <span class="classe">VERIFICATO · CONTINUITA.md, ciclo di ogni modifica; .github/workflows/test.yml</span> <span class="classe">DEDOTTO · cartelle dei revisori in collaborazione/</span></p></section>
+    <p>Ogni modifica passa da prove che falliscono prima e passano dopo, da <span data-numero="prove_automatiche"></span> prove automatiche su due versioni di Python e da una ricevuta con log e impronte; una campagna di <span data-numero="mutanti"></span> sabotaggi controllati è in corso, con esiti non ancora pubblicati; revisori di altre IA controllano a freddo. Il limite: i revisori registrati sono soprattutto IA (Gemini e una revisione di metodo con ChatGPT), e non risulta ancora la lettura di un esperto finanziario umano indipendente; è prevista prima di presentare questa vetrina. <span class="classe">VERIFICATO · CONTINUITA.md, ciclo di ogni modifica; .github/workflows/test.yml</span> <span class="classe">DEDOTTO · cartelle dei revisori in collaborazione/</span></p></section>
 
-  <section class="domanda"><h2><span class="n">07</span>Come fate a sapere che nessuno ha guardato la riserva?</h2>
-    <p class="corta">Lo dicono un registro, i sigilli e i divieti; da fuori non si può controllare fino in fondo.</p>
-    <p>La riserva ha avuto <span data-numero="riserva_letture"></span> letture, ogni accesso dovrebbe lasciare traccia e il divieto vale per persone e IA. Ma i dati di prezzo stanno solo sul computer del titolare: un verificatore esterno deve fidarsi della sua parola e della traccia scritta. È un limite strutturale di chi lavora da solo sui propri dati. <span class="classe">VERIFICATO · AGENTS.md §3; D-38, D-55, D-65</span> <span class="classe">OPINIONE · l'ultima frase</span></p></section>
+  <section class="domanda"><h2><span class="n">7</span>Come fate a sapere che nessuno ha guardato la riserva?</h2>
+    <p class="corta">Lo dicono un registro, i sigilli e i divieti; non è una barriera, e da fuori non si può controllare fino in fondo.</p>
+    <p>La riserva ha avuto <span data-numero="riserva_letture"></span> letture, ogni accesso dovrebbe lasciare traccia e il divieto vale per persone e IA. Il registro dei difetti dice in chiaro che queste protezioni fermano gli errori, non chi ha i file (difetto #92, aperto), e la protezione di rami ed etichette su GitHub non è ancora attiva. I dati di prezzo stanno solo sul computer del titolare: un verificatore esterno deve fidarsi della sua parola e della traccia scritta. È un limite strutturale di chi lavora da solo sui propri dati. <span class="classe">VERIFICATO · AGENTS.md §3; D-38, D-55, D-65; REGISTRO-DIFETTI.md #92</span> <span class="classe">OPINIONE · l'ultima frase</span></p></section>
 
-  <section class="domanda"><h2><span class="n">08</span>Ci sono stati incidenti?</h2>
+  <section class="domanda"><h2><span class="n">8</span>Ci sono stati incidenti?</h2>
     <p class="corta">Almeno uno, ed è documentato.</p>
     <p>Un documento dei revisori esterni del 15/11/2026 è intitolato «nucleo statistico e incidente». Porta in testa risultati sui dati di sviluppo, quindi la Regia non l'ha letto e non lo riassume qui (vedi l'avvertenza nell'indice per la verifica esterna). <span class="classe">VERIFICATO · nome del file in collaborazione/da-revisori-esterni/</span></p></section>
 
-  <section class="domanda"><h2><span class="n">09</span>Perché solo l'oro?</h2>
+  <section class="domanda"><h2><span class="n">9</span>Perché solo l'oro?</h2>
     <p class="corta">Perché si comincia da un impianto solo.</p>
-    <p>L'oro è il primo mercato su cui la macchina si mette alla prova; l'architettura è pensata come un ecosistema di <span data-numero="macchine"></span> macchine, e la fabbrica multi-mercato è il passo che serve per uscire dal limite della domanda 3. Oggi lavorare su un solo mercato è anche un rischio di concentrazione. <span class="classe">VERIFICATO · dati/macchine.js; piano/VISIONE-FABBRICA-MULTIMERCATO.md</span></p></section>
+    <p>L'oro è il primo mercato su cui la macchina si mette alla prova; l'architettura è pensata come un ecosistema di <span data-numero="macchine"></span> macchine, e la fabbrica multi-mercato è una delle vie d'uscita proposte per il limite della domanda 3. <span class="classe">OPINIONE</span> Oggi lavorare su un solo mercato è anche un rischio di concentrazione. <span class="classe">VERIFICATO · dati/macchine.js; piano/VISIONE-FABBRICA-MULTIMERCATO.md</span></p></section>
 
   <section class="domanda"><h2><span class="n">10</span>Una prova in conto demo vale quanto una con soldi veri?</h2>
     <p class="corta">No. È il passo più vicino al vero senza rischiare denaro, non lo stesso.</p>
-    <p>In demo l'esecuzione, i costi e la psicologia possono essere diversi dal reale. Il denaro reale è escluso: ogni passo verso il reale richiede una nuova decisione esplicita del titolare, con criteri scritti prima. <span class="classe">VERIFICATO · D-14, D-66</span></p></section>
+    <p>In demo l'esecuzione, i costi e la psicologia possono essere diversi dal reale. Il denaro reale oggi è escluso: ogni passo verso il reale richiede una nuova decisione esplicita del titolare, con criteri scritti prima. <span class="classe">VERIFICATO · D-14, D-66</span></p></section>
 
   <section class="domanda"><h2><span class="n">11</span>Decide una sola persona?</h2>
     <p class="corta">Sì. È un punto di forza per la coerenza e un rischio di persona chiave.</p>
@@ -71,11 +71,15 @@
 
   <section class="domanda"><h2><span class="n">13</span>Il repository è pubblico e senza licenza. Chiunque può copiarlo?</h2>
     <p class="corta">Chiunque può leggerlo; senza licenza non ha il permesso di riusarlo, ma la scelta non è ancora fatta.</p>
-    <p>Una decisione del 12/11 prevedeva un repository privato; oggi è pubblico, e la scelta fra privato e pubblico con protezioni è in mano al titolare, come la licenza e la regola sui contributi dei collaboratori. Nei file non ci sono nomi, segreti né dati di prezzo. <span class="classe">VERIFICATO · D-19; schede SD-02 e SD-06</span></p></section>
+    <p>La decisione D-19 del 12/11, ancora attiva, prevede un repository privato: oggi è pubblico, quindi non è rispettata, e la scelta fra privato e pubblico con protezioni è in mano al titolare, come la licenza e la regola sui contributi dei collaboratori. La regola è che nei documenti non compaiano nomi, segreti né dati di prezzo (D-58, con le eccezioni che elenca); un controllo del 16/12 sulla storia del repository non ha trovato segreti né dati di prezzo. <span class="classe">VERIFICATO · D-19; schede SD-02 e SD-06</span> <span class="classe">REGOLA · D-58</span></p></section>
 
   <section class="domanda"><h2><span class="n">14</span>È un servizio d'investimento?</h2>
     <p class="corta">No.</p>
     <p>È uno strumento di ricerca personale. Non è consulenza finanziaria, fiscale o legale, non gestisce denaro di altri e non offre servizi d'investimento. <span class="classe">VERIFICATO · brain/README.md; D-14</span></p></section>
+
+  <section class="domanda"><h2><span class="n">15</span>Qual è l'obiettivo economico?</h2>
+    <p class="corta">C'è, ed è scritto: una soglia di progettazione e un desiderio del titolare, non una promessa.</p>
+    <p>Il metodo è dimensionato per riconoscere un vantaggio minimo di +0,25 R a operazione, cioè un quarto del rischio iniziale: è la soglia che le verifiche devono saper vedere, non una previsione (D-42, D-69). Una decisione del 13/11 registra anche l'obiettivo del titolare: essere in positivo, con l'1–2% al mese ritenuto più che sufficiente su un futuro conto di una società di trading proprietario, da tentare solo dopo più strategie provate (D-30). Oggi nessuna strategia è vicina a questo passo, e come presentarlo lo decide il titolare (scheda SD-11). <span class="classe">VERIFICATO · DECISIONI.md, D-30, D-42, D-69</span></p></section>
 
   <section id="fonti" class="fonti"><noscript><p>I numeri sono nel file <code>dati/numeri.js</code>.</p></noscript></section>
   <p class="fonti">Strumento di ricerca. Non è consulenza finanziaria e non offre servizi d'investimento.</p>

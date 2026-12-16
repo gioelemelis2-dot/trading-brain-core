@@ -13,7 +13,7 @@
 | Accento | Punzone `#1D4F61`, acciaio brunito | Nessun colore d'accento: il carbone; il giallo «segnale» solo come campitura di revisione |
 | Pagina di prova | [`prove/seme-a-ufficio-del-saggio.html`](prove/seme-a-ufficio-del-saggio.html) | [`prove/seme-b-tavola-d-impianto.html`](prove/seme-b-tavola-d-impianto.html) |
 
-**Scelta della Regia: seme B, Tavola d'impianto.** *Perché:* racconta l'ecosistema (VET-2) e la sala macchine (VET-7) con lo stesso linguaggio, e il disegno tecnico è un metodo, non un costume; il seme A funziona per un certificato ma su ogni altra pagina diventa una fila di schede. La scala dei marchi del seme A sopravvive come simbolo di legenda (quadrato che si riempie), non come elemento a sé. Decide il titolare (scheda S-05).
+**Scelta della Regia: seme B, Tavola d'impianto.** *Perché:* racconta l'ecosistema (VET-2) e la sala macchine (VET-7) con lo stesso linguaggio, e il disegno tecnico è un metodo, non un costume; il seme A funziona per un certificato ma su ogni altra pagina diventa una fila di schede. La scala dei marchi del seme A sopravvive come simbolo di legenda (quadrato che si riempie), non come elemento a sé. Il titolare l'ha confermata il 16/12 (scheda SD-05).
 
 ## 2. Colori, con i contrasti calcolati
 

@@ -76,3 +76,8 @@ table.dati thead th { font: 600 13px/1.2 var(--stretto); color: var(--grafite); 
   .pie-stampa { position: fixed; bottom: 0; left: 0; right: 0; font-size: 7.5pt; color: #4B525A; border-top: 0.5pt solid #17191C; padding-top: 3pt; }
 }
 .pie-stampa { display: none; } @media print { .pie-stampa { display: block; } }
+/* Telefono: le etichette di provenienza e i percorsi vanno a capo invece di allargare la pagina (revisione finale, 16/12). */
+@media (max-width: 640px) {
+  .classe { white-space: normal; line-height: 1.4; overflow-wrap: anywhere; display: inline; }
+  .documento code, .documento .impronta { overflow-wrap: anywhere; }
+}

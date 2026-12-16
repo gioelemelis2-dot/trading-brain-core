@@ -89,7 +89,7 @@
   }
   tabella("bacheca", ["Chi", "Che cosa", "Corsia", "Stato", "Dove"], S.bacheca.map(function (b) { return [esc(b.chi), esc(b.cosa), esc(b.corsia), '<span class="stato-voce">' + esc(b.stato) + '</span>', esc(b.rif)]; }));
   tabella("decisioni", ["Domanda", "Consiglio della Regia", "Scheda"], S.decisioni.map(function (d) { return [esc(d.domanda), esc(d.consiglio), esc(d.scheda)]; }));
-  tabella("arretrato", ["Codice", "Compito", "Corsia"], S.arretrato.map(function (a) { return [esc(a.codice), esc(a.cosa), esc(a.corsia)]; }));
+  tabella("arretrato", ["Codice", "Compito", "Corsia", "Per chi", "Dimensione"], S.arretrato.map(function (a) { return [esc(a.codice), esc(a.cosa), esc(a.corsia), esc(a.per), esc(a.dim)]; }));
 })();
 </script>
 </body>
