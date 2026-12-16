@@ -96,6 +96,14 @@ Si decide guardando le due pagine di prova (ufficio del saggio, tavola d'impiant
 
 Il titolare ha indicato il 15/12 il passaggio a un altro broker con MetaTrader 5 [NON VERIFICATO: fatto riferito dal mandato] e il 14/12 un orizzonte di un anno dall'inizio delle esecuzioni in demo. Nel repository vale ancora D-70 (cTrader) e l'orizzonte non è scritto [VERIFICATO: in `DECISIONI.md` del 16/12 nessuna riga contiene «IC Markets», «MetaTrader 5», «MT5» o «un anno»; D-70 dice cTrader]. **Raccomandazione:** confermare entrambi, così la Regia scrive le righe D-nn. **Se non risponde:** la vetrina non nomina broker né piattaforme e non mette una data di fine.
 
+## SD-11 · Come presentare l'obiettivo economico (D-30)
+
+La vetrina diceva «nessun obiettivo di rendimento»: la prova del lettore del risk manager l'ha giudicato un'omissione grave, perché D-30 (13/11, attiva) registra l'obiettivo «essere in positivo, l'1–2% al mese su un futuro conto» di una società di trading proprietario, e D-42 e D-69 fissano +0,25 R a operazione come obiettivo di progetto [VERIFICATO: `DECISIONI.md`, righe D-30, D-42, D-69]. Oggi la vetrina dice entrambe le cose, come soglia di progettazione e come desiderio, senza nominare la società.
+- **A (raccomandata):** tenere così: la soglia in R come obiettivo del metodo, D-30 citata come desiderio del titolare, nessun nome di società. *Perché:* è vero e non promette nulla.
+- **B:** riformulare D-30 con una nuova decisione (per esempio togliere la percentuale mensile), poi aggiornare la vetrina.
+- **C:** nominare anche la società: richiede prima SD-10 e un parere legale.
+**Si torna indietro:** sì. **Se non risponde:** A.
+
 ## PRO-01 · Proposta: chi riscrive lo stato del progetto (`STANDARD.md` §11 punto 1)
 
 Testo attuale: «si riscrive per intero a fine sessione». Proposta: «si riscrive per intero dalla Regia, alla fine di ogni sua sessione; le altre sessioni scrivono il loro stato nella richiesta di unione». **Perché:** con più sessioni in parallelo, una pagina riscritta da tutte è una pagina che si contraddice. **Se non risponde:** la Regia applica già questa lettura senza cambiare `STANDARD.md`.

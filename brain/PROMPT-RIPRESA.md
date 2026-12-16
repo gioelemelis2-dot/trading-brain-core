@@ -9,7 +9,7 @@ Da usare quando una sessione riparte dopo un'interruzione (limite di utilizzo, n
 ```
 Riprendi il lavoro sul Trading Brain senza chiedere conferme intermedie per le attività già autorizzate. Scrivi sempre in italiano.
 
-1. Repository <account-titolare>/trading-brain-core, ramo feat/esecutore-h002, cartella brain/.
+1. Repository <account-titolare>/trading-brain-core, ramo vivo feat/esecutore-h002, cartella brain/. Si lavora su un ramo proprio (punto 6), mai direttamente sul ramo vivo.
    Esegui git fetch e verifica di essere allineato; se trovi modifiche non tue, fermati e segnalale.
    Il tuo ruolo (Regia, Officina, Vetrina) e dove scrivi: brain/collaborazione/LINE-UP.md.
 2. Leggi, in quest'ordine: brain/CONTINUITA.md (regole fisse), brain/governance/STATO-PROGETTO.md

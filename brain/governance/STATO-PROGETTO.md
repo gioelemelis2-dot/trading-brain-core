@@ -15,9 +15,9 @@
 | 3 · Ricerca | Catalogo D-67 v0.1, 10 idee; ordine D-68: I-03, poi I-04 e I-02. Scheda I-03 aggiornata il 16/12 con le regole FTMO | Scelte del titolare elencate nella scheda I-03 (stato, §3, §5, seconda assegnazione cieca) | `laboratorio/ipotesi/` |
 | 4 · Macchina | Giro contato 1 su `f72acf6` **non pulito** (09/12, 7 difetti #158–#164), tutti corretti sul ramo (v2.71–v2.74), da riverificare al giro 2. CI verde su `538a2a7`: 36 suite, 993 prove per versione. Campagna di 777 mutanti in corso | Chiudere la campagna, congelare il nuovo candidato, giro contato 2 | `REGISTRO-MODIFICHE.md` v2.77; `laboratorio/REGISTRO-DIFETTI.md` |
 | 5 · Demo e Guardian | Guardian G0 consultivo; D2 da fare sul profilo cTrader (D-70); automazione in demo decisa (D-66) | Iscrizione alla demo cTrader e all'Open API (incarico del 12/12) | `guardian/`; `DECISIONI.md` D-66, D-70 |
-| Coordinamento (Regia) | Line-up, corsie e regole di coordinamento scritte (richiesta 4, in bozza); arretrato nelle issue CT-6…CT-10 | Il titolare incolla il prompt all'Officina e unisce le richieste 3, 1, 2 (scheda SD-01) | `collaborazione/LINE-UP.md`, `COORDINAMENTO.md` |
-| 7 · Vetrina | Identità visiva in bozza: due semi, pagine di prova (richiesta 5) | Scelta della direzione (scheda SD-05), poi tavola dell'ecosistema | `vetrina/README.md` |
 | 6 · Revisioni | Gemini: giro contato 1 consegnato e verificato (09/12). DGS: DGS-35 e DGS-36 archiviati (12/12) | Mandato del giro contato 2 a Gemini, dopo il congelamento | `collaborazione/` |
+| 7 · Vetrina | Tutte le pagine in bozza (VET-1…VET-9, richiesta 5); prove del lettore fatte e rilievi corretti il 16/12 | Lettura del collaboratore A (CT-9) e del DGS, scheda SD-11, poi la tua approvazione | `vetrina/index.html`, `vetrina/README.md` |
+| Coordinamento (Regia) | Line-up, corsie, regole di coordinamento e legenda delle sigle (richiesta 4, in bozza); arretrato nelle issue CT-6…CT-11 | Il titolare unisce le richieste 3, 1, 2 (SD-01 decisa), poi la 4 | `collaborazione/LINE-UP.md`, `COORDINAMENTO.md` |
 
 ## Contatori
 | Cosa | Valore | Fonte |
