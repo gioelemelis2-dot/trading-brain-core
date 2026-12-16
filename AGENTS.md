@@ -2,7 +2,7 @@
 
 Questo file vale per **ogni assistente di programmazione** (Claude Code, Codex, Cursor, Gemini CLI, Copilot e simili) aperto su questo repository, sia quelli del titolare sia quelli di un collaboratore. Leggilo tutto prima di fare qualsiasi cosa.
 
-La guida per le persone è in [`brain/collaborazione/COLLABORATORI.md`](brain/collaborazione/COLLABORATORI.md).
+La guida per le persone è in [`brain/collaborazione/COLLABORATORI.md`](brain/collaborazione/COLLABORATORI.md). Chi fa che cosa e dove scrive: [`brain/collaborazione/LINE-UP.md`](brain/collaborazione/LINE-UP.md). Come ci si coordina: [`brain/collaborazione/COORDINAMENTO.md`](brain/collaborazione/COORDINAMENTO.md).
 
 ## 1. Che cos'è il progetto
 
@@ -40,17 +40,19 @@ Nota sulla cecità: alcuni documenti contengono risultati misurati sui dati di s
 ## 4. Flusso di lavoro
 
 - **Mai lavorare direttamente** su `main` o sul ramo vivo `feat/esecutore-h002`. Non fare `push --force`, non cancellare rami altrui, non riscrivere la storia.
-- Crea un ramo tuo dal ramo vivo: `collab/<account-github>/<argomento-breve>` (per esempio `collab/mario/glossario-sigle`).
+- Crea un ramo tuo dal ramo vivo: `collab/<account-github>/<argomento-breve>` (per esempio `collab/mario/glossario-sigle`). Vale per tutti, anche per le sessioni del titolare (`regia/…`, `vetrina/…`, `officina/…`): sul ramo vivo arrivano solo unioni approvate (`COORDINAMENTO.md` §5).
 - Ogni lavoro arriva come **richiesta di unione verso `feat/esecutore-h002`** (finché il ramo vivo non è unito a `main`; dopo, verso `main`). Compila il modello che GitHub propone.
 - Commit piccoli, messaggi in italiano che dicono che cosa e perché.
-- Ogni modifica aggiunge una voce in coda a `brain/governance/REGISTRO-MODIFICHE.md` con il titolo `## AAAA-MM-GG · v2.xx (argomento)`: lascia proprio `v2.xx`. Il numero lo assegna la sessione Claude del titolare al momento dell'unione, perché più sessioni numerano in parallelo.
-- `brain/governance/STATO-PROGETTO.md` lo riscrive solo la sessione Claude del titolare. Se il tuo lavoro cambia lo stato, dillo nella richiesta di unione.
+- **Non toccare** `brain/governance/REGISTRO-MODIFICHE.md`: scrivi la voce **nella descrizione della richiesta di unione**, con il titolo `## AAAA-MM-GG · v2.NN (argomento)` e proprio `v2.NN`. Dopo l'unione la Regia la copia in coda con il numero vero: la coda del registro era il punto in cui le richieste parallele si scontravano.
+- `brain/governance/STATO-PROGETTO.md` lo riscrive solo la Regia. Se il tuo lavoro cambia lo stato, dillo nella richiesta di unione, alla voce «Stato».
 - Nessuna unione senza l'approvazione del titolare. Le richieste di unione vengono controllate contro le regole da una sessione Claude del titolare prima che lui approvi.
 
 ## 5. Coordinamento: chi fa cosa
 
-- **Prima di iniziare**, apri subito una richiesta di unione **in bozza** con il titolo del lavoro: la lista delle richieste aperte è la bacheca di chi sta lavorando su cosa. Se un'altra richiesta aperta tocca gli stessi file, non iniziare: chiedi.
-- Sul ramo vivo lavora anche una sessione Claude del titolare. Prima di aprire o aggiornare la tua richiesta, porta il tuo ramo allineato: `git fetch origin && git merge origin/feat/esecutore-h002`.
+- **Prima di iniziare**, prenota un compito (una issue di GitHub, codice `CT-n`) e apri subito una richiesta di unione **in bozza** con il titolo `[corsia] codice · titolo`: la lista delle richieste aperte è la bacheca di chi sta lavorando su cosa. Se un'altra richiesta aperta tocca gli stessi file, non iniziare: commenta e scegli un altro compito.
+- Al massimo due lavori in corso per persona, compreso ciò che fa la sua IA. Firma commit e richieste con il ruolo (`[Collaboratore A]`, `[Officina]`…).
+- Prima di aprire o aggiornare la tua richiesta, porta il tuo ramo allineato: `git fetch origin && git merge origin/feat/esecutore-h002`.
+- Le regole complete sono in [`brain/collaborazione/COORDINAMENTO.md`](brain/collaborazione/COORDINAMENTO.md).
 - Domande, dubbi e disaccordi si scrivono nella richiesta di unione, in commenti. Il titolare li porta alle sue sessioni.
 
 ## 6. Che cosa può fare un collaboratore
@@ -64,12 +66,13 @@ Nota sulla cecità: alcuni documenti contengono risultati misurati sui dati di s
 | Eseguire i test | Sì | `python3 -s -B .github/scripts/esegui_test.py` dalla radice: i test usano solo dati inventati e girano senza rete (la suite completa può durare decine di minuti) |
 | Toccare riserva, sigilli, registri delle prove, verdetto, regole vigenti | **No**, salvo richiesta esplicita del titolare | — |
 | Scaricare o guardare dati storici, provare strategie | **No** | — |
-| Scrivere al direttore della sicurezza (ChatGPT) o a Gemini | No | Passa dal titolare: i messaggi li numera e prepara la sua sessione Claude |
+| Scrivere al direttore generale della sicurezza (ChatGPT) o a Gemini | No | Passa dal titolare: i messaggi li numera e prepara la Regia |
 | Provare un'idea in demo | Solo dopo la registrazione | Prima si manda al titolare, che la scrive nel registro unico delle prove in demo; finché non è registrata non parte |
 
 ## 7. Glossario minimo
 
 - **Titolare:** il proprietario del progetto. Decide e autorizza tutto.
+- **Regia, Officina:** le due sessioni Claude Code del titolare: la Regia coordina e tiene i documenti di governo, l'Officina costruisce le macchine (`LINE-UP.md`).
 - **Riserva di verifica:** la parte di storia di mercato che nessuno ha visto, usata una volta sola per giudicare una strategia.
 - **Sigillo:** l'impronta che fissa un'ipotesi prima di vedere i dati.
 - **DGS:** il direttore generale della sicurezza, una revisione fatta con ChatGPT. Non accede al repository.

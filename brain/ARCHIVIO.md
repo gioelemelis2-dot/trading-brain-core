@@ -9,6 +9,8 @@
 |---|---|---|
 | `archivio/CONTINUITA-FINO-AL-20261216.md` | `CONTINUITA.md` (regole) e `governance/STATO-PROGETTO.md` (stato) | copia integrale del 16/12, con le sezioni «LEGGERE PER PRIMO» dall'11/11 all'08/12 |
 | `archivio/STATO-PROGETTO-20261126.md` | `governance/STATO-PROGETTO.md` | stato del 26/11 |
+| `collaborazione/LOCK.md` | richieste di unione in bozza (la bacheca) e `collaborazione/COORDINAMENTO.md` | ferma al 13/11; resta come storia |
+| `collaborazione/PROTOCOLLO-OPERATIVO.md` §2–§4 (ruoli, rami, bacheca) | `collaborazione/LINE-UP.md` e `COORDINAMENTO.md` | restano vivi §1 (principi), §5 (ciclo di revisione con Gemini), §6 (controllo di qualità Q1–Q8), §7–§8 |
 | `piano/PROGETTO-GENERALE-20261115.md` | `piano/PROGETTO-GENERALE-20261123.md`, poi README e STATO-PROGETTO | — |
 | `piano/PROGETTO-GENERALE-20261123.md` | README (struttura), STATO-PROGETTO (stato), `piano/VISIONE-FABBRICA-MULTIMERCATO.md` (visione) | resta utile il §6, «quanto può dimostrare la macchina» |
 | `piano/ROADMAP-20261117.md` | STATO-PROGETTO | — |
