@@ -1,0 +1,73 @@
+albero 538a2a7a6e82cc753200816de3617428faf698f6 38415a9061ae41ee9aa4c4f2d0633141b76d401f, Python 3.9.25, brain/laboratorio/tests/mutazioni_orb.py 
+M00 copia non mutata: suite verde
+UCCISO O01 mediana con la sessione corrente (sguardo al futuro)
+UCCISO O02 tetto con >=
+UCCISO O03 minimo dei costi ignorato
+UCCISO O04 minuti del range non controllati
+UCCISO O05 festivi non esclusi
+UCCISO O06 chiusura della candela dal primo minuto
+UCCISO O07 ultimo segnale escluso
+UCCISO O08 acquisto al BID
+UCCISO O09 stop della vendita sul BID
+UCCISO O10 target anche nel minuto d'ingresso
+UCCISO O11 target prima dello stop
+UCCISO O12 fine sessione con >
+UCCISO O13 slittamento dello stop ignorato
+UCCISO O14 commissione ignorata
+UCCISO O15 dimensione senza commissione
+UCCISO O16 filtro del rischio minimo ignorato
+UCCISO O17 prezzo già oltre lo stop ammesso
+UCCISO O18 stress non applicato
+UCCISO O19 specchio: stop non alla stessa distanza
+UCCISO O20 drawdown dal minimo invece che dal picco
+UCCISO O21 stop dell'acquisto in salto eseguito al livello
+UCCISO O22 stop della vendita in salto eseguito al livello
+UCCISO O23 uscita di fine sessione senza limite di attesa
+UCCISO O24 ingresso in ritardo ammesso
+UCCISO O25 minuto contraddittorio saltato (#108, prima di #162)
+UCCISO O26 costo di riferimento senza lo spread
+UCCISO O27 festivi inglesi ignorati
+UCCISO O28 Natale di sabato senza secondo sostituto
+UCCISO O30 spread richiesti: basta uno
+UCCISO O31 Sharpe con deviazione di popolazione
+UCCISO O32 ultimi anni contati male
+UCCISO O33 resoconto senza minuti con spread negativo
+UCCISO O34 spread di riferimento dalla fine del range (D1 di Gemini)
+UCCISO O35 once in virgola mobile (D2 di Gemini)
+UCCISO O36 segnale dalla chiusura della giornata (sguardo al futuro)
+UCCISO O37 slittamento d'ingresso della vendita a favore
+UCCISO O38 ora legale ignorata
+UCCISO O39 servono 25 minuti su 30
+UCCISO O40 vendita con ASK già allo stop ammessa
+UCCISO O29 festivi spostati ignorati
+UCCISO O41 estremi ASK non controllati (#108)
+UCCISO O42 minimo ASK non controllato (#108)
+UCCISO O43 massimo ASK non controllato (#108)
+UCCISO O44 spread cercato da dopo le 08:30 (#156)
+UCCISO O45 minuto contraddittorio a posizione aperta usato come integro (#162)
+UCCISO O46 dopo il minuto contraddittorio la posizione sopravvive (#162)
+UCCISO O47 minuto contraddittorio del range non usato (#162)
+UCCISO O48 minuto contraddittorio dello spread non usato (#162)
+UCCISO O49 senza spread in sessione nessun minuto dello spread (#162)
+UCCISO O50 chiusura contraddittoria della candela non usata (#162)
+UCCISO O51 ingresso contraddittorio non usato (#162)
+UCCISO O52 disciplina della lacuna non applicata (#162)
+UCCISO O53 ordine dalla barra contraddittoria (#162)
+UCCISO O54 resoconto solo su apertura e chiusura (#162.4)
+UCCISO O55 metriche sui soli esiti noti (#162)
+UCCISO O56 esito indeterminato sostituito dall'ultima chiusura (#162)
+UCCISO O57 ASK uguale al BID contraddittorio (#162)
+UCCISO O58 minuti contraddittori cercati senza l'attesa dopo le 16:30 (#162)
+UCCISO O59 minuti contraddittori cercati dalle 08:30 (#162)
+UCCISO O60 finestra dello spread dalle 08:00 per i minuti contraddittori (#162)
+UCCISO O61 meno di 20 sessioni: minuti contraddittori ignorati (#162)
+UCCISO O62 range oltre il tetto: minuti contraddittori ignorati (#162)
+UCCISO O63 spread delle precedenti mancante: minuti contraddittori ignorati (#162)
+UCCISO O64 range sotto i costi: minuti contraddittori ignorati (#162)
+UCCISO O65 giorno valido: minuti contraddittori ignorati (#162)
+UCCISO O66 benchmark sui soli esiti noti (#162)
+UCCISO O67 inizio della finestra dello spread alle 08:31 (D-72)
+UCCISO O68 fine della finestra dello spread alle 16:44 (D-72)
+
+68/68 mutanti uccisi
+rc=0

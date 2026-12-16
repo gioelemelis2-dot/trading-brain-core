@@ -1,0 +1,12 @@
+inizio c1 08:07:36
+mutazioni_misura_lacune py313 finito 08:10:29
+mutazioni_misura_lacune py39 finito 08:13:14
+mutazioni_diagnosi_manifesto py313 finito 08:13:28
+mutazioni_diagnosi_manifesto py39 finito 08:13:42
+mutazioni_orb py313 finito 08:28:42
+mutazioni_orb py39 finito 08:29:42
+mutazioni_verdetto py313 finito 08:33:06
+mutazioni_verdetto py39 finito 08:35:24
+fine c1 08:35:24
+
+[exited with code 0]
