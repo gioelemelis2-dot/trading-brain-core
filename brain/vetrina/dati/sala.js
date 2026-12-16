@@ -10,10 +10,10 @@ window.SALA = {
   ],
   arretrato: [
     { codice: "CT-6", cosa: "Rileggere la legenda delle sigle e segnalare quelle oscure", corsia: "Governo", per: "chiunque, anche appena arrivato", dim: "piccolo" },
-    { codice: "CT-7", cosa: "Due idee di strategia scritte, con il perché economico", corsia: "Ricerca", per: "Collaboratore A (finanza)", dim: "medio" },
-    { codice: "CT-8", cosa: "Proteggere rami ed etichette prima dell'ingresso dei collaboratori", corsia: "Ingresso", per: "il titolare (servono i suoi permessi)", dim: "piccolo" },
+    { codice: "CT-7", cosa: "Due idee di strategia scritte, con il perché economico", corsia: "Ricerca", per: "Collaboratore A (finanza)", dim: "piccolo" },
+    { codice: "CT-8", cosa: "Passare a privato con GitHub Pro, poi proteggere rami ed etichette", corsia: "Ingresso", per: "il titolare (servono i suoi permessi)", dim: "piccolo" },
     { codice: "CT-9", cosa: "Lettura di credibilità finanziaria della vetrina", corsia: "Vetrina", per: "Collaboratore A (finanza)", dim: "medio" },
-    { codice: "CT-10", cosa: "Secondo giro di verifica di Gemini sul nuovo candidato", corsia: "Revisioni", per: "Gemini, su messaggio del titolare", dim: "grande" }
+    { codice: "CT-10", cosa: "Secondo giro di verifica di Gemini sul nuovo candidato", corsia: "Revisioni", per: "Gemini, su messaggio del titolare", dim: "medio" }
   ],
   decisioni: [
     { domanda: "Passare il repository a privato con GitHub Pro e attivare le protezioni", consiglio: "Deciso il 16/12; i passi su GitHub li fa il titolare (CT-8)", scheda: "SD-02" },

@@ -5,6 +5,42 @@
 window.NUMERI = {
   aggiornati: "16/12/2026",
   voci: {
+    potenza_riserva: {
+      valore: "22–32%", testo: "probabilità che la verifica sulla riserva riconosca il vantaggio minimo pianificato, con le regole di oggi",
+      classe: "IN VERIFICA", fonte: "brain/governance/REGISTRO-MODIFICHE.md, voce v2.78 (studio laboratorio/studi/risultati/potenza_50_80_due_anni.md)",
+      data: "16/12/2026", commit: "5dc7957",
+      controllo: "letto nella voce; calcolo dell'Officina, approssimazione normale, non ricontrollato dalla Regia"
+    },
+    potenza_candidata: {
+      valore: "32%", testo: "potenza della verifica per la prima candidata a +0,25 R, contro il 50% richiesto da D-36",
+      classe: "IN VERIFICA", fonte: "brain/governance/REGISTRO-MODIFICHE.md, voce v2.77; decisione D-36",
+      data: "16/12/2026", commit: "5dc7957",
+      controllo: "letto nella voce (900 operazioni, σ = 1 R); la non ammissibilità è una deduzione della Regia da D-36"
+    },
+    priori_candidata: {
+      valore: "4%", testo: "probabilità a priori della prima candidata, stimata dal DGS",
+      classe: "VERIFICATO", fonte: "brain/laboratorio/ipotesi/PROVENIENZA-IDEE.md, riga I-03",
+      data: "16/12/2026", commit: "5dc7957",
+      controllo: "letto nella riga I-03; è una stima, non una misura"
+    },
+    mesi_futuro: {
+      valore: "81", testo: "mesi di prova sul futuro per il 50% di probabilità di promuovere la prima candidata, se il suo vantaggio vero fosse +0,25 R",
+      classe: "IN VERIFICA", fonte: "brain/piano/BANCO-PROVA-FUTURO-PROPOSTA.md, §2 e tabella del §3 (σ = 1 R; 18,9 operazioni al mese, frequenza della scheda in bozza)",
+      data: "16/12/2026", commit: "5dc7957",
+      controllo: "letto nella proposta, approssimazione normale; non ricontrollato dalla Regia"
+    },
+    prob_12_mesi: {
+      valore: "11%", testo: "probabilità di promuovere la prima candidata in 12 mesi di prova sul futuro, alle stesse ipotesi",
+      classe: "IN VERIFICA", fonte: "brain/piano/BANCO-PROVA-FUTURO-PROPOSTA.md, §2",
+      data: "16/12/2026", commit: "5dc7957",
+      controllo: "letto nella proposta; non ricontrollato dalla Regia"
+    },
+    obiettivo_mensile: {
+      valore: "1–2%", testo: "rendimento mensile che per il titolare «va benissimo» su un futuro conto di trading proprietario: un desiderio registrato, non una previsione",
+      classe: "VERIFICATO", fonte: "brain/governance/DECISIONI.md, D-30; scheda SD-11 (opzione A)",
+      data: "16/12/2026", commit: "5dc7957",
+      controllo: "letto nella riga D-30"
+    },
     macchine: {
       valore: "10", testo: "macchine nell'ecosistema, dall'idea all'esecuzione",
       classe: "CALCOLATO", fonte: "brain/vetrina/dati/macchine.js (dalla tavola dell'ecosistema)",

@@ -11,7 +11,7 @@ window.MACCHINE = {
     macro: {
       adesso: "Niente: ferma per scelta, per non disperdere il lavoro", aspetta: "Il primo verdetto, o la scelta del titolare di riattivarla con i collaboratori", chi: "nessuno",
       nome: "Formazione e macro", cosa: "Studia come funzionano i mercati, da più discipline, per far nascere idee con un perché economico",
-      stato: "costruzione", nota: "ferma dal 18/11 fino al primo verdetto",
+      stato: "costruzione", nota: "in costruzione, ferma dal 18/11 fino al primo verdetto",
       fonte: "governance/STATO-PROGETTO.md, cantiere 2", data: "16/12/2026", commit: "a38415e"
     },
     osservatorio: {
@@ -40,9 +40,9 @@ window.MACCHINE = {
     },
     riserva: {
       adesso: "È chiusa e resta chiusa", aspetta: "Due giri di verifica puliti, una scheda sigillata e l'autorizzazione del titolare", chi: "nessuno: è chiusa (protezioni contro gli errori, difetto #92 aperto)",
-      nome: "Riserva di verifica", cosa: "Una parte della storia non ancora usata per nessuna verifica; ogni strategia vi si giudica una volta sola, e in tutto basta per circa quattro verifiche",
+      nome: "Riserva di verifica", cosa: "Una parte della storia non ancora usata per nessuna verifica, con date da fissare prima del sigillo; ogni strategia vi si giudica una volta sola, e in tutto basta per circa quattro verifiche",
       stato: "costruzione", nota: "mai letta",
-      fonte: "governance/STATO-PROGETTO.md, contatori; decisioni D-38 e D-65", data: "16/12/2026", commit: "a38415e"
+      fonte: "governance/STATO-PROGETTO.md, contatori; decisioni D-36 (circa quattro verifiche, stima), D-38 (date da fissare) e D-65", data: "16/12/2026", commit: "5dc7957"
     },
     futuro: {
       adesso: "Il progetto del giudice completo aspetta le decisioni del titolare e il parere del DGS", aspetta: "Le decisioni del titolare sul banco di prova", chi: "proposta nella richiesta 2; decide il titolare, parere del DGS",

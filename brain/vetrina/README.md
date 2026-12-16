@@ -30,7 +30,7 @@ I materiali per presentare il progetto a chi deve capire in 30 secondi che cosa 
 | `prove/` | Pagine di prova dei due semi | archivio della scelta |
 | `schermate/` | Schermate a 1.280 e 390 px | 16/12/2026 |
 
-Restano: le tre prove del lettore e la revisione finale, poi lo stato «candidata».
+Fatte: tre prove del lettore, quattro letture del risk manager, due revisioni a freddo, controllo automatico da tastiera. Restano: una lettura con un vero lettore di schermo, poi lo stato «candidata».
 
 ## Come si aggiorna
 
