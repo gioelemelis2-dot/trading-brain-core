@@ -1,16 +1,18 @@
 # Schede di decisione per il titolare
 
-**Documento vivo** · aperto il 16/12/2026 dalla Regia · ORG-9 del [mandato](../piano/MANDATO-REGIA-E-VETRINA.md) §14. Ogni scheda ha al massimo tre opzioni, la raccomandazione con il perché, le conseguenze, se si può tornare indietro e che cosa fa la Regia se non arriva risposta (sempre l'opzione più prudente). Quando il titolare decide, la scheda diventa una riga D-nn in [`DECISIONI.md`](DECISIONI.md) e qui si segna «decisa».
+**Documento vivo** · aperto il 16/12/2026 dalla Regia · ORG-9 del [mandato](../piano/MANDATO-REGIA-E-VETRINA.md) §14. Ogni scheda ha al massimo tre opzioni, la raccomandazione con il perché, le conseguenze, se si può tornare indietro e che cosa fa la Regia se non arriva risposta (sempre l'opzione più prudente). Le schede si chiamano SD-nn e le proposte di modifica a una regola PRO-nn, per non confonderle con le regole personali P-nn del Guardian. Quando il titolare decide, la scheda diventa una riga D-nn in [`DECISIONI.md`](DECISIONI.md) e qui si segna «decisa».
 
 Le schede sono in ordine di urgenza. Il titolare ne riceve una per volta.
 
 ---
 
-## S-01 · Ordine di unione delle tre richieste aperte (richieste 1, 2 e 3)
+## SD-01 · Ordine di unione delle tre richieste aperte (richieste 1, 2 e 3)
+
+**Decisa il 16/12/2026:** opzione A, unire 3, poi 1, poi 2 (risposta del titolare sulla scheda). Le unioni le fa il titolare su GitHub.
 
 **Contesto.** Tre richieste di sola documentazione, nate dalla stessa base: richiesta 3 (ingresso dei collaboratori, porta già la voce v2.82), richiesta 1 (struttura a sette cantieri), richiesta 2 (banco di prova sul futuro). Non hanno file in comune: la Regia le ha unite in prova in questo ordine senza conflitti [VERIFICATO: unione locale del 16/12 su `1091510`].
 
-**Attenzione.** La richiesta 1 aggiunge il §11 a `STANDARD.md`, che è una regola vigente (`AGENTS.md` §3 punto 5). Unirla vuol dire approvare quel paragrafo: la ratifica scritta è S-04.
+**Attenzione.** La richiesta 1 aggiunge il §11 a `STANDARD.md`, che è una regola vigente (`AGENTS.md` §3 punto 5). Unirla vuol dire approvare quel paragrafo: la ratifica scritta è SD-04.
 
 | Opzione | Conseguenze |
 |---|---|
@@ -22,7 +24,7 @@ Le schede sono in ordine di urgenza. Il titolare ne riceve una per volta.
 
 ---
 
-## S-02 · Visibilità del repository e protezioni (DA-39)
+## SD-02 · Visibilità del repository e protezioni (DA-39)
 
 **Contesto.** Il repository è pubblico, mentre D-19 lo voleva privato e DA-39 sconsigliava di renderlo pubblico. Finché resta pubblico, anche le bozze della vetrina e le issue sono visibili a tutti. Le regole di protezione dei rami sono gratuite solo sui repository pubblici; su quelli privati servono GitHub Pro (DA-39). Oggi nessuna protezione è attiva [VERIFICATO: la richiesta `GET repos/<account-titolare>/trading-brain-core/rulesets` restituisce un elenco vuoto il 16/12].
 
@@ -32,11 +34,11 @@ Le schede sono in ordine di urgenza. Il titolare ne riceve una per volta.
 | B. Privato con GitHub Pro | Riservatezza e protezioni; costo mensile, da autorizzare |
 | C. Privato senza Pro | Riservatezza, ma un collaboratore può scrivere su ogni ramo senza protezioni |
 
-**Perché A:** il controllo del 16/12 (voce v2.82 del registro, fatto dalla sessione dell'ingresso dei collaboratori, non ripetuto dalla Regia) non ha trovato dati di prezzo né segreti nella cronologia; le protezioni contano più della riservatezza finché il repository contiene solo metodo e codice. **Si torna indietro?** Sì, la visibilità si cambia in ogni momento (ciò che è stato visto resta visto). **Se non risponde:** la Regia prepara comunque i passi delle protezioni (S-02 bis) e non pubblica nulla della vetrina fuori dal repository.
+**Perché A:** il controllo del 16/12 (voce v2.82 del registro, fatto dalla sessione dell'ingresso dei collaboratori, non ripetuto dalla Regia) non ha trovato dati di prezzo né segreti nella cronologia; le protezioni contano più della riservatezza finché il repository contiene solo metodo e codice. **Si torna indietro?** Sì, la visibilità si cambia in ogni momento (ciò che è stato visto resta visto). **Se non risponde:** la Regia prepara comunque i passi delle protezioni (SD-02 bis) e non pubblica nulla della vetrina fuori dal repository.
 
 ---
 
-## S-03 · Che cosa chiediamo alle aziende, e in quale lingua
+## SD-03 · Che cosa chiediamo alle aziende, e in quale lingua
 
 | Opzione | Conseguenze |
 |---|---|
@@ -48,7 +50,7 @@ Le schede sono in ordine di urgenza. Il titolare ne riceve una per volta.
 
 ---
 
-## S-04 · Ratifica delle scelte del 16/12 (D-73)
+## SD-04 · Ratifica delle scelte del 16/12 (D-73)
 
 Da ratificare insieme: struttura a sette cantieri più la corsia Vetrina; `STANDARD.md` §11 (richiesta 1); due conteggi distinti delle prove; Formazione ferma fino al primo verdetto; rami propri per tutte le sessioni; registro delle modifiche scritto solo dalla Regia.
 
@@ -56,13 +58,15 @@ Da ratificare insieme: struttura a sette cantieri più la corsia Vetrina; `STAND
 
 ---
 
-## S-05 · Direzione visiva della vetrina
+## SD-05 · Direzione visiva della vetrina
+
+**Decisa il 16/12/2026:** tavola d'impianto (risposta del titolare sulla scheda).
 
 Si decide guardando le due pagine di prova (ufficio del saggio, tavola d'impianto). La Regia ne raccomanda una con il perché in una riga. **Se non risponde:** la Regia prosegue con la raccomandata, che si può cambiare fino all'approvazione.
 
 ---
 
-## S-06 · Proprietà intellettuale e licenza dei contributi
+## SD-06 · Proprietà intellettuale e licenza dei contributi
 
 **Contesto.** Il repository non ha un file di licenza [VERIFICATO: nessun file LICENSE o COPYING nella radice né in `brain/` il 16/12]; senza licenza, i contributi dei collaboratori restano di chi li scrive.
 
@@ -76,22 +80,22 @@ Si decide guardando le due pagine di prova (ufficio del saggio, tavola d'impiant
 
 ---
 
-## S-07 · Nomi, contatti e materiale riservato
+## SD-07 · Nomi, contatti e materiale riservato
 
 **Raccomandazione:** solo in versioni esterne della vetrina, fuori dal repository, preparate dal titolare. **Se non risponde:** nessun nome né contatto in nessun materiale.
 
-## S-08 · Formazione con i collaboratori
+## SD-08 · Formazione con i collaboratori
 
 **Raccomandazione:** riattivarla solo dopo la scheda competenze del collaboratore A, se lui la vuole. **Se non risponde:** resta ferma (scelta del 16/12).
 
-## S-09 · Pubblicare la vetrina come sito
+## SD-09 · Pubblicare la vetrina come sito
 
 **Raccomandazione:** no finché non è «approvata»; poi GitHub Pages, gratuito su un repository pubblico. **Se non risponde:** si apre in locale.
 
-## S-10 · Fatti da registrare: piattaforma della demo e orizzonte
+## SD-10 · Fatti da registrare: piattaforma della demo e orizzonte
 
 Il titolare ha indicato il 15/12 il passaggio a un altro broker con MetaTrader 5 [NON VERIFICATO: fatto riferito dal mandato] e il 14/12 un orizzonte di un anno dall'inizio delle esecuzioni in demo. Nel repository vale ancora D-70 (cTrader) e l'orizzonte non è scritto [VERIFICATO: in `DECISIONI.md` del 16/12 nessuna riga contiene «IC Markets», «MetaTrader 5», «MT5» o «un anno»; D-70 dice cTrader]. **Raccomandazione:** confermare entrambi, così la Regia scrive le righe D-nn. **Se non risponde:** la vetrina non nomina broker né piattaforme e non mette una data di fine.
 
-## P-01 · Proposta: chi riscrive lo stato del progetto (`STANDARD.md` §11 punto 1)
+## PRO-01 · Proposta: chi riscrive lo stato del progetto (`STANDARD.md` §11 punto 1)
 
 Testo attuale: «si riscrive per intero a fine sessione». Proposta: «si riscrive per intero dalla Regia, alla fine di ogni sua sessione; le altre sessioni scrivono il loro stato nella richiesta di unione». **Perché:** con più sessioni in parallelo, una pagina riscritta da tutte è una pagina che si contraddice. **Se non risponde:** la Regia applica già questa lettura senza cambiare `STANDARD.md`.

@@ -80,4 +80,4 @@ Nota sulla cecità: alcuni documenti contengono risultati misurati sui dati di s
 - **Ricevuta:** la prova di un esito, con log e impronte, in `brain/laboratorio/ricevute/`.
 - **D-nn / DA-nn:** decisione presa / decisione aperta, in `brain/governance/`.
 
-Le altre sigle sono in `brain/glossario/`.
+Tutte le sigle e le numerazioni sono in [`brain/glossario/SIGLE.md`](brain/glossario/SIGLE.md).

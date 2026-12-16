@@ -84,3 +84,19 @@ Il progetto non chiede né usa informazioni dei datori di lavoro dei membri; ogn
 
 - `#158` (cancelletto e numero, senza parole) è sempre un **difetto** del registro dei difetti.
 - Le richieste di unione si scrivono «richiesta 3»; le issue con il codice del compito, «CT-12». Mai un numero di GitHub nudo con il cancelletto nei documenti.
+
+## 12. Dove sta ogni regola (una regola, un documento)
+
+| Regola | Documento che la tiene | Chi la richiama soltanto |
+|---|---|---|
+| Regole che non si toccano (storico, prove, riserva, denaro reale, regole vigenti, archivi, segreti) | `AGENTS.md` §3 | `COLLABORATORI.md` §7, `CONTINUITA.md` |
+| Regole fisse del titolare (lingua, modello, risposte pronte, nome) e vincoli | `CONTINUITA.md` | — |
+| Ciclo di ogni modifica al codice | `CONTINUITA.md` | `AGENTS.md` §6, `COLLABORATORI.md` §3 |
+| Chi fa che cosa, chi scrive dove, file caldi | `LINE-UP.md` | `AGENTS.md`, `README.md` |
+| Compiti, bacheca, rami, registro, cadenze | questo documento | `AGENTS.md` §4–§5, `COLLABORATORI.md` §4 |
+| Ciclo di revisione con Gemini e controllo di qualità Q1–Q8 | `PROTOCOLLO-OPERATIVO.md` §5–§6 | `HANDOFF-GEMINI.md` |
+| Fonti, evidenze, classi di contenuto, ordine dei documenti | `governance/STANDARD.md` | — |
+| Sigle e numerazioni | `glossario/SIGLE.md` | `AGENTS.md` §7 |
+| Controllo delle richieste dei collaboratori | `COLLABORATORI.md` §4 | `CLAUDE.md` |
+
+Superati: `LOCK.md`; `PROTOCOLLO-OPERATIVO.md` §2–§4 (`ARCHIVIO.md`).

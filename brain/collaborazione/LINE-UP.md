@@ -91,4 +91,4 @@ Sono i file che toccano in molti. Per ognuno vale una regola sola.
 | `brain/laboratorio/REGISTRO-DIFETTI.md` | Custode l'Officina; gli altri propongono righe con prova |
 | `brain/laboratorio/ipotesi/CATALOGO-IDEE-D67.md` | Righe nuove solo come proposta in una richiesta, mai provate su dati |
 
-**Una differenza ancora aperta.** `STANDARD.md` §11 punto 1 dice che lo stato «si riscrive per intero a fine sessione» senza dire da chi. Finché il titolare non decide la proposta P-01 delle [schede di decisione](../governance/SCHEDE-DECISIONE-REGIA.md), la Regia lo legge così: lo riscrive la Regia alla fine di ogni sua sessione, integrando lo stato dichiarato dalle altre nelle loro richieste.
+**Una differenza ancora aperta.** `STANDARD.md` §11 punto 1 dice che lo stato «si riscrive per intero a fine sessione» senza dire da chi. Finché il titolare non decide la proposta PRO-01 delle [schede di decisione](../governance/SCHEDE-DECISIONE-REGIA.md), la Regia lo legge così: lo riscrive la Regia alla fine di ogni sua sessione, integrando lo stato dichiarato dalle altre nelle loro richieste.
