@@ -2513,7 +2513,21 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - il 16/12 un comando `cat >` senza heredoc è rimasto in attesa dell'input. Ho fermato l'attività in background con TaskStop, cancellato il file vuoto creato fuori dalla cartella di lavoro e riscritto lo script con lo strumento di scrittura;
   - il commit `a29ae11` porta il titolo v2.78 ma contiene solo la nota, senza questa voce. Lo script che la aggiungeva si è fermato su un controllo sbagliato: cercava un file senza «a capo» finale, ma l'a capo c'era, letto male nell'uscita di `cat -A`. I comandi dopo sono andati avanti perché non erano legati all'esito dello script. La voce entra con il commit successivo; da ora i comandi di commit si legano all'esito dei passi prima (`set -e`).
 
-## 2026-12-16 · v2.79 (struttura a sette cantieri: solo documenti)
+## 2026-12-16 · v2.79 (prova sul futuro su due anni: scadenza, letture e potenza)
+
+- **Analisi chiesta dal titolare il 16/12** («com'è meglio agire sui dati del futuro e che soluzione adottare in termini di potenza»): `laboratorio/studi/risultati/prova_futuro_due_anni.md`, con script, uscite e impronte. Nessun dato di mercato. Risultati [CALCOLATO, approssimazione normale, σ = 1 R]:
+  - **mercati effettivi necessari a +0,25 R:** con 12 mesi, 6,78 per il 50% (19 mercati a ρ = 0,1) e 13,84 per l'80% (impossibile a ρ = 0,1); con 24 mesi, 3,39 (5 mercati) e 6,92 (21 mercati);
+  - **disegni a confronto, con 8 mercati effettivi, a +0,25 R:**
+    - proposta di DGS-33 (12 mesi): 56,40%;
+    - 24 mesi con una lettura: 85,36%;
+    - 24 mesi con letture ogni 3 mesi (O'Brien-Fleming, c = 2,0734; futilità al 10% dal sesto mese): 83,79%, durata media 17,50 mesi; senza vantaggio ci si ferma a 6 mesi; promozioni false al confine 2,44% (2,45–2,53% senza futilità);
+  - **due cicli di 12 mesi in fila:** 77,38% di promozioni a +0,25 R e 3,66% di false;
+  - **oro da solo in 24 mesi:** si conferma solo un vantaggio da +0,29 R (50%) o +0,33 R (80%);
+  - **candidate in parallelo con la quota divisa** (8 mercati effettivi, 10% di idee vere): la probabilità di almeno una promozione vera va dall'8,54% (1 candidata) al 45,05% (10).
+
+  La proposta di Claude è da decidere dal titolare. Le frontiere vanno validate con il bootstrap prima dell'uso (D-69). Aggiunto un rimando nella bozza delle regole del 09/12.
+
+## 2026-12-16 · v2.80 (struttura a sette cantieri: solo documenti)
 
 - **Richiesta del titolare (16/12):** organizzare il progetto con una struttura logica, definita e verificata; carta bianca con tre limiti: **non toccare il codice, non guardare lo storico, non invalidare le regole**. Lavoro di Claude in una sessione di progetto, su un ramo a parte (`docs/struttura-cantieri`), da unire a `feat/esecutore-h002` con la revisione del titolare.
 - **Che cosa cambia (solo Markdown; nessun file `.py`, `.yml`, `.json` o dato toccato; la CI ignora i Markdown):**
