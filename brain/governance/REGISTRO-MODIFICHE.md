@@ -2485,3 +2485,14 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - i nuovi mutanti avevano all'inizio i numeri EV93–EV96, già usati da mutanti di #156 e #158. Visti con il controllo dei duplicati prima di ogni corsa; rinumerati EV97–EV100;
   - un comando con `rm -rf` su un percorso fatto di variabili è stato fermato dal controllo di sicurezza dell'ambiente prima di girare (nemmeno il commit nello stesso comando). Le cartelle non esistevano: rifatto senza `rm`.
 - Log in `laboratorio/ricevute/2026-12-12-lotto-giro1/log/` (prefisso `d72_`); `SHA256SUMS` 96 righe, tutte OK.
+
+## 2026-12-16 · v2.77 (CI di 538a2a7; I-03: verifiche senza dati; campagna del candidato avviata)
+
+- **CI di `538a2a7`** (codice di `1ead557`, contratto versione 2) [CALCOLATO dai log dei lavori]: **verde su entrambi gli interpreti**, 36 suite e 993 prove per versione, nessuna rossa. 3.13.18 in 2010 s (lavoro 151573066190, `test_esegui_verifica` 154 prove in 1802,2 s); 3.9.25 in 1402 s (lavoro 151573066748, 1242,8 s). Su 3.13 il lavoro ha superato i 30 minuti del limite di prima (D-72).
+- **I-03, verifiche senza dati** (nessun dato di mercato toccato; D-29, D-33):
+  - **regole FTMO** lette sulle pagine ufficiali il 16/12 (notizie, pause di mercato, strategie ammesse): sintesi e conseguenze per I-03 nella scheda (`ipotesi/H-003-I03-MOMENTO-INTRADAY-BOZZA.md`, aggiornamento del 16/12). Gli orari degli annunci USA sono da conoscenza generale, dichiarati come tali;
+  - **CME 25-467** non verificato: il sito ha risposto 403 con un avviso di blocco per accesso automatico, vietato dai suoi termini d'uso. Nessun altro tentativo; resta il controllo del DGS (DGS-35);
+  - **provenienza** registrata in `ipotesi/PROVENIENZA-IDEE.md` (riga I-03, retrospettiva, con il primo periodo visto per la famiglia F2: 13/11/2025–12/11/2026, E-001);
+  - potenza citata nella scheda ricontrollata a mano (900 trade, σ = 1 R): 32% a +0,25 R, 85% a +0,30 R;
+  - **decisioni aperte del titolare** elencate nella scheda: stato di I-03 (proposta del DGS «in osservazione»), scelte del §3 e del §5, seconda assegnazione cieca della famiglia.
+- **Campagna completa dei mutanti sul candidato** avviata da una copia fissa di `538a2a7` (codice uguale a `1ead557`), sui due interpreti, in fasi sotto il limite di 2 ore dell'ambiente: 777 mutanti nel perimetro (misura 19, diagnosi 17, simulatore 68, verdetto 136, esecuzione 302, percorso 235). Esiti nella voce che chiude la campagna.

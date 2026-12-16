@@ -137,3 +137,20 @@ Claude ha letto il PDF pubblico dell'articolo (`laboratorio/ipotesi/fonti/VERIFI
 
 Nessuna scelta della scheda cambia. **Resta non verificato da Claude** il documento CME 25-467 sulla finestra del settlement di GC.
 
+
+### Aggiornamento del 16/12/2026 · verifiche senza dati
+
+**Regole FTMO** [VERIFICATO da Claude sulle pagine ufficiali, lette il 16/12/2026: `ftmo.com/en/faq/can-i-trade-news/`, `.../can-i-hold-positions-overnight-or-over-the-weekend/`, `.../which-instruments-can-i-trade-and-what-strategies-am-i-allowed-to-use/`]:
+- **Notizie:** sul conto FTMO (non nella sfida né nella verifica, e non sui conti Swing) nessun ordine può essere eseguito nei 2 minuti prima e dopo gli annunci segnati come «Restricted event», stop e target compresi. Per **XAUUSD** valgono gli annunci USA: tassi e comunicato della Fed, occupazione non agricola, disoccupazione e salari, PIL anticipato, verbali del FOMC, CPI su base annua. Si possono tenere posizioni aperte più di 2 minuti prima.
+- **Pause di mercato:** sul conto FTMO (stesse eccezioni) non si tengono posizioni attraverso pause di mercato più lunghe di 2 ore, quindi nemmeno nel weekend.
+- **Strategie:** ammessi trading discrezionale, algoritmico ed EA; lo stop non è obbligatorio; limiti dei server: 200 ordini contemporanei e 2.000 posizioni al giorno.
+- **Per I-03** [DEDOTTO]: un trade da 13:00 a 13:30 di New York non attraversa pause di mercato. Gli orari abituali di quegli annunci (08:30 di New York per occupazione, CPI e PIL; 14:00 per la Fed e i verbali del FOMC) cadono fuori dalla finestra con i 2 minuti di margine (12:58–13:32) [da conoscenza generale, non verificato su un calendario: va controllato sul calendario economico di FTMO prima di ogni prova sul futuro]. Le regole possono cambiare: si ricontrollano prima della sfida (piano dopo D-56).
+
+**CME 25-467** (finestra del settlement di GC): **ancora non verificato da Claude.** Il 16/12 il sito della CME ha risposto 403 con un avviso di blocco per accesso automatico; i suoi termini d'uso vietano gli strumenti automatici. Non si tenta altro. Se serve la verifica di Claude, il titolare può scaricare il PDF a mano e caricarlo. Non cambia la scheda: il riferimento resta la quotazione eseguibile del broker al confine delle 13:30 di New York.
+
+**Provenienza:** registrata in `PROVENIENZA-IDEE.md` (riga I-03, retrospettiva).
+
+**Decisioni aperte del titolare** (in ordine):
+1. **Stato di I-03:** il DGS propone «in osservazione» (DGS-33): sul solo oro, con +0,25 R veri, la promozione resta sotto il 40% anche in 5 anni (`fattibilita/FATTIBILITA-I03-20261208.md`, tabella A), e la potenza per lo screening sullo sviluppo è sotto il 50% richiesto da D-47. Alternative: forma a paniere (servono altri mercati poco correlati, da misurare) oppure passare a I-04 o I-02 per la scheda di D-61.
+2. Se I-03 resta attiva: le scelte del §3 (segno zero, prezzo dei rendimenti, chiusure anticipate) e del §5 (unità R senza stop, commissione, slittamento).
+3. Seconda assegnazione della famiglia, cieca, da un altro modello.
