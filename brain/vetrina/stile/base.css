@@ -1,0 +1,41 @@
+@import url("token.css");
+@font-face { font-family: "Plex Sans"; src: url("../caratteri/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url("../caratteri/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url("../caratteri/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plex Sans Condensed"; src: url("../caratteri/ibm-plex-sans-condensed-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex Sans Condensed"; src: url("../caratteri/ibm-plex-sans-condensed-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plex Serif"; src: url("../caratteri/ibm-plex-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Serif"; src: url("../caratteri/ibm-plex-serif-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("../caratteri/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--foglio); color: var(--carbone); font: 400 17px/1.55 var(--testo); font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-family: var(--titoli); font-weight: 600; line-height: 1.15; margin: 0 0 calc(var(--u)*2); text-wrap: balance; }
+p { margin: 0 0 calc(var(--u)*2); max-width: var(--misura-testo); }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--carbone); outline-offset: 2px; }
+.impronta { font-family: var(--impronta); font-size: .85em; }
+.salta { position: absolute; left: -9999px; } .salta:focus { left: 8px; top: 8px; background: var(--foglio); padding: 8px; z-index: 10; }
+
+/* Bozza: obbligatoria finché la pagina non è approvata */
+.bozza { font: 500 13px/1 var(--testo); color: var(--grafite); border: var(--filetto) solid var(--grafite); padding: 6px 10px; display: inline-block; }
+
+/* Prova incorporata: ogni numero apre la sua provenienza */
+.numero { all: unset; cursor: help; font-weight: 600; border-bottom: var(--filetto) dotted currentColor; position: relative; }
+.numero:focus-visible { outline: 3px solid var(--carbone); outline-offset: 2px; }
+.provenienza { position: absolute; z-index: 5; left: 0; top: calc(100% + 6px); width: min(340px, 80vw); background: var(--foglio); color: var(--carbone);
+  border: var(--filetto) solid var(--carbone); padding: 12px 14px; font: 400 14px/1.45 var(--testo); display: none; text-align: left; }
+.numero[aria-expanded="true"] .provenienza, .numero:hover .provenienza { display: block; }
+.provenienza b { font-weight: 600; }
+.fonti { font-size: 14px; color: var(--grafite); }
+.fonti ol { padding-left: 1.4em; } .fonti li { margin-bottom: 4px; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media print {
+  @page { size: A4; margin: 16mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .numero { border-bottom: 0; }
+  .numero::after { content: attr(data-nota); font-size: 7pt; vertical-align: super; font-weight: 400; }
+  .provenienza, .salta, .solo-schermo { display: none !important; }
+}

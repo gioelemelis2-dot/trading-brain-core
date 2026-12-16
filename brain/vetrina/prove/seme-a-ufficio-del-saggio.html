@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seme A · Ufficio del saggio · Trading Brain (bozza)</title>
+<link rel="stylesheet" href="../stile/base.css">
+<style>
+  .pagina { max-width: 1120px; margin: 0 auto; padding: calc(var(--u)*5) calc(var(--u)*3) calc(var(--u)*8); }
+  .testata { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
+    border-bottom: var(--filetto-forte) solid var(--carbone); padding-bottom: 12px; margin-bottom: calc(var(--u)*6); }
+  .testata .nome { font: 600 20px/1 var(--titoli); }
+  .testata .nota { color: var(--grafite); font-size: 14px; }
+  .apertura h1 { font-size: clamp(30px, 4.6vw, 52px); max-width: 20ch; }
+  .apertura .sotto { font-size: 19px; color: var(--grafite); max-width: 58ch; }
+
+  /* L'elemento memorabile: il sistema dei marchi */
+  .marchi { margin: calc(var(--u)*8) 0; }
+  .marchi h2 { font-size: 26px; }
+  .scala { list-style: none; padding: 0; margin: calc(var(--u)*3) 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+    border-top: var(--filetto) solid var(--carbone); }
+  .scala li { padding: 20px 16px 8px 0; }
+  .scala svg { width: 72px; height: 72px; display: block; margin-bottom: 12px; }
+  .scala .liv { font: 600 17px/1.2 var(--testo); }
+  .scala .cosa { font-size: 14px; color: var(--grafite); margin-top: 4px; }
+
+  /* Il certificato: come si impagina uno stato */
+  .certificati { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: calc(var(--u)*3); margin: calc(var(--u)*6) 0; }
+  .certificato { background: var(--velo); padding: 24px; display: grid; grid-template-columns: 64px 1fr; gap: 6px 18px; align-content: start; }
+  .certificato svg { width: 64px; height: 64px; grid-row: span 3; }
+  .certificato h3 { font-size: 21px; margin: 0; }
+  .certificato .stato { font-weight: 600; color: var(--accento); }
+  .certificato dl { grid-column: 1 / -1; margin: 14px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 14px; border-top: var(--filetto) solid var(--traccia); padding-top: 12px; }
+  .certificato dt { color: var(--grafite); } .certificato dd { margin: 0; }
+
+  .contatori { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: var(--filetto) solid var(--carbone); margin: calc(var(--u)*6) 0; }
+  .contatori p { padding: 16px 16px 16px 0; margin: 0; font-size: 16px; }
+  .contatori .numero { font: 600 30px/1 var(--titoli); display: inline-block; margin-bottom: 6px; }
+
+  .manca { border: var(--filetto) dashed var(--grafite); padding: 28px; margin: calc(var(--u)*6) 0; display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: 28px; align-items: center; }
+  .manca svg { width: 100%; height: auto; }
+  @media (max-width: 720px) {
+    .scala { grid-template-columns: 1fr; } .scala li { display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 14px 0; border-bottom: var(--filetto) solid var(--traccia); }
+    .scala svg { margin: 0; } .manca { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-seme="a">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Il punzone: un ottagono allungato, come il marchio che certifica un metallo. Il riempimento cresce con la maturità. -->
+    <path id="p" d="M18 4 H54 L68 18 V54 L54 68 H18 L4 54 V18 Z"/>
+    <clipPath id="meta"><rect x="0" y="36" width="72" height="36"/></clipPath>
+  </defs>
+</svg>
+<div class="pagina">
+  <header class="testata">
+    <span class="nome">Trading Brain</span>
+    <span class="nota">Seme A · Ufficio del saggio · pagina di prova</span>
+    <span class="bozza">Bozza · 16/12/2026</span>
+  </header>
+
+  <main id="contenuto">
+    <section class="apertura">
+      <h1>Un ufficio che saggia le strategie e le marca solo quando superano la prova.</h1>
+      <p class="sotto">Ogni idea si scrive e si sigilla prima di vedere i dati. Una macchina la giudica con regole fissate prima. Una parte della storia dei mercati resta non vista fino al giudizio finale, e la prova vera arriva dal futuro, in demo.</p>
+    </section>
+
+    <section class="marchi" aria-labelledby="t-marchi">
+      <h2 id="t-marchi">La scala dei marchi: lo stesso segno per ogni macchina e ogni idea</h2>
+      <p>Il marchio dice a che punto è una cosa, non quanto è bella. Si legge anche senza colore: conta il riempimento.</p>
+      <ol class="scala">
+        <li><svg viewBox="0 0 72 72" role="img" aria-label="Marchio: idea"><use href="#p" fill="none" stroke="var(--carbone)" stroke-width="2" stroke-dasharray="5 4"/></svg>
+          <div><div class="liv">Idea</div><div class="cosa">Scritta, non ancora progettata</div></div></li>
+        <li><svg viewBox="0 0 72 72" role="img" aria-label="Marchio: progetto"><use href="#p" fill="none" stroke="var(--carbone)" stroke-width="2"/></svg>
+          <div><div class="liv">Progetto</div><div class="cosa">Disegnata e decisa, senza codice</div></div></li>
+        <li><svg viewBox="0 0 72 72" role="img" aria-label="Marchio: in costruzione"><use href="#p" fill="var(--accento)" clip-path="url(#meta)"/><use href="#p" fill="none" stroke="var(--carbone)" stroke-width="2"/></svg>
+          <div><div class="liv">In costruzione</div><div class="cosa">Codice e prove in corso</div></div></li>
+        <li><svg viewBox="0 0 72 72" role="img" aria-label="Marchio: collaudata"><use href="#p" fill="var(--accento)" stroke="var(--carbone)" stroke-width="2"/></svg>
+          <div><div class="liv">Collaudata</div><div class="cosa">Verifiche indipendenti superate</div></div></li>
+        <li><svg viewBox="0 0 72 72" role="img" aria-label="Marchio: operativa in demo"><use href="#p" fill="var(--accento)" stroke="var(--carbone)" stroke-width="2" transform="translate(9 9) scale(.75)"/><use href="#p" fill="none" stroke="var(--carbone)" stroke-width="2"/></svg>
+          <div><div class="liv">Operativa in demo</div><div class="cosa">Lavora sul futuro, senza denaro reale</div></div></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="t-cert">
+      <h2 id="t-cert" style="font-size:26px">Tre certificati di stato</h2>
+      <div class="certificati">
+        <article class="certificato">
+          <svg viewBox="0 0 72 72" role="img" aria-label="Marchio: in costruzione"><use href="#p" fill="var(--accento)" clip-path="url(#meta)"/><use href="#p" fill="none" stroke="var(--carbone)" stroke-width="2"/></svg>
+          <h3>La macchina che giudica</h3><div class="stato">In costruzione</div><div>Il primo impianto, messo alla prova oggi sull'oro.</div>
+          <dl><dt>Che cosa aspetta</dt><dd>La fine della campagna dei sabotaggi controllati, poi il secondo giro di verifica</dd>
+              <dt>Giri puliti</dt><dd><span data-numero="giri_puliti"></span></dd>
+              <dt>Fonte</dt><dd>Scheda di stato, 16/12/2026</dd></dl>
+        </article>
+        <article class="certificato">
+          <svg viewBox="0 0 72 72" role="img" aria-label="Marchio: progetto"><use href="#p" fill="none" stroke="var(--carbone)" stroke-width="2"/></svg>
+          <h3>La prova sul futuro</h3><div class="stato">Progetto</div><div>Il giudice che lavora sui dati che nessuno ha ancora visto.</div>
+          <dl><dt>Che cosa aspetta</dt><dd>Le decisioni del titolare sul progetto del giudice</dd>
+              <dt>Fonte</dt><dd>Proposta del banco di prova, 16/12/2026</dd></dl>
+        </article>
+        <article class="certificato">
+          <svg viewBox="0 0 72 72" role="img" aria-label="Marchio: idea"><use href="#p" fill="none" stroke="var(--carbone)" stroke-width="2" stroke-dasharray="5 4"/></svg>
+          <h3>La fabbrica multi-mercato</h3><div class="stato">Idea</div><div>Tante idee, tanti mercati, un portafoglio.</div>
+          <dl><dt>Che cosa aspetta</dt><dd>Il primo verdetto della macchina che giudica</dd>
+              <dt>Fonte</dt><dd>Documento di visione, 20/11/2026</dd></dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="contatori" aria-label="Numeri di oggi">
+      <p><span data-numero="strategie_promosse"></span><br>strategie promosse finora</p>
+      <p><span data-numero="riserva_letture"></span><br>letture della riserva</p>
+      <p><span data-numero="difetti"></span><br>difetti che la macchina ha trovato su sé stessa</p>
+      <p><span data-numero="decisioni"></span><br>decisioni scritte, con la loro fonte</p>
+    </section>
+
+    <section class="manca" aria-labelledby="t-manca">
+      <svg viewBox="0 0 280 160" role="img" aria-label="Riquadro vuoto: qui di solito c'è la curva dei guadagni">
+        <line x1="20" y1="140" x2="270" y2="140" stroke="var(--carbone)"/><line x1="20" y1="10" x2="20" y2="140" stroke="var(--carbone)"/>
+        <text x="145" y="82" text-anchor="middle" font-size="13" fill="var(--grafite)" font-family="Plex Sans">nessuna curva</text>
+      </svg>
+      <div>
+        <h2 id="t-manca" style="font-size:24px">Il grafico che manca</h2>
+        <p>Qui di solito c'è la curva dei guadagni. Non c'è perché nessuna strategia ha ancora passato il giudizio, e mostrare una curva sui dati di sviluppo vorrebbe dire ingannarsi. Comparirà solo dopo un verdetto, con l'incertezza visibile.</p>
+      </div>
+    </section>
+
+    <section id="fonti" class="fonti"></section>
+    <p class="fonti">Strumento di ricerca. Non è consulenza finanziaria e non offre servizi d'investimento.</p>
+  </main>
+</div>
+<script src="../dati/numeri.js"></script>
+<script src="../stile/prova.js"></script>
+</body>
+</html>
