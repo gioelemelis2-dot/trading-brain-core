@@ -2526,3 +2526,20 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - **candidate in parallelo con la quota divisa** (8 mercati effettivi, 10% di idee vere): la probabilità di almeno una promozione vera va dall'8,54% (1 candidata) al 45,05% (10).
 
   La proposta di Claude è da decidere dal titolare. Le frontiere vanno validate con il bootstrap prima dell'uso (D-69). Aggiunto un rimando nella bozza delle regole del 09/12.
+
+## 2026-12-16 · v2.82 (ingresso dei collaboratori e delle loro IA; solo documenti)
+
+- **Richiesta del titolare il 16/12:** far lavorare sul progetto un amico con la sua IA, insieme al titolare e alle sue sessioni.
+- **Aggiunti:**
+  - `AGENTS.md` nella radice: istruzioni per qualunque assistente di programmazione (ordine di lettura, regole che non si toccano, flusso con rami `collab/…` e richieste di unione verso il ramo vivo, coordinamento, che cosa può fare un collaboratore, glossario minimo);
+  - `CLAUDE.md` nella radice: rimanda ad `AGENTS.md`, così Claude Code lo legge all'avvio;
+  - `brain/collaborazione/COLLABORATORI.md`: guida per le persone, con il primo giorno, i lavori da cui partire, il controllo che la sessione Claude del titolare fa su ogni richiesta di unione e i passi del titolare su GitHub;
+  - `.github/pull_request_template.md`: modello delle richieste di unione con i controlli delle regole.
+- **Aggiornati:** `README.md` (rimando ai due file) e `brain/collaborazione/README.md` (riga della guida).
+- **Controllo fatto prima dell'ingresso,** su tutti i 36 rami e su tutta la cronologia (747 commit, 2.571 oggetti), guardando nomi, dimensioni e schemi di testo, senza aprire dati di mercato:
+  - nessun file di prezzi storici è mai stato versionato: `.gitignore` esclude `dati/reali/*.csv`, la cache e le partizioni, e nessun file del genere compare nella cronologia;
+  - nessun segreto (chiavi, token, password, chiavi private) e nessun indirizzo di posta o numero di telefono;
+  - i journal del conto demo sono esclusi da git (DA-16);
+  - restano nel repository, ed erano già noti, i risultati derivati degli studi (per esempio `laboratorio/studi/risultati/ia02/limiti_fase*.json.gz`) e due documenti con i risultati di H-002 sui dati di sviluppo, segnalati in testa. `AGENTS.md` li indica a chi deve restare cieco.
+- **Da sapere:** il 16/12 il repository risulta **pubblico** su GitHub, mentre D-19 lo voleva privato e DA-39 sconsigliava di renderlo pubblico. La scelta è del titolare.
+- Nessun codice toccato.
