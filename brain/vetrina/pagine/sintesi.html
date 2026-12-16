@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sintesi di una pagina · Trading Brain (bozza)</title>
+<link rel="stylesheet" href="../stile/base.css">
+<style>
+  .documento { max-width: 860px; }
+  .quattro { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--filetto-forte) solid var(--carbone); }
+  .quattro section { padding: 14px 18px 14px 0; border-bottom: var(--filetto) solid var(--traccia); }
+  .quattro section:nth-child(odd) { padding-right: 24px; border-right: var(--filetto) solid var(--traccia); }
+  .quattro section:nth-child(even) { padding-left: 24px; }
+  .quattro h2 { font-size: 17px; border: 0; margin: 0 0 6px; padding: 0; font-family: var(--stretto); }
+  .quattro p, .quattro li { font-size: 15px; }
+  .quattro ul { margin: 0; padding-left: 1.1em; }
+  @media (max-width: 640px) { .quattro { grid-template-columns: 1fr; } .quattro section:nth-child(n) { padding: 12px 0; border-right: 0; } }
+  @media print { @page { margin: 12mm; } .frase { font-size: 11pt; } #fonti h2 { font-size: 11pt; margin: 8pt 0 4pt; } #fonti ol { columns: 2; column-gap: 14pt; font-size: 7pt; } .documento h1 { margin-bottom: 6pt; } .quattro section { padding-top: 8pt; padding-bottom: 8pt; } .documento p { margin-bottom: 6pt; } body { font-size: 9.5pt; } .documento h1 { font-size: 20pt; } .quattro p, .quattro li { font-size: 9.5pt; } .fonti { font-size: 7.5pt; } .fonti li { margin-bottom: 1pt; } }
+</style>
+</head>
+<body data-seme="b">
+<main class="documento">
+  <p><span class="bozza">Bozza · 16/12/2026</span></p>
+  <h1>Trading Brain in una pagina</h1>
+  <p class="frase">Una macchina di ricerca che impedisce di ingannarsi: ogni idea si scrive e si sigilla prima di vedere i dati, la giudica una macchina con regole fissate prima, e la prova vera arriva dal futuro, in demo.</p>
+  <div class="quattro">
+    <section><h2>Che cosa</h2>
+      <p>Un ecosistema di dieci macchine: ricerca delle idee, dati, giudizio, riserva, prova sul futuro, esecuzione in demo, rischio, formazione, osservatorio, fabbrica multi-mercato. La macchina che giudica è il primo impianto, messo alla prova oggi sull'oro, e la base delle altre.</p></section>
+    <section><h2>Perché è credibile</h2>
+      <ul><li>Regole scritte prima: <span data-numero="decisioni"></span> decisioni registrate con la loro fonte.</li>
+      <li>Ogni tentativo si conta; la riserva si apre una volta sola.</li>
+      <li>Revisori indipendenti: <span data-numero="difetti"></span> difetti trovati e registrati in chiaro.</li>
+      <li><span data-numero="prove_automatiche"></span> prove automatiche e <span data-numero="mutanti"></span> sabotaggi controllati del codice.</li></ul></section>
+    <section><h2>A che punto è</h2>
+      <ul><li><span data-numero="strategie_promosse"></span> strategie oltre lo screening; <span data-numero="schede_sigillate"></span> schede sigillate.</li>
+      <li>Riserva: <span data-numero="riserva_letture"></span> letture. Giri di verifica puliti: <span data-numero="giri_puliti"></span>.</li>
+      <li>Prossimo cancello: chiudere la campagna dei sabotaggi e rifare la verifica indipendente.</li>
+      <li>Il limite dichiarato: la prova sul futuro di una sola idea su un solo mercato richiede anni; la risposta è la fabbrica.</li></ul></section>
+    <section><h2>Che cosa serve</h2>
+      <p><em>In attesa della decisione del titolare</em> (scheda SD-03).</p></section>
+  </div>
+  <section id="fonti" class="fonti"></section>
+  <p class="fonti">Strumento di ricerca. Non è consulenza finanziaria e non offre servizi d'investimento. Solo conto demo: il denaro reale è escluso. Dettagli e fonti: dossier, tavola dell'ecosistema, cammino di un'idea.</p>
+</main>
+<script src="../dati/numeri.js"></script>
+<script src="../stile/prova.js"></script>
+</body>
+</html>

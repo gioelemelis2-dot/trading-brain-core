@@ -16,8 +16,8 @@ window.SALA = {
     { codice: "CT-10", cosa: "Secondo giro di verifica di Gemini sul nuovo candidato", corsia: "Revisioni" }
   ],
   decisioni: [
-    { domanda: "Il repository resta pubblico?", consiglio: "Sì, con le protezioni dei rami subito: sono gratuite solo sui repository pubblici", scheda: "S-02" },
-    { domanda: "Che cosa chiediamo alle aziende?", consiglio: "Collaborazione, in italiano per ora", scheda: "S-03" },
-    { domanda: "Ratificare le scelte del 16/12 come decisione D-73?", consiglio: "Sì, tutte insieme", scheda: "S-04" }
+    { domanda: "Il repository resta pubblico?", consiglio: "Sì, con le protezioni dei rami subito: sono gratuite solo sui repository pubblici", scheda: "SD-02" },
+    { domanda: "Che cosa chiediamo alle aziende?", consiglio: "Collaborazione, in italiano per ora", scheda: "SD-03" },
+    { domanda: "Ratificare le scelte del 16/12 come decisione D-73?", consiglio: "Sì, tutte insieme", scheda: "SD-04" }
   ]
 };

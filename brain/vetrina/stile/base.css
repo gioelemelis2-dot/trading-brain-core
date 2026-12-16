@@ -56,3 +56,23 @@ table.macchine .fonte { font-size: 13px; color: var(--grafite); max-width: 22em;
   table.macchine td:nth-child(n+3) { grid-column: 2; }
 }
 @media print { table.macchine { font-size: 9pt; } }
+
+/* Documenti A4 (dossier, sintesi) */
+.documento { max-width: 820px; margin: 0 auto; padding: calc(var(--u)*4) calc(var(--u)*3) calc(var(--u)*8); }
+.documento h1 { font-size: clamp(28px, 3.6vw, 40px); }
+.documento h2 { font-size: 24px; margin-top: calc(var(--u)*6); padding-top: 12px; border-top: var(--filetto-forte) solid var(--carbone); }
+.documento h3 { font-size: 18px; margin-top: calc(var(--u)*3); font-family: var(--stretto); }
+.documento li { margin-bottom: 6px; max-width: var(--misura-testo); }
+.classe { font: 500 12px/1 var(--stretto); color: var(--grafite); border: var(--filetto) solid var(--traccia); padding: 2px 5px; white-space: nowrap; }
+.frase { font-size: 19px; border-left: 4px solid var(--carbone); padding: 4px 0 4px 16px; max-width: 60ch; }
+table.dati { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 20px; }
+table.dati th, table.dati td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-top: var(--filetto) solid var(--traccia); }
+table.dati thead th { font: 600 13px/1.2 var(--stretto); color: var(--grafite); border-top: var(--filetto-forte) solid var(--carbone); }
+@media (max-width: 640px) { table.dati { display: block; overflow-x: auto; } }
+@media print {
+  .documento { max-width: none; padding: 0; }
+  .documento h2 { break-after: avoid; } .documento h2.nuova-pagina { break-before: page; }
+  table.dati tr, .frase { break-inside: avoid; }
+  .pie-stampa { position: fixed; bottom: 0; left: 0; right: 0; font-size: 7.5pt; color: #4B525A; border-top: 0.5pt solid #17191C; padding-top: 3pt; }
+}
+.pie-stampa { display: none; } @media print { .pie-stampa { display: block; } }
