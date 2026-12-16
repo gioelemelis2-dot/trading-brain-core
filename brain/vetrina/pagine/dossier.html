@@ -44,7 +44,7 @@
   <h2 id="metodo">3. Il metodo</h2>
   <ol>
     <li><b>Scrivere prima.</b> Ogni idea diventa una scheda con regole esatte, perché economico, probabilità a priori dichiarata come stima e potenza della verifica calcolata. <span class="classe">VERIFICATO · D-67, D-68</span></li>
-    <li><b>Sigillare.</b> Un'impronta congela la scheda; nessuno guarda la storia dei prezzi prima. <span class="classe">VERIFICATO · CONTINUITA.md</span></li>
+    <li><b>Sigillare.</b> Un'impronta congela la scheda; la storia dei prezzi non si guarda prima. Per alcune famiglie di idee lo sviluppo è già stato visto, e lo si dichiara nella scheda. <span class="classe">REGOLA · CONTINUITA.md</span> <span class="classe">VERIFICATO · D-68; PROVENIENZA-IDEE.md</span></li>
     <li><b>Contare ogni prova.</b> Le prove si registrano tutte, anche quelle fallite; il loro numero rende più severa la soglia per tutte. Alcune prove ed esplorazioni sui dati di sviluppo sono già registrate: due famiglie di idee hanno lo sviluppo già visto. <span class="classe">REGOLA · AGENTS.md §3</span> <span class="classe">VERIFICATO · D-68; PROVENIENZA-IDEE.md, riga I-03</span></li>
     <li><b>Una riserva chiusa.</b> Una finestra di storia non ancora usata per nessuna verifica: ogni strategia vi si giudica una volta sola, la riserva intera basta per circa quattro verifiche, e il budget d'errore complessivo (5%) è diviso in quote fissate prima. Le protezioni fermano gli errori, non chi ha i file (difetto #92, aperto). <span class="classe">VERIFICATO · D-36, D-38; REGISTRO-DIFETTI.md #92</span></li>
     <li><b>Un metro fissato prima.</b> Il verdetto lo dà solo un metro statistico provato su dati inventati, non ancora validato dai giri di verifica; sotto i minimi l'esito è «non decidibile». <span class="classe">VERIFICATO · D-31, D-37</span></li>
@@ -67,8 +67,8 @@
     <tr><td>Codice di esecuzione in demo</td><td>nessuno, per regola, prima della prima strategia <span class="classe">VERIFICATO · D-66</span></td></tr>
   </tbody></table>
   <p><b>Il limite più importante.</b> La prova sul futuro è lenta: per la prima candidata, sul solo oro, la proposta del banco di prova stima che servano circa 81 mesi per avere il 50% di probabilità di promuoverla se il suo vantaggio fosse quello minimo pianificato. La proposta elenca più vie d'uscita, fra cui la fabbrica multi-mercato; seguire più strategie insieme divide però il budget d'errore (D-69). <span class="classe">VERIFICATO · letto in BANCO-PROVA-FUTURO-PROPOSTA.md (richiesta 2, non ancora unita); calcolo non rifatto dalla Regia</span></p>
-  <p><b>Anche la verifica sulla riserva è debole.</b> Con le regole di oggi riconosce il vantaggio minimo pianificato solo nel 22–32% dei casi, sotto il 50% che lo screening chiede; la prima candidata è al 32%, e la sua probabilità a priori dichiarata è bassa. Va risolto prima di sigillarla. <span class="classe">VERIFICATO · registro delle modifiche, voci v2.77 e v2.78; D-36; PROVENIENZA-IDEE.md</span></p>
-  <p><b>L'obiettivo economico.</b> Il metodo è dimensionato su +0,25 R a operazione (D-42, D-69): una soglia di progettazione, non una previsione. Una decisione del 13/11 registra il desiderio del titolare di essere in positivo, con l'1–2% al mese su un futuro conto di una società di trading proprietario, solo dopo più strategie provate (D-30). Come presentarlo lo decide il titolare (scheda SD-11). <span class="classe">VERIFICATO · D-30, D-42, D-69</span></p>
+  <p><b>Anche la verifica sulla riserva è debole.</b> Con le regole di oggi riconosce il vantaggio minimo pianificato solo nel 22–32% dei casi, sotto il 50% che lo screening chiede; la prima candidata è al 32%, quindi con la regola di oggi (D-36) non è ammissibile, e la sua probabilità a priori stimata dal DGS è del 4%. Ogni cambio di D-36 sarebbe una decisione del titolare, presa prima dei dati e valida per tutte le candidate. <span class="classe">VERIFICATO · registro delle modifiche, voci v2.77 e v2.78; D-36; PROVENIENZA-IDEE.md</span></p>
+  <p><b>L'obiettivo economico.</b> Il metodo è dimensionato su +0,25 R a operazione (D-42, D-69): una soglia di progettazione, non una previsione. Una decisione del 13/11 registra il desiderio del titolare di essere in positivo, con l'1–2% al mese su un futuro conto di una società di trading proprietario, che «va benissimo», solo dopo più strategie provate (D-30); la scheda della prima candidata tiene già conto delle regole di quella società (v2.77). Come presentarlo lo decide il titolare (scheda SD-11). <span class="classe">VERIFICATO · D-30, D-42, D-69</span></p>
 
   <h2 id="governo">6. Governo e rischio di modello</h2>
   <ul>
@@ -80,7 +80,7 @@
 
   <h2 id="qualita">7. Qualità</h2>
   <ul>
-    <li><span data-numero="prove_automatiche"></span> prove automatiche per versione di Python, su due versioni, a ogni modifica del codice.</li>
+    <li><span data-numero="prove_automatiche"></span> prove automatiche per versione di Python, su due versioni, a ogni modifica del codice (la CI); i sabotaggi controllati si lanciano a mano.</li>
     <li><span data-numero="mutanti"></span> sabotaggi controllati del codice preparati per la campagna in corso, esiti non ancora pubblicati: se una prova non se ne accorge, la prova è debole. I sabotaggi non girano a ogni modifica.</li>
     <li>Ogni esito importante deve avere una <b>ricevuta</b> con log e impronte, che non si modifica più. <span class="classe">REGOLA · CONTINUITA.md, ciclo di ogni modifica al codice; AGENTS.md §3 punto 6</span></li>
     <li><b>Errori dichiarati.</b> <span data-numero="difetti"></span> difetti registrati, quasi tutti trovati dai revisori; il primo giro di verifica non è stato pulito (7 difetti, tutti corretti e da riverificare). Gli errori della Regia stessa si correggono in chiaro, con la data. <span class="classe">VERIFICATO · STATO-PROGETTO.md</span></li>
@@ -133,7 +133,7 @@
 
   <h2 id="glossario">12. Glossario essenziale</h2>
   <dl>
-    <dt><b>Riserva di verifica</b></dt><dd>Una finestra di storia mai vista, su cui ogni strategia si giudica una volta sola; in tutto basta per circa quattro verifiche.</dd>
+    <dt><b>Riserva di verifica</b></dt><dd>Una finestra di storia mai usata per una verifica e senza letture registrate, su cui ogni strategia si giudica una volta sola; in tutto basta per circa quattro verifiche.</dd>
     <dt><b>Sigillo</b></dt><dd>L'impronta che congela una scheda prima di vedere i dati.</dd>
     <dt><b>Screening</b></dt><dd>La prima prova sui dati di sviluppo, con soglia e potenza fissate prima.</dd>
     <dt><b>R</b></dt><dd>Il risultato di un'operazione diviso per il rischio iniziale: una misura, non una promessa.</dd>

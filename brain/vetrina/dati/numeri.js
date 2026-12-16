@@ -36,10 +36,10 @@ window.NUMERI = {
       controllo: "contate le righe che iniziano con D-nn: 72, l'ultima D-72 del 14/12"
     },
     difetti: {
-      valore: "164", testo: "difetti trovati nella macchina e registrati, circa 5 su 6 da revisori diversi da chi scrive il codice",
+      valore: "164", testo: "difetti trovati nella macchina e registrati, circa 2 su 3 da revisori di altri modelli di IA",
       classe: "CALCOLATO", fonte: "brain/laboratorio/REGISTRO-DIFETTI.md",
       data: "16/12/2026", commit: "1091510",
-      controllo: "righe da #1 a #164 senza buchi; nella colonna «Trovato da» il primo nome è Claude, che scrive il codice, in 28 righe su 164 (CALCOLATO, 16/12); circa 28 righe hanno gravità critica; alcuni difetti restano aperti, fra cui il #92"
+      controllo: "righe da #1 a #164 senza buchi; nella colonna «Trovato da» primo nome Gemini 94, DGS 8, DeepSeek 3 (105 su 164, circa 2 su 3); Claude, che scrive il codice, 28; revisori «notturni» o «del laboratorio» non identificati nei documenti 23; titolare 3; prove automatiche 2 (CALCOLATO, 16/12); circa 28 righe hanno gravità critica; alcuni difetti restano aperti, fra cui il #92"
     },
     giri_puliti: {
       valore: "0 su 2", testo: "giri di verifica indipendenti puliti, sui due richiesti",

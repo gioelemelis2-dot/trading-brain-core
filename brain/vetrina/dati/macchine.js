@@ -58,7 +58,7 @@ window.MACCHINE = {
     },
     rischio: {
       adesso: "Calcola e avvisa; non è ancora autorizzato per decidere", aspetta: "La riconciliazione con il conto demo", chi: "Officina; il titolare per la demo",
-      nome: "Guardian, il rischio", cosa: "Calcola, avvisa e registra il rischio di ogni operazione; non blocca e non decide",
+      nome: "Guardian, il rischio", cosa: "Calcola, avvisa e registra il rischio di ogni operazione; oggi è solo consultivo, sulla demo i suoi limiti saranno blocchi (D-66)",
       stato: "costruzione", nota: "consultivo; manca la riconciliazione con la demo",
       fonte: "governance/STATO-PROGETTO.md, cantiere 5; guardian/LEGGIMI.md", data: "16/12/2026", commit: "a38415e"
     },
