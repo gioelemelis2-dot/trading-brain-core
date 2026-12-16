@@ -47,7 +47,7 @@ Riletta come se l'avesse scritta un altro, con la lista del mandato del 16/12.
 
 ## 2 · Gli obiettivi
 
-[PROPOSTA] Sei obiettivi, ciascuno con un indicatore. **L'ordine di importanza lo decide il titolare** (scheda SD-12); qui l'ordine è solo quello dell'elenco del mandato.
+Sei obiettivi, ciascuno con un indicatore. **Ordine deciso dal titolare il 16/12 (SD-12, opzione A, «prima la prova»):** OB-1, OB-4, OB-2, OB-5, OB-3, OB-6.
 
 | Codice | Obiettivo | Indicatore misurabile | Fonte |
 |---|---|---|---|

@@ -110,6 +110,8 @@ La vetrina diceva «nessun obiettivo di rendimento»: la prova del lettore del r
 
 ## SD-12 · Gerarchia degli obiettivi del progetto
 
+**Decisa il 16/12: opzione A, «prima la prova»** (scelta del titolare sulla scheda in chat). Diventa una riga D-nn alla ratifica (SD-04).
+
 Fonte: [`piano/PIANO-B-E-PIANO-C.md`](../piano/PIANO-B-E-PIANO-C.md) §2. Sei obiettivi: OB-1 una strategia confermata sul futuro; OB-2 esecuzione automatica in demo; OB-3 sfida con una prop firm; OB-4 ecosistema e metodo; OB-5 presentazione alle aziende; OB-6 formazione. Con le regole di oggi OB-1 non arriva prima del 2028 (§3). L'ordine decide che cosa si sacrifica quando un piano non può tenerli tutti.
 
 | Opzione | Ordine | Conseguenze |
