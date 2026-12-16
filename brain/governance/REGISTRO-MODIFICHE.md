@@ -2590,3 +2590,18 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - restano nel repository, ed erano già noti, i risultati derivati degli studi (per esempio `laboratorio/studi/risultati/ia02/limiti_fase*.json.gz`) e due documenti con i risultati di H-002 sui dati di sviluppo, segnalati in testa. `AGENTS.md` li indica a chi deve restare cieco.
 - **Da sapere:** il 16/12 il repository risulta **pubblico** su GitHub, mentre D-19 lo voleva privato e DA-39 sconsigliava di renderlo pubblico. La scelta è del titolare.
 - Nessun codice toccato.
+
+## 2026-12-16 · v2.83 (struttura a sette cantieri: solo documenti)
+
+- **Richiesta del titolare (16/12):** organizzare il progetto con una struttura logica, definita e verificata; carta bianca con tre limiti: **non toccare il codice, non guardare lo storico, non invalidare le regole**. Lavoro di Claude in una sessione di progetto, su un ramo a parte (`docs/struttura-cantieri`), da unire a `feat/esecutore-h002` con la revisione del titolare.
+- **Che cosa cambia (solo Markdown; nessun file `.py`, `.yml`, `.json` o dato toccato; la CI ignora i Markdown):**
+  - `README.md`: mappa dei sette cantieri (0 Ingresso, 1 Governo, 2 Formazione, 3 Ricerca, 4 Macchina, 5 Demo e Guardian, 6 Revisioni) più l'Archivio, con documenti vivi, cartelle e la tabella «dove nasce ogni file nuovo». Struttura logica: nessuna cartella spostata;
+  - `governance/STATO-PROGETTO.md`: riscritta al 16/12 (prima ferma al 26/11, D-59);
+  - `CONTINUITA.md`: ridotta alle regole fisse e ai vincoli; le sezioni di stato dall'11/11 all'08/12 sono copiate intatte in `archivio/CONTINUITA-FINO-AL-20261216.md`;
+  - `PROMPT-RIPRESA.md`: mandava ancora a `l-Altro`, ramo `claude/vibrant-cannon-5uunho` (superato da D-19); ora `trading-brain-core`, ramo `feat/esecutore-h002`;
+  - nuovo `ARCHIVIO.md`: documenti superati («superato da»), fotografie di lavoro e documenti vivi nonostante il nome;
+  - `governance/STANDARD.md` §11: sei regole sull'ordine dei documenti;
+  - nuova cartella `archivio/` con le copie integrali di `CONTINUITA.md` e `governance/STATO-PROGETTO.md` prima della riscrittura.
+- **Scelte su delega** (in STATO-PROGETTO; nessuna D-nn cambiata, ratificabili come D-73): struttura come risposta a DA-05; un solo registro per conteggio, con verifiche sulla riserva e prove in demo come conteggi distinti; Formazione ferma fino al primo verdetto.
+- **Verifiche** [CALCOLATO]: inventario dei 1.254 file di `brain/` al commit `1756c56`, ognuno con un cantiere e un ruolo, nessun doppione; 68 file Python e la CI citano percorsi di `brain/`, quindi niente spostamenti (STANDARD §11 punto 6); link Markdown relativi controllati prima e dopo; `TestAudit7Continuita` (che legge `CONTINUITA.md`) verde su questo ramo. Inventario e script fuori dal repository, nei file del progetto del titolare.
+- **Non fatto:** nessuno spostamento di file (fase 2, dopo l'unione in `main`); nessun ramo cancellato; `DECISIONI.md` e `DECISIONI-APERTE.md` non toccati.
