@@ -2554,11 +2554,22 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 
   Corretti prima del commit.
 
-## 2026-12-16 · v2.82 (banco di prova sul futuro: progetto del giudice completo; messaggio 33 al DGS)
+## 2026-12-16 · v2.81 (disegni sperimentali: tra i soggetti, entro i soggetti e altri)
 
-- **Richiesta del titolare (16/12):** «sei sicuro che basti la parte giudice? mi sembra riduttiva...», poi «si. metti tutto nel progetto. lavora in loop fino a quando il giudice è completo nella struttura e hai esplorato tutte le possibilità che lo porterebbero a fallire e quindi tutti i rimedi possibili». Limiti del titolare: niente codice, niente dati di mercato, nessuna regola invalidata.
-- **Nuovo** `piano/BANCO-PROVA-FUTURO-PROPOSTA.md` (SHA-256 `ddafe4d9…5e5248c8`), PROPOSTA di Claude: dodici pezzi del giudice sul futuro (B1–B12), 52 modi di fallire con rimedio e stato (M-01…M-52), vie d'uscita al problema della potenza (V1–V7), ordine di costruzione e otto decisioni per il titolare. Dieci giri di revisione registrati nel §7, compreso il confronto con le note v2.79 e v2.80 dell'altra sessione, che concordano.
-- **Risultato principale** [CALCOLATO, approssimazione normale]: con I-03 sul solo oro (18,9 trade al mese) il 50% di promozione a +0,25 R richiede circa 81 mesi; con il criterio d'ammissione di DGS-33 nessuna candidata del catalogo entra oggi nella prova confermativa sul futuro.
-- **Nuovo** `collaborazione/da-claude/MESSAGGIO-33-DA-INCOLLARE.txt` (SHA-256 `1a947c8d…a3810eba`), sei domande al DGS. Il pacchetto contiene il documento, la bozza delle regole della prova sul futuro e le tre note del 16/12 (v2.78, v2.79 e v2.80), con il MANIFEST delle impronte. L'invio è a cura del titolare.
-- **Solo Markdown e testo:** nessun file `.py`, `.yml`, `.json` o dato toccato. Nessuna decisione presa.
-- **Correzione recepita:** nel documento a +0,30 R i trade sono 385, come corretto nella voce v2.78.
+- **Precisazione del titolare del 16/12** («intendo i disegno tra i soggetti etc.»): per «strumenti psicometrici» intendeva il disegno sperimentale. Nota: `laboratorio/studi/risultati/disegni_sperimentali.md`, con script, uscita e impronte. Nessun dato di mercato. Uscita identica su 3.13.18 e 3.9.25. Risultati [CALCOLATO, σ = 1 R]:
+  - **dimensione dell'effetto:** contro il confine +0,20 R, a +0,25 R, d = 0,05, cioè un quarto di un effetto «piccolo» della psicologia. Servono 3.140 trade per l'80%, contro 197 soggetti per d = 0,2;
+  - **entro contro tra i soggetti, per due varianti a 0,05 R di distanza:** 6.280 trade per variante con trade diversi, 628 coppie sugli stessi segnali a correlazione 0,9. Simulazione: 79,55% di potenza con l'analisi appaiata, 0,06% analizzando gli stessi dati come gruppi separati;
+  - **demo contro simulazione, 100 trade:** lo scarto d'esecuzione minimo rilevabile scende da 0,280 R a 0,014–0,084 R con il confronto segnale per segnale. Con code grasse uno scarto di 0,05 R si scopre nel 71,12% dei casi, contro l'8,04%;
+  - **covariata (ANCOVA):** per una strategia lunga o corta le covariate ovvie hanno correlazione +0,001 e +0,066, quindi non servono;
+  - **scelta fra 9 varianti:** con attendibilità 0,29 la migliore vera è scelta nel 32,9% dei casi e il vantaggio visto è 3,5 volte quello vero.
+- **Mappa:** già nel progetto sotto altri nomi la potenza, l'effetto del disegno a grappoli (mercati effettivi), i confronti appaiati fra metodi (pilota IA-02) e i valutatori in cieco. Il placebo con ingressi casuali è previsto (regola 6 del progetto generale) ma nessun codice lo esegue.
+- **Proposta di Claude** (da decidere dal titolare):
+  - aderenza dell'esecuzione in demo misurata segnale per segnale;
+  - confronti appaiati per varianti e modifiche;
+  - attendibilità a metà contro metà prima di scegliere fra varianti;
+  - placebo sugli stessi giorni.
+- **Errori miei, presi prima della pubblicazione:**
+  - la prima composizione della nota dava l'assegnazione cieca come «usata», ma per I-03 non è ancora fatta;
+  - dava il registro ordine-segnale come esistente, ma è deciso (D-66) e non ancora costruito.
+
+  Corretti prima del commit.
