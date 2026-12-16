@@ -98,6 +98,8 @@ Il titolare ha indicato il 15/12 il passaggio a un altro broker con MetaTrader 5
 
 ## SD-11 · Come presentare l'obiettivo economico (D-30)
 
+**Decisa il 16/12: opzione A** (scelta del titolare sulla scheda in chat). Diventa una riga D-nn alla ratifica (SD-04).
+
 La vetrina diceva «nessun obiettivo di rendimento»: la prova del lettore del risk manager l'ha giudicato un'omissione grave, perché D-30 (13/11, attiva) registra l'obiettivo «essere in positivo, l'1–2% al mese su un futuro conto» di una società di trading proprietario, e D-42 e D-69 fissano +0,25 R a operazione come obiettivo di progetto [VERIFICATO: `DECISIONI.md`, righe D-30, D-42, D-69]. Oggi la vetrina dice entrambe le cose, come soglia di progettazione e come desiderio, senza nominare la società.
 - **A (raccomandata):** tenere così: la soglia in R come obiettivo del metodo, D-30 citata come desiderio del titolare, nessun nome di società. *Perché:* è vero e non promette nulla.
 - **B:** riformulare D-30 con una nuova decisione (per esempio togliere la percentuale mensile), poi aggiornare la vetrina.
