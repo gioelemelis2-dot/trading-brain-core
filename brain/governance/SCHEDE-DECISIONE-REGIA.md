@@ -26,6 +26,8 @@ Le schede sono in ordine di urgenza. Il titolare ne riceve una per volta.
 
 ## SD-02 · Visibilità del repository e protezioni (DA-39)
 
+**Decisa il 16/12: opzione B, privato con GitHub Pro** (scelta del titolare in chat). Il passaggio e le protezioni li fa il titolare più avanti; finché non li fa, il repository resta pubblico e valgono le cautele di oggi. Diventa una riga D-nn alla ratifica (SD-04); riallinea D-19.
+
 **Contesto.** Il repository è pubblico, mentre D-19 lo voleva privato e DA-39 sconsigliava di renderlo pubblico. Finché resta pubblico, anche le bozze della vetrina e le issue sono visibili a tutti. Le regole di protezione dei rami sono gratuite solo sui repository pubblici; su quelli privati servono GitHub Pro (DA-39). Oggi nessuna protezione è attiva [VERIFICATO: la richiesta `GET repos/<account-titolare>/trading-brain-core/rulesets` restituisce un elenco vuoto il 16/12].
 
 | Opzione | Conseguenze |
