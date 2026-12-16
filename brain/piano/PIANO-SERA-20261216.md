@@ -11,10 +11,10 @@ Modello: [`MODELLO-PIANO-SERA.md`](MODELLO-PIANO-SERA.md). Scritto dalla Regia a
 Leggi la richiesta 4 (organizzazione) e, se ti va bene, dimmi di unirla.
 
 ## Decisioni che ti aspettano
-- **Visibilità del repository (SD-02):** resta pubblico, con le protezioni subito; sul ramo vivo anche la richiesta di unione obbligatoria.
+- **Ratifica delle scelte del 16/12 come D-73 (SD-04):** sì, tutte insieme.
 - **Che cosa chiediamo alle aziende (SD-03):** finché non decidi, l'ultima diapositiva resta in attesa.
 
-Già decise oggi: ordine di unione 3-1-2 (SD-01, richieste unite), direzione visiva «tavola d'impianto» (SD-05), obiettivo economico come oggi (SD-11).
+Già decise oggi: ordine di unione 3-1-2 (SD-01, richieste unite), direzione visiva «tavola d'impianto» (SD-05), obiettivo economico come oggi (SD-11), repository privato con GitHub Pro (SD-02: il passaggio e le protezioni li fai tu, compito CT-8).
 
 ## Oggi, in tre righe
 - Nasce la Regia: line-up, corsie, chi scrive dove, regole di coordinamento, legenda delle sigle (richiesta 4).

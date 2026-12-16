@@ -61,7 +61,7 @@ Fonte: `piano/BANCO-PROVA-FUTURO-PROPOSTA.md` (proposta, non in vigore).
 | **F1–F7** | Ranghi delle fonti, dal paper all'opera divulgativa | `STANDARD.md` §1 |
 | **V, V-sec, C, X** | Stato di una fonte: letta, confermata di seconda mano, citata a memoria, non trovata | `STANDARD.md` §3 |
 | **L1–L5** | Livelli di padronanza di una competenza | `STANDARD.md` §5 |
-| **[VERIFICATO], [CALCOLATO], [SIMULATO], [ESEMPIO]…** | Classi di contenuto: dicono da dove viene un'affermazione o un numero | `STANDARD.md` §8 |
+| **[VERIFICATO], [CALCOLATO], [SIMULATO], [ESEMPIO]…** | Classi di contenuto: dicono da dove viene un'affermazione o un numero | `STANDARD.md` §8; [CALCOLATO], [DEDOTTO], [OPINIONE] e REGOLA vengono dal mandato della Regia (§11) e si usano nella vetrina |
 | **Q-nn** | Domanda aperta della formazione | `glossario/DOMANDE-APERTE.md` |
 | **Giro contato** | Verifica indipendente della macchina; ne servono due puliti di fila (D-56) | `DECISIONI.md` |
 | **Mutanti** | Sabotaggi controllati del codice: se le prove non se ne accorgono, le prove sono deboli | `CONTINUITA.md` |

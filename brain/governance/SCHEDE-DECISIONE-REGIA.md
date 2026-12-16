@@ -92,7 +92,7 @@ Si decide guardando le due pagine di prova (ufficio del saggio, tavola d'impiant
 
 ## SD-09 · Pubblicare la vetrina come sito
 
-**Raccomandazione:** no finché non è «approvata»; poi GitHub Pages, gratuito su un repository pubblico. **Se non risponde:** si apre in locale.
+**Raccomandazione:** no finché non è «approvata»; poi GitHub Pages: con il repository privato (SD-02) richiede GitHub Pro, che il titolare ha già scelto, e il sito resta pubblico anche se il repository è privato. **Se non risponde:** si apre in locale.
 
 ## SD-10 · Fatti da registrare: piattaforma della demo e orizzonte
 

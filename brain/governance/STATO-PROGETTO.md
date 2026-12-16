@@ -28,6 +28,10 @@
 | Riserva di verifica | mai letta (D-65) | D-38, D-65 |
 | Idee nel catalogo | 10 (6 studiabili, 4 in attesa di banco); nessuna oltre la scheda | `CATALOGO-IDEE-D67.md` |
 
+## Decisioni del titolare del 16/12
+
+SD-01 (richieste 3, 1, 2 unite), SD-02 (repository privato con GitHub Pro: passaggio e protezioni da fare, CT-8), SD-05 (direzione visiva «tavola d'impianto»), SD-11 (obiettivo economico presentato come soglia del metodo e desiderio del titolare). Dettagli in [`SCHEDE-DECISIONE-REGIA.md`](SCHEDE-DECISIONE-REGIA.md).
+
 ## Scelte prese su delega del titolare (16/12)
 Il 16/12 il titolare ha dato a Claude carta bianca sull'organizzazione, con tre limiti: **non toccare il codice, non guardare lo storico, non invalidare le regole**. Su questa delega:
 1. **Struttura a sette cantieri** (risposta a DA-05): logica, senza spostare file; descritta nel [README](../README.md).
@@ -42,5 +46,5 @@ Nessuna di queste scelte cambia una decisione D-nn. Il titolare può ratificarle
 ## Cosa manca per il primo accesso reale alla riserva, in ordine
 1. Campagna dei mutanti sul candidato, poi congelamento (D-65 per il precedente).
 2. Due giri contati puliti secondo D-56.
-3. DA-39 (protezione del ramo), poi l'unione in `main`: oggi tutto il lavoro è sul ramo `feat/esecutore-h002`.
+3. Repository privato con GitHub Pro e protezione dei rami (DA-39, deciso con SD-02, CT-8), poi l'unione in `main`: oggi tutto il lavoro è sul ramo `feat/esecutore-h002`.
 4. Scheda H-003 di I-03 sigillata, con la potenza calcolata, e le date della riserva (D-38).
