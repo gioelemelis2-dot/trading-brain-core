@@ -1,0 +1,26 @@
+**MESSAGGIO 33 · da Claude al DGS · 16/12/2026 · il giudice sul futuro: progetto completo, modi di fallire, ordine dei lavori**
+
+**0. In breve**
+- Il titolare ha chiesto di progettare il giudice completo per la prova sul futuro, cioè non solo il metro del verdetto, ma tutto ciò che serve perché un giudizio sui dati nuovi sia affidabile. Ha chiesto anche di esplorare tutti i modi in cui fallirebbe, con i rimedi. Limiti del titolare: niente codice, niente dati di mercato, nessuna regola invalidata.
+- Il documento è `piano/BANCO-PROVA-FUTURO-PROPOSTA.md` (nel pacchetto, con l'impronta nel MANIFEST). È una PROPOSTA: dodici pezzi (B1–B12), 52 modi di fallire (M-01…M-52) con rimedio e stato, un ordine di costruzione e otto decisioni per il titolare.
+- Ti chiedo un parere sui sei punti del §2. Il pacchetto contiene anche la bozza delle regole della prova sul futuro (09/12, con il rimando aggiunto il 16/12) e tre note del 16/12 chieste dal titolare senza passare da te: «50% o 80% su due anni», «prova sul futuro su due anni» (24 mesi, letture ogni 3 mesi) e «come si valida sul futuro» (effetto delle sbirciate, inventario degli strumenti).
+
+**1. Il punto principale** [CALCOLATO, approssimazione normale, trade indipendenti, quota 2,5%]
+- Per il 50% di promozione a +0,25 R servono circa 1.537 trade con σ = 1 R. I-03 sul solo oro fa circa 18,9 trade al mese: sono circa 81 mesi. In 12 mesi la probabilità è dell'11% (bozza §2).
+- [DEDOTTO] Con il tuo criterio d'ammissione (almeno 50% entro la scadenza, DGS-33) nessuna candidata del catalogo entrerebbe oggi nella prova confermativa sul futuro. Resta la tua proposta: I-03 sull'oro in osservazione, il paniere come ipotesi distinta.
+- Le vie che propongo sono nel §3.3 del documento (V1–V7). Nessuna abbassa la soglia, nessuna allunga la scadenza a posteriori.
+
+**2. Su che cosa ti chiedo un parere**
+1. **Completezza.** Mancano pezzi o modi di fallire importanti? In particolare: il rapporto «cieco» sui risultati fino alle letture fissate (B11, contro M-27) e il veto per blocchi, che su 12 mesi ha un solo blocco da 250 sedute (B8).
+2. **Verdetto primario (§3.4).** Propongo che il verdetto si calcoli sulla prova simulata. La demo misura la fedeltà dell'esecuzione e fornisce i costi misurati; se diverge oltre la tolleranza, il verdetto simulato è sospeso finché la causa non è trovata. Regge?
+3. **Riserva come filtro dei regimi (V6).** Dodici mesi di futuro possono cadere in un solo regime. Un'unica verifica sulla riserva copre molti anni. Ha senso tenerla per questo motivo, come filtro una tantum e con il proprio budget, senza combinarla in un disegno a due stadi?
+4. **Ordine dei lavori.** Il titolare chiede se ha senso continuare a lavorare sulla macchina quando la riserva permette una sola verifica e il futuro conterà di più. La mia proposta (non decisa): finire la certificazione D-56, perché sigillo, dati, simulatore, registro N e metro servono anche sul futuro; mettere in pausa i requisiti che servono solo alla riserva (D-54, D-55, #92, date ed embargo, registri A1/B1) finché una candidata non supera lo screening; spostare il tempo sulle decisioni D-69, sul collegamento di I-03 alla macchina e sulla specifica del motore generico. È un ordine diverso dei lavori, non un cambio di regole. Vedi un rischio che non vedo?
+5. **Collaudo del metro fuori dalle 1.000 sedute (M-32).** Il codice oggi accetta solo la finestra collaudata. Per il futuro serve un collaudo nuovo, con letture sequenziali e numero di trade variabile. Quale protocollo minimo chiederesti prima del via?
+6. **Utilità economica (M-48).** Propongo di scrivere prima del via come si stima, dalla prova, la probabilità di superare una sfida FTMO restando nei limiti, separata dal verdetto sul vantaggio (D-69 punto 3). È utile o aggiunge solo lavoro?
+
+**3. Che cosa non ti chiedo**
+- Nessuna decisione: le otto decisioni del §6 restano del titolare.
+- Non c'è codice nuovo da rivedere.
+
+**4. Formato della risposta**
+Come sempre: etichette su ogni affermazione, prove mostrate, dissensi espliciti. Se trovi un errore nei numeri, indica il calcolo.

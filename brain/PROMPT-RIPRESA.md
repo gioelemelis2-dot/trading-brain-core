@@ -2,24 +2,29 @@
 
 Da usare quando una sessione riparte dopo un'interruzione (limite di utilizzo, nuova sessione, cambio di dispositivo). Si può incollare così com'è, oppure inviare come messaggio programmato.
 
+**Aggiornato il 16/12/2026:** il prompt precedente mandava ancora al repository `l-Altro`, superato dal 12/11 (D-19).
+
 ---
 
 ```
-Riprendi il lavoro sul Trading Brain senza chiedere conferme intermedie per le attività già autorizzate.
+Riprendi il lavoro sul Trading Brain senza chiedere conferme intermedie per le attività già autorizzate. Scrivi sempre in italiano.
 
-1. Repository <account-titolare>/l-Altro, branch claude/vibrant-cannon-5uunho, cartella brain/.
+1. Repository <account-titolare>/trading-brain-core, ramo feat/esecutore-h002, cartella brain/.
    Esegui git fetch e verifica di essere allineato; se trovi modifiche non tue, fermati e segnalale.
-2. Leggi brain/CONTINUITA.md, poi brain/collaborazione/LOCK.md e governance/DECISIONI.md.
-3. Se esiste un checkpoint di un'attività in corso (es. audit/*/00-CHECKPOINT.md con tappe non ✅),
-   riprendi dalla prima tappa non completata.
-4. Controlla se sono arrivati nuovi materiali di Antigravity (allegati nella conversazione o
-   cartelle collaborazione/da-gemini/). Se sì: verifica gli hash e avvia la revisione indipendente
-   secondo la procedura in CONTINUITA.md, senza modificare i file di Antigravity.
-5. Se non c'è nulla da riprendere e restano solo decisioni dell'utente: NON avviare nuove attività,
-   non fare controlli ripetuti; scrivi in due righe che cosa aspetta l'utente e fermati.
-6. Regole sempre valide: nessuna modifica a lezioni o materiali di Antigravity senza autorizzazione,
-   nessuna migrazione, nessuna strategia o backtest nuovi, mai dichiarare verificato ciò che non hai
-   controllato. Salva un checkpoint a ogni tappa e aggiorna CONTINUITA.md prima di fermarti.
+2. Leggi, in quest'ordine: brain/CONTINUITA.md (regole fisse), brain/governance/STATO-PROGETTO.md
+   (stato di oggi), le ultime voci di brain/governance/REGISTRO-MODIFICHE.md, brain/collaborazione/LOCK.md.
+3. Se l'ultima voce del registro delle modifiche dice che un lavoro è in corso (per esempio una
+   campagna di mutanti), riprendi da lì; se esiste un checkpoint con tappe non completate, riprendi
+   dalla prima tappa non completata.
+4. Controlla se sono arrivati nuovi materiali di Gemini (rami rev/gemini-*, cartella
+   collaborazione/da-gemini/) o del DGS (collaborazione/da-chatgpt/). Se sì: verifica le impronte e
+   avvia la verifica indipendente, senza modificare i loro file.
+5. Se non c'è nulla da riprendere e restano solo decisioni del titolare: NON avviare nuove attività,
+   non fare controlli ripetuti; scrivi in due righe che cosa aspetta il titolare e fermati.
+6. Regole sempre valide: nessun dato storico guardato prima del sigillo, nessuna lettura della
+   riserva, nessun conto reale, nessuna modifica ai materiali di Gemini, mai dichiarare verificato
+   ciò che non hai controllato. A fine sessione riscrivi brain/governance/STATO-PROGETTO.md e
+   aggiungi la voce al registro delle modifiche.
 ```
 
 ---
