@@ -1,4 +1,4 @@
-> **Copia d'archivio** di `brain/CONTINUITA.md` al commit `1756c56` (16/12/2026), prima della riduzione alle regole fisse (registro delle modifiche v2.80). Unico cambiamento: il link a `PROMPT-RIPRESA.md` corretto per la nuova posizione. Non è la fonte di verità: vedi `ARCHIVIO.md`.
+> **Copia d'archivio** di `brain/CONTINUITA.md` al commit `1756c56` (16/12/2026), prima della riduzione alle regole fisse (registro delle modifiche v2.81). Unico cambiamento: il link a `PROMPT-RIPRESA.md` corretto per la nuova posizione. Non è la fonte di verità: vedi `ARCHIVIO.md`.
 
 # Documento di continuità
 
