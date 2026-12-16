@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come si usa l'identità · Trading Brain (bozza)</title>
+<link rel="stylesheet" href="../stile/base.css">
+<style>
+  .coppia { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0 32px; }
+  @media (max-width: 640px) { .coppia { grid-template-columns: 1fr; } }
+  .es { border: var(--filetto-forte) solid var(--carbone); padding: 14px 16px 16px; background: var(--foglio); }
+  .es.no { border-style: dashed; }
+  .es > .verdetto { display: inline-block; font: 600 13px/1 var(--stretto); letter-spacing: .05em; text-transform: uppercase; padding: 4px 7px; margin-bottom: 12px; border: var(--filetto) solid var(--carbone); }
+  .es.si > .verdetto { background: var(--carbone); color: var(--foglio); }
+  .es .perche { font-size: 15px; color: var(--grafite); margin: 12px 0 0; }
+  .giallo-testo { color: #F0C23B; font-weight: 600; }
+  .evid { background: var(--segnale); padding: 0 4px; }
+  .minuscolo { font-size: 11px; color: var(--quota); }
+  .finto-num { font: 600 32px/1 var(--stretto); }
+  .pallino { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
+  svg.m { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+</style>
+</head>
+<body data-seme="b">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="m-costruzione" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="10" fill="var(--carbone)"/><rect x="2" y="2" width="20" height="20" fill="none" stroke="var(--carbone)" stroke-width="1.6"/></symbol>
+  <symbol id="m-idea" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" fill="none" stroke="var(--carbone)" stroke-width="1.6" stroke-dasharray="3 2.5"/></symbol>
+</defs></svg>
+<main id="contenuto" class="documento">
+  <p><span class="bozza">Bozza · 16/12/2026</span></p>
+  <h1>Come si usa l'identità</h1>
+  <p class="frase">Sei regole, ciascuna con un esempio giusto e uno sbagliato. Gli esempi sbagliati sono qui apposta: non vanno copiati.</p>
+  <p>Il perché delle scelte è in <code>vetrina/PIANO-IDENTITA.md</code>; i valori stanno solo in <code>stile/token.css</code>.</p>
+
+  <h2>1. Ogni numero porta la sua fonte</h2>
+  <div class="coppia">
+    <div class="es si"><span class="verdetto">Giusto</span>
+      <p><span data-numero="difetti"></span> difetti registrati.</p>
+      <p class="perche">Il numero viene da <code>dati/numeri.js</code>: toccandolo si aprono classe, fonte, data e commit.</p></div>
+    <div class="es no"><span class="verdetto">Sbagliato</span>
+      <p><span class="finto-num">160+</span> difetti</p>
+      <p class="perche">Scritto a mano, arrotondato, senza fonte: al prossimo aggiornamento diventa falso e nessuno se ne accorge.</p></div>
+  </div>
+
+  <h2>2. Il giallo segnala, non scrive</h2>
+  <div class="coppia">
+    <div class="es si"><span class="verdetto">Giusto</span>
+      <p>La riserva si apre <span class="evid">una volta sola</span>.</p>
+      <p class="perche">Campitura sotto testo carbone: contrasto 10,47:1, un solo punto evidenziato per pagina.</p></div>
+    <div class="es no"><span class="verdetto">Sbagliato</span>
+      <p>La riserva si apre <span class="giallo-testo">una volta sola</span>.</p>
+      <p class="perche">Testo giallo sul foglio: non si legge. Il segnale non è mai il colore del testo.</p></div>
+  </div>
+
+  <h2>3. Lo stato si legge senza colori</h2>
+  <div class="coppia">
+    <div class="es si"><span class="verdetto">Giusto</span>
+      <p><svg class="m" aria-hidden="true"><use href="#m-costruzione"/></svg>Macchina che giudica: in costruzione<br><svg class="m" aria-hidden="true"><use href="#m-idea"/></svg>Fabbrica: idea</p>
+      <p class="perche">Forma del simbolo e parola insieme: si capisce in bianco e nero, in stampa e da chi non distingue i colori.</p></div>
+    <div class="es no"><span class="verdetto">Sbagliato</span>
+      <p><span class="pallino" style="background:#2e9d4a"></span>Macchina che giudica<br><span class="pallino" style="background:#d9822b"></span>Fabbrica</p>
+      <p class="perche">Semaforo senza parole: il verde promette un «funziona» che nessuno ha provato.</p></div>
+  </div>
+
+  <h2>4. Il titolo afferma, il corpo prova</h2>
+  <div class="coppia">
+    <div class="es si"><span class="verdetto">Giusto</span>
+      <p><b>La macchina viene sabotata apposta, per vedere se se ne accorge.</b><br><span data-numero="mutanti"></span> sabotaggi controllati.</p>
+      <p class="perche">Il titolo dice una cosa che si può contestare; il numero sotto la prova.</p></div>
+    <div class="es no"><span class="verdetto">Sbagliato</span>
+      <p><b>Qualità</b><br>Test, mutanti, CI.</p>
+      <p class="perche">Un'etichetta e tre sigle: il lettore non sa che cosa pensare né perché crederci.</p></div>
+  </div>
+
+  <h2>5. Nessuna promessa, nemmeno implicita</h2>
+  <div class="coppia">
+    <div class="es si"><span class="verdetto">Giusto</span>
+      <p><span data-numero="strategie_promosse"></span> strategie hanno superato lo screening.</p>
+      <p class="perche">Lo stato vero, anche quando è zero. Nessuna curva finché un verdetto non la giustifica.</p></div>
+    <div class="es no"><span class="verdetto">Sbagliato</span>
+      <p>Strategie robuste, pronte a generare rendimento.</p>
+      <p class="perche">Una promessa senza prova: è esattamente quello che il metodo esiste per evitare.</p></div>
+  </div>
+
+  <h2>6. Leggibile e senza nomi</h2>
+  <div class="coppia">
+    <div class="es si"><span class="verdetto">Giusto</span>
+      <p>Decide il titolare; il collaboratore propone.</p>
+      <p class="perche">Ruoli, non nomi (D-58). Testo secondario almeno a 14 px in grigio quota.</p></div>
+    <div class="es no"><span class="verdetto">Sbagliato</span>
+      <p>Decide «Nome Cognome». <span class="minuscolo">Fonte: chat del 12/11, ore 23:40</span></p>
+      <p class="perche">Un nome di persona in un repository pubblico, e una nota a 11 px grigia che non si legge.</p></div>
+  </div>
+
+  <section id="fonti" class="fonti"><noscript><p>I numeri sono nel file <code>dati/numeri.js</code>.</p></noscript></section>
+  <p class="fonti">Strumento di ricerca. Non è consulenza finanziaria e non offre servizi d'investimento.</p>
+</main>
+<script src="../dati/numeri.js"></script>
+<script src="../stile/prova.js"></script>
+</body>
+</html>

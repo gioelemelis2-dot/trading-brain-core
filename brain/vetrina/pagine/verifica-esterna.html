@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indice per la verifica esterna · Trading Brain (bozza)</title>
+<link rel="stylesheet" href="../stile/base.css">
+<style>
+  .stato-v { font: 600 13px/1 var(--stretto); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; padding: 3px 6px; border: var(--filetto) solid var(--carbone); }
+  .stato-v.manca { background: var(--segnale); }
+  .stato-v.parziale { border-style: dashed; }
+  table.dati td:first-child { font-weight: 600; font-family: var(--stretto); }
+  table.dati code { font-size: .86em; word-break: break-word; }
+  .attenzione { border-left: 6px solid var(--segnale); padding: 8px 14px; background: var(--velo); }
+</style>
+</head>
+<body data-seme="b">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="pie-stampa">Trading Brain · Indice per la verifica esterna · Bozza del 16/12/2026 · non è consulenza finanziaria</div>
+<main id="contenuto" class="documento">
+  <p><span class="bozza">Bozza · 16/12/2026</span></p>
+  <h1>Indice per la verifica esterna</h1>
+  <p class="frase">Quello che un'azienda chiederebbe in una verifica preliminare (due diligence), con il documento che risponde e il commit in cui leggerlo. Elenca anche quello che manca.</p>
+
+  <h2 id="come">Come si usa</h2>
+  <ul>
+    <li><b>Riferimento.</b> I documenti già nel ramo vivo si leggono al commit <span class="impronta">1091510</span> del ramo <code>feat/esecutore-h002</code> (16/12/2026). Il commit tra parentesi è l'ultima modifica del file prima di quella data. <span class="classe">CALCOLATO · git log</span></li>
+    <li><b>In attesa di unione.</b> Alcuni documenti stanno in richieste di unione non ancora approvate dal titolare: richiesta 1 (struttura a cantieri, commit <span class="impronta">f353a07</span>), richiesta 2 (banco di prova sul futuro, <span class="impronta">2957319</span>), richiesta 3 (ingresso dei collaboratori, <span class="impronta">8786c91</span>), richiesta 4 (organizzazione della Regia, ramo <code>regia/organizzazione</code>). Finché non sono unite sono proposte, non regole. <span class="classe">VERIFICATO · elenco delle richieste su GitHub, 16/12/2026</span></li>
+    <li><b>Stato.</b> <span class="stato-v">c'è</span> il documento risponde; <span class="stato-v parziale">parziale</span> risponde in parte o è sparso; <span class="stato-v manca">manca</span> non esiste ancora. Il giudizio sullo stato è della Regia. <span class="classe">OPINIONE</span></li>
+    <li><b>Percorsi.</b> I collegamenti sono relativi al repository: funzionano aprendo i file in locale o su GitHub.</li>
+  </ul>
+  <p class="attenzione"><b>Prima di leggere i risultati.</b> Le ricevute e alcuni documenti dei revisori riportano misure sui dati di sviluppo e lo dicono in testa (per esempio <code>da-revisori-esterni/2026-11-15-nucleo-statistico-e-incidente.md</code>). Leggerli non viola le regole, ma chi li legge non può più proporre idee «alla cieca». Chi deve proporre strategie non li apra. <span class="classe">VERIFICATO · AGENTS.md §3, nota sulla cecità</span></p>
+
+  <h2 id="indice">L'indice</h2>
+  <table class="dati">
+    <thead><tr><th>Che cosa si chiede</th><th>Dove si trova</th><th>Stato</th><th>Che cosa manca</th></tr></thead>
+    <tbody>
+      <tr><td>1 · Scopo e obiettivi misurabili</td>
+        <td><a href="../../README.md"><code>brain/README.md</code></a> (5961613); <a href="../../piano/PROGETTO-GENERALE-20261123.md"><code>piano/PROGETTO-GENERALE-20261123.md</code></a> (3999170); <a href="dossier.html#marcia">dossier §9</a></td>
+        <td><span class="stato-v parziale">parziale</span></td>
+        <td>Un elenco unico di obiettivi di processo e di ricerca, misurabili, approvato dal titolare. Nessun obiettivo di rendimento, per scelta.</td></tr>
+      <tr><td>2 · Perimetro: dentro e fuori</td>
+        <td><a href="../../../AGENTS.md"><code>AGENTS.md</code></a> §3 e §6 (richiesta 3); <a href="../../governance/DECISIONI.md"><code>governance/DECISIONI.md</code></a> D-14 (a03339e)</td>
+        <td><span class="stato-v">c'è</span></td>
+        <td>Il broker e la piattaforma della demo da registrare (scheda SD-10).</td></tr>
+      <tr><td>3 · Pubblico e portatori d'interesse</td>
+        <td><a href="../../governance/SCHEDE-DECISIONE-REGIA.md"><code>governance/SCHEDE-DECISIONE-REGIA.md</code></a> SD-03 (richiesta 4)</td>
+        <td><span class="stato-v manca">manca</span></td>
+        <td>La decisione del titolare su che cosa chiedere alle aziende e a quale pubblico.</td></tr>
+      <tr><td>4 · Struttura del lavoro</td>
+        <td><code>brain/README.md</code>, sette cantieri (richiesta 1); <a href="../../collaborazione/LINE-UP.md"><code>collaborazione/LINE-UP.md</code></a> §2, corsie (richiesta 4)</td>
+        <td><span class="stato-v">c'è</span></td>
+        <td>La ratifica della struttura (scheda SD-04, D-73 proposta).</td></tr>
+      <tr><td>5 · Ruoli e responsabilità</td>
+        <td><code>collaborazione/LINE-UP.md</code> §1; <a href="../../collaborazione/SCHEDA-COMPETENZE.md"><code>collaborazione/SCHEDA-COMPETENZE.md</code></a> (richiesta 4)</td>
+        <td><span class="stato-v">c'è</span></td>
+        <td>Le schede di competenza compilate dai collaboratori.</td></tr>
+      <tr><td>6 · Governo e controllo delle modifiche</td>
+        <td><code>governance/DECISIONI.md</code> (a03339e); <a href="../../governance/DECISIONI-APERTE.md"><code>governance/DECISIONI-APERTE.md</code></a> (7f35740); <a href="../../governance/REGISTRO-MODIFICHE.md"><code>governance/REGISTRO-MODIFICHE.md</code></a> (1091510); <a href="../../collaborazione/DISACCORDI.md"><code>collaborazione/DISACCORDI.md</code></a> (5961613); <code>collaborazione/COORDINAMENTO.md</code> §7 (richiesta 4)</td>
+        <td><span class="stato-v">c'è</span></td>
+        <td>Protezione dei rami e delle etichette su GitHub (scheda SD-02, compito CT-8).</td></tr>
+      <tr><td>7 · Tabella di marcia a cancelli e orizzonte</td>
+        <td><a href="dossier.html#marcia">dossier §9</a>; <a href="../../piano/ROADMAP-20261117.md"><code>piano/ROADMAP-20261117.md</code></a> (aacaa14, datata); <a href="../../piano/BANCO-PROVA-FUTURO-PROPOSTA.md"><code>piano/BANCO-PROVA-FUTURO-PROPOSTA.md</code></a> (richiesta 2)</td>
+        <td><span class="stato-v parziale">parziale</span></td>
+        <td>L'orizzonte del progetto non è registrato fra le decisioni (scheda SD-10); la tabella di marcia del 17/11 va aggiornata.</td></tr>
+      <tr><td>8 · Registro dei rischi</td>
+        <td><a href="dossier.html#rischi">dossier §10</a> (stime della Regia); <a href="../../governance/CRITERI-DI-RIPENSAMENTO-BOZZA.md"><code>governance/CRITERI-DI-RIPENSAMENTO-BOZZA.md</code></a> (622d0a9)</td>
+        <td><span class="stato-v manca">manca</span></td>
+        <td>Un registro dei rischi del progetto approvato dal titolare, con probabilità, impatto, contromisura e responsabile, tenuto aggiornato. Oggi c'è solo la tabella proposta nel dossier.</td></tr>
+      <tr><td>9 · Qualità e rischio di modello</td>
+        <td><a href="../../../.github/workflows/test.yml"><code>.github/workflows/test.yml</code></a> (a03339e): prove automatiche su Python 3.13 e 3.9 e sabotaggi controllati; <a href="../../laboratorio/ricevute/"><code>laboratorio/ricevute/</code></a> (538a2a7); <a href="../../collaborazione/da-gemini/"><code>collaborazione/da-gemini/</code></a>, <a href="../../collaborazione/da-chatgpt/"><code>da-chatgpt/</code></a>, <a href="../../collaborazione/da-revisori-esterni/"><code>da-revisori-esterni/</code></a>; <a href="../../governance/STANDARD.md"><code>governance/STANDARD.md</code></a> (5961613)</td>
+        <td><span class="stato-v">c'è</span></td>
+        <td>Una validazione indipendente completa della macchina che giudica: dei due giri di verifica nessuno è ancora pulito.</td></tr>
+      <tr><td>10 · Indicatori di avanzamento e qualità</td>
+        <td><a href="../dati/numeri.js"><code>vetrina/dati/numeri.js</code></a> (ogni numero con fonte, data e commit); <a href="../../governance/STATO-PROGETTO.md"><code>governance/STATO-PROGETTO.md</code></a> (5312a76); <a href="sala-macchine.html">sala macchine</a></td>
+        <td><span class="stato-v parziale">parziale</span></td>
+        <td>Gli indicatori si aggiornano a mano a fine sessione; manca un conteggio automatico.</td></tr>
+      <tr><td>11 · Risorse: persone, IA, strumenti</td>
+        <td><code>collaborazione/LINE-UP.md</code> §1 (richiesta 4)</td>
+        <td><span class="stato-v parziale">parziale</span></td>
+        <td>L'elenco degli strumenti in uso; il budget compare solo se il titolare lo autorizza.</td></tr>
+      <tr><td>12 · Comunicazione: cadenze, canali, formati</td>
+        <td><code>collaborazione/COORDINAMENTO.md</code> §8 (richiesta 4); <a href="../../PROMPT-RIPRESA.md"><code>brain/PROMPT-RIPRESA.md</code></a> (7f35740)</td>
+        <td><span class="stato-v">c'è</span></td>
+        <td>—</td></tr>
+      <tr><td>13 · Conformità e limiti</td>
+        <td><code>brain/README.md</code>, avviso «non è consulenza»; <code>DECISIONI.md</code> D-14 (solo demo) e D-58 (nessun nome); <code>DECISIONI-APERTE.md</code> DA-15 (dati, decisa il 12/11); <code>AGENTS.md</code> (uso delle IA dichiarato)</td>
+        <td><span class="stato-v parziale">parziale</span></td>
+        <td>Un parere legale su privacy e contributi esterni; la scelta sulla visibilità del repository (SD-02).</td></tr>
+      <tr><td>14 · Proprietà intellettuale e licenza</td>
+        <td><code>governance/SCHEDE-DECISIONE-REGIA.md</code> SD-06 (richiesta 4)</td>
+        <td><span class="stato-v manca">manca</span></td>
+        <td>Il repository non ha un file di licenza; manca la regola sui diritti dei contributi dei collaboratori.</td></tr>
+      <tr><td>15 · Continuità</td>
+        <td><a href="../../CONTINUITA.md"><code>brain/CONTINUITA.md</code></a> (8006bb5); <code>brain/PROMPT-RIPRESA.md</code>; <code>brain/ARCHIVIO.md</code> (richiesta 1)</td>
+        <td><span class="stato-v">c'è</span></td>
+        <td>—</td></tr>
+      <tr><td>16 · Errori dichiarati e lezioni</td>
+        <td><a href="../../laboratorio/REGISTRO-DIFETTI.md"><code>laboratorio/REGISTRO-DIFETTI.md</code></a> (d7dc3c7); <code>governance/REGISTRO-MODIFICHE.md</code>; <code>da-revisori-esterni/</code> (incidente del 15/11: vedi l'avvertenza sopra)</td>
+        <td><span class="stato-v">c'è</span></td>
+        <td>Una pagina di lezioni apprese che riassuma gli errori più istruttivi.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="prove">Come rifare le prove</h2>
+  <p>Le prove automatiche usano solo dati inventati e girano senza rete: dalla radice del repository, <code>python3 -s -B .github/scripts/esegui_test.py</code>. La suite completa può durare decine di minuti. <span class="classe">VERIFICATO · AGENTS.md §6; .github/workflows/test.yml</span></p>
+  <p>La Regia non le ha eseguite per questo indice: il suo mandato esclude l'esecuzione del codice. I numeri della vetrina vengono dai documenti citati in <code>dati/numeri.js</code>. <span class="classe">VERIFICATO · mandato §2</span></p>
+  <p>Non si chiedono, e non si danno, dati di mercato: restano sul computer del titolare, e la riserva di verifica non si legge.</p>
+
+  <h2 id="manca">Che cosa manca, in breve</h2>
+  <ol>
+    <li>Decisioni del titolare: pubblico e richiesta alle aziende (SD-03), visibilità e protezioni (SD-02), licenza (SD-06), ratifica della struttura (SD-04), broker e orizzonte (SD-10).</li>
+    <li>Un registro dei rischi approvato e un elenco unico di obiettivi misurabili.</li>
+    <li>Un parere legale su licenza, contributi e privacy.</li>
+    <li>Una validazione indipendente completa: un giro di verifica pulito della macchina che giudica.</li>
+    <li>L'unione delle richieste 1–4, perché parte di questo indice oggi punta a proposte.</li>
+  </ol>
+  <p class="fonti">Strumento di ricerca. Non è consulenza finanziaria e non offre servizi d'investimento.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domande scomode · Trading Brain (bozza)</title>
+<link rel="stylesheet" href="../stile/base.css">
+<style>
+  .domanda { border-top: var(--filetto-forte) solid var(--carbone); padding-top: 14px; margin-top: 28px; break-inside: avoid; }
+  .domanda h2 { margin: 0 0 8px; border: 0; padding: 0; font-size: 22px; }
+  .domanda h2 .n { font-family: var(--impronta); font-weight: 500; color: var(--grafite); margin-right: 10px; }
+  .corta { font-weight: 600; }
+</style>
+</head>
+<body data-seme="b">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="pie-stampa">Trading Brain · Domande scomode · Bozza del 16/12/2026 · numeri da <span class="impronta">vetrina/dati/numeri.js</span> · non è consulenza finanziaria</div>
+<main id="contenuto" class="documento">
+  <p><span class="bozza">Bozza · 16/12/2026</span></p>
+  <h1>Domande scomode</h1>
+  <p class="frase">Le domande che farebbe un esperto scettico, con la risposta onesta e la fonte. Prima la risposta breve, poi il perché.</p>
+  <p>Classi delle affermazioni: <span class="classe">VERIFICATO</span> letto nel documento citato; <span class="classe">CALCOLATO</span> contato o ricalcolato; <span class="classe">DEDOTTO</span> ragionamento dai documenti; <span class="classe">OPINIONE</span> giudizio della Regia. Ogni numero apre la sua fonte.</p>
+
+  <section class="domanda"><h2><span class="n">01</span>Avete una strategia che guadagna?</h2>
+    <p class="corta">No. Oggi <span data-numero="strategie_promosse"></span> strategie hanno superato lo screening e <span data-numero="schede_sigillate"></span> schede sono sigillate.</p>
+    <p>Il progetto, per ora, ha costruito il modo di giudicare una strategia, non una strategia. Non mostriamo rendimenti né curve perché nessuna strategia ha passato il giudizio, e una curva sui dati di sviluppo sarebbe proprio l'inganno che il metodo vuole evitare.</p></section>
+
+  <section class="domanda"><h2><span class="n">02</span>Allora che cosa c'è di valore?</h2>
+    <p class="corta">Un metodo scritto prima dei dati, e una macchina che lo applica e lascia prove.</p>
+    <p>Idee scritte e sigillate prima di vedere i prezzi, ogni tentativo contato, una parte della storia aperta una sola volta, regole di verdetto fissate prima, prove automatiche e revisori che controllano. Il valore si misura dalla qualità delle regole e dalle prove che la macchina le rispetta, non da un guadagno. <span class="classe">VERIFICATO · AGENTS.md §1; D-38, D-67, D-68</span></p></section>
+
+  <section class="domanda"><h2><span class="n">03</span>Quanto ci vorrà per sapere se una strategia funziona?</h2>
+    <p class="corta">Molto, se si resta su un solo mercato.</p>
+    <p>Per la prima candidata, sul solo oro, la proposta del banco di prova stima circa 81 mesi per avere il 50% di probabilità di promuoverla, se il suo vantaggio fosse quello minimo pianificato. È il limite più serio del progetto. La risposta prevista è seguire più strategie e più mercati insieme (la fabbrica), che oggi è solo un'idea. <span class="classe">CALCOLATO · piano/BANCO-PROVA-FUTURO-PROPOSTA.md (richiesta 2), approssimazione normale; ripreso dalla Regia, non ricalcolato</span></p></section>
+
+  <section class="domanda"><h2><span class="n">04</span>La macchina che giudica funziona?</h2>
+    <p class="corta">Non è ancora dimostrato: <span data-numero="giri_puliti"></span> giri di verifica puliti.</p>
+    <p>I giri di verifica sono revisioni indipendenti della macchina: finché due giri consecutivi non passano senza difetti bloccanti, la macchina non esce dal collaudo; dopo quattro giri senza uscita decide il titolare. Oggi la macchina è «in costruzione», e la vetrina la mostra così. <span class="classe">VERIFICATO · dati/macchine.js; D-56</span></p></section>
+
+  <section class="domanda"><h2><span class="n">05</span><span data-numero="difetti"></span> difetti non sono tanti?</h2>
+    <p class="corta">Sono tanti, e sono scritti uno per uno.</p>
+    <p>Quasi tutti sono stati trovati dai revisori: è il lavoro che i revisori devono fare. Un registro dei difetti vuoto, in un progetto di questa misura, sarebbe più preoccupante di uno pieno. Resta vero che una macchina con molti difetti trovati ne ha probabilmente altri non ancora trovati. <span class="classe">VERIFICATO · laboratorio/REGISTRO-DIFETTI.md</span> <span class="classe">OPINIONE · l'ultima frase</span></p></section>
+
+  <section class="domanda"><h2><span class="n">06</span>Il codice lo scrivono delle IA. Chi garantisce che sia giusto?</h2>
+    <p class="corta">Nessuno da solo: la garanzia viene da controlli incrociati, e ha dei limiti.</p>
+    <p>Ogni modifica passa da prove che falliscono prima e passano dopo, da <span data-numero="prove_automatiche"></span> prove automatiche su due versioni di Python, da <span data-numero="mutanti"></span> sabotaggi controllati e da una ricevuta con log e impronte; revisori di altre IA controllano a freddo. Il limite: i revisori registrati sono soprattutto IA (Gemini e una revisione di metodo con ChatGPT), e non risulta ancora la lettura di un esperto finanziario umano indipendente; è prevista prima di presentare questa vetrina. <span class="classe">VERIFICATO · CONTINUITA.md, ciclo di ogni modifica; .github/workflows/test.yml</span> <span class="classe">DEDOTTO · cartelle dei revisori in collaborazione/</span></p></section>
+
+  <section class="domanda"><h2><span class="n">07</span>Come fate a sapere che nessuno ha guardato la riserva?</h2>
+    <p class="corta">Lo dicono un registro, i sigilli e i divieti; da fuori non si può controllare fino in fondo.</p>
+    <p>La riserva ha avuto <span data-numero="riserva_letture"></span> letture, ogni accesso dovrebbe lasciare traccia e il divieto vale per persone e IA. Ma i dati di prezzo stanno solo sul computer del titolare: un verificatore esterno deve fidarsi della sua parola e della traccia scritta. È un limite strutturale di chi lavora da solo sui propri dati. <span class="classe">VERIFICATO · AGENTS.md §3; D-38, D-55, D-65</span> <span class="classe">OPINIONE · l'ultima frase</span></p></section>
+
+  <section class="domanda"><h2><span class="n">08</span>Ci sono stati incidenti?</h2>
+    <p class="corta">Almeno uno, ed è documentato.</p>
+    <p>Un documento dei revisori esterni del 15/11/2026 è intitolato «nucleo statistico e incidente». Porta in testa risultati sui dati di sviluppo, quindi la Regia non l'ha letto e non lo riassume qui (vedi l'avvertenza nell'indice per la verifica esterna). <span class="classe">VERIFICATO · nome del file in collaborazione/da-revisori-esterni/</span></p></section>
+
+  <section class="domanda"><h2><span class="n">09</span>Perché solo l'oro?</h2>
+    <p class="corta">Perché si comincia da un impianto solo.</p>
+    <p>L'oro è il primo mercato su cui la macchina si mette alla prova; l'architettura è pensata come un ecosistema di <span data-numero="macchine"></span> macchine, e la fabbrica multi-mercato è il passo che serve per uscire dal limite della domanda 3. Oggi lavorare su un solo mercato è anche un rischio di concentrazione. <span class="classe">VERIFICATO · dati/macchine.js; piano/VISIONE-FABBRICA-MULTIMERCATO.md</span></p></section>
+
+  <section class="domanda"><h2><span class="n">10</span>Una prova in conto demo vale quanto una con soldi veri?</h2>
+    <p class="corta">No. È il passo più vicino al vero senza rischiare denaro, non lo stesso.</p>
+    <p>In demo l'esecuzione, i costi e la psicologia possono essere diversi dal reale. Il denaro reale è escluso: ogni passo verso il reale richiede una nuova decisione esplicita del titolare, con criteri scritti prima. <span class="classe">VERIFICATO · D-14, D-66</span></p></section>
+
+  <section class="domanda"><h2><span class="n">11</span>Decide una sola persona?</h2>
+    <p class="corta">Sì. È un punto di forza per la coerenza e un rischio di persona chiave.</p>
+    <p>Il titolare approva ogni regola e ogni unione: <span data-numero="decisioni"></span> decisioni scritte, ciascuna con fonte. Se non è disponibile il progetto si ferma; la contromisura è che tutto è scritto e si può riprendere da un documento. <span class="classe">VERIFICATO · governance/DECISIONI.md; CONTINUITA.md</span></p></section>
+
+  <section class="domanda"><h2><span class="n">12</span>Che cosa succede se un fornitore di IA cambia o chiude?</h2>
+    <p class="corta">Il lavoro rallenta, ma non si perde.</p>
+    <p>Regole, decisioni, codice e prove sono file in italiano nel repository, leggibili da qualunque IA o persona; nessuna regola vive dentro un servizio esterno. Il ritmo del progetto, però, dipende molto dalle IA che oggi scrivono e controllano il codice. <span class="classe">VERIFICATO · AGENTS.md, valido per ogni assistente</span> <span class="classe">OPINIONE · l'ultima frase</span></p></section>
+
+  <section class="domanda"><h2><span class="n">13</span>Il repository è pubblico e senza licenza. Chiunque può copiarlo?</h2>
+    <p class="corta">Chiunque può leggerlo; senza licenza non ha il permesso di riusarlo, ma la scelta non è ancora fatta.</p>
+    <p>Una decisione del 12/11 prevedeva un repository privato; oggi è pubblico, e la scelta fra privato e pubblico con protezioni è in mano al titolare, come la licenza e la regola sui contributi dei collaboratori. Nei file non ci sono nomi, segreti né dati di prezzo. <span class="classe">VERIFICATO · D-19; schede SD-02 e SD-06</span></p></section>
+
+  <section class="domanda"><h2><span class="n">14</span>È un servizio d'investimento?</h2>
+    <p class="corta">No.</p>
+    <p>È uno strumento di ricerca personale. Non è consulenza finanziaria, fiscale o legale, non gestisce denaro di altri e non offre servizi d'investimento. <span class="classe">VERIFICATO · brain/README.md; D-14</span></p></section>
+
+  <section id="fonti" class="fonti"><noscript><p>I numeri sono nel file <code>dati/numeri.js</code>.</p></noscript></section>
+  <p class="fonti">Strumento di ricerca. Non è consulenza finanziaria e non offre servizi d'investimento.</p>
+</main>
+<script src="../dati/numeri.js"></script>
+<script src="../stile/prova.js"></script>
+</body>
+</html>

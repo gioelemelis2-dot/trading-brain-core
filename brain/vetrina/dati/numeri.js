@@ -5,6 +5,12 @@
 window.NUMERI = {
   aggiornati: "16/12/2026",
   voci: {
+    macchine: {
+      valore: "10", testo: "macchine nell'ecosistema, dall'idea all'esecuzione",
+      classe: "CALCOLATO", fonte: "brain/vetrina/dati/macchine.js (dalla tavola dell'ecosistema)",
+      data: "16/12/2026", commit: "c5f82c9",
+      controllo: "contate le voci del file degli stati: 10"
+    },
     schede_sigillate: {
       valore: "0", testo: "schede di strategia sigillate",
       classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, «Contatori» («nessuna oltre la scheda») e «Cosa manca», punto 4",
