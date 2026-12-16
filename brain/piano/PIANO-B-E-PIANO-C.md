@@ -22,7 +22,7 @@
 | **Piano B** · «stesso giudice, più informazione» | Per quando la macchina funziona ma non basta. La stessa idea su un paniere di mercati poco legati, giudicata come un'ipotesi sola, sulla riserva e poi sul futuro a 24 mesi. Non cambia nessuna soglia: porta la potenza sulla riserva dal 32% al 55–74% e rende possibili i verdetti, anche negativi. |
 | **Piano C** · «salvare il metodo» | Per quando la macchina non si riesce a certificare, il piano B fallisce o capita un problema che non si può risolvere. Fermo e ricevute, diagnosi a freddo, sostituzione del solo pezzo che non regge; il metodo diventa il risultato da presentare. Comprende la pausa ordinata, con la riserva intatta. |
 
-**Raccomandazione.** Anticipare la **parte di carta** del piano B (decisioni e scheda del paniere, nessun codice) **dopo** la scheda di I-03 dovuta per il 05/01/2027, così non le toglie tempo; l'Officina resta sulla certificazione, che serve a tutti e tre i piani. L'allerta principale del piano B è già accesa (§9, SA-1); la soglia SP-1 scatterà quasi certamente quando la procedura di potenza esisterà.
+**Decisa il 16/12 (SD-13, opzione A).** Anticipare la **parte di carta** del piano B (decisioni e scheda del paniere, nessun codice) **dopo** la scheda di I-03 dovuta per il 05/01/2027, così non le toglie tempo; l'Officina resta sulla certificazione, che serve a tutti e tre i piani. L'allerta principale del piano B è già accesa (§9, SA-1); la soglia SP-1 scatterà quasi certamente quando la procedura di potenza esisterà.
 
 **L'unica azione per il titolare oggi:** rispondere alla scheda SD-12, la gerarchia degli obiettivi (§2). Le altre schede arrivano una per volta.
 

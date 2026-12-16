@@ -124,6 +124,8 @@ Fonte: [`piano/PIANO-B-E-PIANO-C.md`](../piano/PIANO-B-E-PIANO-C.md) §2. Sei ob
 
 ## SD-13 · Anticipare la parte di carta del piano B
 
+**Decisa il 16/12: opzione A** (scelta del titolare sulla scheda in chat): la carta del piano B parte dopo la scheda di I-03 del 05/01/2027. Diventa una riga D-nn alla ratifica (SD-04).
+
 Fonte: piano B e piano C, §0, §6, §9 (SA-1 acceso). Il piano B (paniere di mercati poco legati, giudicato come un'ipotesi sola) scatterà quasi certamente quando la procedura di potenza esisterà, perché nessuna idea del catalogo arriva al 50% richiesto da D-36. La parte di carta (decisioni e scheda del paniere, nessun codice, nessun dato) costa qualche settimana di Claude e del DGS.
 
 | Opzione | Conseguenze |
