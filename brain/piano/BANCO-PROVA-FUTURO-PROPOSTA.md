@@ -135,6 +135,8 @@ Per ognuno: che cosa fa, che cosa esiste già nel repository, che cosa manca.
 
 I «mercati effettivi» contano meno dei mercati veri: mercati legati fra loro (oro e argento) danno poca informazione nuova (visione, §4). Il numero effettivo va stimato, non dichiarato (DGS-33 §b.3).
 
+**Analisi parallela dello stesso giorno.** `laboratorio/studi/risultati/prova_futuro_due_anni.md` (v2.79, altra sessione di Claude, su domanda del titolare) arriva alle stesse conclusioni con `disegno.py`. Oro da solo in 24 mesi: si conferma solo un vantaggio da +0,29 R (50%) o +0,33 R (80%). Con 8 mercati effettivi a +0,25 R: 56,40% con il disegno di DGS-33 a 12 mesi, 85,36% a 24 mesi con una lettura, 83,79% a 24 mesi con letture ogni 3 mesi (durata media 17,50 mesi). Mercati effettivi necessari per il 50%: 6,78 in 12 mesi, 3,39 in 24. Questi numeri danno la misura delle vie V1 e V5.
+
 ### 3.2 Che cosa non si può fare
 Non si abbassa la soglia del metro, non si allunga la scadenza dopo aver visto i dati, non si contano due volte trade legati, non si sceglie la variante migliore a posteriori. Sono regole in vigore o principi già scritti (D-31, D-69 punto 3, il registro unico N, DA-28) e questo documento non li tocca.
 
@@ -146,11 +148,11 @@ Non si abbassa la soglia del metro, non si allunga la scadenza dopo aver visto i
 | **V2 · Strategie meno disperse** | Preferire nel catalogo idee con σ più bassa: uscite a obiettivo fisso, stop vicini rispetto al movimento tipico | Stima di σ sullo sviluppo nello screening (già prevista dalla procedura di potenza) | Basso | No |
 | **V3 · Effetti più grandi** | Candidare solo idee il cui vantaggio plausibile è ben sopra +0,25 R | Probabilità a priori e potenza dichiarate (D-67) | Basso, ma riduce il numero di idee | No: +0,25 R resta l'effetto minimo pianificato (D-42) |
 | **V4 · Più frequenza** | Più sessioni al giorno o più strumenti della stessa idea | Simulatore che lo sappia fare | Medio | No, ma trade legati contano meno |
-| **V5 · Orizzonte più lungo** | Scadenza a 24 mesi, decisa **prima** del via | Decisione su D-69 punto 2 | Tempo | No, se decisa prima |
+| **V5 · Orizzonte più lungo** | Scadenza a 24 mesi, decisa **prima** del via, eventualmente con letture ogni 3 mesi (analisi v2.79) | Decisione su D-69 punto 2; frontiere validate con il bootstrap | Tempo | No, se decisa prima |
 | **V6 · Riserva come filtro dei regimi** | L'unica verifica sulla riserva copre molti anni e molti regimi: dice ciò che 12 mesi di futuro non possono dire (M-33) | La parte «cassaforte» della macchina, solo per la candidata più forte | Settimane di lavoro, una volta | No |
 | **V7 · Prova in osservazione** | La candidata che non è ammissibile corre in osservazione: dati raccolti e registrati, nessuna promozione possibile | B1–B4 e B11 | Basso dopo D-56 | No, è ciò che DGS-33 propone per I-03 |
 
-**[PROPOSTA]** Breve termine: V7 per I-03 appena la macchina è certificata, più V2 e V3 nella scelta delle prossime idee. Medio termine: V1, che è la ragione d'essere della fabbrica. V6 resta come filtro una tantum. Ogni combinazione di stadi (riserva poi futuro) con budget d'errore condiviso è un disegno nuovo da far giudicare al DGS: qui non lo propongo.
+**[PROPOSTA]** Breve termine: V7 per I-03 appena la macchina è certificata, più V2 e V3 nella scelta delle prossime idee. Medio termine: V1 con V5 (paniere e 24 mesi, che secondo l'analisi v2.79 bastano con 3–4 mercati effettivi per il 50%), che è la ragione d'essere della fabbrica. V6 resta come filtro una tantum. Ogni combinazione di stadi (riserva poi futuro) con budget d'errore condiviso è un disegno nuovo da far giudicare al DGS: qui non lo propongo.
 
 ### 3.4 Quale verdetto conta: simulato o demo [DECIDE IL TITOLARE]
 - **(a) Primario simulato.** Il verdetto si calcola sulla prova simulata, completa e senza ordini mancati. La demo misura la fedeltà dell'esecuzione (D-69 punto 3: «esecuzione conforme») e corregge i costi con valori misurati.
@@ -305,6 +307,7 @@ Il titolare ha chiesto di lavorare «in loop». Ogni giro rilegge il documento c
 - **Giro 6 · numeri.** Ho rifatto i calcoli del §3 con la formula scritta. Coincidono con la bozza del 09/12 (1.537 e 3.140 trade) e con l'analisi del 16/12, che corregge in 385 i 384 trade a +0,30 R (arrotondamento per eccesso). Ho riletto ogni rimando a una decisione su `governance/DECISIONI.md`.
 - **Giro 7 · dal lato del conto.** Ho riletto i modi di fallire con gli occhi del broker e di FTMO: che cosa succede fra il segnale e l'ordine. Trovati quattro buchi: il Guardian che blocca un trade che la simulazione prende (M-50), il lotto minimo che cambia il rischio vero (M-51), i divieti su notizie e orari (M-52), il fornitore dei dati che cambia condizioni (M-49).
 - **Giro 8 · regole.** Ho controllato che nessun rimedio tocchi D-14, D-29, D-31, D-33, D-42, D-66, D-69 o D-70. Le vie V1–V7 sono scelte nuove o modi di applicare regole esistenti. Ho tolto una frase che proponeva di combinare riserva e futuro in un solo budget: sarebbe un disegno nuovo, da lasciare al DGS (§3.3).
+- **Giro 9 · confronto con il lavoro parallelo.** Mentre scrivevo, l'altra sessione ha pubblicato l'analisi della prova su due anni (v2.79). Ho confrontato i numeri: concordano con il §3.1 (stessa formula, stesse ipotesi). Li ho aggiunti al §3.1 e alla via V5.
 
 **Limiti dichiarati.** I numeri del §3 usano l'approssimazione normale con trade indipendenti: sono un ordine di grandezza, non il metro vero. Non ho letto il testo integrale di DGS-33, solo i paragrafi citati. Le parti su cTrader non sono verificate, perché il sito non era raggiungibile dall'ambiente di Claude il 12/12. [DA VERIFICARE]
 
@@ -315,7 +318,7 @@ Il titolare ha chiesto di lavorare «in loop». Ogni giro rilegge il documento c
 Ramo `feat/esecutore-h002` al commit `bec394a` (16/12/2026):
 - `piano/REGOLE-PROVA-FUTURO-BOZZA-20261209.md`;
 - `piano/VISIONE-FABBRICA-MULTIMERCATO.md`, `piano/PIANO-DOPO-D56.md`, `piano/PROGETTO-COLLEGAMENTI-20261208.md`, `piano/PROGETTO-GENERALE-20261123.md`;
-- `laboratorio/studi/risultati/potenza_50_80_due_anni.md`, `laboratorio/PROPOSTA-TARATURA-COMPLETA.md`, `laboratorio/ipotesi/MODELLO-SCHEDA-H-003.md`, `laboratorio/ipotesi/H-003-I03-MOMENTO-INTRADAY-BOZZA.md`;
+- `laboratorio/studi/risultati/potenza_50_80_due_anni.md`, `laboratorio/studi/risultati/prova_futuro_due_anni.md` (commit `5b93d72`), `laboratorio/PROPOSTA-TARATURA-COMPLETA.md`, `laboratorio/ipotesi/MODELLO-SCHEDA-H-003.md`, `laboratorio/ipotesi/H-003-I03-MOMENTO-INTRADAY-BOZZA.md`;
 - `guardian/LEGGIMI.md`, `guardian/d2/OSSERVAZIONI-D2-20261127.md`;
 - `governance/DECISIONI.md` (D-14, D-29, D-31, D-33, D-37, D-38, D-42, D-43, D-54, D-55, D-59, D-60, D-61, D-66, D-67, D-68, D-69, D-70), `governance/DECISIONI-APERTE.md` (DA-28, DA-33);
 - `collaborazione/da-chatgpt/DGS-20261208-33-Riscontro-al-Messaggio-29.md`.

@@ -2513,11 +2513,25 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
   - il 16/12 un comando `cat >` senza heredoc è rimasto in attesa dell'input. Ho fermato l'attività in background con TaskStop, cancellato il file vuoto creato fuori dalla cartella di lavoro e riscritto lo script con lo strumento di scrittura;
   - il commit `a29ae11` porta il titolo v2.78 ma contiene solo la nota, senza questa voce. Lo script che la aggiungeva si è fermato su un controllo sbagliato: cercava un file senza «a capo» finale, ma l'a capo c'era, letto male nell'uscita di `cat -A`. I comandi dopo sono andati avanti perché non erano legati all'esito dello script. La voce entra con il commit successivo; da ora i comandi di commit si legano all'esito dei passi prima (`set -e`).
 
-## 2026-12-16 · v2.80 (banco di prova sul futuro: progetto del giudice completo; messaggio 33 al DGS)
+## 2026-12-16 · v2.79 (prova sul futuro su due anni: scadenza, letture e potenza)
+
+- **Analisi chiesta dal titolare il 16/12** («com'è meglio agire sui dati del futuro e che soluzione adottare in termini di potenza»): `laboratorio/studi/risultati/prova_futuro_due_anni.md`, con script, uscite e impronte. Nessun dato di mercato. Risultati [CALCOLATO, approssimazione normale, σ = 1 R]:
+  - **mercati effettivi necessari a +0,25 R:** con 12 mesi, 6,78 per il 50% (19 mercati a ρ = 0,1) e 13,84 per l'80% (impossibile a ρ = 0,1); con 24 mesi, 3,39 (5 mercati) e 6,92 (21 mercati);
+  - **disegni a confronto, con 8 mercati effettivi, a +0,25 R:**
+    - proposta di DGS-33 (12 mesi): 56,40%;
+    - 24 mesi con una lettura: 85,36%;
+    - 24 mesi con letture ogni 3 mesi (O'Brien-Fleming, c = 2,0734; futilità al 10% dal sesto mese): 83,79%, durata media 17,50 mesi; senza vantaggio ci si ferma a 6 mesi; promozioni false al confine 2,44% (2,45–2,53% senza futilità);
+  - **due cicli di 12 mesi in fila:** 77,38% di promozioni a +0,25 R e 3,66% di false;
+  - **oro da solo in 24 mesi:** si conferma solo un vantaggio da +0,29 R (50%) o +0,33 R (80%);
+  - **candidate in parallelo con la quota divisa** (8 mercati effettivi, 10% di idee vere): la probabilità di almeno una promozione vera va dall'8,54% (1 candidata) al 45,05% (10).
+
+  La proposta di Claude è da decidere dal titolare. Le frontiere vanno validate con il bootstrap prima dell'uso (D-69). Aggiunto un rimando nella bozza delle regole del 09/12.
+
+## 2026-12-16 · v2.81 (banco di prova sul futuro: progetto del giudice completo; messaggio 33 al DGS)
 
 - **Richiesta del titolare (16/12):** «sei sicuro che basti la parte giudice? mi sembra riduttiva...», poi «si. metti tutto nel progetto. lavora in loop fino a quando il giudice è completo nella struttura e hai esplorato tutte le possibilità che lo porterebbero a fallire e quindi tutti i rimedi possibili». Limiti del titolare: niente codice, niente dati di mercato, nessuna regola invalidata.
-- **Nuovo** `piano/BANCO-PROVA-FUTURO-PROPOSTA.md` (SHA-256 `91bcea9f…212d7a20`), PROPOSTA di Claude: dodici pezzi del giudice sul futuro (B1–B12), 52 modi di fallire con rimedio e stato (M-01…M-52), vie d'uscita al problema della potenza (V1–V7), ordine di costruzione e otto decisioni per il titolare. Otto giri di revisione registrati nel §7.
+- **Nuovo** `piano/BANCO-PROVA-FUTURO-PROPOSTA.md` (SHA-256 `1149d048…5592f289`), PROPOSTA di Claude: dodici pezzi del giudice sul futuro (B1–B12), 52 modi di fallire con rimedio e stato (M-01…M-52), vie d'uscita al problema della potenza (V1–V7), ordine di costruzione e otto decisioni per il titolare. Nove giri di revisione registrati nel §7, compreso il confronto con l'analisi v2.79 dell'altra sessione, che concorda.
 - **Risultato principale** [CALCOLATO, approssimazione normale]: con I-03 sul solo oro (18,9 trade al mese) il 50% di promozione a +0,25 R richiede circa 81 mesi; con il criterio d'ammissione di DGS-33 nessuna candidata del catalogo entra oggi nella prova confermativa sul futuro.
-- **Nuovo** `collaborazione/da-claude/MESSAGGIO-33-DA-INCOLLARE.txt` (SHA-256 `6b5320cd…7ebb17b4`), sei domande al DGS. Il pacchetto contiene il documento, la bozza delle regole della prova sul futuro e l'analisi del 16/12, con il MANIFEST delle impronte. L'invio è a cura del titolare.
+- **Nuovo** `collaborazione/da-claude/MESSAGGIO-33-DA-INCOLLARE.txt` (SHA-256 `96757f2b…656f6f39`), sei domande al DGS. Il pacchetto contiene il documento, la bozza delle regole della prova sul futuro e le due analisi del 16/12 (v2.78 e v2.79), con il MANIFEST delle impronte. L'invio è a cura del titolare.
 - **Solo Markdown e testo:** nessun file `.py`, `.yml`, `.json` o dato toccato. Nessuna decisione presa.
 - **Correzione recepita:** nel documento a +0,30 R i trade sono 385, come corretto nella voce v2.78.
