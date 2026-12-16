@@ -78,7 +78,7 @@ window.NUMERI = {
       controllo: "righe da #1 a #164 senza buchi; nella colonna «Trovato da» primo nome Gemini 94, DGS 8, DeepSeek 3 (105 su 164, circa 2 su 3); Claude, che scrive il codice, 28; revisori «notturni» o «del laboratorio» non identificati nei documenti 23; titolare 3; prove automatiche 2 (CALCOLATO, 16/12); circa 28 righe hanno gravità critica; alcuni difetti restano aperti, fra cui il #92"
     },
     giri_puliti: {
-      valore: "0 su 2", testo: "giri di verifica indipendenti puliti, sui due richiesti",
+      valore: "0 su 2", testo: "giri di verifica puliti (D-56), sui due richiesti",
       classe: "VERIFICATO", fonte: "brain/governance/STATO-PROGETTO.md, «Contatori»; decisione D-56",
       data: "16/12/2026", commit: "a38415e",
       controllo: "letto nella scheda di stato del 16/12"
