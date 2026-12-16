@@ -1,6 +1,6 @@
 # Vetrina del Trading Brain (corsia 7)
 
-**Bozza · 16/12/2026** · custode: la Regia. Mandato: [`../piano/MANDATO-REGIA-E-VETRINA.md`](../piano/MANDATO-REGIA-E-VETRINA.md) §9–§12.
+**Candidata · 16/12/2026** · custode: la Regia. Mandato: [`../piano/MANDATO-REGIA-E-VETRINA.md`](../piano/MANDATO-REGIA-E-VETRINA.md) §9–§12.
 
 I materiali per presentare il progetto a chi deve capire in 30 secondi che cosa fa e perché è credibile, e reggere 30 minuti di domande. Ne fa parte la sala macchine, la pagina da cui i membri vedono le macchine lavorare.
 
@@ -30,13 +30,13 @@ I materiali per presentare il progetto a chi deve capire in 30 secondi che cosa 
 | `prove/` | Pagine di prova dei due semi | archivio della scelta |
 | `schermate/` | Schermate a 1.280 e 390 px | 16/12/2026 |
 
-Fatte: tre prove del lettore, quattro letture del risk manager, due revisioni a freddo, controllo automatico da tastiera. Restano: una lettura con un vero lettore di schermo, poi lo stato «candidata».
+Stato «candidata» dal 16/12/2026: tre prove del lettore, sette letture del risk manager (l'ultima senza rilievi importanti), due revisioni a freddo, controllo automatico da tastiera. Non fatto: una prova con un vero lettore di schermo. Prossimi passi, umani: lettura del collaboratore A (CT-9), parere del DGS (messaggio 34), approvazione del titolare.
 
 ## Come si aggiorna
 
 1. Un numero cambia: si cambia solo in `dati/numeri.js` (valore, data, commit, controllo) e si annota qui sotto.
 2. Le pagine si aprono dal disco (`index.html`), senza rete. Le schermate si rifanno con Playwright a 1.280 e 390 px; l'esportazione PDF dal browser con «Stampa» (A4) usa già i fogli di stile per la stampa.
-3. Ogni pagina porta «Bozza» e la data finché il titolare non la approva.
+3. Ogni pagina porta lo stato («Bozza», «Candidata») e la data finché il titolare non la approva.
 
 ## Provato e scartato
 

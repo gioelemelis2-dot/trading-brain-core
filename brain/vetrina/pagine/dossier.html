@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dossier · Trading Brain (bozza)</title>
+<title>Dossier · Trading Brain (candidata)</title>
 <link rel="stylesheet" href="../stile/base.css">
 </head>
 <body data-seme="b">
@@ -15,9 +15,9 @@
   <symbol id="m-collaudata" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" fill="var(--carbone)"/></symbol>
   <symbol id="m-operativa" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" fill="none" stroke="var(--carbone)" stroke-width="1.4"/><rect x="5" y="5" width="14" height="14" fill="var(--carbone)"/></symbol>
 </defs></svg>
-<div class="pie-stampa">Trading Brain · Dossier · Bozza del 16/12/2026 · numeri da <span class="impronta">vetrina/dati/numeri.js</span> · non è consulenza finanziaria</div>
+<div class="pie-stampa">Trading Brain · Dossier · Candidata del 16/12/2026 · numeri da <span class="impronta">vetrina/dati/numeri.js</span> · non è consulenza finanziaria</div>
 <main id="contenuto" class="documento">
-  <p><span class="bozza">Bozza · 16/12/2026</span></p>
+  <p><span class="bozza">Candidata · 16/12/2026</span></p>
   <h1>Trading Brain: una macchina di ricerca che impedisce di ingannarsi</h1>
   <p class="frase">Il progetto non vende una strategia: costruisce il modo di sapere se una strategia vale, prima di rischiare denaro. Oggi il valore è il metodo con la sua infrastruttura, non un rendimento.</p>
   <p>Dossier per chi deve decidere in pochi minuti se il progetto è serio, e per chi cerca il punto debole. Ogni numero apre la sua fonte (classe di contenuto, file, data, commit); in stampa le fonti sono in fondo. Le classi: <span class="classe">VERIFICATO</span> letto nel documento citato; <span class="classe">CALCOLATO</span> contato o ricalcolato; <span class="classe">IN VERIFICA</span> fonte non ancora letta per intero; <span class="classe">DEDOTTO</span> ragionamento dai documenti; <span class="classe">OPINIONE</span> giudizio della Regia; <span class="classe">REGOLA</span> ciò che una regola prescrive, non un fatto controllato. I 16 punti di una verifica preliminare, con quello che manca, sono nell'<a href="verifica-esterna.html">indice per la verifica esterna</a>; alcune fonti (LINE-UP, COORDINAMENTO, schede di decisione) stanno nella richiesta 4, non ancora approvata.</p>
@@ -80,7 +80,7 @@
 
   <h2 id="qualita">7. Qualità</h2>
   <ul>
-    <li><span data-numero="prove_automatiche"></span> prove automatiche per versione di Python, su due versioni, a ogni modifica del codice (la CI); i sabotaggi controllati si lanciano a mano.</li>
+    <li><span data-numero="prove_automatiche"></span> prove automatiche per versione di Python, su due versioni, lanciate dalla CI a ogni modifica del codice e tutte verdi al commit 538a2a7 (su alcuni commit precedenti la CI si è fermata per tempo o è finita rossa, voce v2.77); i sabotaggi controllati si lanciano a mano.</li>
     <li><span data-numero="mutanti"></span> sabotaggi controllati del codice preparati per la campagna in corso, esiti non ancora pubblicati: se una prova non se ne accorge, la prova è debole. I sabotaggi non girano a ogni modifica.</li>
     <li>Ogni esito importante deve avere una <b>ricevuta</b> con log e impronte, che non si modifica più. <span class="classe">REGOLA · CONTINUITA.md, ciclo di ogni modifica al codice; AGENTS.md §3 punto 6</span></li>
     <li><b>Errori dichiarati.</b> <span data-numero="difetti"></span> difetti registrati, circa due su tre trovati da revisori di altri modelli di IA; il primo giro di verifica non è stato pulito (7 difetti, tutti corretti e da riverificare). Gli errori della Regia stessa si correggono in chiaro, con la data. <span class="classe">VERIFICATO · STATO-PROGETTO.md</span></li>

@@ -90,7 +90,7 @@ window.NUMERI = {
       controllo: "contati i codici I-nn distinti del catalogo: 10"
     },
     prove_automatiche: {
-      valore: "993", testo: "prove automatiche per versione di Python, in 36 gruppi, tutte verdi",
+      valore: "993", testo: "prove automatiche per versione di Python, in 36 gruppi, tutte verdi al commit 538a2a7",
       classe: "VERIFICATO", fonte: "brain/governance/REGISTRO-MODIFICHE.md, voce v2.77 (CI del commit 538a2a7)",
       data: "16/12/2026", commit: "1091510",
       controllo: "letto nella voce v2.77, che li ricava dai log della CI; la Regia non ha rieseguito i test"
