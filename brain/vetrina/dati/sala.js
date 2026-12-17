@@ -1,12 +1,12 @@
 /* La sala macchine: bacheca e decisioni in attesa. La Regia la aggiorna a fine sessione,
    con data e commit. È una fotografia: la verità viva è nelle richieste di unione su GitHub. */
 window.SALA = {
-  aggiornata: "16/12/2026, 16:30 (ora italiana)", commit: "ramo vivo 5dc7957 (richieste 1, 2, 3 unite)",
+  aggiornata: "17/12/2026, 09:15 (ora italiana)", commit: "ramo vivo c2bf5af (richieste 1, 2, 3, 4 unite)",
   bacheca: [
     { chi: "Regia", corsia: "Ingresso e governo", cosa: "Line-up, regole di coordinamento, schede di decisione", stato: "unita il 17/12", rif: "richiesta 4" },
     { chi: "Regia", corsia: "Vetrina", cosa: "Identità visiva, tavola dell'ecosistema, cammino di un'idea, sala macchine", stato: "in bozza", rif: "richiesta 5" },
     { chi: "Officina", corsia: "Macchina", cosa: "Campagna dei sabotaggi controllati sul nuovo candidato", stato: "in corso", rif: "compito CT-11; registro, voce v2.77" },
-    { chi: "Titolare", corsia: "Ingresso", cosa: "Leggere e approvare la richiesta 5 (vetrina)", stato: "da fare", rif: "richiesta 5" }
+    { chi: "Titolare", corsia: "Ingresso", cosa: "Leggere e unire la richiesta 5 (vetrina)", stato: "unita il 17/12", rif: "richiesta 5" }
   ],
   arretrato: [
     { codice: "CT-6", cosa: "Rileggere la legenda delle sigle e segnalare quelle oscure", corsia: "Governo", per: "chiunque, anche appena arrivato", dim: "piccolo" },

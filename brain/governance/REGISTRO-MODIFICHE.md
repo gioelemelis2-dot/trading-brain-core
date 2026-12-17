@@ -2625,3 +2625,18 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Nuovo** `collaborazione/da-claude/MESSAGGIO-34-DA-INCOLLARE.txt`: parere del DGS sulle affermazioni di metodo della vetrina «candidata». Il pacchetto con le impronte lo consegna il titolare.
 - **Stato:** `governance/STATO-PROGETTO.md` riscritto dalla Regia; primo piano della sera.
 - Solo documenti; nessuna D-nn cambiata.
+
+## 2026-12-16 · v2.86 (vetrina «candidata»: identità e nove materiali)
+
+- Nuova cartella `vetrina/` (corsia 7), ingresso `vetrina/index.html`: identità «tavola d'impianto» (token, IBM Plex OFL 1.1, pagina d'uso), tavola dell'ecosistema, cammino di un'idea, sala macchine, dossier, sintesi, presentazione con note, indice per la verifica esterna, domande scomode. Unita dal titolare il 17/12 (richiesta 5).
+- Un solo file di numeri (`dati/numeri.js`) con classe, fonte, data e commit; stati delle macchine in `dati/macchine.js`.
+- Sette letture del risk manager, una del dirigente, una del nuovo membro e due revisioni a freddo; rilievi corretti, stato «candidata». Solo testi, HTML, CSS, SVG; nessun dato di mercato.
+- Dopo l'unione: fonti della Regia nel ramo vivo, indice per la verifica esterna e sala macchine aggiornati (richiesta di riallineamento del 17/12).
+
+## 2026-12-16 · v2.87 (piano B e piano C, versioni 1 e 2)
+
+- Proposta della Regia, su richiesta e mandato del titolare: `piano/PIANO-B-E-PIANO-C.md` versione 2, con pre-mortem (`piano/PREMORTEM-20261216.md`), nove alternative, segnali SA-1…SA-9 e SP-1…SP-9, mosse senza rimpianti MS-1…MS-11. Unita dal titolare il 17/12 (richiesta 15).
+- [CALCOLATO] Con le regole e le idee di oggi il piano A non arriva a un verdetto entro il 2027 (verifica sulla riserva 0,1–3%, futuro circa 0%). Piano B: 8 mercati a ρ = 0,1 danno 90,2% sulla riserva e 63,7% sul futuro a 24 mesi, condizionati a un vantaggio vero di +0,25 R.
+- Schede SD-12…SD-17 e proposta PRO-02; messaggio 35 al DGS; sigle nuove in `glossario/SIGLE.md` §8.
+- Revisione a freddo di un sotto-agente: conti rifatti e coincidenti; rilievi chiusi nel §17.
+- Nessuna decisione presa.

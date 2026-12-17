@@ -16,8 +16,9 @@
 | 4 · Macchina | Giro contato 1 su `f72acf6` **non pulito** (09/12, 7 difetti #158–#164), tutti corretti sul ramo (v2.71–v2.74), da riverificare al giro 2. CI verde su `538a2a7`: 36 suite, 993 prove per versione. Campagna di 777 mutanti in corso | Chiudere la campagna, congelare il nuovo candidato, giro contato 2 | `REGISTRO-MODIFICHE.md` v2.77; `laboratorio/REGISTRO-DIFETTI.md` |
 | 5 · Demo e Guardian | Guardian G0 consultivo; D2 da fare sul profilo cTrader (D-70); automazione in demo decisa (D-66) | Iscrizione alla demo cTrader e all'Open API (incarico del 12/12) | `guardian/`; `DECISIONI.md` D-66, D-70 |
 | 6 · Revisioni | Gemini: giro contato 1 consegnato e verificato (09/12). DGS: DGS-35 e DGS-36 archiviati (12/12) | Mandato del giro contato 2 a Gemini, dopo il congelamento | `collaborazione/` |
-| 7 · Vetrina | Stato «candidata» dal 16/12 (VET-1…VET-9, richiesta 5): sette letture del risk manager, l'ultima senza rilievi importanti | Lettura del collaboratore A (CT-9, guida in `vetrina/LETTURA-COLLABORATORE-A.md`), parere del DGS (messaggio 34), approvazione del titolare; manca la prova con un vero lettore di schermo | `vetrina/index.html`, `vetrina/README.md` |
-| Coordinamento (Regia) | Line-up, corsie, regole di coordinamento e legenda delle sigle (richiesta 4, unita il 17/12); arretrato nelle issue CT-6…CT-11 | Richieste 3, 1, 2 unite il 16/12, la 4 il 17/12; resta la 5 (vetrina) | `collaborazione/LINE-UP.md`, `COORDINAMENTO.md` |
+| 7 · Vetrina | Stato «candidata», unita nel ramo vivo il 17/12 (richiesta 5): sette letture del risk manager, l'ultima senza rilievi importanti | Lettura del collaboratore A (CT-9, guida in `vetrina/LETTURA-COLLABORATORE-A.md`), parere del DGS (messaggio 34), approvazione finale del titolare; manca la prova con un vero lettore di schermo | `vetrina/index.html`, `vetrina/README.md` |
+| Piani di ripiego (Regia) | Piano B e piano C, versione 2, proposti (richiesta 15, unita il 17/12) | Schede SD-12…SD-17 e messaggio 35 al DGS | `piano/PIANO-B-E-PIANO-C.md` |
+| Coordinamento (Regia) | Line-up, corsie, regole di coordinamento e legenda delle sigle (richiesta 4, unita il 17/12); arretrato nelle issue CT-6…CT-11 | Richieste 3, 1, 2 unite il 16/12; 4, 5 e 15 il 17/12 | `collaborazione/LINE-UP.md`, `COORDINAMENTO.md` |
 
 ## Contatori
 | Cosa | Valore | Fonte |
