@@ -28,6 +28,8 @@
 | Riserva di verifica | mai letta (D-65) | D-38, D-65 |
 | Idee nel catalogo | 10 (6 studiabili, 4 in attesa di banco); nessuna oltre la scheda | `CATALOGO-IDEE-D67.md` |
 
+**Piani di ripiego (16/12, proposta):** con le regole e le idee di oggi il piano A non arriva a un verdetto entro il 2027; il piano B (paniere di mercati) e il piano C (salvare il metodo), con i segnali scritti prima, sono in [`piano/PIANO-B-E-PIANO-C.md`](../piano/PIANO-B-E-PIANO-C.md) (richiesta 15), in attesa delle schede SD-12…SD-17.
+
 ## Decisioni del titolare del 16/12
 
 SD-01 (richieste 3, 1, 2 unite), SD-02 (repository privato con GitHub Pro: passaggio e protezioni da fare, CT-8), SD-05 (direzione visiva «tavola d'impianto»), SD-11 (obiettivo economico presentato come soglia del metodo e desiderio del titolare). Dettagli in [`SCHEDE-DECISIONE-REGIA.md`](SCHEDE-DECISIONE-REGIA.md).

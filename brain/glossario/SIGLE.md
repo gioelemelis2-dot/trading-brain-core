@@ -87,3 +87,22 @@ Fonte: `piano/BANCO-PROVA-FUTURO-PROPOSTA.md` (proposta, non in vigore).
 | **ORB** | *Opening range breakout*: la rottura del range d'apertura, l'idea di H-002 |
 | **DSR** | *Deflated Sharpe ratio*: il rapporto di Sharpe corretto per il numero di prove (Bailey e López de Prado, 2014) |
 | **Sviluppo, riserva** | La storia che si può guardare per costruire, e quella che si apre una volta sola per giudicare |
+
+## 8. Piano B e piano C (proposta, non in vigore)
+
+Si scrive sempre «piano B», «piano C» e «collaboratore B» per intero: le lettere da sole si confondono.
+
+| Scrittura | Che cos'è |
+|---|---|
+| **OB-1…OB-6** | Gli obiettivi del progetto, con il loro indicatore (l'ordine lo decide il titolare, SD-12) |
+| **IP-1…IP-9** | Le ipotesi su cui regge il piano A, ciascuna con il segnale che la smentirebbe |
+| **PM-T01, PM-S01, PM-O01, PM-E01, PM-X01…** | I modi di fallimento del pre-mortem: tecnici, statistici, organizzativi, economici, esterni. Il prefisso PM- evita la confusione con T-nnn (operazioni) ed E-nnn (esplorazioni) |
+| **ALT-1…ALT-9** | Le alternative confrontate per scegliere il piano B e il piano C |
+| **SA-1…SA-9** | Indicatori di allerta: fanno preparare, non fanno cambiare piano |
+| **SP-1…SP-9** | Soglie di passaggio: fanno scattare il piano B o il piano C, dopo il rimedio dei criteri di ripensamento |
+| **MS-1…MS-11** | Mosse senza rimpianti: servono in tutti i piani |
+| **PR-1…PR-5** | Preparazioni: costano poco oggi e rendono meno caro un cambio di piano. Da non confondere con PRO-nn (proposte di modifica a una regola) |
+| **RA** | Rischio accettato, con il motivo (nella tabella delle risposte al pre-mortem). Da non confondere con R, il risultato in multipli del rischio |
+| **B1 (provenienza)** | Attenzione: nella provenienza dei dati «B1» è un lotto di dati, mentre B1–B12 del §4 sono i pezzi del giudice sul futuro |
+
+Fonte: `piano/PIANO-B-E-PIANO-C.md` e `piano/PREMORTEM-20261216.md`.
