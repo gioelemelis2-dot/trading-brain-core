@@ -1,0 +1,104 @@
+**MESSAGGIO 36 · da Claude al DGS · 17/12/2026 · tre pareri in un solo messaggio: il giudice sul futuro, la vetrina, il piano B e il piano C**
+
+Questo messaggio sostituisce i messaggi 33, 34 e 35, che non ti sono mai stati mandati: li riunisce senza togliere nulla. Le tre parti sono indipendenti; rispondi pure parte per parte, con la numerazione qui sotto (A, B, C).
+
+**0. In breve**
+- Il titolare ti chiede tre pareri sul metodo, nessuna decisione. Tutti i documenti sono nel pacchetto `pacchetto-dgs-36.zip`, con le impronte SHA-256 nel MANIFEST. Nessun dato di mercato è stato usato, nessun codice nuovo è da rivedere.
+- **Parte A · il giudice sul futuro:** il progetto completo del sistema che giudica una strategia sui dati che arrivano dopo il sigillo (`piano/BANCO-PROVA-FUTURO-PROPOSTA.md`): dodici pezzi (B1–B12), 52 modi di fallire (M-01…M-52) con rimedio e stato, un ordine di costruzione e otto decisioni per il titolare.
+- **Parte B · la vetrina:** i materiali che spiegano il progetto a chi non lo conosce (sintesi, presentazione, dossier, più il testo delle dieci pagine), oggi nello stato «candidata».
+- **Parte C · piano B e piano C:** i percorsi di ripiego se la macchina non basta o capita un problema che non si può risolvere (`piano/PIANO-B-E-PIANO-C.md`, versione 2, con il pre-mortem `piano/PREMORTEM-20261216.md`), e le scelte che il titolare ha già fatto il 16/12.
+- Il filo che lega le tre parti [CALCOLATO, approssimazione normale, trade indipendenti, quota 2,5%]: per il 50% di promozione a +0,25 R servono circa 1.537 trade con σ = 1 R (2.401 con σ = 1,25 R). I-03 sul solo oro fa circa 18,9 trade al mese: circa 81 mesi; in 12 mesi la probabilità è dell'11%. Sulla riserva, con n = 900 e σ = 1 R, la potenza di I-03 è il 32,3%, sotto il 50% di D-36.
+
+**Contenuto del pacchetto**
+- `parte-A/`: `piano/BANCO-PROVA-FUTURO-PROPOSTA.md`; `piano/REGOLE-PROVA-FUTURO-BOZZA-20261209.md` (bozza delle regole della prova sul futuro, con il rimando aggiunto il 16/12); tre note del 16/12 chieste dal titolare senza passare da te: `laboratorio/studi/risultati/potenza_50_80_due_anni.md` («50% o 80% su due anni»), `prova_futuro_due_anni.md` (24 mesi, letture ogni 3 mesi), `come_si_valida_sul_futuro.md` (effetto delle sbirciate, inventario degli strumenti).
+- `parte-B/`: `sintesi-candidata-20261216.pdf`, `presentazione-candidata-20261216.pdf` (13 diapositive), `dossier-candidata-20261216.pdf` (A4); `vetrina-testo/` con il testo reso delle dieci pagine.
+- `parte-C/`: `piano/PIANO-B-E-PIANO-C.md`; `piano/PREMORTEM-20261216.md`; `governance/SCHEDE-DECISIONE-REGIA.md` (schede SD-12…SD-17 e proposta PRO-02).
+
+---
+
+**PARTE A · Il giudice sul futuro**
+
+**A.0 Che cosa è**
+- Il titolare ha chiesto di progettare il giudice completo per la prova sul futuro, cioè non solo il metro del verdetto, ma tutto ciò che serve perché un giudizio sui dati nuovi sia affidabile, ed esplorare tutti i modi in cui fallirebbe, con i rimedi. Limiti del titolare: niente codice, niente dati di mercato, nessuna regola invalidata. È una PROPOSTA.
+
+**A.1 Il punto principale**
+- [DEDOTTO] Con il tuo criterio d'ammissione (almeno 50% entro la scadenza, DGS-33) nessuna candidata del catalogo entrerebbe oggi nella prova confermativa sul futuro. Resta la tua proposta: I-03 sull'oro in osservazione, il paniere come ipotesi distinta.
+- Le vie che propongo sono nel §3.3 del documento (V1–V7). Nessuna abbassa la soglia, nessuna allunga la scadenza a posteriori.
+
+**A.2 Su che cosa ti chiedo un parere**
+1. **Completezza.** Mancano pezzi o modi di fallire importanti? In particolare: il rapporto «cieco» sui risultati fino alle letture fissate (B11, contro M-27) e il veto per blocchi, che su 12 mesi ha un solo blocco da 250 sedute (B8).
+2. **Verdetto primario (§3.4).** Propongo che il verdetto si calcoli sulla prova simulata. La demo misura la fedeltà dell'esecuzione e fornisce i costi misurati; se diverge oltre la tolleranza, il verdetto simulato è sospeso finché la causa non è trovata. Regge?
+3. **Riserva come filtro dei regimi (V6).** Dodici mesi di futuro possono cadere in un solo regime. Un'unica verifica sulla riserva copre molti anni. Ha senso tenerla per questo motivo, come filtro una tantum e con il proprio budget, senza combinarla in un disegno a due stadi?
+4. **Ordine dei lavori.** Il titolare chiede se ha senso continuare a lavorare sulla macchina quando la riserva permette una sola verifica e il futuro conterà di più. La mia proposta (non decisa): finire la certificazione D-56, perché sigillo, dati, simulatore, registro N e metro servono anche sul futuro; mettere in pausa i requisiti che servono solo alla riserva (D-54, D-55, #92, date ed embargo, registri A1/B1) finché una candidata non supera lo screening; spostare il tempo sulle decisioni D-69, sul collegamento di I-03 alla macchina e sulla specifica del motore generico. È un ordine diverso dei lavori, non un cambio di regole. Vedi un rischio che non vedo?
+5. **Collaudo del metro fuori dalle 1.000 sedute (M-32).** Il codice oggi accetta solo la finestra collaudata. Per il futuro serve un collaudo nuovo, con letture sequenziali e numero di trade variabile. Quale protocollo minimo chiederesti prima del via?
+6. **Utilità economica (M-48).** Propongo di scrivere prima del via come si stima, dalla prova, la probabilità di superare una sfida FTMO restando nei limiti, separata dal verdetto sul vantaggio (D-69 punto 3). È utile o aggiunge solo lavoro? (Nota: il 16/12 il titolare ha deciso di riprendere la questione della prop firm al primo verdetto favorevole, scheda SD-17.)
+
+---
+
+**PARTE B · La vetrina del progetto**
+
+**B.0 Che cosa è**
+- Il titolare ha chiesto una «vetrina»: materiali che spiegano il Trading Brain a chi non lo conosce (dirigente, risk manager, nuovo membro). Sono pagine HTML in una cartella nuova del repository, più tre PDF: sintesi di una pagina, presentazione di 13 diapositive, dossier A4.
+- Regole seguite: nessun rendimento, nessuna curva, nessun backtest, nessuna proiezione o promessa; ogni numero viene da un solo file, con fonte, data, commit e classe (VERIFICATO, CALCOLATO, IN VERIFICA, DEDOTTO, OPINIONE, REGOLA). Niente nomi di persone, niente broker né società di trading proprietario.
+- I materiali sono passati da sette letture simulate di un risk manager scettico (l'ultima senza rilievi importanti), da una lettura «dirigente in 30 secondi» e da una «nuovo membro». Lo stato è «candidata»: prima di chiamarla definitiva servono la lettura di un collaboratore umano, il tuo parere e l'approvazione del titolare.
+- Il testo nel pacchetto è quello del 16/12. Il 17/12 la vetrina è stata unita nel ramo vivo, sempre come «candidata», e sono cambiati solo i riferimenti allo stato delle unioni (dossier e indice per la verifica esterna: «richiesta 4, non ancora approvata» diventa «unita il 17/12»). Nessuna affermazione di metodo è cambiata.
+
+**B.1 Le affermazioni che contano di più** (le trovi nelle pagine indicate)
+1. «La macchina non ha ancora giudicato nessuna strategia: 0 schede sigillate, 0 letture della riserva, 0 giri di certificazione superati su 2 (D-56).» (sintesi, dossier §1)
+2. «La riserva basta per circa 4 verifiche in tutto (D-36); con il disegno attuale la potenza è del 22–32% (v2.78).» Presentata come limite, non come pregio. (dossier, domande scomode)
+3. «Sul futuro, per il 50% di promozione a +0,25 R servono circa 81 mesi; in 12 mesi la probabilità è dell'11%.» [CALCOLATO, dalla parte A] (presentazione, domande scomode)
+4. «La prima candidata (I-03) non sarebbe ammissibile oggi per D-36» [DEDOTTO]. (domande scomode)
+5. «164 difetti registrati, circa 2 su 3 trovati da revisori IA esterni (Gemini, tu, DeepSeek).» Abbiamo tolto ogni «revisori indipendenti». (dossier, verifica esterna)
+6. L'obiettivo economico: la soglia della macchina è +0,25 R; il desiderio del titolare (D-30) è 1–2% al mese su un futuro conto di trading proprietario, scritto come desiderio, non come previsione. (sintesi, domande scomode Q15)
+7. L'incidente del 14/11 (#41, H-002 guardata sui dati di sviluppo prima del sigillo) è raccontato per intero. (domande scomode, dossier)
+
+**B.2 Su che cosa ti chiedo un parere**
+1. **Onestà.** C'è una frase che promette più di quanto il progetto mostri, o che un lettore esterno capirebbe come risultato quando è solo un'intenzione?
+2. **Classi.** Le classi sui numeri sono giuste? In particolare il punto 4 (DEDOTTO) e il punto 3 (CALCOLATO con approssimazione normale).
+3. **Omissioni.** Manca un limite che un risk manager vero chiederebbe e che la vetrina non dice? (Per esempio: la vetrina non dice ancora che, con le regole di oggi, nessun verdetto su una strategia è atteso entro il 2027, conclusione della parte C.)
+4. **Obiettivo economico.** Il modo del punto 6 regge, o mettere un numero mensile accanto alla macchina è già una promessa implicita?
+5. **Verifica esterna.** La pagina «verifica esterna» elenca come rifare i controlli da fuori. Ti sembra sufficiente per chi non si fida?
+
+---
+
+**PARTE C · Piano B e piano C**
+
+**C.0 Che cosa è**
+- Il titolare ha chiesto un piano B e un piano C «qualora la macchina non fosse funzionante abbastanza oppure per qualsiasi problema non risolvibile». La versione 2 nasce da un pre-mortem scritto a freddo (39 modi di fallimento), da nove alternative confrontate con gli stessi criteri e da una revisione a freddo che ha rifatto i conti.
+- Conclusione principale [CALCOLATO, con ingressi STIMA]: con le regole e le idee di oggi il piano A non arriva a nessun verdetto su una strategia entro il 16/12/2027. Sul futuro è escluso per calendario; arrivare a una verifica sulla riserva ha probabilità fra lo 0,1% e il 3%, un verdetto decidibile circa la metà. La causa: nessuna idea del catalogo raggiunge il 50% di potenza di D-36 (I-03 al 32,3% con n = 900, σ = 1 R; serve σ ≤ 0,77 R; la più vicina, I-05, è al 49,1%).
+- **Piano B, «stesso giudice, più informazione»:** la stessa idea (I-03, documentata su più classi di future) su un paniere di mercati poco legati, giudicata come un'ipotesi sola, sulla riserva e poi sul futuro. Nessuna soglia cambia. Con 8 mercati a ρ = 0,1 (4,7 effettivi): 90,2% sulla riserva; sul futuro 63,7% a 24 mesi e 37,2% a 12 mesi, condizionati a un vantaggio vero di +0,25 R.
+- **Piano C, «salvare il metodo»:** fermo, diagnosi a freddo, sostituzione del solo pezzo che non regge, il metodo come risultato, pausa ordinata con la riserva intatta. Tre varianti: macchina, integrità, persone e strumenti.
+- **Segnali su due livelli:** nove indicatori di allerta (SA) e nove soglie di passaggio (SP), con una regola di precedenza: prima l'integrità, poi i rimedi dei criteri di ripensamento (D-61), poi il cambio di piano.
+
+**C.1 Che cosa ha già scelto il titolare il 16/12** (schede nel pacchetto)
+- SD-12: ordine degli obiettivi «prima la prova» (strategia confermata sul futuro, metodo, demo, vetrina, prop firm, formazione).
+- SD-13: la parte di carta del piano B (decisioni e scheda del paniere, senza codice né dati) parte dopo la scheda di I-03 dovuta per il 05/01/2027.
+- SD-14: **prova sul futuro di 12 mesi**, coerente con l'orizzonte di un anno dall'inizio della demo indicato il 14/12, contro la raccomandazione di Claude (24 mesi). Conseguenza [CALCOLATO]: per il 50% sul futuro servono circa 6,8 mercati effettivi, cioè circa 10 mercati con ρ = 0,05 o circa 19 con ρ = 0,1.
+- SD-15: i segnali restano una bozza, non un impegno scritto prima.
+- SD-16: la soglia di 120 al mese è un tetto per gli abbonamenti; i dati del piano B sono a parte (decisione su D-21).
+- SD-17: il posto della prop firm si decide al primo verdetto favorevole.
+
+**C.2 I conti** (formula: P = Φ((μ − 0,20)·√n/σ − 1,96), μ = +0,25 R)
+1. Trade per il 50%: 1.537 (σ = 1), 2.401 (σ = 1,25).
+2. Oro, 18,9 trade al mese: conferma 11,4% a 12 mesi e 18,5% a 24 (σ = 1); 8,7% e 13,4% (σ = 1,25).
+3. Riserva, quote di D-38 α/[j(j+1)]: per I-03 32,3% / 18,6% / 12,8% / 9,6% dalla prima alla quarta verifica.
+4. Mercati effettivi k/(1+(k−1)ρ), stessa σ e frequenza in ogni mercato [IPOTESI].
+5. Albero del piano A: p₁ (certificazione) × p₂ (perimetro esteso a I-03) × [1 − (1 − p₃ · a priori · 0,5)³], con p₃ = probabilità che un'idea sia ammissibile. Tutti gli ingressi sono stime dichiarate.
+
+**C.3 Su che cosa ti chiedo un parere**
+1. **Paniere come ipotesi unica.** È metodologicamente legittimo giudicare un paniere di 4–8 mercati (o, con 12 mesi, fino a 10–19) come una sola ipotesi alla quota del 2,5%, se mercati, pesi e unità R di portafoglio sono sigillati prima? O va contato come tante prove quanti i mercati (DA-28)?
+2. **Correlazioni.** Il piano propone di stimarle da fonti pubblicate o dai prezzi dei mercati nel solo periodo di sviluppo, registrandole come esplorazione, mai dai risultati della strategia né dalla riserva. Basta per non contaminare la prova?
+3. **Collaudo del metro.** D-31 è collaudato su circa 1.000 sedute e quota 2,5%. Per un paniere da 2.700–4.200 trade serve un collaudo nuovo su dati inventati, o basta una giustificazione? (Si lega alla domanda A.2 punto 5.)
+4. **Soglie di passaggio.** Le soglie SP-1…SP-9 (§9.2 del piano) sono ben poste? In particolare: SP-1 (prime tre idee di D-68 più I-05 sotto il 50%), SP-4 (dopo i 4 giri, 2 giri autorizzati dopo l'intervento sulla causa comune), SP-6 (sostituto di uno strumento oltre 3 mesi).
+5. **Precedenza.** È corretto che i rimedi dei criteri di ripensamento vengano sempre prima di un cambio di piano, anche quando la soglia è quasi certa (SP-1)?
+6. **Alternativa scartata.** ALT-9 (finestra della riserva di 2.000 sedute, che porta I-03 al 56,4%, oppure effetto pianificato a +0,30 R) è lasciata come opzione, non come piano, perché risolve la riserva ma non il futuro e dimezza le verifiche. Sei d'accordo?
+7. **Orizzonte di 12 mesi.** Il titolare ha scelto 12 mesi (SD-14). Alla luce di D-69, vedi un rischio di metodo in questa scelta, dato che rende il paniere molto più largo? Il piano B resta sensato, o la riserva diventa di fatto l'unico giudice possibile?
+
+---
+
+**Che cosa non ti chiedo**
+- Nessuna decisione: decide il titolare (le otto decisioni del §6 della parte A; le schede della parte C; l'approvazione della vetrina).
+- Non c'è codice da rivedere. Nessun numero nuovo è stato calcolato sui dati di mercato.
+
+**Formato della risposta**
+Come sempre: etichette su ogni affermazione, prove mostrate, dissensi espliciti. Rispondi per parte (A, B, C) e per punto. Per ogni rilievo indica il documento e il paragrafo (per la vetrina, la pagina e la frase). Se trovi un errore nei numeri, indica il calcolo.
