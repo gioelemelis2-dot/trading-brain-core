@@ -41,6 +41,7 @@ Questo messaggio sostituisce i messaggi 33, 34 e 35, che non ti sono mai stati m
 - Il titolare ha chiesto una «vetrina»: materiali che spiegano il Trading Brain a chi non lo conosce (dirigente, risk manager, nuovo membro). Sono pagine HTML in una cartella nuova del repository, più tre PDF: sintesi di una pagina, presentazione di 13 diapositive, dossier A4.
 - Regole seguite: nessun rendimento, nessuna curva, nessun backtest, nessuna proiezione o promessa; ogni numero viene da un solo file, con fonte, data, commit e classe (VERIFICATO, CALCOLATO, IN VERIFICA, DEDOTTO, OPINIONE, REGOLA). Niente nomi di persone, niente broker né società di trading proprietario.
 - I materiali sono passati da sette letture simulate di un risk manager scettico (l'ultima senza rilievi importanti), da una lettura «dirigente in 30 secondi» e da una «nuovo membro». Lo stato è «candidata»: prima di chiamarla definitiva servono la lettura di un collaboratore umano, il tuo parere e l'approvazione del titolare.
+- Il testo nel pacchetto è quello del 16/12. Il 17/12 la vetrina è stata unita nel ramo vivo, sempre come «candidata», e sono cambiati solo i riferimenti allo stato delle unioni (dossier e indice per la verifica esterna: «richiesta 4, non ancora approvata» diventa «unita il 17/12»). Nessuna affermazione di metodo è cambiata.
 
 **B.1 Le affermazioni che contano di più** (le trovi nelle pagine indicate)
 1. «La macchina non ha ancora giudicato nessuna strategia: 0 schede sigillate, 0 letture della riserva, 0 giri di certificazione superati su 2 (D-56).» (sintesi, dossier §1)
