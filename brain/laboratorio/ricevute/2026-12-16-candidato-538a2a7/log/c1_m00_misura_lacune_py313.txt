@@ -1,0 +1,6 @@
+M00 a posteriori: copia lasciata da mutazioni_misura_lacune.py (py313), identica a camp538 (diff -r), Python 3.13.18, brain.laboratorio.tests.test_misura_lacune, rete bloccata, 15:24:13
+----------------------------------------------------------------------
+Ran 17 tests in 6.506s
+
+OK
+rc=0

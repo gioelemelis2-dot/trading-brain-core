@@ -1,0 +1,9 @@
+Python 3.13.18 base rc=0
+Python 3.13.18 mut rc=0
+Python 3.13.18 base_ancorato rc=0
+Python 3.13.18 mut_ancorato rc=1
+Python 3.9.25 base rc=0
+Python 3.9.25 mut rc=0
+Python 3.9.25 base_ancorato rc=0
+Python 3.9.25 mut_ancorato rc=1
+fine

@@ -1,0 +1,4 @@
+lanciata 00:30:21 UTC (terza partenza, dopo il riavvio della macchina delle 00:27:06 del 17/12; p2 interrotta a 33/40 su entrambe le versioni, p2b = i 7 mancanti)
+setsid nohup bash -c "exec /tmp/claude-0/s/344282799600/scratchpad/strumenti/catena_percorso_12h.sh 'p2b EV55,EV56,EV57,EV58,EV59,EV38,EV39' 'p3 EV6,EV7,EV8,EV9' 'p4 LG0,LG1,LG2,LG3' 'p5 LG4,LG5,LG6,LG7' 'p6 MF0,MF1,MF2,PR0,PR1,PR2'"
+sha256 campagna_fase_12h.sh 0f6b99f9d2e89b40644328679ee226a7fa95caf9806925af41b1d2cfd0371f72
+sha256 catena_percorso_12h.sh 7c66129305b4aceb75ca22b8b322cdcb757a02e930fd4b1fe830ddec16800b65

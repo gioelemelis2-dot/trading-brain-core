@@ -1,0 +1,52 @@
+# comando: python3.13 -I -B -W error strumenti/verifica_fase.py log/c1_mutazioni_diagnosi_manifesto_py313.txt log/c1_mutazioni_diagnosi_manifesto_py39.txt log/c1_mutazioni_misura_lacune_py313.txt log/c1_mutazioni_misura_lacune_py39.txt log/c1_mutazioni_orb_py313.txt log/c1_mutazioni_orb_py39.txt log/c1_mutazioni_verdetto_py313.txt log/c1_mutazioni_verdetto_py39.txt log/e1_mutazioni_esecuzione_py313.txt log/e1_mutazioni_esecuzione_py39.txt log/e2_mutazioni_esecuzione_py313.txt log/e2_mutazioni_esecuzione_py39.txt log/e2b_mutazioni_esecuzione_py39.txt log/e2b_mutazioni_esecuzione_py39.txt.interrotto log/p1_mutazioni_percorso_py313.txt log/p1_mutazioni_percorso_py39.txt log/p1b_mutazioni_percorso_py313.txt log/p1b_mutazioni_percorso_py39.txt log/p2_mutazioni_percorso_py313.txt log/p2_mutazioni_percorso_py313.txt.interrotto log/p2_mutazioni_percorso_py39.txt log/p2_mutazioni_percorso_py39.txt.interrotto log/p2b_mutazioni_percorso_py313.txt log/p2b_mutazioni_percorso_py39.txt log/p3_mutazioni_percorso_py313.txt log/p3_mutazioni_percorso_py39.txt log/p4_mutazioni_percorso_py313.txt log/p4_mutazioni_percorso_py39.txt log/p5_mutazioni_percorso_py313.txt log/p5_mutazioni_percorso_py39.txt log/p6_mutazioni_percorso_py313.txt log/p6_mutazioni_percorso_py39.txt
+# cartella: /home/user/trading-brain-core/brain/laboratorio/ricevute/2026-12-16-candidato-538a2a7
+# quando: 17/12/2026 12:59:00 UTC
+c1_mutazioni_diagnosi_manifesto_py313.txt: Python 3.13.18, 17 esiti, vivi nessuno, riepilogo 17/17, rc=0
+c1_mutazioni_diagnosi_manifesto_py39.txt: Python 3.9.25, 17 esiti, vivi nessuno, riepilogo 17/17, rc=0
+c1_mutazioni_misura_lacune_py313.txt: Python 3.13.18, 19 esiti, vivi nessuno, riepilogo 19/19, rc=0
+c1_mutazioni_misura_lacune_py39.txt: Python 3.9.25, 19 esiti, vivi nessuno, riepilogo 19/19, rc=0
+c1_mutazioni_orb_py313.txt: Python 3.13.18, 68 esiti, vivi nessuno, riepilogo 68/68, rc=0
+c1_mutazioni_orb_py39.txt: Python 3.9.25, 68 esiti, vivi nessuno, riepilogo 68/68, rc=0
+c1_mutazioni_verdetto_py313.txt: Python 3.13.18, 136 esiti, vivi ['VD13'], riepilogo 135/136, rc=0
+c1_mutazioni_verdetto_py39.txt: Python 3.9.25, 136 esiti, vivi ['VD13'], riepilogo 135/136, rc=0
+e1_mutazioni_esecuzione_py313.txt: Python 3.13.18, 160 esiti, vivi nessuno, riepilogo 160/160, rc=0
+e1_mutazioni_esecuzione_py39.txt: Python 3.9.25, 160 esiti, vivi nessuno, riepilogo 160/160, rc=0
+e2_mutazioni_esecuzione_py313.txt: Python 3.13.18, 142 esiti, vivi nessuno, riepilogo 142/142, rc=0
+e2_mutazioni_esecuzione_py39.txt: Python 3.9.25, 109 esiti, vivi nessuno, riepilogo assente, rc=124
+   ATTENZIONE: codice di uscita diverso da 0 (124 = fermato dal timeout)
+e2b_mutazioni_esecuzione_py39.txt: Python 3.9.25, 33 esiti, vivi nessuno, riepilogo 33/33, rc=0
+e2b_mutazioni_esecuzione_py39.txt.interrotto: Python 3.9.25, 0 esiti, vivi nessuno, riepilogo assente, assente
+   ATTENZIONE: codice di uscita diverso da 0 (124 = fermato dal timeout)
+p1_mutazioni_percorso_py313.txt: Python 3.13.18, 22 esiti, vivi nessuno, riepilogo assente, rc=124
+   ATTENZIONE: codice di uscita diverso da 0 (124 = fermato dal timeout)
+p1_mutazioni_percorso_py39.txt: Python 3.9.25, 22 esiti, vivi nessuno, riepilogo assente, rc=124
+   ATTENZIONE: codice di uscita diverso da 0 (124 = fermato dal timeout)
+p1b_mutazioni_percorso_py313.txt: Python 3.13.18, 13 esiti, vivi nessuno, riepilogo 13/13, rc=0
+p1b_mutazioni_percorso_py39.txt: Python 3.9.25, 13 esiti, vivi nessuno, riepilogo 13/13, rc=0
+p2_mutazioni_percorso_py313.txt: Python 3.13.18, 33 esiti, vivi ['EV41'], riepilogo assente, assente
+   ATTENZIONE: codice di uscita diverso da 0 (124 = fermato dal timeout)
+p2_mutazioni_percorso_py313.txt.interrotto: Python 3.13.18, 0 esiti, vivi nessuno, riepilogo assente, assente
+   PROBLEMA: manca la riga della copia non mutata (M00)
+   ATTENZIONE: codice di uscita diverso da 0 (124 = fermato dal timeout)
+p2_mutazioni_percorso_py39.txt: Python 3.9.25, 33 esiti, vivi ['EV41'], riepilogo assente, assente
+   ATTENZIONE: codice di uscita diverso da 0 (124 = fermato dal timeout)
+p2_mutazioni_percorso_py39.txt.interrotto: Python 3.9.25, 0 esiti, vivi nessuno, riepilogo assente, assente
+   PROBLEMA: manca la riga della copia non mutata (M00)
+   ATTENZIONE: codice di uscita diverso da 0 (124 = fermato dal timeout)
+p2b_mutazioni_percorso_py313.txt: Python 3.13.18, 7 esiti, vivi nessuno, riepilogo 7/7, rc=0
+p2b_mutazioni_percorso_py39.txt: Python 3.9.25, 7 esiti, vivi nessuno, riepilogo 7/7, rc=0
+p3_mutazioni_percorso_py313.txt: Python 3.13.18, 39 esiti, vivi nessuno, riepilogo 39/39, rc=0
+p3_mutazioni_percorso_py39.txt: Python 3.9.25, 39 esiti, vivi nessuno, riepilogo 39/39, rc=0
+p4_mutazioni_percorso_py313.txt: Python 3.13.18, 39 esiti, vivi ['LG08'], riepilogo 38/39, rc=0
+p4_mutazioni_percorso_py39.txt: Python 3.9.25, 39 esiti, vivi ['LG08'], riepilogo 38/39, rc=0
+p5_mutazioni_percorso_py313.txt: Python 3.13.18, 34 esiti, vivi nessuno, riepilogo 34/34, rc=0
+p5_mutazioni_percorso_py39.txt: Python 3.9.25, 34 esiti, vivi nessuno, riepilogo 34/34, rc=0
+p6_mutazioni_percorso_py313.txt: Python 3.13.18, 48 esiti, vivi ['MF09'], riepilogo 47/48, rc=0
+p6_mutazioni_percorso_py39.txt: Python 3.9.25, 48 esiti, vivi ['MF09'], riepilogo 47/48, rc=0
+brain/laboratorio/tests/mutazioni_diagnosi_manifesto.py: 3.13 17 esiti, 3.9 17 esiti, in comune 17; solo su 3.13 nessuno; solo su 3.9 nessuno; esiti diversi nessuno
+brain/laboratorio/tests/mutazioni_misura_lacune.py: 3.13 19 esiti, 3.9 19 esiti, in comune 19; solo su 3.13 nessuno; solo su 3.9 nessuno; esiti diversi nessuno
+brain/laboratorio/tests/mutazioni_orb.py: 3.13 68 esiti, 3.9 68 esiti, in comune 68; solo su 3.13 nessuno; solo su 3.9 nessuno; esiti diversi nessuno
+brain/laboratorio/tests/mutazioni_verdetto.py: 3.13 136 esiti, 3.9 136 esiti, in comune 136; solo su 3.13 nessuno; solo su 3.9 nessuno; esiti diversi nessuno
+brain/laboratorio/tests/mutazioni_esecuzione.py: 3.13 302 esiti, 3.9 302 esiti, in comune 302; solo su 3.13 nessuno; solo su 3.9 nessuno; esiti diversi nessuno
+brain/laboratorio/tests/mutazioni_percorso.py: 3.13 235 esiti, 3.9 235 esiti, in comune 235; solo su 3.13 nessuno; solo su 3.9 nessuno; esiti diversi nessuno
+# uscita: 1

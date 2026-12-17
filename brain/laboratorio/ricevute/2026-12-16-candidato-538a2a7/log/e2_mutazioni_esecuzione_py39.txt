@@ -1,0 +1,112 @@
+albero 538a2a7a6e82cc753200816de3617428faf698f6 38415a9061ae41ee9aa4c4f2d0633141b76d401f, Python 3.9.25, brain/laboratorio/tests/mutazioni_esecuzione.py 2 P0,P1,PI0,PI1,PI2,PR0,PR1,PR2,Q0,Q1,R0,R1,S0,S1,TA0,V0,V1,V2,V3
+M00 copia non mutata: suite verde
+UCCISO Q01 copia parziale non controllata (#125)
+UCCISO Q02 versione illeggibile saltata (#125)
+UCCISO Q03 commit senza il file trattato come illeggibile (#125)
+UCCISO Q04 configurazione della copia parziale non letta (#125)
+UCCISO Q05 giorno collegato accettato (#126)
+UCCISO Q06 cartella collegata accettata (#126)
+UCCISO Q07 stessa cartella accettata (#126)
+UCCISO Q08 ASK identico al BID non controllato (#126)
+UCCISO Q09 basta un minuto uguale per scartare il giorno (#126)
+UCCISO Q10 quota non finita accettata (#128)
+UCCISO Q11 quota di tipo qualsiasi accettata (#128)
+UCCISO PR28 protocollo: cella 10 tolta dalla potenza (M-R17-02 di Gemini)
+UCCISO PR29 protocollo: potenza zero accettata in fase 2 (M-R17-03 di Gemini)
+UCCISO PI26 pilota: distorsione senza - μ (M-R16-06 di Gemini)
+UCCISO PI21 pilota: ampiezza nulla accettata (#112)
+UCCISO PI22 pilota: limiti non finiti accettati (#112)
+UCCISO PI23 pilota: HAC fuori dal contratto
+UCCISO PI24 pilota: limiti grezzi non salvati per l'errore
+UCCISO PI25 pilota: file dei limiti senza versione
+UCCISO PR01 protocollo: Clopper–Pearson con la disuguaglianza rovesciata
+UCCISO PR02 protocollo: soglia k con un evento in più
+UCCISO PR03 protocollo: uguaglianza alla soglia come promozione
+UCCISO PR04 protocollo: uguaglianza alla soglia come bocciatura
+UCCISO PR05 protocollo: margine non simmetrico
+UCCISO PR06 protocollo: errori fuori da k⁺
+UCCISO PR07 protocollo: errori fuori da k⁻
+UCCISO PR08 protocollo: celle sotto soglia non controllate
+UCCISO PR09 protocollo: falsa bocciatura non controllata
+UCCISO PR10 protocollo: cella 11 senza veto
+UCCISO PR11 protocollo: potenza non richiesta
+UCCISO PR12 protocollo: completezza non controllata
+UCCISO PR13 protocollo: lunghezza delle liste non controllata
+UCCISO PR14 protocollo: intervalli del file non controllati
+UCCISO PR15 protocollo: classifica per somma prima del minimo
+UCCISO PR16 protocollo: margine più grande a parità
+UCCISO PR17 protocollo: bootstrap prima di HAC a parità
+UCCISO PR18 protocollo: fase 2 senza 12.000 repliche
+UCCISO PR19 protocollo: diagnostica ignorata nel verdetto
+UCCISO PR20 protocollo: banda dei flussi allargata
+UCCISO PR21 protocollo: ritardo non applicato
+UCCISO PR22 protocollo: confronti di gruppo B solo in fase 1
+UCCISO PR23 protocollo: semi duplicati non visti
+UCCISO PR24 protocollo: fase del file non controllata
+UCCISO PR25 protocollo: p-value senza il fattore 2
+UCCISO PR26 protocollo: δ della fase 2 come la fase 1
+UCCISO PR27 protocollo: inventario senza la componente
+UCCISO PI01 pilota: componente fuori dal seme
+UCCISO PI02 pilota: AR(1) che parte da zero
+UCCISO PI03 pilota: innovazioni AR(1) non scalate
+UCCISO PI04 pilota: probabilità di K = 0 sbagliata
+UCCISO PI05 pilota: conteggi senza componente comune
+UCCISO PI06 pilota: perdite rare col segno invertito
+UCCISO PI07 pilota: HAC senza pesi di Bartlett
+UCCISO PI08 pilota: HAC con un ritardo in meno
+UCCISO PI09 pilota: HAC con K medio non al quadrato
+UCCISO PI11 pilota: ritardi predefiniti sbagliati
+UCCISO PI12 pilota: bootstrap non circolare
+UCCISO PI13 pilota: ricampionamento con ΣK = 0 saltato
+UCCISO PI14 pilota: rango del quantile spostato
+UCCISO PI15 pilota: intervallo percentile al posto del basic
+UCCISO PI16 pilota: promozione con limite vicino alla soglia
+UCCISO PI17 pilota: copertura solo dal basso
+UCCISO PI18 pilota: bootstrap sul flusso dei dati
+UCCISO PI19 pilota: avviso del pilota ridotto tolto
+UCCISO PI20 pilota: z del 95% unilaterale
+UCCISO TA01 taratura: chiusure note contate
+UCCISO TA02 taratura: fine settimana contato
+UCCISO TA03 taratura: minuti fuori sessione contati
+UCCISO TA04 taratura: vigilie mischiate
+UCCISO TA05 taratura: soglia di sessione ignorata
+UCCISO TA07 taratura: record ripetuti contati (#85)
+UCCISO TA06 taratura: percentili non ordinati
+UCCISO P16 potenza: sigma non controllata sotto la soglia (R14-06)
+UCCISO V01 riserva: sovrapposizioni ignorate
+UCCISO V02 riserva: fuori dalla riserva
+UCCISO V03 riserva: intervallo rovesciato
+UCCISO V04 riserva: protetta senza sblocco
+UCCISO V05 riserva: identità riusata
+UCCISO V06 riserva: rilascio dopo l'autorizzazione
+UCCISO V07 riserva: rilascio non libera
+UCCISO V08 riserva: autorizzazione dopo il rilascio
+UCCISO V09 riserva: j non controllato
+UCCISO V10 riserva: quota non controllata
+UCCISO V11 riserva: quota senza m
+UCCISO V12 riserva: quota 1/j
+UCCISO V13 riserva: l'autorizzazione non consuma
+UCCISO V14 riserva: due esiti
+UCCISO V15 riserva: esito sconosciuto
+UCCISO V16 riserva: evento sconosciuto
+UCCISO V17 riserva: ripetizione con byte diversi
+UCCISO V18 riserva: ripetizione con N diverso
+UCCISO V19 riserva: senza blocco
+UCCISO V20 riserva: creazione ripetuta
+UCCISO V21 riserva: α speso diviso per m
+UCCISO V22 riserva: quarantena su prenotate
+UCCISO V23 riserva: esito prima dell'autorizzazione
+UCCISO V24 riserva: m zero accettato
+UCCISO V25 riserva: m booleano nel file
+UCCISO V26 riserva: N globale non controllato
+UCCISO V27 riserva: N globale che scende
+UCCISO V28 riserva: impronta dei dati vuota
+UCCISO V29 riserva: ripetizione dopo l'esito
+UCCISO V30 riserva: quarantena sulla protetta
+UCCISO V31 riserva: testa cambiata accettata
+UCCISO V32 riserva: eventi cambiati accettati
+UCCISO V33 riserva: ancora non controllata
+UCCISO P01 potenza: limite senza 1,96
+UCCISO P02 potenza: stima con 1,96
+UCCISO P03 potenza: radice di n mancante
+rc=124

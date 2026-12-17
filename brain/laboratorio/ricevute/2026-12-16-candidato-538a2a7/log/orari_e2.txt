@@ -1,0 +1,6 @@
+inizio e2 09:43:16
+mutazioni_esecuzione py313 finito 11:25:25
+mutazioni_esecuzione py39 finito 11:33:16
+fine e2 11:33:16
+
+[exited with code 0]

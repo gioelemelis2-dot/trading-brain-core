@@ -1,0 +1,18 @@
+albero 538a2a7a6e82cc753200816de3617428faf698f6 38415a9061ae41ee9aa4c4f2d0633141b76d401f, Python 3.9.25, brain/laboratorio/tests/mutazioni_percorso.py 2 EV19,EV06,EV07,EV08,EV09,EV10,EV11,EV12,EV13,EV14,EV15,EV16,EV100
+M00 copia non mutata: suite verde
+UCCISO EV19 coppie del record senza le sedute in ordine
+UCCISO EV06 sedute non controllate
+UCCISO EV07 quota non controllata prima della lettura
+UCCISO EV08 manifesto con anomalie accettato
+UCCISO EV09 autorizzazione senza quota attesa
+UCCISO EV10 lettura senza i byte attesi
+UCCISO EV11 date accessorie dentro le coppie
+UCCISO EV12 verdetto senza veto per blocchi
+UCCISO EV13 esito senza record
+UCCISO EV14 screening non bloccante
+UCCISO EV15 rifiuto non scritto al ricontrollo
+UCCISO EV16 file difforme non registrato
+UCCISO EV100 versione delle regole tolta dal codice (D-72)
+
+13/13 mutanti uccisi (3.9.25); equivalenti dichiarati vivi: 0
+rc=0

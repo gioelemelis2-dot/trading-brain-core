@@ -1,0 +1,12 @@
+albero 538a2a7a6e82cc753200816de3617428faf698f6 38415a9061ae41ee9aa4c4f2d0633141b76d401f, Python 3.9.25, brain/laboratorio/tests/mutazioni_percorso.py 2 EV55,EV56,EV57,EV58,EV59,EV38,EV39
+M00 copia non mutata: suite verde
+UCCISO EV55 ipotesi non controllata (#146 e)
+UCCISO EV56 ipotesi vuota accettata (#146 e)
+UCCISO EV57 ipotesi con spazi ai bordi accettata (#146 e)
+UCCISO EV58 ipotesi con caratteri di controllo accettata (#146 e)
+UCCISO EV59 tipo dell'ipotesi non controllato (#146 e)
+UCCISO EV38 esecutore senza controllo dell'identità della scheda (#143)
+UCCISO EV39 abbreviazioni delle opzioni accettate (#143)
+
+7/7 mutanti uccisi (3.9.25); equivalenti dichiarati vivi: 0
+rc=0

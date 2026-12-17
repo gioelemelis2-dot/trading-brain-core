@@ -1,0 +1,50 @@
+commit 538a2a7a6e82cc753200816de3617428faf698f6 albero 38415a9061ae41ee9aa4c4f2d0633141b76d401f, Python 3.13.18
+# comando, dalla radice della copia, con la rete bloccata: python3.13 -s -B strumenti/accettazione_s5.py
+Python 3.13.18; nomi dal §5: 17; nomi con i difetti 158–164: 32; insieme: 45; moduli: brain.laboratorio.tests.test_esegui_verifica, brain.laboratorio.tests.test_orb_londra
+unittest: codice 0; righe d'esito 68; ultima riga: 'OK'
+  TestConsegnaDelRapporto164: 3 ok
+  TestContraddittorio162: 5 ok
+  TestCriterioContraddittorio162: 5 ok
+  TestFermi160e161: 10 ok
+  TestFinestraDelloSpread159: 5 ok
+  TestMinutoContraddittorio162: 16 ok
+  TestStoriaImpegnata163: 4 ok
+  TestStoricoIncerto158: 9 ok
+  test_158_seduta_saltata_e_ammissione_incerta: 1 ok
+  test_160_guasto_all_apertura_dal_main: 1 ok
+  test_160_guasto_all_apertura_poi_ripresa_dal_processo: 1 ok
+  test_160_guasto_dopo_l_autorizzazione_prima_della_lettura_dal_main: 1 ok
+  test_160_guasto_durante_la_lettura_anche_persistente_poi_ripresa_dal_processo: 1 ok
+  test_160_guasto_durante_la_lettura_dal_main: 1 ok
+  test_161_arresto_prima_di_acquisire_lo_stato_dal_processo: 1 ok
+  test_161_avvio_concorrente_dal_processo: 1 ok
+  test_161_classificazione_contata_a_mano: 1 ok
+  test_161_esito_registrato_poi_rigenerazione_senza_letture_dal_main: 1 ok
+  test_161_registro_della_riserva_illeggibile_dal_processo: 1 ok
+  test_161_registro_della_riserva_sostituito_durante_la_lettura: 1 ok
+  test_161_rifiuto_preliminare_resta_rifiuto_dal_main: 1 ok
+  test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_main: 1 ok
+  test_161_ripresa_autorizzata_fermata_prima_della_lettura_dal_processo: 1 ok
+  test_161_riserva_non_canonica_non_prova_il_rifiuto: 1 ok
+  test_161_stato_riletto_prima_di_rilasciare_l_esclusiva: 1 ok
+  test_163_storia_impegnata_insufficiente_dal_processo_F: 1 ok
+  test_163_storia_insufficiente_scoperta_nei_dati: 1 ok
+  test_164a_antenato_del_rapporto_che_e_un_file_F_dal_processo: 1 ok
+  test_164a_cartella_in_sola_lettura_F: 1 ok
+  test_164a_consegna_che_cade_dopo_l_esito_poi_R: 1 ok
+  test_164b_lettura_che_e_una_cartella: 1 ok
+  test_164b_lettura_che_e_una_cartella_dal_processo: 1 ok
+  test_a_posizione_aperta_esito_indeterminato_nelle_due_direzioni: 1 ok
+  test_c05_a_posizione_aperta_esito_indeterminato_non_decidibile: 1 ok
+  test_c05_controllo_dati_integri_e_minuto_dopo_l_uscita: 1 ok
+  test_c05_lo_stop_non_diventa_target_e_non_si_imputa: 1 ok
+  test_controllo_dopo_l_uscita_nessun_effetto: 1 ok
+  test_controllo_minuti_non_usati_prima_dell_ingresso: 2 ok
+  test_giornata_senza_segnale_con_chiusura_contraddittoria: 1 ok
+  test_minuto_dell_uscita_contraddittorio: 1 ok
+  test_prima_dell_ingresso_disciplina_della_lacuna: 1 ok
+  test_prima_dell_ingresso_seduta_non_valutabile_senza_ordine: 1 ok
+  test_s05b_picco_falso_nel_range_e_falso_segnale: 1 ok
+  test_seduta_non_valida_con_minuto_contraddittorio_prima_dell_ingresso: 1 ok
+  test_veto_accertato_o_no_con_esiti_indeterminati: 1 ok
+rc=0

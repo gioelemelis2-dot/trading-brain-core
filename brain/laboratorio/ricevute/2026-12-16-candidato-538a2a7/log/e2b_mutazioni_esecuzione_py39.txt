@@ -1,0 +1,38 @@
+albero 538a2a7a6e82cc753200816de3617428faf698f6 38415a9061ae41ee9aa4c4f2d0633141b76d401f, Python 3.9.25, brain/laboratorio/tests/mutazioni_esecuzione.py 2 P04,P05,P06,P07,P08,P09,P10,P11,P12,P13,P14,P15,R01,R02,R03,R04,R05,R07,R08,R10,R11,R12,R13,S01,S02,S03,S04,S05,S06,S07,S08,S09,S10
+M00 copia non mutata: suite verde
+UCCISO P04 potenza: sigma degli esiti sbagliata
+UCCISO P05 potenza: simulazione con la varianza vera
+UCCISO P06 potenza: senza ricerca del minimo
+UCCISO P07 potenza: None non restituito
+UCCISO P08 potenza: regola sconosciuta accettata
+UCCISO P14 potenza: regola non controllata con mu sotto soglia (#94)
+UCCISO P15 potenza: dominio di simula non controllato (#94)
+UCCISO P09 potenza: varianza divisa per n (MPS04 di Gemini)
+UCCISO P10 potenza: media fuori dominio
+UCCISO P11 potenza: sigma o n fuori dominio
+UCCISO P12 potenza: potenza fuori dominio
+UCCISO P13 potenza: simulazione con un trade
+UCCISO S01 doppio sigillo ammesso
+UCCISO S02 impronta della scheda non controllata
+UCCISO S03 verifica ripetibile
+UCCISO S04 esecuzione senza sigillo
+UCCISO S05 N conta anche le esecuzioni
+UCCISO S06 ruolo dell'esecuzione non controllato
+UCCISO S07 varianti duplicate ammesse
+UCCISO S08 sigillo dopo esecuzioni ammesso
+UCCISO S09 schema del registro non controllato
+UCCISO S10 registro senza blocco (P8 di Gemini)
+UCCISO R01 DSR anche con 2 trade (R11-S1 di Gemini)
+UCCISO R02 giorni feriali vuoti ammessi (R11-S2)
+UCCISO R03 feriali vuoti non contati (R11-S2)
+UCCISO R04 chiusure note ignorate (R11-S2)
+UCCISO R05 rapporto non controllato prima di registrare (R11-S4)
+UCCISO R07 copertura del casuale ignorata (R11-S5)
+UCCISO R08 copertura dei benchmark ignorata (R11-S5)
+UCCISO R10 variante fuori dal sigillo (R11-S7)
+UCCISO R11 codice non controllato
+UCCISO R12 ripetizioni e seme non registrati (R11-S3)
+UCCISO R13 impronta dei dati vuota (R11-S6)
+
+33/33 mutanti uccisi (3.9.25)
+rc=0

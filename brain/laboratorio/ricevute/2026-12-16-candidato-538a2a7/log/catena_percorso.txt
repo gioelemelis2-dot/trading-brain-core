@@ -1,0 +1,7 @@
+catena partita 00:30:21 pid 588: p2b EV55,EV56,EV57,EV58,EV59,EV38,EV39 p3 EV6,EV7,EV8,EV9 p4 LG0,LG1,LG2,LG3 p5 LG4,LG5,LG6,LG7 p6 MF0,MF1,MF2,PR0,PR1,PR2
+p2b fatta 02:03:24
+p3 fatta 05:10:30
+p4 fatta 09:21:37
+p5 fatta 11:22:41
+p6 fatta 12:11:42
+catena finita 12:11:42
