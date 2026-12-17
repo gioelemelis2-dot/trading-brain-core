@@ -1,0 +1,4 @@
+inizio p6 11:22:41
+mutazioni_percorso py39 finito 12:10:58
+mutazioni_percorso py313 finito 12:11:28
+fine p6 12:11:28

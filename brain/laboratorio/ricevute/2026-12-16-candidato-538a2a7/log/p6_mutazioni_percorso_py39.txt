@@ -1,0 +1,53 @@
+albero 538a2a7a6e82cc753200816de3617428faf698f6 38415a9061ae41ee9aa4c4f2d0633141b76d401f, Python 3.9.25, brain/laboratorio/tests/mutazioni_percorso.py 2 MF0,MF1,MF2,PR0,PR1,PR2
+M00 copia non mutata: suite verde
+UCCISO PR01 rifiuto che non libera le date
+UCCISO PR02 rifiuto con j previsto non controllato
+UCCISO PR03 rifiuto con quota calcolata non controllata
+UCCISO PR04 rifiuto senza motivo ammesso
+UCCISO PR05 rifiuto dopo l'autorizzazione
+UCCISO PR06 quota attesa non ricontrollata
+UCCISO PR07 impegno non legato all'impronta
+UCCISO PR08 ripetizione tecnica senza l'impegno
+UCCISO PR09 record incoerente con l'esito
+UCCISO PR10 impronta dell'impegno senza ordine delle chiavi
+UCCISO PR11 vecchio schema accettato
+UCCISO PR12 due autorizzazioni della stessa domanda
+UCCISO PR13 unicità senza l'impronta della domanda
+UCCISO PR14 unicità solo fra le verifiche senza esito
+UCCISO PR19 quota in virgola mobile (#149)
+UCCISO PR15 rilascio senza autore né motivo accettato
+UCCISO PR16 tentativo anche dopo l'autorizzazione
+UCCISO PR17 ritentativo identico duplicato
+UCCISO PR18 tentativo senza snapshot dei registri
+UCCISO MF01 date accessorie ignorate
+UCCISO MF02 voce doppia non vista
+UCCISO MF03 giorno omesso non visto
+UCCISO MF04 riga dell'altro lato accettata
+UCCISO MF05 indirizzo dell'altro lato accettato
+UCCISO MF06 altro mercato accettato
+UCCISO MF07 esiti http accettati come dati
+UCCISO MF08 quarantena ignorata
+VIVO   MF09 insieme atteso senza ordinamento (atteso EQUIVALENTE: lati e giorni sono già generati in ordine)
+UCCISO MF10 indirizzo non confrontato con quello atteso (#147)
+UCCISO MF11 impronta della riga non controllata (#147)
+UCCISO MF12 impronta controllata solo se non vuota (#147)
+UCCISO MF13 impronta senza distinzione di maiuscole (#147)
+UCCISO PR20 ipotesi della prenotazione non controllata (#150)
+UCCISO PR21 prenotazione con ipotesi vuota (#150)
+UCCISO PR22 prenotazione con spazi ai bordi (#150)
+UCCISO PR23 prenotazione con caratteri di controllo (#150)
+UCCISO PR24 tipo dell'ipotesi della prenotazione non controllato (#150)
+UCCISO MF14 doppioni discordanti accettati (D-59)
+UCCISO MF15 identità senza impronta (D-59)
+UCCISO MF16 identità senza byte (D-59)
+UCCISO MF17 identità senza classe del contenuto (D-59)
+UCCISO MF18 identità con l'esito esatto invece della classe (D-59)
+UCCISO MF19 ora del tentativo nell'identità (D-59)
+UCCISO MF20 passaggio vuoto → dati senza il suo motivo (D-59)
+UCCISO MF21 doppioni non tracciati (D-59)
+UCCISO MF22 osservazioni dei doppioni non conservate (DGS-25)
+UCCISO PR25 secondo lavoratore trattato come ripresa (#154)
+UCCISO PR26 anche la ripresa vera rifiutata (#154)
+
+47/48 mutanti uccisi (3.9.25); equivalenti dichiarati vivi: 1
+rc=0
