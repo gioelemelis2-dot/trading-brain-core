@@ -1,0 +1,39 @@
+/* Token della vetrina. Un solo file: colori, caratteri, misure.
+   Contrasti calcolati (WCAG 2.2, formula della luminanza relativa) in PIANO-IDENTITA.md §2. */
+:root {
+  /* colori comuni */
+  --foglio:  #FAFAF8;  /* fondo: bianco neutro, non crema */
+  --carbone: #17191C;  /* testo e linee che portano significato: 16,85:1 sul foglio */
+  --grafite: #4B525A;  /* testo secondario: 7,57:1 */
+  --quota:   #6B737C;  /* note e quote, solo testo ≥ 14 px: 4,60:1 */
+  --traccia: #C5CBD1;  /* griglia e filetti decorativi: 1,57:1, mai unico portatore di significato */
+
+  /* caratteri */
+  --testo:     "Plex Sans", system-ui, sans-serif;
+  --stretto:   "Plex Sans Condensed", "Plex Sans", sans-serif;
+  --serif:     "Plex Serif", Georgia, serif;
+  --impronta:  "Plex Mono", ui-monospace, monospace; /* solo impronte e commit */
+
+  /* misure: griglia di 8 px */
+  --u: 8px;
+  --misura-testo: 66ch;
+  --filetto: 1px;
+  --filetto-forte: 2px;
+}
+
+/* Seme A · Ufficio del saggio */
+[data-seme="a"] {
+  --accento: #1D4F61;  /* punzone, acciaio brunito: 8,58:1 sul foglio */
+  --velo:    #E4EAED;  /* fondo dei certificati: carbone 14,50:1, punzone 7,38:1 */
+  --titoli:  var(--serif);
+  --etichette: var(--testo);
+}
+
+/* Seme B · Tavola d'impianto */
+[data-seme="b"] {
+  --accento: var(--carbone);
+  --segnale: #F0C23B;  /* evidenziatore di revisione: solo campitura sotto testo carbone (10,47:1), mai testo */
+  --velo:    #EEF0F2;
+  --titoli:  var(--stretto);
+  --etichette: var(--stretto);
+}

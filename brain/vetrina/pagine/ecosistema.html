@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavola dell'ecosistema · Trading Brain (candidata)</title>
+<link rel="stylesheet" href="../stile/base.css">
+<style>
+  .pagina { max-width: 1240px; margin: 0 auto; padding: calc(var(--u)*4) calc(var(--u)*3) calc(var(--u)*8); }
+  .testata { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: end; margin-bottom: calc(var(--u)*5); }
+  .testata .nome { font: 600 22px/1 var(--stretto); }
+  .testata .nota { color: var(--grafite); font: 500 15px/1.3 var(--stretto); }
+  .testata .bozza { grid-row: 1 / span 2; grid-column: 2; }
+  h1 { font-size: clamp(28px, 4vw, 46px); max-width: 26ch; }
+  .sotto { font-size: 19px; color: var(--grafite); max-width: 62ch; }
+  .tavola { margin: calc(var(--u)*5) 0; border: var(--filetto-forte) solid var(--carbone); }
+  .tavola .area { overflow-x: auto; }
+  .tavola svg.disegno { display: block; width: 100%; min-width: 900px; height: auto; }
+  .scorri { display: none; margin: 0; padding: 8px 14px; font-size: 13px; color: var(--grafite); border-bottom: var(--filetto) solid var(--traccia); }
+  .piede { display: grid; grid-template-columns: 1fr minmax(260px, 360px); border-top: var(--filetto-forte) solid var(--carbone); }
+  .legenda { padding: 14px 18px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+  .legenda span { display: inline-flex; align-items: center; gap: 8px; }
+  .legenda svg { width: 22px; height: 22px; }
+  .cartiglio { border-left: var(--filetto-forte) solid var(--carbone); display: grid; grid-template-columns: auto 1fr; font: 500 13px/1.3 var(--stretto); }
+  .cartiglio div { padding: 6px 10px; border-bottom: var(--filetto) solid var(--carbone); }
+  .cartiglio div:nth-child(odd) { color: var(--grafite); border-right: var(--filetto) solid var(--carbone); }
+  .cartiglio div:nth-last-child(-n+2) { border-bottom: 0; }
+  .dettaglio { margin-top: calc(var(--u)*6); }
+  .dettaglio h2 { font-size: 26px; }
+  svg .corpo { fill: var(--foglio); stroke: var(--carbone); stroke-width: 2; }
+  svg .nome { font: 600 16px/1 var(--stretto); fill: var(--carbone); }
+  svg .nota { font: 400 13px/1 var(--testo); fill: var(--grafite); }
+  svg .linea { stroke: var(--carbone); stroke-width: 2; fill: none; }
+  svg .zona { font: 500 14px/1 var(--stretto); fill: var(--quota); }
+  @media (max-width: 820px) { .scorri { display: block; } .piede { grid-template-columns: 1fr; } .cartiglio { border-left: 0; border-top: var(--filetto-forte) solid var(--carbone); } }
+</style>
+</head>
+<body data-seme="b">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="m-idea" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" fill="none" stroke="var(--carbone)" stroke-width="1.6" stroke-dasharray="3 2.5"/></symbol>
+    <symbol id="m-progetto" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" fill="var(--foglio)" stroke="var(--carbone)" stroke-width="1.6"/></symbol>
+    <symbol id="m-costruzione" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" fill="var(--foglio)"/><rect x="2" y="12" width="20" height="10" fill="var(--carbone)"/><rect x="2" y="2" width="20" height="20" fill="none" stroke="var(--carbone)" stroke-width="1.6"/></symbol>
+    <symbol id="m-collaudata" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" fill="var(--carbone)"/></symbol>
+    <symbol id="m-operativa" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" fill="var(--foglio)" stroke="var(--carbone)" stroke-width="1.4"/><rect x="5" y="5" width="14" height="14" fill="var(--carbone)"/></symbol>
+    <pattern id="piombo" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--carbone)" stroke-width="1.2"/></pattern>
+    <marker id="freccia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--carbone)"/></marker>
+  </defs>
+</svg>
+<div class="pagina">
+  <header class="testata">
+    <span class="nome">Trading Brain</span>
+    <span class="nota">Tavola dell'ecosistema · foglio 2</span>
+    <span class="bozza">Candidata · 16/12/2026</span>
+  </header>
+  <main id="contenuto">
+    <h1>Un ecosistema di dieci macchine. Quella che giudica le strategie è la prima, e la base delle altre.</h1>
+    <p class="sotto">La tavola mostra tutte le macchine, comprese quelle che oggi sono solo un'idea, e come si passano il lavoro. Il simbolo nell'angolo dice a che punto è ciascuna; la fonte di ogni stato è nell'elenco sotto la tavola.</p>
+
+    <figure class="tavola">
+      <p class="solo-schermo scorri">Sul telefono la tavola scorre di lato; l'elenco sotto dice le stesse cose.</p>
+      <div class="area">
+      <svg class="disegno" viewBox="0 0 1210 660" role="img" aria-labelledby="t-eco d-eco">
+        <title id="t-eco">Tavola dell'ecosistema del Trading Brain</title>
+        <desc id="d-eco">Formazione e osservatorio alimentano la ricerca delle idee. La ricerca passa le schede alla macchina che giudica, che usa i dati e la riserva (date da fissare prima del sigillo), su cui ogni strategia si giudica una volta sola. Le strategie che superano il giudizio passano alla prova sul futuro, servita dall'esecuzione in demo e controllata dal Guardian del rischio, e infine al portafoglio. Una cornice tratteggiata indica la fabbrica multi-mercato, con il portafoglio: la stessa linea ripetuta per tanti mercati. L'elenco completo, con stati e fonti, è sotto la tavola.</desc>
+        <g class="zona"><text x="14" y="24">A</text><text x="14" y="330">B</text><text x="14" y="640">C</text>
+          <text x="200" y="24">1</text><text x="440" y="24">2</text><text x="680" y="24">3</text><text x="920" y="24">4</text><text x="1160" y="24">5</text></g>
+
+        <!-- Fabbrica multi-mercato: la stessa linea, ripetuta -->
+        <g data-macchina="fabbrica"><title>Fabbrica multi-mercato e portafoglio</title>
+          <rect class="corpo" x="275" y="262" width="925" height="222" fill="none" style="fill:none"/>
+          <text class="nome" x="291" y="252">Fabbrica multi-mercato</text>
+          <text class="nota" x="480" y="252">la stessa linea, ripetuta per tanti mercati</text>
+          <use class="simbolo" href="#m-idea" x="1170" y="232" width="24" height="24"/>
+        </g>
+        <!-- copie fantasma della macchina: gli altri mercati -->
+        <rect x="582" y="300" width="200" height="140" fill="none" stroke="var(--grafite)" stroke-dasharray="4 5"/>
+        <rect x="574" y="292" width="200" height="140" fill="none" stroke="var(--grafite)" stroke-dasharray="4 5"/>
+        <text class="nota" x="790" y="300">altri mercati</text>
+
+        <!-- Formazione e osservatorio -->
+        <g data-macchina="macro"><title>Formazione e macro</title>
+          <rect class="corpo" x="50" y="60" width="190" height="86"/>
+          <text class="nome" x="64" y="94">Formazione e macro</text>
+          <text class="nota" x="64" y="116">come funzionano i mercati</text>
+          <use class="simbolo" href="#m-progetto" x="210" y="36" width="24" height="24"/>
+        </g>
+        <g data-macchina="osservatorio"><title>Osservatorio del ragionamento</title>
+          <rect class="corpo" x="50" y="172" width="190" height="86"/>
+          <text class="nome" x="64" y="206">Osservatorio</text>
+          <text class="nota" x="64" y="228">letture registrate prima</text>
+          <use class="simbolo" href="#m-progetto" x="210" y="148" width="24" height="24"/>
+        </g>
+        <path class="linea" d="M240 103 H262 V340 H292" marker-end="url(#freccia)"/>
+        <path class="linea" d="M240 215 H262" />
+
+        <!-- Ricerca -->
+        <g data-macchina="ricerca"><title>Ricerca delle idee</title>
+          <rect class="corpo" x="300" y="310" width="190" height="100"/>
+          <line x1="316" y1="338" x2="420" y2="338" stroke="var(--carbone)"/><line x1="316" y1="352" x2="460" y2="352" stroke="var(--carbone)"/>
+          <text class="nome" x="314" y="380">Ricerca delle idee</text>
+          <text class="nota" x="314" y="398">scheda e sigillo</text>
+          <use class="simbolo" href="#m-progetto" x="460" y="286" width="24" height="24"/>
+        </g>
+        <line class="linea" x1="490" y1="360" x2="560" y2="360" marker-end="url(#freccia)"/>
+
+        <!-- Macchina che giudica -->
+        <g data-macchina="giudizio"><title>Macchina che giudica</title>
+          <rect class="corpo" x="566" y="284" width="200" height="140"/>
+          <path d="M616 368 A50 50 0 0 1 716 368" class="linea"/>
+          <line x1="666" y1="368" x2="692" y2="336" stroke="var(--carbone)" stroke-width="2.4"/><circle cx="666" cy="368" r="4.5" fill="var(--carbone)"/>
+          <text class="nome" x="580" y="400">Macchina che giudica</text>
+          <text class="nota" x="580" y="416">primo impianto: l'oro</text>
+          <use class="simbolo" href="#m-progetto" x="736" y="260" width="24" height="24"/>
+        </g>
+        <line class="linea" x1="766" y1="360" x2="836" y2="360" marker-end="url(#freccia)"/>
+
+        <!-- Prova sul futuro -->
+        <g data-macchina="futuro"><title>Prova sul futuro</title>
+          <rect class="corpo" x="842" y="310" width="180" height="100"/>
+          <line x1="858" y1="342" x2="1006" y2="342" stroke="var(--carbone)" stroke-width="2"/>
+          <g stroke="var(--carbone)"><line x1="858" y1="335" x2="858" y2="349"/><line x1="895" y1="337" x2="895" y2="347"/><line x1="932" y1="337" x2="932" y2="347"/><line x1="969" y1="337" x2="969" y2="347"/></g>
+          <text class="nome" x="856" y="380">Prova sul futuro</text>
+          <text class="nota" x="856" y="398">in demo, sui dati di domani</text>
+          <use class="simbolo" href="#m-progetto" x="992" y="286" width="24" height="24"/>
+        </g>
+        <line class="linea" x1="1022" y1="360" x2="1052" y2="360" marker-end="url(#freccia)"/>
+        <g><rect x="1058" y="318" width="126" height="84" fill="none" stroke="var(--carbone)" stroke-width="1.6" stroke-dasharray="6 5"/>
+          <text class="nome" x="1072" y="356">Portafoglio</text><text class="nota" x="1072" y="376">nella fabbrica</text></g>
+
+        <!-- Dati e riserva -->
+        <g data-macchina="dati"><title>Dati</title>
+          <rect class="corpo" x="300" y="530" width="190" height="86"/>
+          <text class="nome" x="314" y="566">Dati</text>
+          <text class="nota" x="314" y="588">controlli di qualità; l'oro</text>
+          <use class="simbolo" href="#m-progetto" x="460" y="506" width="24" height="24"/>
+        </g>
+        <path class="linea" d="M490 573 H620 V432" marker-end="url(#freccia)"/>
+        <g data-macchina="riserva"><title>Riserva di verifica</title>
+          <rect x="656" y="540" width="120" height="56" fill="url(#piombo)" stroke="var(--carbone)" stroke-width="2"/>
+          <text class="nome" x="656" y="620">Riserva</text>
+          <text class="nota" x="716" y="620">mai letta</text>
+          <use class="simbolo" href="#m-progetto" x="782" y="516" width="24" height="24"/>
+        </g>
+        <line class="linea" x1="716" y1="540" x2="716" y2="432" stroke-dasharray="6 4" marker-end="url(#freccia)"/>
+        <text class="nota" x="724" y="500">una volta sola</text>
+
+        <!-- Esecuzione e rischio -->
+        <g data-macchina="esecuzione"><title>Esecuzione in demo</title>
+          <rect class="corpo" x="842" y="530" width="180" height="86"/>
+          <text class="nome" x="856" y="566">Esecuzione in demo</text>
+          <text class="nota" x="856" y="588">nessun denaro reale</text>
+          <use class="simbolo" href="#m-progetto" x="992" y="506" width="24" height="24"/>
+        </g>
+        <line class="linea" x1="932" y1="530" x2="932" y2="418" marker-end="url(#freccia)"/>
+        <g data-macchina="rischio"><title>Guardian, il rischio</title>
+          <rect class="corpo" x="1050" y="530" width="140" height="86"/>
+          <text class="nome" x="1064" y="566">Guardian</text>
+          <text class="nota" x="1064" y="588">il rischio, consultivo</text>
+          <use class="simbolo" href="#m-progetto" x="1160" y="506" width="24" height="24"/>
+        </g>
+        <line class="linea" x1="1050" y1="573" x2="1030" y2="573" marker-end="url(#freccia)"/>
+      </svg>
+      </div>
+      <div class="piede">
+        <div class="legenda" role="group" aria-label="Legenda della maturità">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m-idea"/></svg>idea</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m-progetto"/></svg>progetto</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m-costruzione"/></svg>in costruzione</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m-collaudata"/></svg>collaudata</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m-operativa"/></svg>operativa in demo</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" fill="url(#piombo)" stroke="var(--carbone)" stroke-width="1.6"/></svg>piombato: non si apre</span>
+        </div>
+        <div class="cartiglio">
+          <div>Tavola</div><div>Ecosistema · foglio 2</div>
+          <div>Stato</div><div>Candidata, non ancora approvata</div>
+          <div>Stati</div><div>dal file delle macchine, al 16/12/2026</div>
+          <div>Nomi</div><div>quelli dei documenti del progetto</div>
+        </div>
+      </div>
+    </figure>
+
+    <section class="dettaglio" aria-labelledby="t-det">
+      <h2 id="t-det">La tavola in parole</h2>
+      <p>Nessuna macchina è ancora «collaudata»: la macchina che giudica ha fatto <span data-numero="giri_puliti"></span> giri di verifica puliti, e <span data-numero="strategie_promosse"></span> strategie hanno superato lo screening.</p>
+      <div id="elenco-macchine"><noscript><p>L'elenco delle macchine, con stato e fonte, è nel file <code>dati/macchine.js</code>.</p></noscript></div>
+    </section>
+
+    <section id="fonti" class="fonti"></section>
+    <p class="fonti">Strumento di ricerca. Non è consulenza finanziaria e non offre servizi d'investimento.</p>
+  </main>
+</div>
+<script src="../dati/numeri.js"></script>
+<script src="../dati/macchine.js"></script>
+<script src="../stile/prova.js"></script>
+<script src="../stile/macchine-vista.js"></script>
+</body>
+</html>

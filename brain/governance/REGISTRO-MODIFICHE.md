@@ -2614,3 +2614,14 @@ Nulla di questo tocca il candidato `8e51ce9` su cui lavora R15.
 - **Nuovo** `collaborazione/da-claude/MESSAGGIO-33-DA-INCOLLARE.txt` (SHA-256 `1a947c8d…a3810eba`), sei domande al DGS. Il pacchetto contiene il documento, la bozza delle regole della prova sul futuro e le tre note del 16/12 (v2.78, v2.79 e v2.80), con il MANIFEST delle impronte. L'invio è a cura del titolare.
 - **Solo Markdown e testo:** nessun file `.py`, `.yml`, `.json` o dato toccato. Nessuna decisione presa.
 - **Correzione recepita:** nel documento a +0,30 R i trade sono 385, come corretto nella voce v2.78.
+
+## 2026-12-16 · v2.85 (Regia: line-up, mappa delle scritture, coordinamento, schede di decisione)
+
+- **Richiesta del titolare (16/12):** mandato della Regia e della Vetrina, salvato in `piano/MANDATO-REGIA-E-VETRINA.md`. Unita dal titolare il 17/12 (richiesta 4).
+- **Nuovi:** `collaborazione/LINE-UP.md`, `COORDINAMENTO.md`, `PROMPT-AVVIO-RUOLI.md`, `SCHEDA-COMPETENZE.md`, `VALUTAZIONE-PROGETTO-COLLABORATORI.md`; `governance/SCHEDE-DECISIONE-REGIA.md` (SD-01…SD-11, PRO-01); `glossario/SIGLE.md`; `piano/MODELLO-PIANO-SERA.md` e il primo piano della sera.
+- **Allineati:** `AGENTS.md`, `COLLABORATORI.md`, `CONTINUITA.md`, `PROMPT-RIPRESA.md`, `README.md` (corsia 7 Vetrina), modello delle richieste; `LOCK.md` e `PROTOCOLLO-OPERATIVO.md` §2–§4 superati (`ARCHIVIO.md`).
+- **Registro:** copiate le voci delle richieste 1 e 2 (v2.83, v2.84) dopo la loro unione.
+- **Decisioni del titolare del 16/12:** SD-01, SD-02, SD-05, SD-11 (schede segnate «decisa»; da ratificare come righe D-nn con SD-04).
+- **Nuovo** `collaborazione/da-claude/MESSAGGIO-34-DA-INCOLLARE.txt`: parere del DGS sulle affermazioni di metodo della vetrina «candidata». Il pacchetto con le impronte lo consegna il titolare.
+- **Stato:** `governance/STATO-PROGETTO.md` riscritto dalla Regia; primo piano della sera.
+- Solo documenti; nessuna D-nn cambiata.
