@@ -1,5 +1,7 @@
 # Protocollo operativo Claude–Gemini
 
+> **16/12/2026:** i §2–§4 (ruoli, rami, bacheca) sono superati da [`LINE-UP.md`](LINE-UP.md) e [`COORDINAMENTO.md`](COORDINAMENTO.md). Restano vivi i principi (§1), il ciclo di revisione (§5), il controllo di qualità Q1–Q8 (§6) e i §7–§8.
+
 Versione 1.1 · 11/11/2026 · Stato: **PROVVISORIO** — regole pratiche di lavoro in attesa dei documenti fondativi.
 
 > ⚠️ **Questo file NON sostituisce il Master Mission né il Protocollo comune di collaborazione dell'utente (decisione D-09).** Serve solo a lavorare in modo ordinato finché quei testi non sono inseriti in [`fondamenti/`](fondamenti/). Quando ci saranno, prevalgono loro; questo file verrà riallineato e ogni differenza segnalata all'utente.

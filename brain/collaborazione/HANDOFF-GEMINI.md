@@ -1,5 +1,7 @@
 # Documento di consegna per Gemini
 
+> **16/12/2026:** i rami di Gemini si chiamano `rev/gemini-<argomento>` e la bacheca sono le richieste di unione: dove questo file dice `gemini/<argomento>` o `LOCK.md`, valgono [`LINE-UP.md`](LINE-UP.md) e [`COORDINAMENTO.md`](COORDINAMENTO.md).
+
 Versione 1.1 · 11/11/2026 · Autore: Claude · Destinatario: Gemini (Antigravity)
 
 **Fase attuale: prima revisione reciproca** (D-10). Nessuna migrazione, nessun nuovo cantiere non urgente. Materiale per revisionare il lavoro di Claude: [`pacchetto-per-gemini/`](pacchetto-per-gemini/). Dove consegnare i propri materiali (studio FTMO, motore, test, rulebook, Discovery Lab): [`da-gemini/consegne/`](da-gemini/consegne/).

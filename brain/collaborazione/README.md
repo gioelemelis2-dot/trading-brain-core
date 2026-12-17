@@ -5,10 +5,13 @@ Un solo Brain, due sistemi. Punto d'ingresso per Gemini: [`HANDOFF-GEMINI.md`](H
 | File / cartella | Contenuto | Chi scrive |
 |---|---|---|
 | [`HANDOFF-GEMINI.md`](HANDOFF-GEMINI.md) | Documento di consegna: architettura, lavoro fatto, decisioni, criteri, file, attività | Claude |
-| [`PROTOCOLLO-OPERATIVO.md`](PROTOCOLLO-OPERATIVO.md) | Ruoli, branch, ciclo di verifica, controllo di qualità — **PROVVISORIO, non sostituisce i documenti fondativi** | Claude |
+| [`PROTOCOLLO-OPERATIVO.md`](PROTOCOLLO-OPERATIVO.md) | Ciclo di verifica e controllo di qualità (§5–§6); ruoli, rami e bacheca superati da `LINE-UP.md` e `COORDINAMENTO.md` — **PROVVISORIO** | Regia |
 | [`fondamenti/`](fondamenti/) | Master Mission e Protocollo comune dell'utente (testi originali) | Utente |
 | [`COLLABORATORI.md`](COLLABORATORI.md) | Guida per chi entra nel progetto con la propria IA; le istruzioni per le IA sono in `AGENTS.md` nella radice | Claude |
-| [`LOCK.md`](LOCK.md) | Chi sta lavorando su cosa | Entrambi (vedi protocollo §4) |
+| [`LINE-UP.md`](LINE-UP.md) | Chi fa che cosa, corsie, chi scrive dove, file caldi | Regia |
+| [`COORDINAMENTO.md`](COORDINAMENTO.md) | Come ci si coordina: compiti, bacheca, rami, registro | Regia |
+| [`PROMPT-AVVIO-RUOLI.md`](PROMPT-AVVIO-RUOLI.md) | Prompt di avvio per Officina, Vetrina e IA dei collaboratori | Regia |
+| [`LOCK.md`](LOCK.md) | Superato il 16/12: la bacheca sono le richieste di unione | — |
 | [`da-gemini/`](da-gemini/) | Rapporti di Gemini | Gemini |
 | [`da-claude/`](da-claude/) | Richieste a Gemini ed esiti dell'integrazione | Claude |
 | [`da-claude-chat/`](da-claude-chat/) | Copie d'archivio delle risposte di Claude in chat, redatte (la verifica sta in `da-claude/`) | Claude Code |
