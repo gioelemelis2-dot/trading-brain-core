@@ -1,0 +1,11 @@
+--- base/brain/laboratorio/esecuzione/esegui_verifica.py	2026-12-14 10:34:33.000000000 +0000
++++ mut/brain/laboratorio/esecuzione/esegui_verifica.py	2026-12-17 00:32:33.063211105 +0000
+@@ -608,7 +608,7 @@
+     rapporto = Path(rapporto)                                          # #148 (R11-S4): prima di ogni lettura e scrittura
+     if rapporto.is_dir() or (rapporto.exists() and not rapporto.is_file()):
+         raise ValueError(f"--rapporto {rapporto} è una cartella o non è un file regolare")
+-    if rapporto.parent.exists() and not rapporto.parent.is_dir():
++    if False:
+         raise ValueError(f"la cartella del rapporto {rapporto.parent} è un file")
+     antenato = rapporto.parent                         # #164a, D-71: l'antenato esistente più vicino, già qui (F)
+     while not os.path.lexists(antenato) and antenato != antenato.parent:

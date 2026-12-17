@@ -1,0 +1,11 @@
+--- base/brain/laboratorio/tests/test_esegui_verifica.py	2026-12-14 10:34:33.000000000 +0000
++++ base_ancorato/brain/laboratorio/tests/test_esegui_verifica.py	2026-12-17 00:32:54.355230132 +0000
+@@ -352,7 +352,7 @@
+         self.assertEqual(S.leggi(self.registro)["esecuzioni"], [])
+         un_file = self.d / "un_file"
+         un_file.write_text("x", encoding="utf-8")
+-        with self.assertRaisesRegex(ValueError, "cartella del rapporto .* è un file"):
++        with self.assertRaisesRegex(ValueError, "cartella del rapporto .* è un file$"):
+             self.esegui(scheda, rapporto=un_file / "r.txt")
+         self.assertEqual((self.chiamate, self.riserva.read_bytes()), ([], prima))
+ 

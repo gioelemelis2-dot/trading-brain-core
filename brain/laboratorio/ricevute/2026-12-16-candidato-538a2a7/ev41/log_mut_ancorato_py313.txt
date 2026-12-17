@@ -1,0 +1,18 @@
+F
+======================================================================
+FAIL: test_rapporto_cartella_rifiutato_prima_di_ogni_lettura (brain.laboratorio.tests.test_esegui_verifica.TestRifiutiPrimaDellaLettura.test_rapporto_cartella_rifiutato_prima_di_ogni_lettura)
+----------------------------------------------------------------------
+ValueError: la cartella del rapporto /tmp/tmpi1y9mfwe/un_file è un file, non una cartella
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/344282799600/scratchpad/ev41_prova/mut_ancorato/brain/laboratorio/tests/test_esegui_verifica.py", line 355, in test_rapporto_cartella_rifiutato_prima_di_ogni_lettura
+    with self.assertRaisesRegex(ValueError, "cartella del rapporto .* è un file$"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "cartella del rapporto .* è un file$" does not match "la cartella del rapporto /tmp/tmpi1y9mfwe/un_file è un file, non una cartella"
+
+----------------------------------------------------------------------
+Ran 1 test in 11.086s
+
+FAILED (failures=1)
