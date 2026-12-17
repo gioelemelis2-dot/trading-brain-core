@@ -7,7 +7,7 @@ Le sezioni di stato scritte fino al 16/12 («LEGGERE PER PRIMO», dall'11/11 all
 
 ## Dove si lavora
 - Repository canonico: `<account-titolare>/trading-brain-core` (D-19). Il vecchio ramo `claude/vibrant-cannon-5uunho` del repository `l-Altro` è solo storico.
-- Tutto il lavoro di oggi è sul ramo **`feat/esecutore-h002`**, non ancora unito a `main` (DA-39, protezione del ramo, prima dell'unione). `main` è fermo al 13/11.
+- Tutto il lavoro di oggi è sul ramo **`feat/esecutore-h002`**, non ancora unito a `main` (DA-39, protezione del ramo, prima dell'unione). `main` è fermo al 13/11. Dal 16/12 ogni sessione lavora su un ramo suo e arriva al ramo vivo con una richiesta di unione approvata dal titolare ([`collaborazione/COORDINAMENTO.md`](collaborazione/COORDINAMENTO.md) §5).
 - I rami `rev/gemini-*` sono le consegne di Gemini, una per giro.
 
 ## Regole fisse del titolare
@@ -25,7 +25,7 @@ Le sezioni di stato scritte fino al 16/12 («LEGGERE PER PRIMO», dall'11/11 all
 
 ## Vincoli che non cambiano
 - **Denaro reale escluso** senza autorizzazione esplicita del titolare (D-14). Guardian solo consultivo fuori dalla demo (G0; per la demo vale D-66).
-- **Nessuno analizza i dati storici prima che le ipotesi siano scritte e sigillate** (`collaborazione/LOCK.md`). TradingView: si guarda solo dal 15/11/2023; vietato lo Strategy Tester per provare idee.
+- **Nessuno analizza i dati storici prima che le ipotesi siano scritte e sigillate** (`AGENTS.md` §3). TradingView: si guarda solo dal 15/11/2023; vietato lo Strategy Tester per provare idee.
 - **La riserva di verifica non si legge** senza il percorso completo e l'autorizzazione (D-38, D-55, D-65).
 - **Nessun codice di esecuzione in demo** prima della fine dei giri D-56 e della prima strategia (D-66, D-70).
 - Lingua e rigore: mai segnare una fonte come V senza averla letta; mai una padronanza senza cancello superato dichiarato dal titolare; mai dati simulati presentati come reali.
@@ -33,8 +33,9 @@ Le sezioni di stato scritte fino al 16/12 («LEGGERE PER PRIMO», dall'11/11 all
 - **Ciclo di ogni modifica al codice:** test rossi, codice, suite verdi su 3.13 e 3.9, mutanti, ricevuta con log e impronte, registri, revisione di Gemini e del DGS, unione solo con l'autorizzazione del titolare.
 
 ## Come si tengono i documenti (STANDARD §11)
-- `governance/STATO-PROGETTO.md` si **riscrive per intero** a fine sessione, al massimo una pagina. Qui non si aggiungono sezioni di stato.
-- Ogni modifica va nel [registro delle modifiche](governance/REGISTRO-MODIFICHE.md) con la sua versione.
+- `governance/STATO-PROGETTO.md` si **riscrive per intero** a fine sessione, al massimo una pagina, **dalla Regia**; le altre sessioni scrivono il loro stato nella richiesta di unione. Qui non si aggiungono sezioni di stato.
+- Ogni modifica va nel [registro delle modifiche](governance/REGISTRO-MODIFICHE.md) con la sua versione: la voce si scrive nella richiesta di unione e la Regia la copia nel registro dopo l'unione ([`collaborazione/COORDINAMENTO.md`](collaborazione/COORDINAMENTO.md) §6).
+- Chi fa che cosa e dove scrive: [`collaborazione/LINE-UP.md`](collaborazione/LINE-UP.md).
 - Un documento superato si elenca in [`ARCHIVIO.md`](ARCHIVIO.md) con «superato da».
 
 ## Ripresa dopo interruzioni
