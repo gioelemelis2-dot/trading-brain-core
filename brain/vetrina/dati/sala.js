@@ -6,7 +6,7 @@ window.SALA = {
     { chi: "Regia", corsia: "Ingresso e governo", cosa: "Line-up, regole di coordinamento, schede di decisione", stato: "unita il 17/12", rif: "richiesta 4" },
     { chi: "Regia", corsia: "Vetrina", cosa: "Identità visiva, tavola dell'ecosistema, cammino di un'idea, sala macchine", stato: "in bozza", rif: "richiesta 5" },
     { chi: "Officina", corsia: "Macchina", cosa: "Campagna dei sabotaggi controllati sul nuovo candidato", stato: "in corso", rif: "compito CT-11; registro, voce v2.77" },
-    { chi: "Titolare", corsia: "Ingresso", cosa: "Leggere e approvare la richiesta 5 (vetrina)", stato: "da fare", rif: "richiesta 5" }
+    { chi: "Titolare", corsia: "Ingresso", cosa: "Leggere e unire la richiesta 5 (vetrina)", stato: "unita il 17/12", rif: "richiesta 5" }
   ],
   arretrato: [
     { codice: "CT-6", cosa: "Rileggere la legenda delle sigle e segnalare quelle oscure", corsia: "Governo", per: "chiunque, anche appena arrivato", dim: "piccolo" },
