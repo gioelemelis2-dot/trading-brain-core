@@ -7,8 +7,8 @@ Qui si dice **chi** lavora sul progetto, **in quale corsia** e **in quali file s
 ## Oggi (16/12/2026)
 
 - **Officina:** campagna dei sabotaggi controllati (mutanti) sul nuovo candidato della macchina che giudica (richiesta 12, compito CT-11).
-- **Regia:** line-up, regole di coordinamento e schede di decisione (richiesta 4); vetrina in bozza (richiesta 5).
-- **Titolare:** approvare la richiesta 4; passare a privato con GitHub Pro e attivare le protezioni (CT-8). Le richieste 1, 2 e 3 sono unite. I collaboratori non sono ancora entrati.
+- **Regia:** vetrina «candidata» (richiesta 5); messaggio 34 al DGS pronto. La richiesta 4 è unita (17/12).
+- **Titolare:** leggere e approvare la richiesta 5; incollare il messaggio 34 al DGS; passare a privato con GitHub Pro e attivare le protezioni (CT-8). Le richieste 1, 2, 3 e 4 sono unite. I collaboratori non sono ancora entrati.
 
 Chi lavora a che cosa, giorno per giorno, si legge nelle richieste di unione aperte.
 
