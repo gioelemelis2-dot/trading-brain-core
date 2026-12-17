@@ -2,7 +2,7 @@
 
 Guida per chi entra nel progetto insieme al titolare, con il proprio assistente di intelligenza artificiale (Claude Code, Codex, Cursor, Gemini CLI o simili). Scritta il 16/12/2026.
 
-Le istruzioni per l'IA sono in [`AGENTS.md`](../../AGENTS.md), nella radice del repository: la tua IA le legge da sola all'avvio (Claude Code le legge tramite `CLAUDE.md`). Questa pagina è per te.
+Le istruzioni per l'IA sono in [`AGENTS.md`](../../AGENTS.md), nella radice del repository: la tua IA le legge da sola all'avvio (Claude Code le legge tramite `CLAUDE.md`). Questa pagina è per te. Chi fa che cosa: [`LINE-UP.md`](LINE-UP.md); come ci si coordina: [`COORDINAMENTO.md`](COORDINAMENTO.md).
 
 ## 1. In due righe
 
@@ -46,14 +46,15 @@ il titolare approva e unisce in  feat/esecutore-h002
 ```
 
 - La **bacheca** di chi fa cosa è la lista delle richieste di unione aperte. Apri la tua in bozza appena inizi.
-- Nel registro delle modifiche la tua voce porta il numero `v2.xx`: il numero vero lo mette la sessione Claude del titolare all'unione.
+- La voce del registro delle modifiche la scrivi nella descrizione della richiesta, con il numero `v2.NN`: dopo l'unione la Regia la copia nel registro con il numero vero. Il file del registro non lo tocchi.
+- I compiti da prendere sono le issue aperte su GitHub (codice `CT-n`): assegnarsene una vuol dire prenotarla.
 - Domande e disaccordi vanno nei commenti della richiesta di unione: restano scritti e il titolare li porta alle sue sessioni.
 
 **Che cosa controlla la sessione Claude del titolare su ogni richiesta di unione:**
 1. nessun file di dati di mercato, nessun segreto, nessun dato personale;
 2. nessuna modifica a riserva, sigilli, registri delle prove, regole vigenti, archivi e materiali dei revisori (`AGENTS.md` §3);
 3. per il codice: test, suite verdi sulle due versioni di Python, mutanti e ricevuta;
-4. voce nel registro delle modifiche, scritta in italiano, senza nomi propri;
+4. voce del registro delle modifiche nella descrizione, scritta in italiano, senza nomi propri; il file del registro non toccato;
 5. nessuna affermazione «verificato» senza la prova.
 
 ## 5. Chi c'è nel progetto
@@ -61,9 +62,10 @@ il titolare approva e unisce in  feat/esecutore-h002
 | Chi | Ruolo | Come lo raggiungi |
 |---|---|---|
 | Il titolare | Decide, approva, unisce | Direttamente |
-| Le sessioni Claude del titolare | Costruiscono la macchina, tengono i documenti, controllano le richieste di unione | Tramite il titolare o nei commenti delle richieste |
+| La Regia (sessione Claude del titolare) | Coordina, tiene i documenti di governo, controlla le richieste di unione | Tramite il titolare o nei commenti delle richieste |
+| L'Officina (sessione Claude del titolare) | Costruisce le macchine | Tramite il titolare o nei commenti delle richieste |
 | Gemini | Revisore indipendente, consegna sui rami `rev/gemini-*` | Solo tramite il titolare |
-| Il direttore della sicurezza (ChatGPT) | Revisione di metodo e statistica, non vede il repository | Solo tramite il titolare: i messaggi sono numerati e preparati da Claude |
+| Il direttore generale della sicurezza (DGS, ChatGPT) | Revisione di metodo e statistica, non vede il repository | Solo tramite il titolare: i messaggi sono numerati e preparati dalla Regia |
 | Tu e la tua IA | Collaboratore | Rami `collab/…` e richieste di unione |
 
 ## 6. Le prove in demo
@@ -80,6 +82,6 @@ Il titolare tiene un **registro unico delle prove in demo**: ogni idea si regist
 ## 8. Per il titolare: come si dà e si toglie l'accesso
 
 - **Dare l'accesso:** su GitHub, nel repository, Settings → Collaborators → Add people, con l'account GitHub dell'amico.
-- **Proteggere i rami:** Settings → Rules → Rulesets → New branch ruleset. Su `main`: richiesta di unione obbligatoria con 1 approvazione, niente push forzati, niente cancellazioni. Su `feat/esecutore-h002`: niente push forzati, niente cancellazioni. Con un tag ruleset: `sigillo-*` e `riserva-*` non si creano, spostano o cancellano senza di te (D-49).
+- **Proteggere i rami:** Settings → Rules → Rulesets → New branch ruleset. Su `main`: richiesta di unione obbligatoria con 1 approvazione, niente push forzati, niente cancellazioni. Su `feat/esecutore-h002`: niente push forzati, niente cancellazioni e, perché sul ramo vivo arrivino solo unioni approvate (`AGENTS.md` §4), richiesta di unione obbligatoria con 1 approvazione; l'Officina, che oggi vi lavora direttamente, passerà da richieste di unione o sarà esentata da te in modo esplicito. Con un tag ruleset: `sigillo-*` e `riserva-*` non si creano, spostano o cancellano senza di te (D-49).
 - **Togliere l'accesso:** Settings → Collaborators → Remove. Ciò che è già stato clonato resta sul suo computer: il repository non deve mai contenere niente che non potresti lasciargli.
 - **I limiti di GitHub:** su un repository personale un collaboratore ha sempre il permesso di scrittura su tutti i rami; le regole di protezione sui repository **privati** richiedono GitHub Pro (DA-39). Su un repository **pubblico** sono gratuite.

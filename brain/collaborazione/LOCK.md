@@ -1,5 +1,7 @@
 # Bacheca delle attività (LOCK)
 
+> **Superata il 16/12/2026.** La bacheca di chi lavora su che cosa sono le richieste di unione in bozza; le regole sono in [`COORDINAMENTO.md`](COORDINAMENTO.md). Questo file resta come storia e non si aggiorna più (vedi [`ARCHIVIO.md`](../ARCHIVIO.md)).
+
 Leggere prima di iniziare. Regole in [`PROTOCOLLO-OPERATIVO.md`](PROTOCOLLO-OPERATIVO.md) §4 (provvisorio).
 
 **Aggiornata il 13/11/2026 (commit `b9e4cc8`): leggere prima `CONTINUITA.md`.** Le righe di stato precedenti erano ferme all'11–12/11 e sono superate.
