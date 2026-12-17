@@ -1,0 +1,4 @@
+inizio p2b 00:30:21
+mutazioni_percorso py39 finito 02:02:00
+mutazioni_percorso py313 finito 02:02:56
+fine p2b 02:02:56
