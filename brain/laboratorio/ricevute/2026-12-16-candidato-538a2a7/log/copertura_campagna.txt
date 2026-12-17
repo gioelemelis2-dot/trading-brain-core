@@ -1,0 +1,19 @@
+# comando: python3.13 -I -B -W error strumenti/copertura_campagna.py /tmp/claude-0/s/344282799600/scratchpad/camp538/brain/laboratorio/tests log/c1_mutazioni_diagnosi_manifesto_py313.txt log/c1_mutazioni_diagnosi_manifesto_py39.txt log/c1_mutazioni_misura_lacune_py313.txt log/c1_mutazioni_misura_lacune_py39.txt log/c1_mutazioni_orb_py313.txt log/c1_mutazioni_orb_py39.txt log/c1_mutazioni_verdetto_py313.txt log/c1_mutazioni_verdetto_py39.txt log/e1_mutazioni_esecuzione_py313.txt log/e1_mutazioni_esecuzione_py39.txt log/e2_mutazioni_esecuzione_py313.txt log/e2_mutazioni_esecuzione_py39.txt log/e2b_mutazioni_esecuzione_py39.txt log/e2b_mutazioni_esecuzione_py39.txt.interrotto log/p1_mutazioni_percorso_py313.txt log/p1_mutazioni_percorso_py39.txt log/p1b_mutazioni_percorso_py313.txt log/p1b_mutazioni_percorso_py39.txt log/p2_mutazioni_percorso_py313.txt log/p2_mutazioni_percorso_py313.txt.interrotto log/p2_mutazioni_percorso_py39.txt log/p2_mutazioni_percorso_py39.txt.interrotto log/p2b_mutazioni_percorso_py313.txt log/p2b_mutazioni_percorso_py39.txt log/p3_mutazioni_percorso_py313.txt log/p3_mutazioni_percorso_py39.txt log/p4_mutazioni_percorso_py313.txt log/p4_mutazioni_percorso_py39.txt log/p5_mutazioni_percorso_py313.txt log/p5_mutazioni_percorso_py39.txt log/p6_mutazioni_percorso_py313.txt log/p6_mutazioni_percorso_py39.txt
+# cartella: /home/user/trading-brain-core/brain/laboratorio/ricevute/2026-12-16-candidato-538a2a7
+# quando: 17/12/2026 12:59:00 UTC
+misura_lacune 3.13: attesi 19, esiti 19; mancanti nessuno; in più nessuno; vivi nessuno
+misura_lacune 3.9: attesi 19, esiti 19; mancanti nessuno; in più nessuno; vivi nessuno
+diagnosi_manifesto 3.13: attesi 17, esiti 17; mancanti nessuno; in più nessuno; vivi nessuno
+diagnosi_manifesto 3.9: attesi 17, esiti 17; mancanti nessuno; in più nessuno; vivi nessuno
+orb 3.13: attesi 68, esiti 68; mancanti nessuno; in più nessuno; vivi nessuno
+orb 3.9: attesi 68, esiti 68; mancanti nessuno; in più nessuno; vivi nessuno
+verdetto 3.13: attesi 136, esiti 136; mancanti nessuno; in più nessuno; vivi ['VD13']
+verdetto 3.9: attesi 136, esiti 136; mancanti nessuno; in più nessuno; vivi ['VD13']
+esecuzione 3.13: attesi 302, esiti 302; mancanti nessuno; in più nessuno; vivi nessuno
+esecuzione 3.9: attesi 302, esiti 302; mancanti nessuno; in più nessuno; vivi nessuno
+percorso 3.13: attesi 235, esiti 235; mancanti nessuno; in più nessuno; vivi ['EV41', 'LG08', 'MF09']
+percorso 3.9: attesi 235, esiti 235; mancanti nessuno; in più nessuno; vivi ['EV41', 'LG08', 'MF09']
+Python 3.13: mutanti nei corridori 777, con esito 777, uccisi 773, equivalenti dichiarati ['percorso:LG08', 'percorso:MF09', 'verdetto:VD13'], sopravvissuti ['percorso:EV41']
+Python 3.9: mutanti nei corridori 777, con esito 777, uccisi 773, equivalenti dichiarati ['percorso:LG08', 'percorso:MF09', 'verdetto:VD13'], sopravvissuti ['percorso:EV41']
+stessi esiti sulle due versioni: True
+# uscita: 0

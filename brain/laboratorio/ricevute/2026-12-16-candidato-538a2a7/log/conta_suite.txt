@@ -1,0 +1,11 @@
+# comando: python3.13 -I -B -W error strumenti/conta_suite.py ci_538a2a7_151573066190.log ci_538a2a7_151573066748.log ci_fdc4a16_153341848243.log ci_fdc4a16_153341848855.log suite538_py313.txt suite538_py39.txt
+# cartella: /tmp/claude-0/s/344282799600/scratchpad
+# quando: 17/12/2026 12:59:00 UTC
+ci_538a2a7_151573066190.log: 36 suite, 993 prove, TUTTO VERDE (Python 3.13.18)
+ci_538a2a7_151573066748.log: 36 suite, 993 prove, TUTTO VERDE (Python 3.9.25)
+ci_fdc4a16_153341848243.log: 36 suite, 993 prove, TUTTO VERDE (Python 3.13.18)
+ci_fdc4a16_153341848855.log: 36 suite, 993 prove, TUTTO VERDE (Python 3.9.25)
+suite538_py313.txt: 36 suite, 993 prove, TUTTO VERDE (Python 3.13.18)
+suite538_py39.txt: 36 suite, 993 prove, TUTTO VERDE (Python 3.9.25)
+stesse suite e stesse prove in tutti i file: sì
+# uscita: 0

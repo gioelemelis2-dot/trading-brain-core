@@ -1,0 +1,4 @@
+inizio suite 12:20:52
+py313 finito 12:47:23
+py39 finito 12:47:54
+fine suite 12:47:54

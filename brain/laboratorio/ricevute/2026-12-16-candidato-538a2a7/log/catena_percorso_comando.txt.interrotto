@@ -1,0 +1,4 @@
+lanciata 18:27:48 UTC
+setsid nohup bash -c "until grep -q '^fine p1b' /tmp/claude-0/-home-user/cf76bcae-15b0-5f4e-b9ff-4bc4b5339697/tasks/ba80fuc7c.output; do sleep 15; done; exec /tmp/claude-0/s/344282799600/scratchpad/strumenti/catena_percorso_12h.sh 'p2 EV2,EV3,EV4,EV5' 'p3 EV6,EV7,EV8,EV9' 'p4 LG0,LG1,LG2,LG3' 'p5 LG4,LG5,LG6,LG7' 'p6 MF0,MF1,MF2,PR0,PR1,PR2'"
+sha256 campagna_fase_12h.sh 0f6b99f9d2e89b40644328679ee226a7fa95caf9806925af41b1d2cfd0371f72
+sha256 catena_percorso_12h.sh 7c66129305b4aceb75ca22b8b322cdcb757a02e930fd4b1fe830ddec16800b65

@@ -1,0 +1,7 @@
+# albero della copia fissa camp538 senza .albero_di_lavoro, calcolato con un indice git a parte:
+#   GIT_INDEX_FILE=<indice nuovo> git --work-tree=<copia> add -A -f .  poi  rm --cached -q .albero_di_lavoro  poi  write-tree
+quando: 17/12/2026 12:59:00 UTC
+albero della copia: 38415a9061ae41ee9aa4c4f2d0633141b76d401f
+538a2a7^{tree}:     38415a9061ae41ee9aa4c4f2d0633141b76d401f
+.albero_di_lavoro:  538a2a7a6e82cc753200816de3617428faf698f6 38415a9061ae41ee9aa4c4f2d0633141b76d401f
+esito: UGUALI
