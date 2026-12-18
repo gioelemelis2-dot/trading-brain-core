@@ -1,0 +1,293 @@
+{
+  "A1_sigma_mismatch_M36": {
+    "true_125_plan_125": {
+      "prom": 0.5643946118108302,
+      "fut": 0.4089080067784965,
+      "expected_months": 25.270603892936098,
+      "prom_by_12": 0.008556859191430014,
+      "prom_by_24": 0.2444272619242343
+    },
+    "true_125_plan_100": {
+      "prom": 0.5894863685515874,
+      "fut": 0.2781825334843168,
+      "expected_months": 27.14816267614913,
+      "prom_by_12": 0.008556859228687156,
+      "prom_by_24": 0.2444636508813878
+    },
+    "true_100_plan_100": {
+      "prom": 0.7740306210188436,
+      "fut": 0.19986810033190341,
+      "expected_months": 25.166606426976088,
+      "prom_by_12": 0.019717394061536803,
+      "prom_by_24": 0.40659756086359866
+    },
+    "true_100_plan_125": {
+      "prom": 0.7060509899048741,
+      "fut": 0.2940762167365723,
+      "expected_months": 23.738898597431714,
+      "prom_by_12": 0.019717394092068387,
+      "prom_by_24": 0.40657854818030564
+    },
+    "true_125_plan_100_mu0": {
+      "prom": 1.3556764989889293e-18,
+      "fut": 0.9999999550675818,
+      "expected_months": 6.218480232583481,
+      "prom_by_12": 1.335178107848235e-18,
+      "prom_by_24": 1.3556764989889293e-18
+    }
+  },
+  "A2_confronto_disegni_36m": {
+    "M36_OBF_36looks": {
+      "c_final": 2.152310102824622,
+      "prom_025_s1": 0.7740306210188436,
+      "prom_025_s125": 0.5643946118108302,
+      "months_000_s1": 6.125815945558541,
+      "months_025_s1": 25.166606426976088,
+      "months_030_s1": 14.597715658279306,
+      "fp_020_s1": 0.023822998321589364
+    },
+    "Q36_OBF_12looks": {
+      "c_final": 2.0976006888888357,
+      "prom_025_s1": 0.784147476461768,
+      "prom_025_s125": 0.5814103179911361,
+      "months_000_s1": 6.396799712660741,
+      "months_025_s1": 26.22935172461756,
+      "months_030_s1": 15.360814085116392,
+      "fp_020_s1": 0.024337340205263465
+    },
+    "S36_OBF_6looks": {
+      "c_final": 2.052793099853294,
+      "prom_025_s1": 0.7915761822033314,
+      "prom_025_s125": 0.5933977449798802,
+      "months_000_s1": 6.940913694766025,
+      "months_025_s1": 27.54776587561699,
+      "months_030_s1": 16.584492440573257,
+      "fp_020_s1": 0.02462056052179947
+    },
+    "G36_fut_trim_fin196": {
+      "c_final": 1.9599639845400532,
+      "prom_025_s1": 0.8021614472367689,
+      "prom_025_s125": 0.6045187855466077,
+      "months_000_s1": 6.655641807367179,
+      "months_025_s1": 35.16700458956145,
+      "months_030_s1": 35.99958753706799,
+      "fp_020_s1": 0.02425999351062754
+    },
+    "G36_fut_mens_fin196": {
+      "c_final": 1.9599639845400532,
+      "prom_025_s1": 0.7981115782690565,
+      "prom_025_s125": 0.5964898252052705,
+      "months_000_s1": 6.274497421959133,
+      "months_025_s1": 34.92518020978809,
+      "months_030_s1": 35.999359676561305,
+      "fp_020_s1": 0.023685383318889267
+    },
+    "S36_OBF_6looks_alpha0125": {
+      "c_final": 2.3149754947037318,
+      "prom_025_s1": 0.7034520036621132,
+      "prom_025_s125": 0.48011839350611074
+    },
+    "M36_OBF_36looks_alpha0125": {
+      "c_final": 2.4095640889643697,
+      "prom_025_s1": 0.6805731689798853,
+      "prom_025_s125": 0.44596418010325517
+    },
+    "G36_fut_trim_fin224_alpha0125": {
+      "c_final": 2.241402727604945,
+      "prom_025_s1": 0.7124219400441637,
+      "prom_025_s125": 0.4869433325165602
+    }
+  },
+  "B1_disaccordo_fattore_4_per_rumore": {
+    "n_mc": 200000,
+    "p_trigger_k3_sd_ln2": 0.335245,
+    "p_trigger_k5_sd_ln2": 0.617505
+  },
+  "C1_missed_by_scansione": {
+    "keyword_only_datetime_calls_in_orb_londra.py": [
+      {
+        "lineno": 41,
+        "expr": "timedelta(minutes=15)"
+      },
+      {
+        "lineno": 79,
+        "expr": "timedelta(days=1)"
+      },
+      {
+        "lineno": 83,
+        "expr": "timedelta(days=1)"
+      },
+      {
+        "lineno": 85,
+        "expr": "timedelta(days=1)"
+      },
+      {
+        "lineno": 90,
+        "expr": "timedelta(days=1)"
+      },
+      {
+        "lineno": 92,
+        "expr": "timedelta(days=2)"
+      },
+      {
+        "lineno": 92,
+        "expr": "timedelta(days=1)"
+      },
+      {
+        "lineno": 154,
+        "expr": "timedelta(minutes=par.or_minuti)"
+      },
+      {
+        "lineno": 206,
+        "expr": "timedelta(minutes=par.or_minuti)"
+      },
+      {
+        "lineno": 240,
+        "expr": "timedelta(minutes=(-fine_or.minute) % 15)"
+      },
+      {
+        "lineno": 244,
+        "expr": "timedelta(minutes=15)"
+      },
+      {
+        "lineno": 252,
+        "expr": "timedelta(minutes=15)"
+      },
+      {
+        "lineno": 266,
+        "expr": "timedelta(minutes=15)"
+      }
+    ],
+    "keyword_only_datetime_calls_in_dukascopy.py": [
+      {
+        "lineno": 53,
+        "expr": "timedelta(minutes=15)"
+      },
+      {
+        "lineno": 226,
+        "expr": "timedelta(seconds=sec)"
+      },
+      {
+        "lineno": 253,
+        "expr": "timedelta(days=1)"
+      },
+      {
+        "lineno": 254,
+        "expr": "timedelta(days=(5 - mezzanotte.weekday()) % 7)"
+      },
+      {
+        "lineno": 255,
+        "expr": "timedelta(days=4)"
+      },
+      {
+        "lineno": 255,
+        "expr": "timedelta(days=1)"
+      },
+      {
+        "lineno": 257,
+        "expr": "timedelta(hours=2)"
+      },
+      {
+        "lineno": 259,
+        "expr": "timedelta(hours=2)"
+      },
+      {
+        "lineno": 336,
+        "expr": "timedelta(days=1)"
+      },
+      {
+        "lineno": 372,
+        "expr": "timedelta(days=1)"
+      },
+      {
+        "lineno": 440,
+        "expr": "timedelta(days=1)"
+      },
+      {
+        "lineno": 441,
+        "expr": "timedelta(days=int(round(365.25 * x.anni)))"
+      }
+    ],
+    "dukascopy_argparse_defaults": [
+      {
+        "lineno": 417,
+        "expr": "a.add_argument(\"--simbolo\", default=\"XAUUSD\", choices=sorted(SCALA))"
+      },
+      {
+        "lineno": 418,
+        "expr": "a.add_argument(\"--anni\", type=float, default=3.0)"
+      },
+      {
+        "lineno": 420,
+        "expr": "a.add_argument(\"--nonce-dir\", default=str(Path.home() / \".trading_brain\" / \"nonce\"), help=\"cartella del nonce segreto del sigillo OOS: FUORI dal repository\")"
+      },
+      {
+        "lineno": 423,
+        "expr": "a.add_argument(\"--pausa\", type=float, default=PAUSA_S, help=\"secondi fra una richiesta e l'altra\")"
+      },
+      {
+        "lineno": 425,
+        "expr": "a.add_argument(\"--lato\", default=\"BID\", choices=LATI, help=\"prezzi BID (predefinito) o ASK (per lo spread storico)\")"
+      }
+    ],
+    "momento_intraday_orb_imports": [
+      {
+        "lineno": 22,
+        "module": "brain.laboratorio.simulatori.orb_londra",
+        "names": [
+          "quote_eseguibili"
+        ]
+      }
+    ],
+    "esegui_verifica_lacune_literals": [
+      {
+        "lineno": 344,
+        "value": "vuoto"
+      },
+      {
+        "lineno": 346,
+        "value": "record mancante"
+      },
+      {
+        "lineno": 348,
+        "value": "senza scambi su un solo lato"
+      },
+      {
+        "lineno": 352,
+        "value": "prima_delle_0845"
+      },
+      {
+        "lineno": 355,
+        "value": "spread indisponibile"
+      },
+      {
+        "lineno": 356,
+        "value": "prima_delle_0845"
+      },
+      {
+        "lineno": 359,
+        "value": "minuto contraddittorio"
+      },
+      {
+        "lineno": 360,
+        "value": "prima_delle_0845"
+      }
+    ],
+    "avvio_brain_imports": [
+      {
+        "lineno": 141,
+        "module": "brain.laboratorio.esecuzione.esegui_verifica",
+        "names": [
+          "main"
+        ]
+      },
+      {
+        "lineno": 143,
+        "module": "brain.laboratorio.esecuzione.esegui_h002",
+        "names": [
+          "main"
+        ]
+      }
+    ]
+  }
+}

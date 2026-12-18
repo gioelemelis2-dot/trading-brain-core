@@ -1,0 +1,485 @@
+{
+  "perimetro": {
+    "n_files_closure_ev": 31,
+    "n_files_perimeter_with_avvio": 32,
+    "total_lines": 6733,
+    "extra_files_if_avvio_closure_followed": [],
+    "files": [
+      {
+        "file": "brain/dati/pipeline/__init__.py",
+        "lines": 22,
+        "sha256": "8d7215124c1f1198a340c7f2bee9a22fec016b3f2903608acd7e52aa2ec6da34"
+      },
+      {
+        "file": "brain/dati/pipeline/calendario.py",
+        "lines": 44,
+        "sha256": "3507336f03776c30c0a58f30a3391e51b66218e589360489040765334e9f24f7"
+      },
+      {
+        "file": "brain/dati/pipeline/dukascopy.py",
+        "lines": 479,
+        "sha256": "f4cad91ed15ae25af8fb2d6780676bbaa1bd376883091734d8a5a51538023d73"
+      },
+      {
+        "file": "brain/dati/pipeline/ingestion.py",
+        "lines": 159,
+        "sha256": "87273255f4014f4e04874646a6a96e520bec1775dd63da5e909541c1e0b29ced"
+      },
+      {
+        "file": "brain/dati/pipeline/models.py",
+        "lines": 188,
+        "sha256": "3efc286c5a7b4050b2917b48cf16c961bc25f9fb3372b08700f43753198d2937"
+      },
+      {
+        "file": "brain/dati/pipeline/partitioning.py",
+        "lines": 191,
+        "sha256": "0b1f3dabacdcc50dc2ea57acee10ca1a5e169a6e9460cfc3a3f521588ea418c3"
+      },
+      {
+        "file": "brain/dati/pipeline/partizione_date.py",
+        "lines": 194,
+        "sha256": "332ec68cb660293542eb3dd412a2303f9656998bc6cbd4c46ddaa7e3583f1634"
+      },
+      {
+        "file": "brain/guardian/g0/__init__.py",
+        "lines": 1,
+        "sha256": "260cf4faf5914887e391ed557f01de51df6563876eec11ba280a42001dec1f71"
+      },
+      {
+        "file": "brain/guardian/g0/_toml.py",
+        "lines": 211,
+        "sha256": "ac7155c77acde6493d20c423aa29ba9eeeeab1e8ab226630dc17e9183d6a7351"
+      },
+      {
+        "file": "brain/guardian/g0/strumenti.py",
+        "lines": 112,
+        "sha256": "89b8f585f36989d4e6127df256e0340963e7da54e28906606c509e5d81dfd68c"
+      },
+      {
+        "file": "brain/guardian/g0/valori.py",
+        "lines": 106,
+        "sha256": "87fe69a0ed2cb2a2bc4102077689d85a4ade8f27c0d686cdad2f2471a21448ae"
+      },
+      {
+        "file": "brain/laboratorio/backtester/__init__.py",
+        "lines": 30,
+        "sha256": "c1796ec26e5809b36edd564bf12998eb49235f0b414cd00a430a97b1044d6a1e"
+      },
+      {
+        "file": "brain/laboratorio/backtester/dsr.py",
+        "lines": 394,
+        "sha256": "499c7084b5f1d6f7067a899c7ce4e09744d72eb83ed3eab666c7e2acaae08e7e"
+      },
+      {
+        "file": "brain/laboratorio/backtester/engine.py",
+        "lines": 395,
+        "sha256": "876774cc9fbd262fe4b107add6cd0477888c01e2ad41b4ab1687854e50910f5b"
+      },
+      {
+        "file": "brain/laboratorio/backtester/events.py",
+        "lines": 115,
+        "sha256": "50f9eab6ffac199e8f913b55d2b811d2f6530849599bccb57ba748e03072aab3"
+      },
+      {
+        "file": "brain/laboratorio/backtester/portfolio.py",
+        "lines": 252,
+        "sha256": "441feab54da404c8f15bcb301712ed3b60a8317cca08ab4e13465a15d76089b5"
+      },
+      {
+        "file": "brain/laboratorio/esecuzione/__init__.py",
+        "lines": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "brain/laboratorio/esecuzione/avvio.py",
+        "lines": 148,
+        "sha256": "f319ced70fdf6cf77537e616c991783c050ae0a8c0f849c7b56286a5376bc000"
+      },
+      {
+        "file": "brain/laboratorio/esecuzione/caricatore.py",
+        "lines": 193,
+        "sha256": "baf25be9797583d9cb114ce7bd450b7a0668017cf3c2614185898d6f53a97279"
+      },
+      {
+        "file": "brain/laboratorio/esecuzione/criteri.py",
+        "lines": 204,
+        "sha256": "ea818f9332dd1ef39d24f71dba5478473c5973f39adf0bf619ad5fe458c0372b"
+      },
+      {
+        "file": "brain/laboratorio/esecuzione/esegui_h002.py",
+        "lines": 392,
+        "sha256": "8359ed8d94ae721213cb43ae34a3c30b7febf7e109df9cd2fb64c041e07b731c"
+      },
+      {
+        "file": "brain/laboratorio/esecuzione/esegui_verifica.py",
+        "lines": 832,
+        "sha256": "f39a5faa39bd198f05b90f1129ef53c28ceab26802ed803cdc667d165055fec3"
+      },
+      {
+        "file": "brain/laboratorio/esecuzione/manifesto.py",
+        "lines": 144,
+        "sha256": "f488b481c9ccf9a05b50cf05f5e7d3c480911b4e2ec182d1789d45a6ebd89eec"
+      },
+      {
+        "file": "brain/laboratorio/esecuzione/riserva.py",
+        "lines": 410,
+        "sha256": "414e346c49110470c25680960baf062a6e2dd1351e983b25532dad39c2072539"
+      },
+      {
+        "file": "brain/laboratorio/esecuzione/sigillo.py",
+        "lines": 263,
+        "sha256": "fef49ceb290aedff09d03b83a0bcd5fabfa8e9cbaca3c6c4f2c12b3573c52950"
+      },
+      {
+        "file": "brain/laboratorio/simulatori/__init__.py",
+        "lines": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "brain/laboratorio/simulatori/orb_londra.py",
+        "lines": 440,
+        "sha256": "ae61a8a82b26dcd63cc825f0d4b9d85ee1b7650b975ac3978ca144842540f58a"
+      },
+      {
+        "file": "brain/laboratorio/studi/__init__.py",
+        "lines": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "brain/laboratorio/studi/collaudo_ia02.py",
+        "lines": 177,
+        "sha256": "6607de34aaffbf46711b6fa39e94a404a3c3930de0b9a32c49f2af0e65102ae8"
+      },
+      {
+        "file": "brain/laboratorio/studi/pilota_ia02.py",
+        "lines": 247,
+        "sha256": "717e55996b23a4954d69c97722458e30c2499000b5055fdcca4cba29f864b0ee"
+      },
+      {
+        "file": "brain/laboratorio/verdetto/__init__.py",
+        "lines": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "brain/laboratorio/verdetto/verdetto_d31.py",
+        "lines": 390,
+        "sha256": "8044e96e9df26f3a0cf5a0f38908a5260b82e6ef7415c1d3e6dd9d5736a89a36"
+      }
+    ]
+  },
+  "gruppi_par2": {
+    "groups": {
+      "Generale": {
+        "n_files": 9,
+        "lines": 2079,
+        "share_pct": 30.877766226050795,
+        "files": [
+          "brain/laboratorio/esecuzione/riserva.py",
+          "brain/laboratorio/esecuzione/sigillo.py",
+          "brain/dati/pipeline/partizione_date.py",
+          "brain/guardian/g0/valori.py",
+          "brain/laboratorio/verdetto/verdetto_d31.py",
+          "brain/laboratorio/studi/pilota_ia02.py",
+          "brain/laboratorio/studi/collaudo_ia02.py",
+          "brain/laboratorio/esecuzione/avvio.py",
+          "brain/laboratorio/esecuzione/manifesto.py"
+        ]
+      },
+      "Misti": {
+        "n_files": 4,
+        "lines": 1896,
+        "share_pct": 28.159809891578792,
+        "files": [
+          "brain/laboratorio/esecuzione/esegui_verifica.py",
+          "brain/laboratorio/esecuzione/caricatore.py",
+          "brain/dati/pipeline/dukascopy.py",
+          "brain/laboratorio/esecuzione/esegui_h002.py"
+        ]
+      },
+      "Eredita": {
+        "n_files": 8,
+        "lines": 1693,
+        "share_pct": 25.14480914896777,
+        "files": [
+          "brain/laboratorio/esecuzione/criteri.py",
+          "brain/laboratorio/backtester/dsr.py",
+          "brain/laboratorio/backtester/engine.py",
+          "brain/laboratorio/backtester/events.py",
+          "brain/laboratorio/backtester/portfolio.py",
+          "brain/guardian/g0/strumenti.py",
+          "brain/dati/pipeline/partitioning.py",
+          "brain/laboratorio/backtester/__init__.py"
+        ]
+      },
+      "Contorno": {
+        "n_files": 9,
+        "lines": 581,
+        "share_pct": 8.629140056438438,
+        "files": [
+          "brain/dati/pipeline/models.py",
+          "brain/dati/pipeline/ingestion.py",
+          "brain/guardian/g0/_toml.py",
+          "brain/dati/pipeline/__init__.py",
+          "brain/guardian/g0/__init__.py",
+          "brain/laboratorio/esecuzione/__init__.py",
+          "brain/laboratorio/simulatori/__init__.py",
+          "brain/laboratorio/studi/__init__.py",
+          "brain/laboratorio/verdetto/__init__.py"
+        ]
+      },
+      "Adattatore_puro": {
+        "n_files": 2,
+        "lines": 484,
+        "share_pct": 7.188474676964206,
+        "files": [
+          "brain/laboratorio/simulatori/orb_londra.py",
+          "brain/dati/pipeline/calendario.py"
+        ]
+      }
+    },
+    "missing_from_groups": [],
+    "duplicated_in_groups": []
+  },
+  "porta_laterale_h002": {
+    "n_files_removed": 8,
+    "lines_removed": 1894,
+    "files_removed": [
+      {
+        "file": "brain/guardian/g0/strumenti.py",
+        "lines": 112
+      },
+      {
+        "file": "brain/laboratorio/backtester/__init__.py",
+        "lines": 30
+      },
+      {
+        "file": "brain/laboratorio/backtester/dsr.py",
+        "lines": 394
+      },
+      {
+        "file": "brain/laboratorio/backtester/engine.py",
+        "lines": 395
+      },
+      {
+        "file": "brain/laboratorio/backtester/events.py",
+        "lines": 115
+      },
+      {
+        "file": "brain/laboratorio/backtester/portfolio.py",
+        "lines": 252
+      },
+      {
+        "file": "brain/laboratorio/esecuzione/criteri.py",
+        "lines": 204
+      },
+      {
+        "file": "brain/laboratorio/esecuzione/esegui_h002.py",
+        "lines": 392
+      }
+    ]
+  },
+  "esegui_verifica_porte": {
+    "alias_to_module": {
+      "O": "brain.laboratorio.simulatori.orb_londra",
+      "V": "brain.laboratorio.verdetto.verdetto_d31",
+      "C": "brain.laboratorio.esecuzione.caricatore",
+      "MF": "brain.laboratorio.esecuzione.manifesto",
+      "RV": "brain.laboratorio.esecuzione.riserva",
+      "S": "brain.laboratorio.esecuzione.sigillo"
+    },
+    "direct_from_imports": {
+      "brain.laboratorio.esecuzione.esegui_h002": [
+        "AVVIO",
+        "RADICE",
+        "VARIANTI",
+        "controlla_ambiente",
+        "controlla_fuso",
+        "moduli_brain"
+      ]
+    },
+    "used_names_by_module": {
+      "brain.laboratorio.esecuzione.caricatore": [
+        "FileDifforme",
+        "INIZIO_SVILUPPO",
+        "SESSIONE",
+        "carica"
+      ],
+      "brain.laboratorio.esecuzione.esegui_h002": [
+        "AVVIO",
+        "RADICE",
+        "VARIANTI",
+        "controlla_ambiente",
+        "controlla_fuso",
+        "moduli_brain"
+      ],
+      "brain.laboratorio.esecuzione.manifesto": [
+        "attese",
+        "manifesto"
+      ],
+      "brain.laboratorio.esecuzione.riserva": [
+        "_leggi",
+        "_ricostruisci",
+        "autorizza",
+        "controlla_ancora",
+        "impronta_impegno",
+        "prenotazione",
+        "quota_prevista",
+        "rendiconta",
+        "rifiuta",
+        "tentativo"
+      ],
+      "brain.laboratorio.esecuzione.sigillo": [
+        "NonSigillata",
+        "controlla_ancora",
+        "controlla_sigillo",
+        "impronta",
+        "leggi",
+        "n_prove",
+        "registra_esecuzioni",
+        "versioni_nella_storia"
+      ],
+      "brain.laboratorio.simulatori.orb_londra": [
+        "FINE_SPREAD",
+        "Giorno",
+        "INIZIO_SPREAD",
+        "LONDRA",
+        "Parametri",
+        "_utc",
+        "ammessa_allo_storico",
+        "componenti_contraddittorie",
+        "esclusi",
+        "metriche",
+        "minuto_dello_spread",
+        "prepara",
+        "quote_eseguibili",
+        "trade"
+      ],
+      "brain.laboratorio.verdetto.verdetto_d31": [
+        "D_COLLAUDATO",
+        "IMPRONTA_PILOTA",
+        "QUOTA",
+        "contesto_prove",
+        "rapporto",
+        "rapporto_screening",
+        "screening",
+        "verdetto",
+        "veto_blocchi"
+      ]
+    },
+    "explicit_refusals": [
+      {
+        "lineno": 187,
+        "expr": "c[\"simulatore\"] != \"orb_londra\""
+      },
+      {
+        "lineno": 191,
+        "expr": "c[\"mercato\"] != \"XAUUSD\""
+      }
+    ]
+  },
+  "esegui_h002_reach": {
+    "entry_names": [
+      "AVVIO",
+      "RADICE",
+      "VARIANTI",
+      "controlla_ambiente",
+      "controlla_fuso",
+      "moduli_brain"
+    ],
+    "reachable_top_level_defs": [
+      "AVVIO",
+      "PERIODO_SVILUPPO",
+      "PERIODO_VERIFICA",
+      "RADICE",
+      "VARIANTI",
+      "_dentro",
+      "_file_modulo",
+      "_fuori_standard",
+      "_libreria_standard",
+      "_ultima_domenica",
+      "controlla_ambiente",
+      "controlla_fuso",
+      "moduli_brain"
+    ],
+    "external_refs_from_reachable": [
+      "ast",
+      "ast.Import",
+      "ast.ImportFrom",
+      "ast.parse",
+      "ast.walk",
+      "brain.laboratorio.esecuzione.caricatore",
+      "brain.laboratorio.esecuzione.caricatore.FINE_VERIFICA",
+      "brain.laboratorio.simulatori.orb_londra",
+      "brain.laboratorio.simulatori.orb_londra.LONDRA",
+      "brain.laboratorio.simulatori.orb_londra.V_S",
+      "brain.laboratorio.simulatori.orb_londra.V_T",
+      "datetime.date",
+      "datetime.datetime",
+      "datetime.timedelta",
+      "datetime.timezone",
+      "datetime.timezone.utc",
+      "hashlib",
+      "hashlib.sha256",
+      "pathlib.Path",
+      "sys",
+      "sys.flags",
+      "sys.modules",
+      "typing.Dict",
+      "typing.List",
+      "typing.Optional"
+    ],
+    "criteri_aliases": [
+      "K"
+    ],
+    "criteri_use_lines": [
+      133,
+      139,
+      146,
+      149,
+      153,
+      207,
+      380
+    ]
+  },
+  "conteggio_3_moduli": {
+    "brain.laboratorio.simulatori.orb_londra": {
+      "count": 14,
+      "names": [
+        "FINE_SPREAD",
+        "Giorno",
+        "INIZIO_SPREAD",
+        "LONDRA",
+        "Parametri",
+        "_utc",
+        "ammessa_allo_storico",
+        "componenti_contraddittorie",
+        "esclusi",
+        "metriche",
+        "minuto_dello_spread",
+        "prepara",
+        "quote_eseguibili",
+        "trade"
+      ]
+    },
+    "brain.laboratorio.esecuzione.caricatore": {
+      "count": 4,
+      "names": [
+        "FileDifforme",
+        "INIZIO_SVILUPPO",
+        "SESSIONE",
+        "carica"
+      ]
+    },
+    "brain.laboratorio.esecuzione.esegui_h002": {
+      "count": 6,
+      "names": [
+        "AVVIO",
+        "RADICE",
+        "VARIANTI",
+        "controlla_ambiente",
+        "controlla_fuso",
+        "moduli_brain"
+      ]
+    }
+  }
+}
